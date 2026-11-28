@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built to Settle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm course, one moving diagram per idea
+   IDEA a step-through system-design course (after Designed to Scale): isometric machines, packets that travel
+   PICTURE the isometric stage: parties, hosts and networks as blocks, messages and money moving between them
+   COLOUR warm paper ground; blue messages, gold money, vermilion fees, plum disputes
+   TYPE Schibsted Grotesk 800 for titles, Instrument Sans for text
+   LAYOUT laptop: lesson row, then stage left with the step list right; phone: title, stage, controls, steps */
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#18150f);--ink:light-dark(#1e1b16,#efe6d8);--mute:light-dark(#62594e,#b3a897);--line:light-dark(#d8cab7,#3a332a);--panel:light-dark(#fbf6ee,#221e18);--msg:light-dark(#2251d1,#7ea2ff);--money:light-dark(#b07c00,#f0c04a);--fee:light-dark(#d23f22,#ff7a5c);--dis:light-dark(#7a3bb3,#c49bf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--msg)}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:600;line-height:1.2}
+.lede{margin:10px 0 0;max-width:62ch;color:var(--mute)}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--msg);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.chips button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chips button[aria-current=true]{background:var(--panel);border-color:var(--ink);font-weight:600}
+.chips button:hover{border-color:var(--mute)}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin:14px 0 16px}
+.lhead p{margin:8px 0 0;max-width:68ch}
+.note{font-size:14px;color:var(--mute);margin:0}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px;align-items:start}
+.stagebox{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fig{position:relative;height:clamp(300px,50vh,500px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;fill:var(--ink)}
+.ctrl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ctrl button{min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+.ctrl button.ghost{background:transparent;color:var(--ink)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.count{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 12px 12px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend b{width:18px;height:4px;border-radius:2px;display:inline-block}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.steps button:hover{border-color:var(--line)}
+.steps li.on button{background:var(--panel);border-color:var(--ink)}
+.steps .t{font-weight:600;display:block}
+.steps .d,.steps .r{display:none;margin-top:6px}
+.steps li.on .d{display:block}
+.steps li.on .r{display:block;font-size:14px;color:var(--mute)}
+.disclaim{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:12px 0 0}
+footer{border-top:1px solid var(--line)}
+footer h3{margin-bottom:8px}
+footer ul{margin:0;padding-left:18px;columns:2 320px;column-gap:32px}
+footer li{margin:0 0 6px;break-inside:avoid;font-size:15px}
+.fine{font-size:14px;color:var(--mute);margin-top:18px}
+@media(max-width:960px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.short{display:none}
+@media(max-width:600px){.short{display:inline}header .wrap,.lhead{grid-template-columns:minmax(0,1fr)}.fig{height:400px}.tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:14px}.tabs a{justify-content:center;border-radius:10px}.long{display:none}.tabs a{padding:0 14px}.dots{display:none}.ctrl .count{flex:1;text-align:center;font-size:14px}.ctrl button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:18px">
+  <div class="wrap">
+    <div>
+      <h1>Built to Settle</h1>
+      <p class="lede">Merchant services as moving parts. Step through each diagram to see how a card payment is authorized, settled, funded, priced and disputed: first for any acquirer, then for Chase Merchant Services.</p>
+    </div>
+    <nav class="tabs" aria-label="Course">
+      <a href="#general" id="tab-general">Any acquirer</a>
+      <a href="#chase" id="tab-chase"><span class="long">Chase Merchant Services</span><span class="short">Chase</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav class="chips" id="chips" aria-label="Lessons"></nav>
+    <div class="lhead">
+      <div>
+        <h2 id="ltitle"></h2>
+        <p id="lintro"></p>
+      </div>
+      <p class="note" id="lcount"></p>
+    </div>
+    <div class="lesson">
+      <div class="stagebox">
+        <div class="fig" id="fig"><svg id="stage" role="img" aria-labelledby="ltitle"></svg></div>
+        <div class="ctrl">
+          <button class="ghost" id="prev" aria-label="Previous step">&larr; Back</button>
+          <span class="count" id="count"></span>
+          <span class="dots" id="dots" aria-hidden="true"></span>
+          <button id="next">Next &rarr;</button>
+        </div>
+        <div class="legend">
+          <span><b style="background:var(--msg)"></b>Message</span>
+          <span><b style="background:var(--money)"></b>Money</span>
+          <span><b style="background:var(--fee)"></b>Fees and rejects</span>
+          <span><b style="background:var(--dis)"></b>Disputes</span>
+        </div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <p class="note disclaim" id="disclaim"></p>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p class="fine">Built from public documents, summarized in the merchant-services guide in the top30ongithub repo. Course format after <a href="https://designed-to-scale.vercel.app/">Designed to Scale</a> by Dilum Sanjaya. Use the arrow keys to step through a lesson.</p>
+  </div>
+</footer>
+
+<script>
+{
+const COURSES = {
+general: {
+  disclaim: "Generic card-industry mechanics. Names, cutoffs and codes vary by acquirer and network.",
+  sources: [
+    ["JPMorgan Payments reporting attribute glossary","https://developer.payments.jpmorgan.com/docs/commerce/optimization-protection/capabilities/reporting/attribute-glossary"],
+    ["Chase statements and fees help","https://www.chase.com/business/support/payments/statements-and-fees"],
+    ["Chase online retrieval and chargeback processing guide (PDF)","https://merchantservices.chase.com/content/dam/chase/merchant-services/support/us/documents/online-chargeback-management-guide.pdf"],
+    ["Merchant statement FAQ","https://commercesolutions.jpmorganchase.com/faq_merchant_statements.html"],
+    ["The platform lesson describes common payment-system design practice, not any one firm's internals",""]
+  ],
+  lessons: [
+  { id:"parties", title:"Five parties, two flows",
+    intro:"Every card payment touches the same five parties. Money for the sale travels one way; fees travel back the other.",
+    nodes:{ ch:{x:0,y:0,k:"person",z:"buy",l:"Cardholder"}, mer:{x:2.4,y:0,k:"store",z:"buy",l:"Merchant"}, acq:{x:4.8,y:0,k:"server",z:"acq",l:"Acquirer",s:"processor"}, net:{x:4.8,y:2.6,k:"net",z:"net",l:"Card network"}, iss:{x:2.4,y:2.6,k:"bank",z:"iss",l:"Issuer",s:"cardholder's bank"} },
+    steps:[
+      {h:"The cardholder pays", on:["ch","mer"], f:[["ch","mer","msg","card or wallet"]], d:"A shopper taps, dips, swipes or types a card. Everything after this answers one question: will the money arrive, and who carries the loss if it doesn't?"},
+      {h:"The merchant accepts", on:["mer","acq"], f:[["mer","acq","msg","transaction"]], d:"The merchant is the acquirer's client. It signs a merchant agreement, gets a merchant ID (MID) and sends its card transactions to that acquirer."},
+      {h:"The acquirer stands behind the merchant", on:["acq"], f:[], d:"The acquirer authorizes, settles and funds the merchant, and carries chargeback liability if the merchant can't pay. Often the acquirer is also the processor that runs the systems."},
+      {h:"The network routes and writes the rules", on:["acq","net","iss"], f:[["acq","net","msg","request"],["net","iss","msg","request"]], d:"Visa, Mastercard and Discover route authorizations and clearing between acquirers and issuers, set interchange and own the dispute rules. Amex can be network and issuer at once."},
+      {h:"The issuer decides", on:["iss","ch"], f:[["iss","net","msg","approve"]], d:"The cardholder's bank approves or declines, bills the cardholder later and opens disputes on their behalf."},
+      {h:"Two flows, opposite directions", on:["mer","acq","net","iss"], f:[["iss","net","money","sale $"],["net","acq","money","sale $"],["acq","mer","money","sale $"],["mer","acq","fee","all fees"],["acq","net","fee","interchange + assessments"],["net","iss","fee","interchange"]], d:"The sale amount moves issuer, network, acquirer, merchant. Fees move back: the merchant pays the acquirer, which pays interchange to the issuer and assessments to the network."}
+    ]},
+  { id:"auth", title:"Authorization: one second, no money",
+    intro:"Authorization asks whether the issuer will stand behind this amount. It is answered in about a second, and nothing is paid.",
+    nodes:{ ch:{x:0,y:0,k:"person",z:"buy",l:"Cardholder"}, mer:{x:1.7,y:0,k:"terminal",z:"buy",l:"Checkout"}, gw:{x:3.4,y:0,k:"server",z:"acq",l:"Gateway"}, host:{x:5.1,y:0,k:"server",z:"acq",l:"Processor host"}, net:{x:5.1,y:2.4,k:"net",z:"net",l:"Card network"}, iss:{x:2.9,y:2.4,k:"bank",z:"iss",l:"Issuer"} },
+    steps:[
+      {h:"Checkout", on:["ch","mer"], f:[["ch","mer","msg","card + amount"]], d:"Card data or a wallet token, the amount and an order ID. Card-present terminals often skip the gateway and talk straight to the host.", r:"Creates: order, terminal ID, entry mode."},
+      {h:"The gateway", on:["mer","gw"], f:[["mer","gw","msg","auth request"]], d:"The gateway authenticates the merchant, swaps the card number for a token, runs fraud scoring and AVS/CVV checks, and adds its own transaction reference."},
+      {h:"The host", on:["gw","host"], f:[["gw","host","msg","MID, TID, amount"]], d:"The processor's host checks the merchant, applies merchant rules and builds the network message: ISO 8583, message type 0100."},
+      {h:"Routed by BIN", on:["host","net","iss"], f:[["host","net","msg","0100"],["net","iss","msg","0100"]], d:"The card's BIN picks the network and the issuer. PIN debit can go to networks such as STAR, NYCE, Pulse or Accel, with least-cost routing where allowed."},
+      {h:"The issuer answers", on:["iss","net","host","gw","mer"], f:[["iss","net","msg","0110 approve"],["net","host","msg","0110"],["host","gw","msg","response"],["gw","mer","msg","approved + code"]], d:"Approve, decline or partial approval, with an auth code. The issuer puts a hold on the cardholder's available credit. If the issuer can't be reached, the network may stand in.", r:"Creates: auth record, auth code, AVS and CVV results."},
+      {h:"Nothing has been paid", on:["mer","iss"], f:[], d:"The merchant holds a promise, not money. It still has to capture the sale, or reverse the auth if it never ships: networks charge fees for authorizations left hanging."}
+    ]},
+  { id:"capture", title:"Capture, batch and clearing",
+    intro:"Capture turns approved authorizations into claims on real money. Most of it runs once a day, in batches.",
+    nodes:{ mer:{x:0,y:0,k:"store",z:"buy",l:"Merchant"}, bo:{x:2.5,y:0,k:"server",z:"acq",l:"Acquirer back office"}, rej:{x:2.5,y:2.5,k:"db",z:"buy",l:"Rejects"}, net:{x:5,y:0,k:"net",z:"net",l:"Card network"}, iss:{x:5,y:2.5,k:"bank",z:"iss",l:"Issuer"} },
+    steps:[
+      {h:"Capture", on:["mer","bo"], f:[["mer","bo","msg","capture"]], d:"Online, the merchant captures when the order ships. In a store it happens at the tap. The open batch is held by the terminal or by the host."},
+      {h:"Batch close", on:["mer","bo"], f:[["mer","bo","msg","batch / deposit file"]], d:"At day end, or on a schedule, the batch closes. Large merchants send a deposit file instead."},
+      {h:"Edits and rejects", on:["bo","rej","mer"], f:[["bo","rej","fee","reject"],["rej","mer","fee","fix + resubmit"]], d:"Every item is checked: merchant set-up, card data, duplicates, amount limits. Failures come back as rejects that the merchant must fix and resubmit."},
+      {h:"Interchange qualification", on:["bo"], f:[], d:"Each deposit is matched to its auth and graded against the networks' programs. Missing data or a stale auth earns a downgrade: a higher rate with a reason such as \"transaction greater than 2 days old\".", r:"Creates: settled sale, qualification result or downgrade reason."},
+      {h:"Clearing", on:["bo","net","iss"], f:[["bo","net","msg","clearing file"],["net","iss","msg","clearing record"]], d:"Settled brands go out in clearing files (Visa BASE II, Mastercard IPM). The issuer posts the sale to the cardholder's statement."},
+      {h:"Conveyed brands", on:["bo"], f:[], d:"Amex and some other brands can be conveyed: the acquirer passes the sale to the brand, which funds the merchant itself. That volume is reported but never appears in the acquirer's funding."}
+    ]},
+  { id:"funding", title:"Settlement and funding",
+    intro:"Funding is the money that reaches the merchant's bank account: one net figure built from everything the day produced.",
+    nodes:{ iss:{x:0,y:2.4,k:"bank",z:"iss",l:"Issuer"}, net:{x:2.4,y:2.4,k:"net",z:"net",l:"Card network"}, acq:{x:2.4,y:0,k:"server",z:"acq",l:"Acquirer"}, bank:{x:4.8,y:0,k:"bank",z:"buy",l:"Merchant's bank"} },
+    steps:[
+      {h:"The issuer pays", on:["iss","net"], f:[["iss","net","money","sale − interchange"]], d:"Each day the network nets every acquirer against every issuer. The issuer pays the sale amount less interchange."},
+      {h:"The network pays the acquirer", on:["net","acq"], f:[["net","acq","money","net − assessments"]], d:"The acquirer receives net settlement, less network assessments and fees."},
+      {h:"The acquirer funds the merchant", on:["acq","bank"], f:[["acq","bank","money","net deposit"]], d:"Funded = settled sales − refunds − chargebacks ± adjustments − fees (if billed daily) ± reserve movements. The acquirer often pays before the networks have paid it.", r:"Creates: funds transfer, fee lines."},
+      {h:"Schedules and rails", on:["acq","bank"], f:[["acq","bank","money","ACH · wire · book"]], d:"Daily, weekly or monthly, by ACH, same-day ACH, wire or book transfer. Funding follows its own instruction, which doesn't have to match the merchant's org chart."},
+      {h:"Reserves", on:["acq"], f:[], d:"For riskier merchants the acquirer holds back a reserve against future chargebacks. Set-up, top-ups and releases appear as funding adjustments, not transactions."}
+    ]},
+  { id:"fees", title:"Where the fee dollar goes",
+    intro:"The merchant gets one bill from its acquirer, but every fee on it lands in one of three pockets.",
+    nodes:{ mer:{x:0,y:1.2,k:"store",z:"buy",l:"Merchant"}, acq:{x:2.6,y:1.2,k:"server",z:"acq",l:"Acquirer"}, net:{x:5.2,y:0,k:"net",z:"net",l:"Card network"}, iss:{x:5.2,y:2.4,k:"bank",z:"iss",l:"Issuer"} },
+    steps:[
+      {h:"One bill", on:["mer","acq"], f:[["mer","acq","fee","total fees"]], d:"Everything under Charges & Fees is billed by the acquirer, daily (netted from funding) or monthly (one debit)."},
+      {h:"Interchange, to the issuer", on:["acq","iss"], f:[["acq","iss","fee","interchange"]], d:"Set by the networks and paid to the issuer. It depends on card type, entry mode (a tap costs less than a keyed number), industry and data quality, and it is usually the largest share. Rates can change twice a year, in April and October."},
+      {h:"Assessments, to the network", on:["acq","net"], f:[["acq","net","fee","assessments"]], d:"A percentage of volume, plus access fees (Visa NAPF, Mastercard NABU, Discover Data Usage), monthly fixed fees such as Visa's FANF, and penalty fees for missed follow-ups."},
+      {h:"Markup, to the acquirer", on:["acq"], f:[], d:"Discount rate or processing fee, per-item authorization and deposit fees, chargeback fees, and monthly, PCI, equipment and transfer fees."},
+      {h:"Same costs, different visibility", on:["mer","acq"], f:[], d:"Interchange pass-through (IC+) shows each pocket at cost plus a markup. Flat-rate and tiered plans fold them into one or a few rates."}
+    ]},
+  { id:"disputes", title:"Chargebacks, weeks later",
+    intro:"A chargeback is the issuer pulling money back. It travels the payment path in reverse, long after the sale.",
+    nodes:{ ch:{x:0,y:2.4,k:"person",z:"buy",l:"Cardholder"}, iss:{x:0,y:0,k:"bank",z:"iss",l:"Issuer"}, net:{x:2.4,y:0,k:"net",z:"net",l:"Card network"}, acq:{x:4.8,y:0,k:"server",z:"acq",l:"Acquirer"}, mer:{x:4.8,y:2.4,k:"store",z:"buy",l:"Merchant"} },
+    steps:[
+      {h:"The cardholder disputes", on:["ch","iss"], f:[["ch","iss","dis","dispute"]], d:"Fraud, item not received, not as described. The issuer picks one of the network's reason codes."},
+      {h:"Retrieval request", on:["iss","net","acq","mer"], f:[["iss","net","dis","copy request"],["net","acq","dis","copy request"],["acq","mer","dis","copy request"]], d:"The issuer may first ask for proof of the sale. No money moves."},
+      {h:"First chargeback", on:["iss","net","acq","mer"], f:[["iss","net","dis","chargeback"],["net","acq","dis","chargeback"],["acq","mer","dis","debit"]], d:"The issuer takes the money back and the acquirer debits the merchant, as a funding adjustment days or weeks after the sale."},
+      {h:"Representment", on:["mer","acq","net","iss"], f:[["mer","acq","msg","evidence"],["acq","net","msg","evidence"],["net","iss","msg","evidence"]], d:"The merchant answers with proof: delivery, a signed receipt, 3-D Secure. Visa, Mastercard and Discover allow one representment. If the issuer accepts it, the merchant is credited back."},
+      {h:"Pre-arbitration and arbitration", on:["iss","net"], f:[["iss","net","dis","pre-arbitration"]], d:"If the issuer rejects the evidence, pre-arbitration (or Mastercard's second chargeback) debits the merchant again. At arbitration the network gives the final ruling."},
+      {h:"The account-level side", on:["acq","mer"], f:[], d:"Chargeback fees, excessive-chargeback program fines and reserve increases follow the case. Every stage links back to the original sale by its reference numbers."}
+    ]},
+  { id:"hierarchy", title:"The merchant hierarchy",
+    intro:"Transactions post at the bottom of a tree. Everything above groups them for contracts, fees and reports, and money follows its own line.",
+    nodes:{ e:{u:0,v:0,k:"server",z:"acq",l:"Enterprise"}, l1:{u:-1.7,v:1.05,k:"box",z:"acq",l:"Legal entity"}, l2:{u:1.7,v:1.05,k:"box",z:"acq",l:"Legal entity"}, g1:{u:-1.7,v:2.1,k:"box",z:"net",l:"Group"}, g2:{u:1.7,v:2.1,k:"box",z:"net",l:"Group"}, m1:{u:-2.6,v:3.15,k:"store",z:"buy",l:"Location",s:"MID"}, m2:{u:-0.8,v:3.15,k:"store",z:"buy",l:"Location",s:"MID"}, m3:{u:1.7,v:3.15,k:"terminal",z:"buy",l:"Web store",s:"MID"}, fa:{u:-1.7,v:4.3,k:"bank",z:"iss",l:"Account A"}, fb:{u:1.7,v:4.3,k:"bank",z:"iss",l:"Account B"} },
+    links:[["e","l1"],["e","l2"],["l1","g1"],["l2","g2"],["g1","m1"],["g1","m2"],["g2","m3"]],
+    steps:[
+      {h:"Transactions post at the leaf", on:["m1","m2","m3"], f:[], d:"Every auth, deposit, refund and chargeback belongs to one location account, identified by its MID. It is the main join key across auth, deposit, fee and dispute data."},
+      {h:"Groups roll up", on:["g1","g2","m1","m2","m3"], f:[["m1","g1","msg","reports"],["m2","g1","msg","reports"],["m3","g2","msg","reports"]], d:"Groups split a legal entity by region, brand or channel. Reports run at any level, so never add a level to its parent: you would count everything twice."},
+      {h:"The contract sits higher", on:["l1","l2"], f:[], d:"The legal entity signs the merchant agreement. Pricing and billing set there are usually inherited by the accounts below."},
+      {h:"One client at the top", on:["e"], f:[], d:"Everything rolls up to one enterprise node, which is the level report files are usually produced for."},
+      {h:"Money has its own line", on:["m1","m2","m3","fa","fb"], f:[["m1","fa","money","funds to"],["m2","fa","money","funds to"],["m3","fb","money","funds to"]], d:"Funding follows an instruction to a bank account, not the tree. One legal entity can fund to two accounts, so its funding summary matches neither bank statement."},
+      {h:"Same idea, different names", on:["e","l1","l2","g1","g2","m1","m2","m3"], f:[], d:"Chase: Processing Entity, Company, Business Unit, Transaction Division. First Data style: Business, Bank, Agent, Corporate, Chain, Merchant. Group upward, transact at the leaf."}
+    ]},
+  { id:"platform", title:"Designed to scale: the acquirer's platform",
+    intro:"Put the layers together and you get two systems: a real-time path that must never stall, and a batch back office that must never lose a cent.",
+    nodes:{ u:{u:0,v:1.2,k:"person",z:"buy",l:"Shoppers",n:"Users"}, lb:{u:1.55,v:1.4,k:"net",z:"acq",l:"Load balancer",n:"LB"}, g1:{u:3.1,v:1,k:"server",z:"acq",l:"Gateway",n:"GW"}, g2:{u:3.1,v:2.3,k:"server",z:"acq",l:"Gateway",n:"GW"}, vt:{u:3.1,v:-0.3,k:"db",z:"iss",l:"Token vault",n:"Vault",s:"HSM-backed"}, h1:{u:4.7,v:1.2,k:"server",z:"acq",l:"Auth host",n:"Host 1",s:"data centre 1"}, h2:{u:4.7,v:2.5,k:"server",z:"acq",l:"Auth host",n:"Host 2",s:"data centre 2"}, net:{u:6.3,v:1.9,k:"net",z:"net",l:"Networks"}, log:{u:3.1,v:3.8,k:"db",z:"buy",l:"Event log",n:"Log"}, bo:{u:4.7,v:4,k:"server",z:"net",l:"Settlement & funding",n:"Batch"}, wh:{u:6.3,v:4.2,k:"db",z:"net",l:"Warehouse",s:"portal · files · statements"} },
+    steps:[
+      {h:"Spiky traffic", on:["u","lb"], f:[["u","lb","msg","checkout"]], d:"Card traffic peaks on paydays, holidays and flash sales. Size the real-time path for the busiest hour, not the average day."},
+      {h:"Stateless gateways", on:["lb","g1","g2"], f:[["lb","g1","msg","request"],["lb","g2","msg","request"]], d:"Any gateway can take any request, so capacity grows by adding machines. The merchant's order ID doubles as an idempotency key: a retried request gets the first answer back instead of a second charge."},
+      {h:"Tokens, not card numbers", on:["g1","vt"], f:[["g1","vt","msg","card number"],["vt","g1","msg","token"]], d:"The card number goes into a vault guarded by hardware security modules and comes back as a token. Systems that only see tokens stay out of most PCI scope."},
+      {h:"Two data centres, both live", on:["g1","g2","h1","h2"], f:[["g1","h1","msg","auth"],["g2","h2","msg","auth"]], d:"Each host runs in both sites, so losing a data centre costs capacity, not service. Card hosts were built for fault tolerance first: Stratus and Tandem (HP NonStop) machines were made for this."},
+      {h:"Tight timeouts", on:["h1","h2","net"], f:[["h1","net","msg","0100"],["net","h2","msg","0110"]], d:"A shopper is waiting, so every hop has a deadline. If an issuer can't answer, the network may stand in. If the acquirer can't tell whether an auth went through, it sends a reversal rather than leave a hold behind."},
+      {h:"Write once in real time", on:["h1","h2","log"], f:[["h1","log","msg","event"],["h2","log","msg","event"]], d:"Every auth, capture and response is appended to a durable log. The real-time path ends there, about a second after the tap."},
+      {h:"Read many times in batch", on:["log","bo","wh"], f:[["log","bo","money","batches"],["bo","wh","msg","records"]], d:"Settlement, interchange, funding, fees and disputes run on daily and monthly cycles from that log, then land in one warehouse behind the portal, report files and statements. Reconciling the two speeds is most of the data work."}
+    ]}
+  ]},
+chase: {
+  disclaim: "Independent explainer built from public Chase, JPMorgan and partner documents (2012 to 2026). Not affiliated with or reviewed by JPMorgan Chase; platforms and names may have changed. The Lakeview merchant and its numbers are made up.",
+  sources: [
+    ["JPMorgan Payments reporting attribute glossary","https://developer.payments.jpmorgan.com/docs/commerce/optimization-protection/capabilities/reporting/attribute-glossary"],
+    ["Zuora: Chase Orbital gateway configuration fields","https://docs.zuora.com/en/zuora-payments/manage-payment-gateway-integrations-and-payment-methods/set-up-payment-gateway-integrations/chase-orbital-payment-gateway-integration/set-up-and-configure-a-chase-orbital-payment-gateway-instance/configuration-fields-for-chase-orbital-payment-gateway-integration"],
+    ["Abila / netFORUM: Chase platform description","https://nfesupport.zendesk.com/hc/en-us/articles/10638899417101"],
+    ["Stax Bill: setting up the Chase Paymentech gateway","https://support.staxbill.com/hc/en-us/articles/8374450804755-Setting-Up-the-Chase-Paymentech-Gateway"],
+    ["Resource Online Reports Guide (PDF)","https://merchantservices.chase.com/content/dam/chase/merchant-services/support/us/documents/resource_online_reports_guide.pdf"],
+    ["Resource Online PRO User Guide (PDF)","https://merchantservices.chase.com/content/dam/chase/merchant-services/support/us/documents/resource_online_pro_user_guide.pdf"],
+    ["Online retrieval request and chargeback processing guide (PDF)","https://merchantservices.chase.com/content/dam/chase/merchant-services/support/us/documents/online-chargeback-management-guide.pdf"],
+    ["Chase statements and fees help","https://www.chase.com/business/support/payments/statements-and-fees"],
+    ["iQmetrix: Chase funding terms","https://iqmetrix.com/partners/chase"],
+    ["Optimized Payments: Chase report codes","https://docs.optimizedpayments.com/harmonize/chase"],
+    ["Resource Online quick reference guide (PDF)","https://merchantservices.chase.com/content/dam/chase/merchant-services/support/us/documents/resource_online_quick_reference_guide.pdf"]
+  ],
+  lessons: [
+  { id:"doors", title:"Three doors in",
+    intro:"A Chase transaction enters through one of three doors, and every door lands on one of two authorization hosts.",
+    nodes:{ pos:{x:0,y:0,k:"terminal",z:"buy",l:"POS terminals"}, web:{x:0,y:1.7,k:"store",z:"buy",l:"Websites & apps"}, h2h:{x:0,y:3.4,k:"server",z:"buy",l:"Large merchant",s:"host-to-host"}, orb:{x:2.2,y:1.7,k:"server",z:"acq",l:"Orbital gateway"}, str:{x:4.4,y:0.7,k:"server",z:"acq",l:"Stratus host",s:"Salem"}, tan:{x:4.4,y:2.7,k:"server",z:"acq",l:"Tandem host",s:"PNS"} },
+    steps:[
+      {h:"Point of sale", on:["pos","tan"], f:[["pos","tan","msg","auth"]], d:"Card-present terminals and integrated POS connect to a host over IP or dial-up, with a terminal ID (TID) per device or station. Retail and smaller merchants are typically on Tandem."},
+      {h:"The Orbital gateway", on:["web","orb","str","tan"], f:[["web","orb","msg","XML / SOAP"],["orb","str","msg","BIN 000001"],["orb","tan","msg","BIN 000002"]], d:"Chase's internet gateway for e-commerce, call centres and software partners. It authenticates the merchant, then forwards to Salem (routing BIN 000001) or PNS (000002). It also handles tokens, customer profiles, fraud scoring and account updater."},
+      {h:"Host-to-host", on:["h2h","str"], f:[["h2h","str","msg","native format"]], d:"Large merchants and processors connect straight to a host in its own message format, and send batch deposit files."},
+      {h:"Every door lands on a host", on:["str","tan"], f:[], d:"Which host a merchant is boarded on decides its merchant ID format, its message specs and much of the shape of its data downstream.", r:"Creates: auth request and response, gateway logs (TxRefNum, order ID, AVS/CVV, fraud score)."}
+    ]},
+  { id:"hosts", title:"Two hosts: Stratus and Tandem",
+    intro:"Two authorization platforms from Paymentech's history, each running in two data centres.",
+    nodes:{ orb:{u:0,v:1.25,k:"server",z:"acq",l:"Orbital"}, s1:{u:1.9,v:0.5,k:"server",z:"acq",l:"Stratus",s:"Salem site"}, t1:{u:1.9,v:2,k:"server",z:"net",l:"Tandem",s:"Salem site"}, s2:{u:4.1,v:0.8,k:"server",z:"acq",l:"Stratus",s:"Tampa site"}, t2:{u:4.1,v:2.3,k:"server",z:"net",l:"Tandem",s:"Tampa site"} },
+    steps:[
+      {h:"Stratus (Salem)", on:["s1","s2"], f:[], d:"Paymentech's original Salem, New Hampshire platform, on Stratus fault-tolerant servers. Typically card-not-present and larger merchants. Merchant ID: 6 digits, equal to its Transaction Division number. Orbital routing BIN 000001."},
+      {h:"Tandem (PNS)", on:["t1","t2"], f:[], d:"From Paymentech Network Services (formerly Gensar) in Tampa, on Tandem / HP NonStop. Typically retail and smaller merchants. Merchant number: 12 digits. Orbital routing BIN 000002."},
+      {h:"Both run in both sites", on:["s1","s2","t1","t2"], f:[["s1","s2","msg","resilience"],["t1","t2","msg","resilience"]], d:"Despite the names, both hosts run in both the Tampa and Salem data centres for resilience. Merchants are assigned to one platform when they are boarded."},
+      {h:"Why data people care", on:["orb","s1","t1"], f:[["orb","s1","msg","6-digit MID"],["orb","t1","msg","12-digit MID"]], d:"Two merchant-number formats and two message specs. Normalize merchant numbers before joining, and use the routing BIN to tell which host a gateway transaction went to."},
+      {h:"Tandem front-end modes", on:["t1","t2"], f:[], d:"HCS: the host holds and closes the batch; times are Eastern, and the host-capture day runs 5 a.m. to 5 a.m. ET. TCS: the terminal holds the batch, in device local time. TAS: authorization only, so settlement may happen at another processor and auths have no Chase deposit."}
+    ]},
+  { id:"orbital", title:"One Orbital authorization",
+    intro:"A $100 web order through Orbital to the Salem host, and back with the reference that ties everything after it together.",
+    nodes:{ sh:{x:0,y:0,k:"person",z:"buy",l:"Shopper"}, site:{x:1.6,y:0,k:"store",z:"buy",l:"Merchant site"}, orb:{x:3.2,y:0,k:"server",z:"acq",l:"Orbital"}, host:{x:4.8,y:0,k:"server",z:"acq",l:"Stratus host"}, net:{x:4.8,y:2.4,k:"net",z:"net",l:"Visa"}, iss:{x:2.6,y:2.4,k:"bank",z:"iss",l:"Issuer"} },
+    steps:[
+      {h:"Checkout", on:["sh","site"], f:[["sh","site","msg","card, $100"]], d:"The shopper pays $100 on the merchant's website."},
+      {h:"Request to Orbital", on:["site","orb"], f:[["site","orb","msg","XML: MID, amount, order ID"]], d:"The site, or its commerce platform, posts an XML request: merchant ID, terminal, amount, card or token, order ID and an action code. AU means authorize only; DP is an unconditional deposit, AR an auth reversal, RF a refund."},
+      {h:"Orbital to the host", on:["orb","host"], f:[["orb","host","msg","BIN 000001"]], d:"Orbital authenticates the merchant, applies tokens, fraud scoring and AVS/CVV checks, and forwards to the Stratus host in Salem."},
+      {h:"Host, network, issuer", on:["host","net","iss"], f:[["host","net","msg","0100"],["net","iss","msg","0100"]], d:"The host validates the merchant and routes by method of payment (VI, MC, DI, AX, PIN debit) and BIN range."},
+      {h:"Back with a TxRefNum", on:["iss","net","host","orb","site"], f:[["iss","net","msg","approve"],["net","host","msg","0110"],["host","orb","msg","response"],["orb","site","msg","approved + TxRefNum"]], d:"The answer returns the same way. Orbital's TxRefNum is the key for the later capture, void or refund; the merchant's order ID is not guaranteed unique.", r:"Creates: auth record with TxRefNum and auth code."}
+    ]},
+  { id:"settle", title:"Capture, qualification, settled or conveyed",
+    intro:"At batch close Chase decides two things about every sale: what interchange it earned, and whether Chase or the brand will pay for it.",
+    nodes:{ site:{x:0,y:1,k:"store",z:"buy",l:"Merchant"}, orb:{x:1.7,y:1,k:"server",z:"acq",l:"Orbital"}, bo:{x:3.4,y:1,k:"server",z:"acq",l:"Chase back end"}, vmc:{x:5.2,y:0,k:"net",z:"net",l:"Visa · Mastercard"}, ax:{x:5.2,y:2.1,k:"net",z:"iss",l:"Amex"}, rp:{x:3.4,y:3,k:"db",z:"net",l:"Reports"} },
+    steps:[
+      {h:"Mark for capture", on:["site","orb","bo"], f:[["site","orb","msg","capture"],["orb","bo","msg","deposit"]], d:"When the order ships, the merchant marks the auth for capture and the batch goes to Chase's back end. Host-to-host merchants send deposit files."},
+      {h:"Edits and rejects", on:["bo","site"], f:[["bo","site","fee","reject"]], d:"Items that fail edits come back as rejects. A retail batch that fails checks at upload is held in suspense, unsettled, and listed on the Suspense Batch Summary until it is fixed."},
+      {h:"Interchange qualification", on:["bo","rp"], f:[["bo","rp","msg","ANS-0013"]], d:"Each deposit is matched to its auth and earns an interchange rate or a downgrade reason. Report ANS-0013 shows the results."},
+      {h:"Settled brands clear", on:["bo","vmc"], f:[["bo","vmc","msg","clearing"]], d:"Visa and Mastercard sales, and other brands set to capture, are settled: Chase clears them with the network and funds the merchant. Fee service code LC130 marks settled sales.", r:"Creates: settled sale (category SALE, LC130)."},
+      {h:"Conveyed brands pass through", on:["bo","ax"], f:[["bo","ax","msg","conveyed"]], d:"For Amex, Discover, Diners and JCB the merchant record carries C (capture, settled through Chase) or D (direct to the brand). Conveyed sales (LC132) go to the brand, which funds the merchant itself."},
+      {h:"Paid by Paymentech or Others", on:["rp"], f:[], d:"Merchants see the split in Recon reports: each transaction is Paid By Paymentech or Others, and Batch Summary separates Settled, Non-Settled and Adjustment amounts."}
+    ]},
+  { id:"funding", title:"Funding by FTI",
+    intro:"Chase funds through funds transfer instructions (FTIs), not through the merchant hierarchy.",
+    nodes:{ vmc:{x:0,y:0,k:"net",z:"net",l:"Networks"}, ch:{x:2,y:0,k:"server",z:"acq",l:"Chase acquiring"}, fti:{x:4,y:0,k:"db",z:"acq",l:"FTI"}, bank:{x:4,y:2.4,k:"bank",z:"buy",l:"Merchant bank"}, ax:{x:0,y:2.4,k:"net",z:"iss",l:"Amex"} },
+    steps:[
+      {h:"Networks settle with Chase", on:["vmc","ch"], f:[["vmc","ch","money","net settlement"]], d:"Visa, Mastercard and other settled brands pay Chase, less interchange and assessments."},
+      {h:"Netted per FTI", on:["ch","fti"], f:[["ch","fti","money","net balance"]], d:"JPMorgan's reporting docs say funding occurs at the FTI level. Funded = settled sales − refunds − chargebacks ± adjustments − daily-billed fees ± reserve movements."},
+      {h:"Out to the bank", on:["fti","bank"], f:[["fti","bank","money","ACH · wire · book"]], d:"Daily, weekly, monthly or manual, by ACH, same-day ACH, wire or book transfer to a Chase account. Eligible merchants depositing into Chase business checking get next-business-day funding, with an 11:59 p.m. ET cutoff for settled transactions.", r:"Creates: funds transfer, status Effective."},
+      {h:"Conveyed money arrives separately", on:["ax","bank"], f:[["ax","bank","money","paid by Amex"]], d:"Amex and other conveyed volume never passes through Chase funding: the brand pays the merchant directly."},
+      {h:"Status and adjustments", on:["fti"], f:[], d:"Transfers are Effective, Pending, On Hold or Rejected (EFEFT, PENDFT, HOLDFT, REJFT). Reserves, holds and balance transfers (AD401) show as adjustments. The statement's Funding Summary lists each date's gross, fees, chargebacks, adjustments and amount transferred."}
+    ]},
+  { id:"disputes", title:"Chase's chargeback flow",
+    intro:"Many cases never reach the merchant: the system decides first, then an analyst, then the merchant.",
+    nodes:{ iss:{x:0,y:1,k:"bank",z:"iss",l:"Issuer"}, net:{x:1.6,y:1,k:"net",z:"net",l:"Network"}, cs:{x:3.2,y:1,k:"db",z:"acq",l:"Case match",s:"transaction history"}, an:{x:4.9,y:-0.1,k:"person",z:"acq",l:"Chase analyst"}, mer:{x:4.9,y:2.1,k:"store",z:"buy",l:"Merchant",s:"Chargeback Management"} },
+    steps:[
+      {h:"Incoming chargeback", on:["iss","net","cs"], f:[["iss","net","dis","chargeback"],["net","cs","dis","chargeback"]], d:"The case is matched to the original sale in the transaction history database and opened with a sequence number, the 23-digit acquirer reference number (ARN), reason code, due date and CO / BU / TD."},
+      {h:"Automatic triage", on:["cs","an","mer"], f:[["cs","mer","dis","auto return to merchant"],["cs","an","msg","queue"]], d:"Stored data may refute the case (auto-represent, CB_ARP) or show it is valid (auto return to merchant, CB_ART). Everything else queues for a Chase chargeback analyst."},
+      {h:"Analyst review", on:["an","mer"], f:[["an","mer","msg","info request"]], d:"The analyst represents the case, asks the merchant for information, or returns it to the merchant (RTM)."},
+      {h:"The merchant decides", on:["mer","an"], f:[["mer","an","msg","accept · challenge · info"]], d:"In Chargeback Management the merchant can Accept, Challenge with documents (recourse) or Submit Info. A queue administrator sets auto-accept and auto-assign rules, which apply from the next calendar day."},
+      {h:"One representment", on:["an","net","iss"], f:[["an","net","msg","representment"],["net","iss","msg","representment"]], d:"Visa, Mastercard and Discover allow the acquirer one representment. Mastercard has a second chargeback; the others use pre-arbitration and arbitration instead, handled by senior analysts outside the normal queue."},
+      {h:"What PDE-0017 misses", on:["mer"], f:[], d:"PDE-0017 reports chargeback activity, but recourse-denied statuses (CB_RCD, CB_DRE, 2C_RCD) don't appear on it; Chase's guide tells merchants to query them daily. Case data stays online 2 years, documents 6 months from the last status change."}
+    ]},
+  { id:"hierarchy", title:"PE, CO, BU, TD",
+    intro:"Chase's four levels, shown with a made-up merchant, Lakeview. Transactions post at the TD; funding follows the FTI.",
+    nodes:{ pe:{u:0,v:0,k:"server",z:"acq",l:"Lakeview Group",s:"PE 100045"}, c1:{u:-1.6,v:1.05,k:"box",z:"acq",l:"Lakeview Stores",n:"Stores CO",s:"CO 210118"}, c2:{u:1.6,v:1.05,k:"box",z:"acq",l:"Lakeview Direct",n:"Direct CO",s:"CO 210119"}, b1:{u:-1.6,v:2.1,k:"box",z:"net",l:"Texas stores",n:"Texas BU",s:"BU 330071"}, b3:{u:1.6,v:2.1,k:"box",z:"net",l:"Online & phone",n:"Online BU",s:"BU 330080"}, t1:{u:-2.5,v:3.15,k:"store",z:"buy",l:"Frisco store",n:"Frisco",s:"TD 412201"}, t2:{u:-0.7,v:3.15,k:"store",z:"buy",l:"Plano store",n:"Plano",s:"TD 412202"}, t4:{u:1.6,v:3.15,k:"terminal",z:"buy",l:"Web store",s:"TD 412501"}, fa:{u:-1.6,v:4.3,k:"bank",z:"iss",l:"FTI A"}, fb:{u:1.6,v:4.3,k:"bank",z:"iss",l:"FTI B"} },
+    links:[["pe","c1"],["pe","c2"],["c1","b1"],["c2","b3"],["b1","t1"],["b1","t2"],["b3","t4"]],
+    steps:[
+      {h:"TD: where every transaction posts", on:["t1","t2","t4"], f:[], d:"The Transaction Division is a location or channel with its own merchant ID; the TD number is the MID unless stated otherwise. Auths, deposits, refunds and chargebacks all post here."},
+      {h:"BU groups TDs", on:["b1","b3","t1","t2","t4"], f:[["t1","b1","msg","rolls up"],["t2","b1","msg","rolls up"],["t4","b3","msg","rolls up"]], d:"Optional Business Units split a Company by region, brand or channel. BU totals add up to the Company, so never sum both."},
+      {h:"CO holds the contract", on:["c1","c2"], f:[], d:"The Company is the organization that contracts with Chase, and the level for statements and fee summaries across the agreement. Some account-level fees post here."},
+      {h:"PE is the whole client", on:["pe"], f:[], d:"The Processing Entity tops the tree. Daily and monthly report files are produced per PE."},
+      {h:"FTIs fund, not the tree", on:["t1","t2","t4","fa","fb"], f:[["t1","fa","money","funds to"],["t2","fa","money","funds to"],["t4","fb","money","funds to"]], d:"Frisco and Plano fund to FTI A, the web store to FTI B. A Company-level funding summary combines every FTI under it, so run funding per FTI to match the bank."},
+      {h:"Two more groupings", on:["pe","c1","c2","t1","t4"], f:[], d:"Reporting groups pick any entities for one report without changing funding or pricing. The tax ID cuts across the tree too: Visa's monthly FANF and Form 1099-K follow the taxpayer ID, not the Company."}
+    ]},
+  { id:"reporting", title:"Two clocks: front end and back end",
+    intro:"The same activity shows up twice: within seconds on the front end, and after settlement on the back end. They don't always agree on a given day.",
+    nodes:{ host:{x:0,y:1,k:"server",z:"acq",l:"Auth hosts"}, vtm:{x:1.8,y:-0.4,k:"server",z:"net",l:"VTM",s:"front end"}, bo:{x:1.8,y:1.9,k:"server",z:"acq",l:"Back end",s:"settlement"}, wh:{x:3.6,y:1.9,k:"db",z:"net",l:"Reporting platform"}, po:{x:5.4,y:0.5,k:"terminal",z:"buy",l:"Resource Online"}, dfr:{x:5.4,y:1.9,k:"db",z:"buy",l:"DFR files",s:"SFTP"}, st:{x:5.4,y:3.3,k:"box",z:"buy",l:"Statement"} },
+    steps:[
+      {h:"Front end: seconds", on:["host","vtm"], f:[["host","vtm","msg","activity"]], d:"Virtual Transaction Manager (VTM) shows batch and transaction activity on the authorization platform within seconds. Its All Transactions view lists settled items in closed batches only: no auth-only records, errors or voids."},
+      {h:"Back end: after settlement", on:["host","bo","wh"], f:[["host","bo","msg","batches"],["bo","wh","msg","settled records"]], d:"Recon Solution reads the back end: settled batches and transactions, deposits and funding, retrievals and chargebacks, exceptions and statements."},
+      {h:"Three outputs", on:["wh","po","dfr","st"], f:[["wh","po","msg","portal"],["wh","dfr","msg","files"],["wh","st","msg","statement"]], d:"The Resource Online portal (dashboards, PDF, CSV, Excel), Delimited File Reporting over SFTP for automated reconciliation, and the monthly PDF statement, posted around the 1st or 2nd of the month."},
+      {h:"Why the numbers disagree", on:["vtm","po"], f:[], d:"Recon Batch Summary filters on process date, not batch or transaction date, so VTM and Recon can differ on any day. Portal deposit detail stays online about 35 days; Excel exports stop at 65,000 rows."},
+      {h:"Report codes to know", on:["dfr","po"], f:[], d:"ACT-0036 authorization detail, ACT-0010 deposit detail, ANS-0013 interchange qualification, PDE-0017 chargeback activity, PDE-0039 chargebacks won and lost. Newer 3000-series reports have a public attribute glossary on the J.P. Morgan Payments developer site."}
+    ]},
+  { id:"order", title:"One $100 order, day by day",
+    intro:"A single Orbital sale creates records in every layer over several weeks. Timing is illustrative; real cutoffs depend on host, schedule and funding set-up.",
+    nodes:{ a:{x:0,y:0,k:"terminal",z:"buy",l:"Day 0",n:"Checkout",s:"checkout"}, b:{x:1.8,y:0,k:"server",z:"acq",l:"Day 0",n:"Batch",s:"batch closes"}, c:{x:1.8,y:1.8,k:"bank",z:"buy",l:"Day 1",n:"Funding",s:"funding"}, d:{x:3.6,y:1.8,k:"box",z:"net",l:"Month end",s:"fees, statement"}, e:{x:3.6,y:3.6,k:"bank",z:"iss",l:"Weeks later",n:"Chargeback",s:"chargeback"}, g:{x:5.4,y:3.6,k:"store",z:"buy",l:"After that",n:"Represent",s:"representment"} },
+    steps:[
+      {h:"Day 0, checkout and shipment", on:["a"], f:[], d:"Orbital sends the auth to Salem (BIN 000001) and the issuer approves. When the order ships, the merchant marks it for capture.", r:"Creates: auth record with TxRefNum and auth code; capture request on the open batch."},
+      {h:"Day 0, end of day", on:["a","b"], f:[["a","b","msg","batch"]], d:"The batch closes, the deposit qualifies for a card-not-present rate and is cleared to Visa.", r:"Creates: settled sale (SALE / LC130) and its qualification result."},
+      {h:"Day 1", on:["b","c"], f:[["b","c","money","net deposit"]], d:"The net deposit goes out by ACH, next-day into a Chase account. With daily billing, interchange, assessments and per-item fees net out here.", r:"Creates: funds transfer, status Effective; fee lines (IA, PFEE)."},
+      {h:"Month end", on:["c","d"], f:[["c","d","fee","monthly fees"]], d:"Monthly and PCI fees post and the statement is published.", r:"Creates: non-transaction fee lines (MONTH, NON); statement."},
+      {h:"Weeks later", on:["d","e"], f:[["d","e","dis","chargeback"]], d:"The cardholder disputes and the issuer raises a chargeback. The debit lands in the next funding.", r:"Creates: case record; CB debit (AD720)."},
+      {h:"After that", on:["e","g"], f:[["g","e","msg","proof of delivery"],["e","g","money","credit back"]], d:"The merchant represents with proof of delivery and the issuer accepts. The merchant sees the order in front-end reporting on day 0, in ACT-0010 after settlement, in the funding summary on day 1 and in PDE-0017 when the dispute arrives.", r:"Creates: representment credit (AD726)."}
+    ]}
+  ]}
+};
+
+const ZONE = {buy:"#e2b97f", acq:"#5f8be8", net:"#8b93a3", iss:"#a77fd6"};
+const FLOW = {msg:"--msg", money:"--money", fee:"--fee", dis:"--dis"};
+const svg = document.getElementById("stage");
+const fig = document.getElementById("fig");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const S = {course:"general", li:0, si:0, t0:performance.now()};
+
+const hex = (c, k) => { const n = parseInt(c.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const f = v => Math.round(k >= 0 ? v + (255 - v) * k : v * (1 + k)); return `rgb(${f(r)},${f(g)},${f(b)})`; };
+const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+
+function lesson(){ return COURSES[S.course].lessons[S.li]; }
+function raw(n){ return n.u !== undefined ? [n.u, n.v] : [n.x - n.y * 0.6, n.x * 0.32 + n.y * 0.5]; }
+
+function layout(L, W, H){
+  const ids = Object.keys(L.nodes), r = ids.map(i => raw(L.nodes[i]));
+  const xs = r.map(p => p[0]), ys = r.map(p => p[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const padX = W < 520 ? 40 : 80, padT = 64, padB = 56;
+  const sc = Math.min((W - 2 * padX) / ((maxX - minX) || 1), (H - padT - padB) / ((maxY - minY) || 1), 170);
+  const ox = (W - (maxX - minX) * sc) / 2 - minX * sc, oy = padT + ((H - padT - padB) - (maxY - minY) * sc) / 2 - minY * sc;
+  const P = {}; ids.forEach((id, i) => P[id] = [r[i][0] * sc + ox, r[i][1] * sc + oy]);
+  const w = Math.max(15, Math.min(42, sc * 0.32));
+  return {P, w};
+}
+
+function block(cx, cy, w, n, on){
+  const c = ZONE[n.z] || ZONE.net, d = w * 0.5, k = n.k;
+  const ht = {server:w * 1.25, store:w * 0.8, bank:w * 0.75, box:w * 0.6, terminal:w * 0.35, net:w * 0.22, db:w * 0.9, person:0}[k] ?? w * 0.6;
+  let s = `<g opacity="${on ? 1 : 0.3}">`;
+  s += `<ellipse cx="${cx + w * 0.25}" cy="${cy + d * 0.35}" rx="${w * 1.15}" ry="${d * 0.75}" fill="currentColor" opacity=".08"/>`;
+  if (k === "person"){
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${w * 0.45}" ry="${w * 0.2}" fill="${hex(c, -0.3)}"/>`;
+    s += `<path d="M${cx - w * 0.45} ${cy} V${cy - w * 0.9} A${w * 0.45} ${w * 0.2} 0 0 1 ${cx + w * 0.45} ${cy - w * 0.9} V${cy} Z" fill="${hex(c, -0.12)}"/>`;
+    s += `<ellipse cx="${cx}" cy="${cy - w * 0.9}" rx="${w * 0.45}" ry="${w * 0.2}" fill="${hex(c, 0.25)}"/>`;
+    s += `<circle cx="${cx}" cy="${cy - w * 1.35}" r="${w * 0.32}" fill="${hex(c, 0.1)}"/></g>`;
+    return {s, top:cy - w * 1.7};
+  }
+  if (k === "db"){
+    const rx = w * 0.8, ry = w * 0.36;
+    s += `<path d="M${cx - rx} ${cy} V${cy - ht} A${rx} ${ry} 0 0 1 ${cx + rx} ${cy - ht} V${cy} A${rx} ${ry} 0 0 1 ${cx - rx} ${cy} Z" fill="${hex(c, -0.15)}"/>`;
+    for (let i = 1; i < 3; i++) s += `<path d="M${cx - rx} ${cy - ht * i / 3} A${rx} ${ry} 0 0 0 ${cx + rx} ${cy - ht * i / 3}" fill="none" stroke="${hex(c, 0.35)}" stroke-width="1.5"/>`;
+    s += `<ellipse cx="${cx}" cy="${cy - ht}" rx="${rx}" ry="${ry}" fill="${hex(c, 0.35)}"/></g>`;
+    return {s, top:cy - ht - ry};
+  }
+  const T = [[cx, cy - ht - d], [cx + w, cy - ht], [cx, cy - ht + d], [cx - w, cy - ht]];
+  s += `<polygon points="${pts([[cx - w, cy - ht], [cx, cy - ht + d], [cx, cy + d], [cx - w, cy]])}" fill="${hex(c, -0.08)}"/>`;
+  s += `<polygon points="${pts([[cx, cy - ht + d], [cx + w, cy - ht], [cx + w, cy], [cx, cy + d]])}" fill="${hex(c, -0.3)}"/>`;
+  s += `<polygon points="${pts(T)}" fill="${hex(c, 0.3)}"/>`;
+  if (k === "server") for (let i = 1; i <= 3; i++){ const y = cy - ht + ht * i / 4.2;
+    s += `<line x1="${cx + w * 0.15}" y1="${y + d * 0.85}" x2="${cx + w * 0.85}" y2="${y + d * 0.15}" stroke="${hex(c, 0.45)}" stroke-width="2" stroke-linecap="round"/>`; }
+  if (k === "store"){ const y = cy - ht;
+    s += `<polygon points="${pts([[cx - w, y + 3], [cx, y + d + 3], [cx, y + d + w * 0.3], [cx - w, y + w * 0.3]])}" fill="#fff" opacity=".55"/>`;
+    s += `<polygon points="${pts([[cx - w * 0.6, cy - ht * 0.45], [cx - w * 0.25, cy - ht * 0.45 + d * 0.35], [cx - w * 0.25, cy + d * 0.75], [cx - w * 0.6, cy + d * 0.4]])}" fill="${hex(c, -0.4)}"/>`; }
+  if (k === "bank"){ s += `<polygon points="${pts([[cx - w, cy - ht], [cx, cy - ht - d - w * 0.55], [cx + w, cy - ht], [cx, cy - ht + d]])}" fill="${hex(c, 0.15)}"/>`;
+    for (let i = 1; i <= 3; i++){ const x = cx - w + w * i / 4; s += `<line x1="${x}" y1="${cy - ht + d * i / 4 + 4}" x2="${x}" y2="${cy + d * i / 4 - 3}" stroke="${hex(c, 0.4)}" stroke-width="2"/>`; } }
+  if (k === "net") s += `<ellipse cx="${cx}" cy="${cy - ht}" rx="${w * 0.55}" ry="${d * 0.55}" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+  if (k === "terminal") s += `<polygon points="${pts([[cx - w * 0.3, cy - ht - d * 0.3], [cx + w * 0.1, cy - ht - d * 0.1 - w * 0.6], [cx + w * 0.4, cy - ht + d * 0.1 - w * 0.5], [cx, cy - ht + d * 0.25]])}" fill="${hex(c, -0.35)}"/>`;
+  s += `</g>`;
+  return {s, top:cy - ht - d - (k === "bank" ? w * 0.55 : 0)};
+}
+
+let geo = null;
+function draw(){
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const L = lesson(), st = L.steps[S.si], g = layout(L, W, H), {P, w} = g, on = new Set(st.on);
+  const narrow = W < 520;
+  const pairs = new Map();
+  (L.links || []).forEach(([a, b]) => pairs.set([a, b].sort().join("|"), [a, b]));
+  L.steps.forEach(s => s.f.forEach(([a, b]) => { const k = [a, b].sort().join("|"); if (!pairs.has(k)) pairs.set(k, [a, b]); }));
+  let s = `<defs>${Object.entries(FLOW).map(([k, v]) => `<marker id="ar-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(${v})"/></marker>`).join("")}</defs>`;
+  s += `<g style="color:var(--ink)">`;
+  pairs.forEach(([a, b]) => { s += `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="5 6"/>`; });
+  const flows = st.f.map(([a, b, kind, label], i) => {
+    const [x1, y1] = P[a], [x2, y2] = P[b], dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len * 7, ny = dx / len * 7, cut = Math.min(w * 1.15, len * 0.3);
+    const A = [x1 + dx / len * cut + nx, y1 + dy / len * cut + ny], B = [x2 - dx / len * cut + nx, y2 - dy / len * cut + ny];
+    s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" style="stroke:var(${FLOW[kind]})" stroke-width="2.5" marker-end="url(#ar-${kind})"/>`;
+    return {A, B, kind, label, i};
+  });
+  const order = Object.keys(L.nodes).sort((p, q) => P[p][1] - P[q][1]);
+  let labels = "";
+  order.forEach(id => {
+    const n = L.nodes[id], [cx, cy] = P[id], b = block(cx, cy, w, n, on.has(id)); s += b.s;
+    const op = on.has(id) ? 1 : 0.5, y = cy + w * 0.5 + 18;
+    labels += `<text x="${cx}" y="${y}" text-anchor="middle" font-size="14" font-weight="600" opacity="${op}">${narrow && n.n ? n.n : n.l}</text>`;
+    if (n.s && !narrow) labels += `<text x="${cx}" y="${y + 16}" text-anchor="middle" font-size="13" opacity="${op * 0.8}" style="fill:var(--mute)">${n.s}</text>`;
+  });
+  s += labels + `<g id="pk"></g></g>`;
+  svg.innerHTML = s;
+  geo = {flows, pk:svg.querySelector("#pk"), narrow};
+  tick(performance.now());
+}
+
+function pill(x, y, f, narrow){
+  const col = `var(${FLOW[f.kind]})`, txt = narrow && f.label.length > 18 ? f.label.slice(0, 17) + "…" : f.label, tw = txt.length * 7.1 + 16;
+  return `<circle cx="${x}" cy="${y}" r="6" style="fill:${col}"/><rect x="${x - tw / 2}" y="${y - 32}" width="${tw}" height="22" rx="11" style="fill:${col}"/><text x="${x}" y="${y - 16.5}" text-anchor="middle" font-size="13" font-weight="600" style="fill:#fff;stroke:none">${txt}</text>`;
+}
+
+function tick(now){
+  if (!geo) return;
+  const {flows, pk, narrow} = geo; if (!flows.length){ pk.innerHTML = ""; return; }
+  const dur = 1.3, gap = 0.75, cyc = flows.length * gap + dur + 0.8, t = (now - S.t0) / 1000;
+  let h = "";
+  flows.forEach(f => {
+    let p;
+    if (reduce.matches) p = 0.5; else { const lt = (t % cyc) - f.i * gap; if (lt < 0 || lt > dur) return; p = lt / dur; p = p < .5 ? 2 * p * p : 1 - ((-2 * p + 2) ** 2) / 2; }
+    h += pill(f.A[0] + (f.B[0] - f.A[0]) * p, f.A[1] + (f.B[1] - f.A[1]) * p, f, narrow);
+  });
+  pk.innerHTML = h;
+}
+function loop(now){ if (!reduce.matches && !document.hidden) tick(now); requestAnimationFrame(loop); }
+
+function renderText(){
+  const C = COURSES[S.course], L = lesson(), n = L.steps.length;
+  for (const k of ["general", "chase"]){ const a = document.getElementById("tab-" + k); if (k === S.course) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  document.getElementById("chips").innerHTML = C.lessons.map((l, i) => `<button data-i="${i}" aria-current="${i === S.li}">${l.title}</button>`).join("");
+  document.getElementById("ltitle").textContent = L.title;
+  document.getElementById("lintro").textContent = L.intro;
+  document.getElementById("lcount").textContent = `Lesson ${S.li + 1} of ${C.lessons.length}`;
+  document.getElementById("disclaim").textContent = C.disclaim;
+  document.getElementById("sources").innerHTML = C.sources.map(([t, u]) => u ? `<li><a href="${u}">${t}</a></li>` : `<li>${t}</li>`).join("");
+  document.getElementById("steps").innerHTML = L.steps.map((s, i) => `<li class="${i === S.si ? "on" : ""}"><button data-s="${i}" aria-current="${i === S.si}"><span class="t">${s.h}</span><span class="d">${s.d}</span>${s.r ? `<span class="r">${s.r}</span>` : ""}</button></li>`).join("");
+  document.getElementById("count").textContent = `Step ${S.si + 1} of ${n}`;
+  document.getElementById("dots").innerHTML = L.steps.map((_, i) => `<i class="${i === S.si ? "on" : ""}"></i>`).join("");
+  document.getElementById("prev").disabled = S.si === 0 && S.li === 0;
+  const last = S.si === n - 1, more = S.li < C.lessons.length - 1;
+  const nx = document.getElementById("next"); nx.textContent = last ? (more ? "Next lesson" : "Start over") : "Next →";
+  const ch = document.getElementById("chips"), cur = ch.querySelector("[aria-current=true]"); if (cur) ch.scrollTo({left:cur.offsetLeft - ch.clientWidth / 2 + cur.clientWidth / 2});
+}
+function go(li, si){ S.li = li; S.si = si; S.t0 = performance.now(); renderText(); draw();
+  const id = S.course + "-" + lesson().id; if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); }
+function step(d){
+  const C = COURSES[S.course], n = lesson().steps.length;
+  if (d > 0){ if (S.si < n - 1) go(S.li, S.si + 1); else if (S.li < C.lessons.length - 1) go(S.li + 1, 0); else go(0, 0); }
+  else { if (S.si > 0) go(S.li, S.si - 1); else if (S.li > 0) go(S.li - 1, COURSES[S.course].lessons[S.li - 1].steps.length - 1); }
+}
+function route(){
+  const h = location.hash.slice(1), [c, l] = h.split("-");
+  const course = COURSES[c] ? c : "general", li = Math.max(0, COURSES[course].lessons.findIndex(x => x.id === l));
+  if (course === S.course && li === S.li && geo) return;
+  S.course = course; go(li, 0);
+}
+document.getElementById("next").addEventListener("click", () => step(1));
+document.getElementById("prev").addEventListener("click", () => step(-1));
+document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i, 0); });
+document.getElementById("steps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(S.li, +b.dataset.s); });
+document.addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+addEventListener("hashchange", route);
+const ro = new ResizeObserver(() => draw()); ro.observe(fig);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+route();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
