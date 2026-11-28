@@ -2,6 +2,40 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-11-28 19:00 UTC
+
+**Upstream updates**
+- Career Ops: [2cf658d → 521ed32](https://github.com/career-ops-hq/career-ops/compare/2cf658d88776a42d071e4d4cf4894b56bdb9d717...521ed32c26766c3f1a42a421381b4fa575f28429)
+- REA (Reverse Engineer Anything): [1d05636 → 21cfc80](https://github.com/morluto/rea/compare/1d056364b1cf19517b453f7bfa060e88294d00c7...21cfc809bc9465b4c39d0f14874bdbbd58159f44)
+- Graphify: [0f22ae7 → a7295bc](https://github.com/Graphify-Labs/graphify/compare/0f22ae762e3e3d0b689fc7ad2b8192740628413b...a7295bcaafb6ba003629dc7103178263d571f306)
+- Last 30 Days: [3fd9465 → 2107c76](https://github.com/mvanhorn/last30days-skill/compare/3fd946546afddc2096ab955f3abb223ed59f52ce...2107c767942af0e3b15c387f6ef3509179c5e91d)
+- Headroom: [6a50f22 → 403e2d4](https://github.com/headroomlabs-ai/headroom/compare/6a50f22cb38df8a57ff628db6540a54932bb786e...403e2d4fdc3721b86ee2f8cb01797078f8da8c70)
+- gstack: [9befb56 → bde36bd](https://github.com/garrytan/gstack/compare/9befb56288fcf4948353c19820e0cf157108aa71...bde36bd266f3c6d6c8c7e556e2599965bd39a911)
+- GSD (Get Shit Done): [d9a617a → 7356d81](https://github.com/open-gsd/gsd-core/compare/d9a617a568b14543df210353903c7195f9f65d4d...7356d81d7de96c80e968f471279a47b4c5ff3642)
+- Archify: [d6b0f71 → b42e7d7](https://github.com/tt-a1i/archify/compare/d6b0f71f25a3337ed2fcd09c973cacf67be7baba...b42e7d7fd769f47159b5894609b25201b4ce6064)
+- PPT Master: [63a0367 → bb48b2b](https://github.com/hugohe3/ppt-master/compare/63a03673d5c3c928e7f52983a2c8ec65bac30002...bb48b2b114256ae9734f84e8ff18cb050b6d27e0)
+- HyperFrames: [4276039 → b639c2e](https://github.com/heygen-com/hyperframes/compare/4276039576d4bf7345f57f545723c8125eaed5a7...b639c2edfed4db6e30dd82bd3f036f95271917c1)
+- Agent Toolkit for AWS: [e8fa0f5 → fbcd156](https://github.com/aws/agent-toolkit-for-aws/compare/e8fa0f5109686246cae7e09e98efba2907db3de6...fbcd1568f555ec13c7799dccc34e3b99f6b3c915)
+- SQLFluff: [e23b9e5 → a78a2bf](https://github.com/sqlfluff/sqlfluff/compare/e23b9e590d3fbfe4a57283dc126082e3053e89d2...a78a2bf63cecd5c221ce84ed8c9f7e88a641df15)
+- ccusage: [ab47d62 → 769e73c](https://github.com/ccusage/ccusage/compare/ab47d62c694de174f9800a51117fd70d78305f80...769e73cf9d1fd395d5b3ce9c2506b9e80b24a47d)
+- Uptime Kuma (status pages): [d35c3fa → ddbf686](https://github.com/louislam/uptime-kuma/compare/d35c3fafa1da1fe42d86de55e60632255fd9a225...ddbf68609cb76b0f85736ccbcf5683a2e4b9b442)
+- planning-with-files: [189fd09 → e6104d7](https://github.com/OthmanAdi/planning-with-files/compare/189fd09fecb246a4064f2cd0635153b5297f5369...e6104d756e59810d32343de47d47ff63c2673986)
+- rtk (OSS edition): [16b02ac → 387b7f0](https://github.com/rtk-ai/rtk/compare/16b02ac8fdd8b8ea6e4b7d178d08854b772b165e...387b7f0f5f47fc46a22de498972853d7b6fba2b8)
+- context-mode: [ab4fdc5 → 80bbddd](https://github.com/mksglu/context-mode/compare/ab4fdc57b93e93991012e2c3196102feaec3972e...80bbddd7875883bc1c50bbd2fe306387122e4cee)
+- CC Switch (desktop): [ff0a51a → 9964217](https://github.com/farion1231/cc-switch/compare/ff0a51a3713eb13f9b63f9ad2034858c85d9cf61...9964217e6a22bc7ef954d2c8e43a6e591d5dbfeb)
+- Claude Code (the CLI): [102fafb → 0853251](https://github.com/anthropics/claude-code/compare/102fafb0953d90cff472b438e443485e7d131d36...0853251b4f1d68b64bd4d532775742194dc81f06)
+- huashu-art-motion: [a97c450 → 9febcec](https://github.com/alchaincyf/huashu-art-motion/compare/a97c45018d46e950d56d61981138e08f4e092909...9febcecee7e146cc2785beead188a5ae0e21eb65)
+- EffectCraft: [01a61a9 → 3137db1](https://github.com/storytold/effectcraft/compare/01a61a9462f58f25142ab54c98d23cb26917b2e1...3137db1ed785423e9b3749657bb7065dd4c17693)
+- FFmpeg: [6d026e3 → 67240ca](https://github.com/FFmpeg/FFmpeg/compare/6d026e3cd8a0796d976d12163d9933cb98aea654...67240ca40f83da4a0160cce250bebb6adae4955c)
+
+**Notes**
+- Graphify: pypi:graphifyy 0.9.121 → 0.9.122
+- Agent Toolkit for AWS: per-session tokens ~5,407 + ~4,228 → ~5,407 + ~4,498
+- ✓ Apache DevLake (DORA dashboards): install test passes again
+- ⚠ FFmpeg: install test failed
+
+**Install tests**: 20/22 passed (failed: Hugging Face skills, FFmpeg)
+
 ## 2026-11-27 20:04 UTC
 
 **Upstream updates**
