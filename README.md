@@ -23,6 +23,9 @@ guide, and upload-ready skill zips for the Claude app:
 - **[18 repos to copy any animation](#18-repos-to-copy-any-animation)** (items 84–101, row 15):
   copy, style, paint, VFX, beat, captions and ship, with a `top30-motion` plugin for the parts
   the repos leave to you (beat cues, word captions, licensed sound, platform-ready exports).
+- **[25 free repos for Claude Code](#25-free-repos-for-claude-code)** (items 102–108, plus 8
+  already here): spec-driven development, test-first hooks, symbol-level code navigation, browser
+  control, parallel agents in worktrees, a status line and a component installer.
 
 **Playbooks** for putting them to work: [manager](playbooks/manager.md),
 [lead data engineer](playbooks/lead-data-engineer.md), [team rollout](playbooks/team-rollout.md),
@@ -283,6 +286,61 @@ Before using them at work:
   install it only if you use Blender. **99** installs PyTorch (several GB) and **96** is a
   desktop app, so neither is install-tested daily.
 
+## 25 free repos for Claude Code
+
+A post listing 25 free GitHub repos for Claude Code. Eight were already in the kit; seven are added
+here as items 102–108; the other ten are left out on purpose. `./install.sh --show repos25` prints
+the fifteen that install.
+
+<!-- list:repos25:start -->
+| Post # | Catalog # | Name | Repo | Tokens/session | Install test |
+|---|---|---|---|---|---|
+| 1 | [70](#status) | Claude Code (the CLI) | [anthropics/claude-code](https://github.com/anthropics/claude-code) | n/a | pass |
+| 2 | [26](#status) | Skills by Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | ~759 + ~939 | pass |
+| 4 | [71](#status) | Claude Code Action (GitHub) | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | n/a | pass |
+| 6 | [5](#status) | Superpowers | [obra/superpowers](https://github.com/obra/superpowers) | ~706 | pass |
+| 8 | [102](#status) | Spec Kit | [github/spec-kit](https://github.com/github/spec-kit) | n/a | pass |
+| 9 | [108](#status) | Claude Code Templates | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | n/a | pass |
+| 11 | [59](#status) | wshobson agents (plugin packs) | [wshobson/agents](https://github.com/wshobson/agents) | ~492 + ~903 + ~111 | pass |
+| 13 | [58](#status) | Ruflo (agent swarms) | [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | ~417 | pass |
+| 14 | [106](#status) | Claude Squad | [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | n/a | pass |
+| 15 | [15](#status) | Claude-Mem | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | ~2,141 | pass |
+| 16 | [105](#status) | Playwright MCP | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | n/a | pass |
+| 18 | [104](#status) | Serena | [oraios/serena](https://github.com/oraios/serena) | n/a | pass |
+| 20 | [103](#status) | TDD Guard | [nizos/tdd-guard](https://github.com/nizos/tdd-guard) | ~55 | pass |
+| 21 | [49](#status) | ccusage | [ccusage/ccusage](https://github.com/ccusage/ccusage) | n/a | pass |
+| 25 | [107](#status) | ccstatusline | [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | n/a | pass |
+<!-- list:repos25:end -->
+
+| Post # | Repo | Why it isn't installed here |
+|---|---|---|
+| 3 | anthropics/claude-plugins-official | A marketplace, not a tool: Claude Code already lists it under `/plugin`. |
+| 5 | anthropics/claude-cookbooks | Notebooks to read and copy from, nothing to install. |
+| 7 | SuperClaude-Org/SuperClaude_Framework | Its commands overlap **5** Superpowers and this kit's playbooks. |
+| 10 | hesreallyhim/awesome-claude-code | A reading list. |
+| 12 | VoltAgent/awesome-claude-code-subagents | A reading list; **108** installs individual agents. |
+| 17 | upstash/context7 | Doc lookups go through Upstash's hosted service. |
+| 19 | modelcontextprotocol/servers | Reference servers; several have been archived. Install the specific server you need. |
+| 22 | musistudio/claude-code-router | Sends your code to whichever other model provider you configure. |
+| 23 | winfunc/opcode | Desktop GUI; nothing to test from a terminal. |
+| 24 | siteboon/claudecodeui | Web and mobile UI for sessions on your machine; same reason. |
+
+**The advice this kit adds:** of the new seven, **102** Spec Kit and **103** TDD Guard change how
+Claude works on a change; the rest change what it can reach. Try one of those two on a real
+project before adding the others.
+
+Before using them at work:
+
+- **103** TDD Guard checks every edit with a separate Claude call, billed to your Claude Code plan
+  (or to the API if `ANTHROPIC_API_KEY` is set).
+- **104** Serena (GPL-3.0) and **106** Claude Squad (AGPL-3.0) have copyleft licences; check your
+  firm's rules on such tools. Serena opens a local dashboard on start unless you turn it off.
+- **106** Claude Squad's auto-yes mode approves every agent prompt. **108** Claude Code Templates
+  sends install analytics unless `CCT_NO_TRACKING=true`, which this kit's command sets.
+- **105** Playwright MCP drives a real browser: keep it away from sites where your work sign-ins live.
+- The same reasoning keeps two of the left-out repos off work machines: Claude Code Router sends
+  code to other model providers, and Context7 sends queries to a hosted service.
+
 ## Skills built here
 
 This repo is also a Claude Code plugin marketplace with ten plugins of its own:
@@ -388,7 +446,7 @@ description to every chat.
 ## Status
 
 <!-- status:start -->
-_Checked 2026-11-28: 101 repos, 95 of 97 install-tested items passing, 3 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-28._
+_Checked 2026-11-28: 108 repos, 102 of 104 install-tested items passing, 3 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-28._
 
 **Top 30 from the post**
 
@@ -525,6 +583,18 @@ _Checked 2026-11-28: 101 repos, 95 of 97 install-tested items passing, 3 needing
 | 99 | WhisperX | [m-bain/whisperX](https://github.com/m-bain/whisperX) | 26.1k | 2026-11-21 | manual (2026-11-19) | n/a | OK |
 | 100 | Remotion Skills | [remotion-dev/skills](https://github.com/remotion-dev/skills) | 8.3k | 2026-11-24 | pass (2026-11-24) | ~340 (est., skills dir) | OK |
 | 101 | FFmpeg | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | 68.3k | 2026-11-28 | fail (2026-11-28) | n/a | ⚠ `command -v ffmpeg >/dev/null // sudo apt-get install -y ffmpeg` failed (exit 100): E: Failed to fetch https://security.ubuntu.com/ubuntu/po |
+
+**From the '25 free GitHub repos for Claude Code' post**
+
+| # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
+|---|---|---|---|---|---|---|---|
+| 102 | Spec Kit | [github/spec-kit](https://github.com/github/spec-kit) | — | — | pass (2026-11-28) | n/a | OK |
+| 103 | TDD Guard | [nizos/tdd-guard](https://github.com/nizos/tdd-guard) | — | — | pass (2026-11-28) | ~55 | OK |
+| 104 | Serena | [oraios/serena](https://github.com/oraios/serena) | — | — | pass (2026-11-28) | n/a | OK |
+| 105 | Playwright MCP | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | — | — | pass (2026-11-28) | n/a | OK |
+| 106 | Claude Squad | [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | — | — | pass (2026-11-28) | n/a | OK |
+| 107 | ccstatusline | [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | — | — | pass (2026-11-28) | n/a | OK |
+| 108 | Claude Code Templates | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | — | — | pass (2026-11-28) | n/a | OK |
 <!-- status:end -->
 
 ## Things worth knowing before you pick
