@@ -3056,28 +3056,23 @@
    "n": 74,
    "collection": "post27",
    "alt": "claude plugin marketplace add huggingface/skills && claude plugin install hf-cli@huggingface-skills",
-   "note": "About 25 more skills in the repo (datasets, training, Spaces, SageMaker deployment). Its plugin marketplace only ships the hf-cli skill, so this installs the three by name.",
+   "note": "About 25 more skills in the repo (datasets, training, Spaces, SageMaker deployment). Its plugin marketplace only ships the hf-cli skill, so this installs the three by name. huggingface-local-models was removed upstream on 26 Nov 2026 (with four other deprecated skills), so hf-mem replaces it here.",
    "row": 14,
    "name": "Hugging Face skills",
    "repo": "huggingface/skills",
-   "what": "Hugging Face's own skills. Installed here: huggingface-papers (find and read AI papers), huggingface-gradio (quick demo apps) and huggingface-local-models (pick and run open models on your machine).",
+   "what": "Hugging Face's own skills. Installed here: huggingface-papers (find and read AI papers), huggingface-gradio (quick demo apps) and hf-mem (how much GPU memory a model needs, whether it fits, which GGUF quantization to pick).",
    "needs": [
     "node"
    ],
    "install": [
-    "npx -y skills add huggingface/skills --skill huggingface-papers --skill huggingface-gradio --skill huggingface-local-models -g -a claude-code -y"
+    "npx -y skills add huggingface/skills --skill huggingface-papers --skill huggingface-gradio --skill hf-mem -g -a claude-code -y"
    ],
-   "verify": "test -f ~/.claude/skills/huggingface-papers/SKILL.md && test -f ~/.claude/skills/huggingface-local-models/SKILL.md",
+   "verify": "test -f ~/.claude/skills/huggingface-papers/SKILL.md && test -f ~/.claude/skills/hf-mem/SKILL.md",
    "use": "'Find this month's papers on text-to-SQL and summarize the two most cited.'",
    "always_on": "~200 (est., skills dir)",
    "source": "sources/74-huggingface-skills",
-   "status": "attention",
-   "problems": [
-    {
-     "kind": "install",
-     "msg": "`test -f ~/.claude/skills/huggingface-papers/SKILL.md && test -f ~/.claude/skills/huggingface-local-models/SKILL.md  (verify)` failed (exit 1): "
-    }
-   ],
+   "status": "ok",
+   "problems": [],
    "upstream": {
     "head": "aafb3adfb80951cc90836cc6fd17bb345aa49eef",
     "stars": 11417,
@@ -3088,7 +3083,7 @@
    },
    "verified": {
     "date": "2026-11-29",
-    "result": "fail"
+    "result": "pass"
    },
    "zip": {
     "folder": "74-huggingface",
@@ -3096,7 +3091,7 @@
     "skills": [
      "huggingface-papers",
      "huggingface-gradio",
-     "huggingface-local-models"
+     "hf-mem"
     ]
    }
   },

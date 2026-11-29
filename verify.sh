@@ -76,7 +76,7 @@ verify_cmd() {
     71) echo 'test -s ~/claude-learn/claude-code-action/claude.yml && test -s ~/claude-learn/claude-code-action/sql-review-bedrock.yml' ;;
     72) echo 'claude plugin list | grep -q obsidian@obsidian-skills' ;;
     73) echo 'test -f ~/.claude/skills/notebooklm/SKILL.md' ;;
-    74) echo 'test -f ~/.claude/skills/huggingface-papers/SKILL.md && test -f ~/.claude/skills/huggingface-local-models/SKILL.md' ;;
+    74) echo 'test -f ~/.claude/skills/huggingface-papers/SKILL.md && test -f ~/.claude/skills/hf-mem/SKILL.md' ;;
     75) echo 'claude plugin list | grep -q n8n-mcp-skills@n8n-mcp-skills' ;;
     76) echo 'test -f ~/.claude/skills/deploy-to-vercel/SKILL.md && test -f ~/.claude/skills/web-design-guidelines/SKILL.md' ;;
     77) echo 'claude plugin list | grep -q modern-python@trailofbits' ;;
