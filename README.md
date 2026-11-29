@@ -16,10 +16,11 @@ guide, and upload-ready skill zips for the Claude app:
 - **[27 skills, one at a time](#27-skills-one-at-a-time)** (items 72–78, row 14, plus 25 and 28): notes
   and research, writing, marketing, n8n automation, and build & ship, mapped skill by skill to the
   repos they come from.
-- **Picked since the posts** (items 79–83): EasyUI's animated component registry, the
+- **Picked since the posts** (items 79–83 and 109): EasyUI's animated component registry, the
   Interfaces skills its author builds with, Amicro's micro-interaction components and Cult UI's
-  components and agent skills (row 4), and Busabase, a shared, reviewable memory for agents
-  (row 10).
+  components and agent skills (row 4), Busabase, a shared, reviewable memory for agents
+  (row 10), and BoardUI's free dashboard and agent-UI design system with its skill and MCP server
+  (row 4: data grid, stat and chart cards, agent chat; Pro components are paid).
 - **[18 repos to copy any animation](#18-repos-to-copy-any-animation)** (items 84–101, row 15):
   copy, style, paint, VFX, beat, captions and ship, with a `top30-motion` plugin for the parts
   the repos leave to you (beat cues, word captions, licensed sound, platform-ready exports).
@@ -448,7 +449,7 @@ description to every chat.
 ## Status
 
 <!-- status:start -->
-_Checked 2026-11-28: 108 repos, 102 of 104 install-tested items passing, 3 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-28._
+_Checked 2026-11-28: 109 repos, 103 of 105 install-tested items passing, 3 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-28._
 
 **Top 30 from the post**
 
@@ -562,6 +563,7 @@ _Checked 2026-11-28: 108 repos, 102 of 104 install-tested items passing, 3 needi
 | 81 | Busabase | [busabase/busabase](https://github.com/busabase/busabase) | 936 | 2026-11-28 | pass (2026-11-27) | ~470 (est., skills dir) | OK |
 | 82 | Amicro | [Subhan-code/Amicro--Micro-transitions-](https://github.com/Subhan-code/Amicro--Micro-transitions-) | 2.9k | 2026-11-17 | pass (2026-11-23) | n/a (copied source) | OK |
 | 83 | Cult UI | [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | 7.7k | 2026-10-29 | pass (2026-11-23) | n/a (copied source) | OK |
+| 109 | BoardUI | [BoardUI/boardui](https://github.com/BoardUI/boardui) | — | — | pass (2026-11-28) | ~140 | OK |
 
 **From the '18 repos to copy any animation' post**
 

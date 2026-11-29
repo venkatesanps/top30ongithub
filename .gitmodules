@@ -430,3 +430,7 @@
 	path = sources/108-claude-code-templates
 	url = https://github.com/davila7/claude-code-templates.git
 	shallow = true
+[submodule "sources/109-boardui"]
+	path = sources/109-boardui
+	url = https://github.com/BoardUI/boardui.git
+	shallow = true

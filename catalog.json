@@ -4504,6 +4504,53 @@
     "pinned": "d9d36d1d73e3ed807bc3713b3fbe9124f66ec1cc",
     "default_branch": "main"
    }
+  },
+  {
+   "n": 109,
+   "collection": "picks",
+   "row": 4,
+   "name": "BoardUI",
+   "repo": "BoardUI/boardui",
+   "what": "React design system for dashboards and agent interfaces (React 19, Tailwind v4, React Aria): data grid and table, stat and chart cards, sidebar, agent chat, thinking indicators, command palette. The plugin brings its agent skill and MCP server, which browse and install components as source into your project.",
+   "needs": [
+    "claude",
+    "node"
+   ],
+   "install": [
+    "claude plugin marketplace add BoardUI/boardui",
+    "claude plugin install boardui@boardui"
+   ],
+   "alt": "Without the plugin: npx boardui@latest add data-grid (one component and its dependencies) or npx boardui@latest list, run in a Next.js project.",
+   "verify": "claude plugin list | grep -q boardui@boardui",
+   "use": "In a Next.js + Tailwind v4 project: \"add a data table and stat cards to the dashboard\", or npx boardui@latest add data-grid.",
+   "always_on": "~140",
+   "tested": "Plugin installed from its marketplace",
+   "note": "The repo is the free tier (MIT, 90 components and blocks). Pro templates and about 30 richer components are sold separately under the BoardUI License; don't copy them from the site. Components are copied into your project as source and need React 19, Next.js and Tailwind v4, so they don't fit single-file HTML pages. Found by running REA's static analysis over the free repo.",
+   "packages": [
+    {
+     "npm": "boardui"
+    }
+   ],
+   "ci": {
+    "install": [
+     "claude plugin marketplace add BoardUI/boardui",
+     "claude plugin install boardui@boardui",
+     "npx -y boardui@latest --help >/dev/null"
+    ]
+   },
+   "source": "sources/109-boardui",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "c87984b6bb7cb691a1cd560e9ae2a75a7ffb6c89",
+    "pinned": "c87984b6bb7cb691a1cd560e9ae2a75a7ffb6c89",
+    "license": "MIT",
+    "default_branch": "main"
+   }
   }
  ],
  "schema": 2,
