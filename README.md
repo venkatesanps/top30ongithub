@@ -27,6 +27,9 @@ guide, and upload-ready skill zips for the Claude app:
 - **[25 free repos for Claude Code](#25-free-repos-for-claude-code)** (items 102–108, plus 8
   already here): spec-driven development, test-first hooks, symbol-level code navigation, browser
   control, parallel agents in worktrees, a status line and a component installer.
+- **[17 free UI/UX design repos](#17-free-uiux-design-repos)** (items 110–114, plus 23 already
+  here): self-hosted Penpot for design and prototypes, shadcn/ui with its MCP server, Storybook,
+  and Playwright with axe-core for cross-browser and accessibility tests.
 
 **Playbooks** for putting them to work: [manager](playbooks/manager.md),
 [lead data engineer](playbooks/lead-data-engineer.md), [team rollout](playbooks/team-rollout.md),
@@ -344,6 +347,51 @@ Before using them at work:
 - The same reasoning keeps two of the left-out repos off work machines: Claude Code Router sends
   code to other model providers, and Context7 sends queries to a hosted service.
 
+## 17 free UI/UX design repos
+
+A post listing 17 free GitHub repos as a UI/UX design studio ("concept → prototype → assemble →
+animate → validate → launch"). Six are tools and are in the kit: **23** UI UX Pro Max was already
+here, and **110–114** are added. The other eleven are libraries you add to one React project, not
+tools to install. `./install.sh --show uiux17` prints the six.
+
+<!-- list:uiux17:start -->
+| Post # | Catalog # | Name | Repo | Tokens/session | Install test |
+|---|---|---|---|---|---|
+| 1 | [23](#status) | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | ~711 | pass |
+| 2 | [110](#status) | Penpot | [penpot/penpot](https://github.com/penpot/penpot) | n/a | pass |
+| 3 | [111](#status) | shadcn/ui | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | n/a | pass |
+| 15 | [112](#status) | Storybook | [storybookjs/storybook](https://github.com/storybookjs/storybook) | n/a | pass |
+| 16 | [113](#status) | axe-core | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | n/a | pass |
+| 17 | [114](#status) | Playwright | [microsoft/playwright](https://github.com/microsoft/playwright) | n/a | untested |
+<!-- list:uiux17:end -->
+
+| Post # | Repo | Why it isn't a kit item |
+|---|---|---|
+| 4 | radix-ui/primitives | Comes with **111** shadcn/ui, which builds on it. |
+| 5 | tailwindlabs/tailwindcss | Comes with shadcn/ui and BoardUI (**109**). |
+| 6 | lucide-icons/lucide | shadcn/ui's default icon set. |
+| 7 | motiondivision/motion | A project dependency for animation; add it when a project needs it. |
+| 8 | magicuidesign/magicui | Animated components installed with the shadcn CLI, per component. |
+| 9 | floating-ui/floating-ui | Positioning engine underneath most tooltip and popover components. |
+| 10 | dip/cmdk | shadcn/ui's Command component wraps it. |
+| 11 | emilkowalski/sonner | shadcn/ui's toast component wraps it. |
+| 12 | davidjerleke/embla-carousel | shadcn/ui's Carousel wraps it. |
+| 13 | clauderic/dnd-kit | A project dependency for drag and drop. |
+| 14 | recharts/recharts | shadcn/ui's Chart and BoardUI's chart cards are built on it. |
+
+**The advice this kit adds:** the "no Figma" claim holds for building and testing UI in code, with
+Penpot for mockups; a design team still needs a shared design tool, which Penpot can be.
+
+Before using them at work:
+
+- **110** Penpot: run it yourself (the kit's command turns off its default telemetry and keeps it on
+  localhost). design.penpot.app keeps your files on Penpot's servers. Change `PENPOT_SECRET_KEY`
+  before anyone else uses your instance, and with MCP connected start with read-only requests.
+- **112** Storybook sends anonymous telemetry unless `STORYBOOK_DISABLE_TELEMETRY=1`; the kit's
+  command sets it for setup.
+- **111** shadcn/ui and **109** BoardUI both copy components into your repo as source; pick one per
+  project.
+
 ## Skills built here
 
 This repo is also a Claude Code plugin marketplace with ten plugins of its own:
@@ -449,7 +497,7 @@ description to every chat.
 ## Status
 
 <!-- status:start -->
-_Checked 2026-11-28: 109 repos, 103 of 105 install-tested items passing, 3 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-28._
+_Checked 2026-11-28: 114 repos, 107 of 109 install-tested items passing, 3 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-28._
 
 **Top 30 from the post**
 
@@ -599,6 +647,16 @@ _Checked 2026-11-28: 109 repos, 103 of 105 install-tested items passing, 3 needi
 | 106 | Claude Squad | [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | — | — | pass (2026-11-28) | n/a | OK |
 | 107 | ccstatusline | [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | — | — | pass (2026-11-28) | n/a | OK |
 | 108 | Claude Code Templates | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | — | — | pass (2026-11-28) | n/a | OK |
+
+**From the '17 free UI/UX design repos' post**
+
+| # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
+|---|---|---|---|---|---|---|---|
+| 110 | Penpot | [penpot/penpot](https://github.com/penpot/penpot) | — | — | pass (2026-11-28) | n/a | OK |
+| 111 | shadcn/ui | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | — | — | pass (2026-11-28) | n/a | OK |
+| 112 | Storybook | [storybookjs/storybook](https://github.com/storybookjs/storybook) | — | — | pass (2026-11-28) | n/a | OK |
+| 113 | axe-core | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | — | — | pass (2026-11-28) | n/a | OK |
+| 114 | Playwright | [microsoft/playwright](https://github.com/microsoft/playwright) | — | — | untested () | n/a | OK |
 <!-- status:end -->
 
 ## Things worth knowing before you pick
