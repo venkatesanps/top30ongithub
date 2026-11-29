@@ -200,7 +200,7 @@ the other seven are items 72–78. `./install.sh --show skills27` prints the lis
 |---|---|---|---|---|---|
 | 1 | [73](#status) | NotebookLM skill | [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) | ~75 (est., skills dir) | pass |
 | 2 | [72](#status) | Obsidian Skills | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | ~481 | pass |
-| 3 | [74](#status) | Hugging Face skills | [huggingface/skills](https://github.com/huggingface/skills) | ~200 (est., skills dir) | fail |
+| 3 | [74](#status) | Hugging Face skills | [huggingface/skills](https://github.com/huggingface/skills) | ~200 (est., skills dir) | pass |
 | 4 | [28](#status) | Humanizer | [blader/humanizer](https://github.com/blader/humanizer) | ~79 | pass |
 | 5 | [25](#status) | Marketing Skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | ~5,062 | pass |
 | 6 | [75](#status) | n8n skills | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | ~2,817 | pass |
@@ -220,7 +220,7 @@ the other seven are items 72–78. `./install.sh --show skills27` prints the lis
 | Automate | n8n-validation-expert, n8n-workflow-patterns, n8n-node-configuration, n8n-expression-syntax | **75** n8n skills |
 | Build & ship | deploy-to-vercel, react-best-practices, web-design-guidelines | **76** Vercel agent skills |
 | | modern-python | **77** Trail of Bits skills |
-| | huggingface-gradio, huggingface-local-models | **74** Hugging Face skills |
+| | huggingface-gradio, huggingface-local-models (removed upstream in November 2026; the kit installs hf-mem instead) | **74** Hugging Face skills |
 | | context-fundamentals | **78** Context engineering skills |
 
 **The post's advice, which this kit agrees with:** pick the folder closest to your daily work and
@@ -499,7 +499,7 @@ description to every chat.
 ## Status
 
 <!-- status:start -->
-_Checked 2026-11-29: 114 repos, 109 of 110 install-tested items passing, 2 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-29._
+_Checked 2026-11-29: 114 repos, 110 of 110 install-tested items passing, 1 needing attention. Token costs measured with 2.1.332 (Claude Code) on 2026-11-29._
 
 **Top 30 from the post**
 
@@ -598,7 +598,7 @@ _Checked 2026-11-29: 114 repos, 109 of 110 install-tested items passing, 2 needi
 |---|---|---|---|---|---|---|---|
 | 72 | Obsidian Skills | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 55k | 2026-11-26 | pass (2026-11-26) | ~481 | OK |
 | 73 | NotebookLM skill | [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) | 7.8k | 2026-09-10 | pass (2026-11-23) | ~75 (est., skills dir) | ⚠ Upstream repo is archived (read-only). |
-| 74 | Hugging Face skills | [huggingface/skills](https://github.com/huggingface/skills) | 11.4k | 2026-11-26 | fail (2026-11-29) | ~200 (est., skills dir) | ⚠ `test -f ~/.claude/skills/huggingface-papers/SKILL.md && test -f ~/.claude/skills/huggingface-local-models/SKILL.md  (verify)` failed (exit  |
+| 74 | Hugging Face skills | [huggingface/skills](https://github.com/huggingface/skills) | 11.4k | 2026-11-26 | pass (2026-11-29) | ~200 (est., skills dir) | OK |
 | 75 | n8n skills | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | 6.7k | 2026-11-18 | pass (2026-11-23) | ~2,817 | OK |
 | 76 | Vercel agent skills | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 35.2k | 2026-11-20 | pass (2026-11-23) | ~250 (est., skills dir) | OK |
 | 77 | Trail of Bits skills | [trailofbits/skills](https://github.com/trailofbits/skills) | 8.5k | 2026-11-27 | pass (2026-11-23) | ~47 | OK |
