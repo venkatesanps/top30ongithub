@@ -13,7 +13,7 @@
   "path": "skills/engineering/code-review",
   "bytes": 4187,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -21,7 +21,7 @@
   "path": "skills/engineering/diagnosing-bugs",
   "bytes": 5979,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -29,7 +29,7 @@
   "path": "skills/engineering/domain-modeling",
   "bytes": 5549,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -37,7 +37,7 @@
   "path": "skills/productivity/grill-me",
   "bytes": 1233,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -45,7 +45,7 @@
   "path": "skills/engineering/grill-with-docs",
   "bytes": 1331,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -53,7 +53,7 @@
   "path": "skills/productivity/grilling",
   "bytes": 2062,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -61,7 +61,7 @@
   "path": "skills/productivity/handoff",
   "bytes": 1631,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -69,7 +69,7 @@
   "path": "skills/engineering/implement",
   "bytes": 1457,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -77,7 +77,7 @@
   "path": "skills/engineering/retro",
   "bytes": 3106,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -85,7 +85,7 @@
   "path": "skills/engineering/tdd",
   "bytes": 4745,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -93,7 +93,7 @@
   "path": "skills/productivity/teach",
   "bytes": 9928,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -101,15 +101,15 @@
   "path": "skills/engineering/to-spec",
   "bytes": 2509,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
   "skill": "to-tickets",
   "path": "skills/engineering/to-tickets",
-  "bytes": 3657,
+  "bytes": 3660,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -117,7 +117,7 @@
   "path": "skills/productivity/wait-what",
   "bytes": 1407,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "02-mattpocock",
@@ -125,7 +125,7 @@
   "path": "skills/engineering/wayfinder",
   "bytes": 6192,
   "license": "MIT",
-  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
  },
  {
   "folder": "04-agent-skills",
@@ -285,7 +285,7 @@
   "path": "skills/caveman",
   "bytes": 8217,
   "license": "Apache-2.0",
-  "commit": "e74a11ccdb38b98d15c9f9545787c907dd15f0ab"
+  "commit": "a8c62ab1661162dab985d7a0473a1d0ee122624c"
  },
  {
   "folder": "19-taste",
@@ -301,7 +301,7 @@
   "path": "archify",
   "bytes": 4798396,
   "license": "Apache-2.0",
-  "commit": "b42e7d7fd769f47159b5894609b25201b4ce6064"
+  "commit": "fe63737a0e06dc59db4d4e0f11e44bd4c0ff6ffd"
  },
  {
   "folder": "21-diagram-design",
@@ -315,17 +315,17 @@
   "folder": "22-impeccable",
   "skill": "impeccable",
   "path": "plugin/skills/impeccable",
-  "bytes": 882634,
+  "bytes": 882630,
   "license": "Apache-2.0",
-  "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf"
+  "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
  },
  {
   "folder": "23-ui-ux-pro-max",
   "skill": "ui-ux-pro-max",
   "path": ".claude/skills/ui-ux-pro-max",
-  "bytes": 605780,
+  "bytes": 605913,
   "license": "MIT",
-  "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1"
+  "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd"
  },
  {
   "folder": "25-marketing",
@@ -765,7 +765,7 @@
   "path": "skills/i-have-adhd",
   "bytes": 5884,
   "license": "MIT",
-  "commit": "f3e783bae5f4820416492091b3abeb670616c23a"
+  "commit": "bc3cc3caab7f4c296ac1fc8ad6b36797bee03825"
  },
  {
   "folder": "32-dbt",

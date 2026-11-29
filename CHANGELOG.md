@@ -2,6 +2,51 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-11-29 19:21 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [bbadaa6 → 255351f](https://github.com/mattpocock/skills/compare/bbadaa631c37af594e5a05c9cefacd9956136b18...255351f0a1d3a3a1b6fcf87200c1110f5e8c5777)
+- Career Ops: [521ed32 → 81582e0](https://github.com/career-ops-hq/career-ops/compare/521ed32c26766c3f1a42a421381b4fa575f28429...81582e0cd142caec43de5ec92f5f43ece0dee429)
+- REA (Reverse Engineer Anything): [21cfc80 → 6f36de3](https://github.com/morluto/rea/compare/21cfc809bc9465b4c39d0f14874bdbbd58159f44...6f36de3012febe22e43ceea9ca9820d4b9437d19)
+- Graphify: [a7295bc → 5d962d2](https://github.com/Graphify-Labs/graphify/compare/a7295bcaafb6ba003629dc7103178263d571f306...5d962d2da8a9d8f50d632aaa8686d63dcf2450ff)
+- BMAD Method: [e435a22 → 43f13e1](https://github.com/bmad-code-org/BMAD-METHOD/compare/e435a22574fe55722841086e5566420178b98df3...43f13e1fb9ac9b7207dcb3d4472b7df36e1c69d9)
+- gstack: [bde36bd → 985f1f4](https://github.com/garrytan/gstack/compare/bde36bd266f3c6d6c8c7e556e2599965bd39a911...985f1f4659678d0399457468da25c4b7f5b849ae)
+- Caveman: [e74a11c → a8c62ab](https://github.com/JuliusBrussee/caveman/compare/e74a11ccdb38b98d15c9f9545787c907dd15f0ab...a8c62ab1661162dab985d7a0473a1d0ee122624c)
+- GSD (Get Shit Done): [7356d81 → d945501](https://github.com/open-gsd/gsd-core/compare/7356d81d7de96c80e968f471279a47b4c5ff3642...d945501a7f1930849d84a7a3315dcc32240a390f)
+- Archify: [b42e7d7 → fe63737](https://github.com/tt-a1i/archify/compare/b42e7d7fd769f47159b5894609b25201b4ce6064...fe63737a0e06dc59db4d4e0f11e44bd4c0ff6ffd)
+- Impeccable: [2fc5e14 → 89dd7ea](https://github.com/pbakaus/impeccable/compare/2fc5e1459efbbf06d92c7306517c286bf12490cf...89dd7ea1627fa5a68fc528212293fa9e46ee8972)
+- UI UX Pro Max: [11ca2b3 → 968fb31](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/11ca2b3bdd555649f278ee348c32a9302b24dcf1...968fb3156775cd86f2b2be8652fa25971b9ecacd)
+- HyperFrames: [b639c2e → 8b44c9d](https://github.com/heygen-com/hyperframes/compare/b639c2edfed4db6e30dd82bd3f036f95271917c1...8b44c9d2a3b8e90bdf7f2bac650f4fab14d124e7)
+- I Have ADHD: [f3e783b → bc3cc3c](https://github.com/ayghri/i-have-adhd/compare/f3e783bae5f4820416492091b3abeb670616c23a...bc3cc3caab7f4c296ac1fc8ad6b36797bee03825)
+- SQLFluff: [a78a2bf → dd29b2a](https://github.com/sqlfluff/sqlfluff/compare/a78a2bf63cecd5c221ce84ed8c9f7e88a641df15...dd29b2a051b64f88ba38ad139275f56e4c6921e6)
+- ccusage: [769e73c → 5444d14](https://github.com/ccusage/ccusage/compare/769e73cf9d1fd395d5b3ce9c2506b9e80b24a47d...5444d14cd35f761dbde2572c8d040a0f2ce563e1)
+- HolmesGPT (AI SRE agent): [0e55d51 → 9b3654e](https://github.com/HolmesGPT/holmesgpt/compare/0e55d511caaa71e2a9096b6c4d309c7b22a0f348...9b3654e2c05f10637bf9bb7cee6883762ed59b8d)
+- Uptime Kuma (status pages): [ddbf686 → 8a6507c](https://github.com/louislam/uptime-kuma/compare/ddbf68609cb76b0f85736ccbcf5683a2e4b9b442...8a6507cb6152f8eb3803fbd1cf1a027be8b0f1af)
+- Ruflo (agent swarms): [df1204f → 2d4180f](https://github.com/ruvnet/ruflo/compare/df1204f53829568e59da0f69f637bd97905f4b24...2d4180f662b44ccd9617fa7756e97e52afcc82bb)
+- planning-with-files: [e6104d7 → fcd8e8c](https://github.com/OthmanAdi/planning-with-files/compare/e6104d756e59810d32343de47d47ff63c2673986...fcd8e8c6657043b540e92665af2dff56237aa221)
+- rtk (OSS edition): [387b7f0 → 1c6fe07](https://github.com/rtk-ai/rtk/compare/387b7f0f5f47fc46a22de498972853d7b6fba2b8...1c6fe07c82acff1ef703fc9b750a91776583c5e3)
+- context-mode: [80bbddd → e0335da](https://github.com/mksglu/context-mode/compare/80bbddd7875883bc1c50bbd2fe306387122e4cee...e0335dadb1e3c53f377e8f0881569a54f92100de)
+- video-shotcraft: [85ad62d → 28c4648](https://github.com/Vincentwei1021/video-shotcraft/compare/85ad62df7ab3a72e87b6bfab7dc5591fc0dde518...28c4648da7ad101cfdce7dd0576d646dca8dc439)
+- CC Switch (desktop): [9964217 → be8dddc](https://github.com/farion1231/cc-switch/compare/9964217e6a22bc7ef954d2c8e43a6e591d5dbfeb...be8dddcd32499b554626f5d417bf9a09cbbdb52d)
+- Claude Code (the CLI): [0853251 → 800e2c8](https://github.com/anthropics/claude-code/compare/0853251b4f1d68b64bd4d532775742194dc81f06...800e2c8990021dda6a58efbdd7245abd2282b2fb)
+- EasyUI: [80c665b → e79d622](https://github.com/Surajmaurya1/easyui/compare/80c665bdac075f3f7bdaea271d330b96daac3907...e79d6220517b4680c1a42082d17fc27397d39e46)
+- 15 Motion Design Styles: [3164c24 → 51703de](https://github.com/Vincentwei1021/mg-styles-15/compare/3164c24e188899fd79b155124cfa7eefc7a906e9...51703de5019bd945e8b1ffe1417f425615f9c144)
+- cinetic: [f4bbfc8 → 9525231](https://github.com/Leonxlnx/cinetic/compare/f4bbfc844877891fe92279d47b7874fb44d485ae...95252313ff821e8c450455e13bdf013acb557369)
+- EffectCraft: [3137db1 → cda0d04](https://github.com/storytold/effectcraft/compare/3137db1ed785423e9b3749657bb7065dd4c17693...cda0d046a74ecd5197b99ea24d05a55f014b77c1)
+- Openverse: [44f89ed → a61b189](https://github.com/WordPress/openverse/compare/44f89edac77a45005350e658510b72bf85f9dd76...a61b189262cbdb1b1eec81aefc0d2fe4270b88dd)
+- FFmpeg: [67240ca → bfce5ca](https://github.com/FFmpeg/FFmpeg/compare/67240ca40f83da4a0160cce250bebb6adae4955c...bfce5ca571a79b413a9e10f901f0ba23f342c6c9)
+- Claude Code Templates: [d9d36d1 → dca08f3](https://github.com/davila7/claude-code-templates/compare/d9d36d1d73e3ed807bc3713b3fbe9124f66ec1cc...dca08f304ede261e10518e6891d775a79a392d37)
+- Storybook: [01e7d8e → cb748ca](https://github.com/storybookjs/storybook/compare/01e7d8eedaa63e879f6fae366f95ddf659c7d2c1...cb748ca91586e44658a648831f2f124426e010b7)
+
+**Notes**
+- Graphify: pypi:graphifyy 0.9.122 → 0.9.123
+- Impeccable: npm:impeccable 4.11.1 → 4.12.0
+- HyperFrames: npm:hyperframes 0.9.104 → 0.9.107
+- cinetic: per-session tokens ~205 → ~196
+- ✓ FFmpeg: install test passes again
+
+**Install tests**: 31/32 passed (failed: Hugging Face skills)
+
 ## 2026-11-28 19:00 UTC
 
 **Upstream updates**
