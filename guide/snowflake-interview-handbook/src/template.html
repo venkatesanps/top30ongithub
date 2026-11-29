@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflake Interview Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study and rehearsal: calm, dense, exact
+   IDEA the handbook's own print palette turned into a revision deck: a map of 35 chapters, whiteboard diagrams, a timed drill
+   PICTURE the chapter map (tiles sized by questions, coloured by competency) and one whiteboard diagram per big idea
+   COLOUR handbook navy #12304a and teal #176b87 lead; five competency colours; paper white below
+   TYPE Inter Tight 800 for titles, Inter for text, JetBrains Mono for SQL
+   LAYOUT laptop: navy band with title, stats and role filter beside the map; phone: title, map, then the rest stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--ink:light-dark(#14212c,#e7eef4);--mute:light-dark(#566573,#9fb0bf);--line:light-dark(#dbe3ea,#25333f);--panel:light-dark(#f3f7fa,#152330);--navy:#12304a;--teal:light-dark(#176b87,#4fb3d4);--core:light-dark(#176b87,#4fb3d4);--hands:light-dark(#b9770e,#f0b448);--scen:light-dark(#c8492c,#ff8a6b);--arch:light-dark(#5b4fc7,#a99cff);--lead:light-dark(#2f7d4f,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+h4{font-size:17px;font-weight:700}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:0 max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:8px 18px;min-height:56px;flex-wrap:wrap}
+.top b{font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#d9e8f2;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a[aria-current=page]{background:#ffffff1f;color:#fff}
+.hero{background:var(--navy);color:#eaf3f9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 40px;align-items:start}
+.hero p{color:#c9dbe7}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.stats div{border-top:1px solid #ffffff33;padding-top:8px}
+.stats strong{display:block;font:800 30px/1 "Inter Tight",Inter,sans-serif;color:#fff}
+.stats span{font-size:14px;color:#b9cfdd}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.roles button,.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff44;background:transparent;color:#eaf3f9;font:600 14px Inter,sans-serif;cursor:pointer}
+.roles button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.part{margin-bottom:14px}
+.part h4{color:#9fc2d8;font-size:14px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;margin:0 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px 10px 8px;border-radius:10px;border:1px solid #ffffff26;background:#ffffff0d;color:#fff;cursor:pointer;font:inherit;min-height:96px;transition:opacity .2s}
+.tile:hover{background:#ffffff1a}
+.tile.dim{opacity:.32}
+.tile .n{font:800 15px "Inter Tight",Inter,sans-serif;color:#9fd6ec}
+.tile .t{font-size:14px;line-height:1.25;font-weight:600}
+.tile .mix{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:auto;background:#ffffff1a}
+.tile .meta{display:flex;justify-content:space-between;font-size:13px;color:#b9cfdd}
+.tile .fig{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:4px;border:1.5px solid #9fd6ec;opacity:.8}
+.tile .fig::after{content:"";position:absolute;inset:3px 3px auto;height:5px;border-bottom:1.5px solid #9fd6ec}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.gal button{text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:14px;font:inherit;cursor:pointer;min-height:44px}
+.gal button:hover{border-color:var(--teal)}
+.gal b{display:block;font-size:15px}
+.gal span{font-size:14px;color:var(--mute)}
+/* chapter */
+.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:end;margin-bottom:18px}
+.kick{font-size:14px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.figwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:18px;margin:6px 0 26px;align-items:start}
+.figure{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px}
+.figure>h3{margin-bottom:14px}
+.say{border-left:4px solid var(--teal);padding:4px 0 4px 16px}
+.say h4{margin-bottom:8px}
+.say ol{margin:0;padding-left:20px}
+.say li{margin-bottom:8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toolbar label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.toolbar input{width:20px;height:20px}
+.blocks{max-width:900px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;background:var(--bg)}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;color:light-dark(#fff,#0e1720);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.q h4{display:inline;font-size:17px;line-height:1.35}
+.q .ans{margin-top:10px}
+.q .ans p{margin:0 0 8px}
+.q .fu{margin-top:8px;font-size:15px;color:var(--mute)}
+.q .fu b{color:var(--ink)}
+.q .reveal{display:none;margin-top:10px}
+.quiz .q .ans,.quiz .q .fu{display:none}
+.quiz .q .reveal{display:inline-flex}
+.quiz .q.open .ans,.quiz .q.open .fu{display:block}
+.quiz .q.open .reveal{display:none}
+.rate{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:1px}
+pre{position:relative;background:light-dark(#0f2436,#08121b);color:#dbe9f3;border-radius:10px;padding:14px 14px 14px;font-size:13.5px;line-height:1.5;overflow-x:auto;margin:8px 0}
+pre button{position:absolute;top:6px;right:6px;min-height:32px;padding:0 10px;border-radius:6px;border:1px solid #ffffff44;background:#0f2436;color:#dbe9f3;font:600 13px Inter,sans-serif;cursor:pointer}
+.scroll{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:var(--panel)}
+.blocks>h3{margin:28px 0 10px;color:var(--teal)}
+.blocks>h4{margin:18px 0 8px}
+.blocks>p{margin:0 0 10px}
+.blocks ul,.blocks ol{margin:0 0 12px;padding-left:22px}
+.blocks li{margin-bottom:6px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+/* figures */
+.layers{display:grid;gap:8px}
+.layer{border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.layer>div:first-child b{display:block;font:700 16px "Inter Tight",Inter,sans-serif}
+.layer>div:first-child span{font-size:13px;opacity:.85}
+.l1{background:light-dark(#dcecf4,#173447)}.l2{background:light-dark(#e6e3fb,#2a2754)}.l3{background:light-dark(#e9eef2,#1b2834)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px}
+.whs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wh{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px;font-weight:600}
+.wh small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.mps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.mp{aspect-ratio:1;border-radius:4px;background:var(--teal);opacity:.75}
+.fnote{font-size:14px;color:var(--mute);margin:10px 0 0}
+.prune{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}
+.part-cell{border-radius:8px;padding:8px 6px;font-size:13px;line-height:1.25;text-align:center;border:1.5px solid var(--line);background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--mute) 18%,transparent) 6px 7px)}
+.part-cell.hit{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.sql{display:inline-block;background:light-dark(#0f2436,#08121b);color:#dbe9f3;border-radius:8px;padding:6px 10px;font:13.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.meter{display:flex;align-items:center;gap:10px;font-weight:600}
+.meter div{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel h4{margin-bottom:8px}
+.sizes{display:flex;align-items:flex-end;gap:8px;height:96px;margin:6px 0 10px}
+.sizes div{background:var(--arch);border-radius:6px 6px 2px 2px;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;flex:1}
+.clusters{display:flex;gap:6px;margin:6px 0 10px;align-items:flex-end;height:96px}
+.clusters div{flex:1;border-radius:6px;background:var(--teal);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;height:70%}
+.clusters div.off{background:transparent;border:2px dashed var(--line);color:var(--mute)}
+.ev{font-size:14px;margin:0}
+.ev b{color:var(--ink)}
+.tl{display:grid;gap:6px}
+.tlbar{display:grid;grid-template-columns:1fr 1fr 3fr 1fr;gap:4px}
+.tlbar div{border-radius:8px;padding:10px 8px;color:#fff;font-weight:600;font-size:14px;text-align:center}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.checks div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.checks b{display:block;margin-bottom:2px}
+.lanes{display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.lane>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.lane>div:first-child{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700;font-family:"Inter Tight",Inter,sans-serif;font-size:16px;display:flex;align-items:center}
+.lane em{display:none}
+.lane.h>div{background:transparent;border:0;color:var(--mute);font-size:13px;padding:0 10px}
+.lane.h>div:first-child{background:transparent;color:var(--mute);font-weight:600;font-family:Inter,sans-serif;font-size:13px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:8px 0}
+.flow>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;flex:1 1 120px;overflow-wrap:anywhere}
+.flow>div b{display:block;font-size:15px}
+.flow>i{align-self:center;width:22px;text-align:center;color:var(--mute);font-style:normal;font-size:18px}
+.flow .em{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.tree{display:grid;gap:8px;justify-items:center}
+.tree .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
+.role{background:var(--bg);border:1.5px solid var(--arch);border-radius:10px;padding:8px 12px;font-size:14px;text-align:center;min-width:130px}
+.role b{display:block;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.role.top{background:var(--arch);color:#fff}
+.role.pub{border-style:dashed}
+.down{color:var(--mute);font-size:14px}
+.time{display:grid;grid-template-columns:1fr 3fr 1.4fr 1fr;gap:4px;margin:8px 0}
+.time div{border-radius:8px;padding:10px 8px;font-size:14px;color:#fff;font-weight:600}
+.time small{display:block;font-weight:400;opacity:.9}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.bucket{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.bucket b{display:block;font-size:15px;margin-bottom:4px}
+.bucket i{display:block;height:6px;border-radius:3px;margin-bottom:8px}
+.stack{display:grid;gap:6px}
+.stack>div{border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:center}
+.stack>div>b{font-family:"Inter Tight",Inter,sans-serif;font-size:15px}
+.steps7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;counter-reset:s}
+.steps7 div{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:10px;padding:10px 8px;font-size:14px}
+.steps7 b{display:block;font-size:15px;margin-bottom:4px}
+.steps7 span{color:var(--mute);font-size:13px}
+/* practice */
+.prac{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.setup label{display:block;font-weight:600;margin:14px 0 6px}
+.setup select{width:100%;min-height:44px;font:16px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(18px,3vw,32px);min-height:420px;display:flex;flex-direction:column;gap:14px}
+.stage .qq{font:800 clamp(24px,3vw,34px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.timer{display:flex;align-items:center;gap:14px}
+.ring{width:72px;height:72px;flex:none}
+.frame{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.frame div{border-radius:10px;padding:8px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.frame div.on{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.frame b{display:block;font-size:14px}
+.score{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.score b{color:var(--ink);font-variant-numeric:tabular-nums}
+.empty{color:var(--mute)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:900px){.prac .stage{order:-1}.hero .wrap,.sec,.figwrap,.prac{grid-template-columns:minmax(0,1fr)}.steps7{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.chead{grid-template-columns:minmax(0,1fr)}.layer{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr)}.lane.h{display:none}.lane em{display:block;font-style:normal;color:var(--mute);font-size:13px}.two{grid-template-columns:minmax(0,1fr)}.prune{grid-template-columns:repeat(4,minmax(0,1fr))}.mps{grid-template-columns:repeat(8,minmax(0,1fr))}.stack>div{grid-template-columns:minmax(0,1fr)}.tlbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.time{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 5px}.top b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <b>Snowflake Interview Handbook</b>
+    <nav aria-label="Main">
+      <a href="#map" data-v="map">Map</a>
+      <a href="#practice" data-v="practice">Practice</a>
+      <a href="#framework" data-v="framework">How to answer</a>
+      <a href="__PDF__">PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Visual edition of the Snowflake Engineer, Lead Data Engineer and Architect Interview Handbook, version 6.0, last verified 25 November 2026. Independent study guide, not affiliated with or endorsed by Snowflake Inc. SQL examples are illustrative and have not been run against a live account. The diagrams and 30-second talking points are drawn from the handbook's own answers; role focus is a suggestion derived from its role expectations. Practice ratings stay in this browser only.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const CH = JSON.parse(document.getElementById("data").textContent);
+const TAG = {CORE:["Core","--core"], "HANDS-ON":["Hands-on","--hands"], SCENARIO:["Scenario","--scen"], ARCHITECT:["Architect","--arch"], LEADERSHIP:["Leadership","--lead"]};
+const PARTS = [["Core chapters", c => +c.id >= 1 && +c.id <= 18], ["Production depth, 2026 platform and AI", c => +c.id >= 19 && +c.id <= 26], ["Architecture practice", c => +c.id >= 27], ["Appendices", c => isNaN(+c.id)]];
+const ROLES = {
+  all:["All roles", null],
+  senior:["Senior Engineer", ["1","2","3","4","5","6","7","8","9","19","20","21","24","Appendix A"]],
+  lead:["Lead Data Engineer", ["4","6","8","10","13","16","17","18","19","20","22","24","29","30"]],
+  arch:["Architect", ["1","11","12","14","15","16","22","23","25","26","27","28","30","31"]]
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = id => isNaN(+id) ? id.toLowerCase().replace(/\s+/g, "") : id;
+const byId = {}; CH.forEach(c => byId[slug(c.id)] = c);
+const QS = []; CH.forEach(c => { let i = 0; c.blocks.forEach(b => { if (b.type === "q"){ b.key = slug(c.id) + "." + (++i); b.ch = c; QS.push(b); } }); });
+const store = { get(){ try { return JSON.parse(localStorage.getItem("sfhb-ratings") || "{}"); } catch(e){ return {}; } }, set(v){ try { localStorage.setItem("sfhb-ratings", JSON.stringify(v)); } catch(e){} } };
+let R = store.get();
+const S = {role:"all", quiz:false, scope:"all", tag:"all", mode:"cards", secs:90, deck:[], i:0, shown:false, t0:0, timer:null};
+const view = document.getElementById("view");
+
+/* ---------- figures: whiteboard diagrams drawn from the handbook's answers ---------- */
+const FIG = {
+"1": {t:"Three layers, one copy of data", f:() => `
+<div class="layers">
+  <div class="layer l1"><div><b>Cloud services</b><span>coordinates every request</span></div><div class="pills">${["Authentication","Access control","Metadata","Parse and optimise","Transactions","Infrastructure"].map(x=>`<span class="pill">${x}</span>`).join("")}</div></div>
+  <div class="layer l2"><div><b>Compute</b><span>independent MPP warehouses</span></div><div class="whs">${[["Ingest","own cache"],["Transform","own cache"],["BI","own cache"]].map(([a,b])=>`<div class="wh">${a}<small>${b}</small></div>`).join("")}</div></div>
+  <div class="layer l3"><div><b>Storage</b><span>one central copy</span></div><div><div class="mps">${"<i class='mp'></i>".repeat(24)}</div></div></div>
+</div>
+<p class="fnote">Storage is shared-disk-like, warehouses are shared-nothing-like: you add or resize compute without redistributing data. Cloud-services credits are billed only above 10% of the day's warehouse use.</p>`,
+ say:["Storage, compute and cloud services are separate: one governed copy of data, many independent warehouses.","That hybrid is why compute scales or isolates without moving data, unlike a fixed-node MPP warehouse.","Cloud services does authentication, metadata and optimisation; heavy compilation or tiny frequent queries drive its credits."]},
+"3": {t:"Pruning skips what the metadata rules out", f:() => { const r=[]; [["Jan",31],["Feb",28],["Mar",31],["Apr",30],["May",31],["Jun",30]].forEach(([x,e])=>{r.push([x+" 1",x+" 15"]);r.push([x+" 16",x+" "+e]);}); return `
+<p><span class="sql">WHERE order_date BETWEEN '2026-03-10' AND '2026-03-20'</span></p>
+<div class="prune">${r.map(([a,b],i)=>`<div class="part-cell ${i===4||i===5?"hit":""}">${a}<br>to ${b}</div>`).join("")}</div>
+<div class="meter">Partitions scanned <div><i style="width:16.7%"></i></div> 2 of 12</div>
+<h4 style="margin-top:16px">What usually breaks pruning</h4>
+<div class="pills" style="margin-top:8px">${["A function or cast on the filter column","Comparing a different data type","Filtering on a column unrelated to load order","OR across columns","Predicates that only arrive through a join"].map(x=>`<span class="pill">${x}</span>`).join("")}</div>
+<p class="fnote">Illustrative table of 12 micro-partitions with min/max dates. Each micro-partition holds about 50–500 MB uncompressed, columnar and immutable.</p>`; },
+ say:["Micro-partitions carry per-column min/max metadata, so the optimiser skips any partition that cannot match the filter.","Check partitions scanned versus total in the TableScan operator before and after a change.","Cluster only very large, repeatedly filtered tables, and judge it by pruning and latency, not by clustering depth alone."]},
+"4": {t:"Scale up for slow queries, out for queues", f:() => `
+<div class="two">
+  <div class="panel"><h4>Scale up: a bigger warehouse</h4><div class="sizes"><div style="height:30%">XS</div><div style="height:45%">S</div><div style="height:65%">M</div><div style="height:100%">L</div></div><p class="ev"><b>Evidence:</b> spilling, large joins, heavy scans, long execution time.</p><p class="ev"><b>Note:</b> no linear speed-up; running queries keep their old size.</p></div>
+  <div class="panel"><h4>Scale out: more clusters</h4><div class="clusters"><div>1</div><div>2</div><div class="off">3</div><div class="off">4</div></div><p class="ev"><b>Evidence:</b> queries are fine alone but wait in queue; queued time, concurrent-query counts.</p><p class="ev"><b>Policy:</b> Standard favours latency; Economy waits for about six minutes of work.</p></div>
+</div>
+<div class="pills" style="margin-top:12px">${["Billed per second while running","60-second minimum each start or resume","Suspended = no credits","Suspending drops the local cache"].map(x=>`<span class="pill">${x}</span>`).join("")}</div>`,
+ say:["Let the evidence choose: spill and execution time point to a bigger size, queue time points to more clusters.","Multi-cluster warehouses exist for concurrency; they don't make one query faster.","Size a long job before it starts: resizing doesn't rescue a query that is already spilling."]},
+"6": {t:"Split a slow query before you tune it", f:() => `
+<div class="tlbar"><div style="background:var(--arch)">Compilation</div><div style="background:var(--hands)">Queueing</div><div style="background:var(--core)">Execution</div><div style="background:var(--mute)">Result delivery</div></div>
+<div class="tlbar" style="font-size:13px;color:var(--mute)"><span>view stacks, huge IN lists, policies</span><span>concurrency, a few heavy statements</span><span>read the operators below</span><span>client fetch and network</span></div>
+<div class="checks">
+  <div><b>Pruning</b>partitions scanned vs total in TableScan</div>
+  <div><b>Row explosion</b>rows in vs out at each join: duplicate keys, missing predicates</div>
+  <div><b>Spill</b>local, then remote: remote spill hurts most</div>
+  <div><b>Skew</b>uneven work from a few dominant keys, NULL included</div>
+  <div><b>Cache</b>a fast second run may be result reuse: benchmark cold and warm</div>
+</div>`,
+ say:["Start from the query ID and a known-good run, then separate compilation, queueing and execution.","Read the profile next to the SQL: pruning, join row counts, spill, skew and network time.","Change one variable at a time and measure latency and credits before and after."]},
+"7": {t:"Three ways in: files in batch, files continuously, rows by API", f:() => `
+<div class="lanes">
+  <div class="lane h"><div></div><div>Input and trigger</div><div>Compute</div><div>Latency and duplicates</div></div>
+${[["COPY INTO","Staged files, run on demand or on a schedule","Your warehouse","Batch; load metadata on the table skips files for 64 days"],["Snowpipe","Staged files, usually triggered by cloud event notifications","Snowflake-managed serverless","Typically within a minute, no guarantee; pipe metadata 14 days"],["Snowpipe Streaming","Rows written through an API, no staged files","Serverless","Targets lower latency than file loading"]].map(([a,b,c,d])=>`<div class="lane"><div>${a}</div><div><em>Input and trigger</em>${b}</div><div><em>Compute</em>${c}</div><div><em>Latency and duplicates</em>${d}</div></div>`).join("")}
+</div>
+<p class="fnote">Files of roughly 100–250 MB compressed suit both bulk loads and Snowpipe; avoid very large files (100 GB or more). FORCE = TRUE reloads every file and can duplicate data.</p>`,
+ say:["Pick by latency, volume, file shape, cost and who runs the compute.","COPY and Snowpipe both remember loaded files, separately, so retries don't double-load.","Watch the notification path: a pipe that receives no events looks healthy and loads nothing."]},
+"8": {t:"Imperative CDC or a declarative target", f:() => `
+<h4>Streams + Tasks</h4>
+<div class="flow"><div><b>Source table</b>change tracking</div><i>→</i><div class="em"><b>Stream</b>offset, not a copy</div><i>→</i><div><b>Task</b>WHEN SYSTEM$STREAM_HAS_DATA</div><i>→</i><div class="em"><b>MERGE</b>consuming DML commits, offset advances</div><i>→</i><div><b>Target</b></div></div>
+<h4 style="margin-top:14px">Dynamic Table</h4>
+<div class="flow"><div><b>Source tables</b></div><i>→</i><div class="em"><b>SELECT + TARGET_LAG</b>Snowflake plans refreshes</div><i>→</i><div><b>Consumers</b></div></div>
+<p class="fnote">TARGET_LAG is a freshness objective, not a guarantee. One stream per consumer: any DML that consumes a shared stream advances it for everyone. Recreating a stale stream does not bring back missed changes.</p>`,
+ say:["A stream is CDC metadata between offsets; the offset moves only when consuming DML commits.","Use Streams and Tasks for MERGE logic, branching and side effects; Dynamic Tables for declarative SQL pipelines.","Monitor staleness, task failures and resolved refresh mode, not just whether the task is running."]},
+"11": {t:"Roles roll up; policies shape what each role sees", f:() => `
+<div class="tree">
+  <div class="row"><div class="role top"><b>ACCOUNTADMIN</b>few people, MFA, not for daily work</div></div>
+  <div class="down">↓</div>
+  <div class="row"><div class="role"><b>SECURITYADMIN</b>manages grants</div><div class="role"><b>SYSADMIN</b>warehouses and databases</div></div>
+  <div class="row"><div class="role"><b>USERADMIN</b>users and roles</div><div class="role"><b>Functional roles</b>roll up to SYSADMIN</div></div>
+  <div class="row"><div class="role pub"><b>PUBLIC</b>granted to everyone: check what it holds</div><div class="role"><b>Access roles</b>privileges on objects</div></div>
+</div>
+<div class="two" style="margin-top:14px"><div class="panel"><h4>Masking policy</h4><p class="ev">Controls a column's value at query time. Attach by tag to scale.</p></div><div class="panel"><h4>Row access policy</h4><p class="ev">Controls which rows a role can see. Test with real role contexts.</p></div></div>`,
+ say:["Privileges go to roles, roles to users; design around job function and data domain, with least privilege.","Keep ownership apart from routine use, and custom roles under SYSADMIN.","Masking hides values, row access policies hide rows; own, test and monitor them centrally."]},
+"12": {t:"Recover from mistakes, survive a region", f:() => `
+<h4>After a bad change on a permanent table</h4>
+<div class="time"><div style="background:var(--scen)">Change<small>bad UPDATE or DROP</small></div><div style="background:var(--core)">Time Travel<small>1 day by default, up to 90 on Enterprise: query, clone, UNDROP</small></div><div style="background:var(--arch)">Fail-safe<small>7 more days, Snowflake Support only</small></div><div style="background:var(--mute)">Gone<small>transient and temporary skip Fail-safe</small></div></div>
+<h4 style="margin-top:14px">Regional DR</h4>
+<div class="flow"><div><b>Primary account</b>region A</div><i>→</i><div class="em"><b>Replication or failover group</b>on a schedule</div><i>→</i><div><b>Secondary account</b>region B, read-only until promoted</div></div>
+<p class="fnote">Failover groups and Client Redirect require Business Critical. Start from business RPO/RTO and test failover and failback.</p>`,
+ say:["Time Travel is self-service recovery inside retention; Fail-safe is Snowflake's last resort, not a backup.","Restore into a new table, validate, then SWAP rather than overwrite.","DR starts from RPO/RTO, includes account objects and integrations, and is proven by tested failover."]},
+"13": {t:"Five places credits go, two kinds of guardrail", f:() => `
+<div class="buckets">
+  <div class="bucket"><i style="background:var(--core)"></i><b>Warehouses</b>per second while running, 60 s minimum</div>
+  <div class="bucket"><i style="background:var(--hands)"></i><b>Serverless</b>Snowpipe, tasks, clustering, MV maintenance, Search Optimization, QAS, replication, Cortex</div>
+  <div class="bucket"><i style="background:var(--arch)"></i><b>Cloud services</b>only above 10% of daily warehouse use</div>
+  <div class="bucket"><i style="background:var(--lead)"></i><b>Storage</b>active, Time Travel, Fail-safe, diverged clones, stages</div>
+  <div class="bucket"><i style="background:var(--scen)"></i><b>Data transfer</b>cross-region and cross-cloud movement</div>
+</div>
+<div class="two" style="margin-top:12px"><div class="panel"><h4>Resource monitors</h4><p class="ev">Warehouses only. Notify, or suspend at a threshold.</p></div><div class="panel"><h4>Budgets</h4><p class="ev">Monthly limit for the account or a group, serverless and AI included. Notify; custom actions can call a procedure.</p></div></div>`,
+ say:["Decompose spend by service type, warehouse, tag and time before fixing anything.","Separate workload growth from unit-cost regression: idle warehouses, spill, serverless creep.","Credits aren't dollars: price depends on contract, region and edition."]},
+"14": {t:"The Cortex suite, from data to agents", f:() => `
+<div class="stack">
+  <div style="background:light-dark(#e6e3fb,#2a2754)"><b>Experiences</b><div class="pills"><span class="pill">CoCo: coding agent (was Cortex Code)</span><span class="pill">CoWork: business-user agent (was Snowflake Intelligence)</span><span class="pill">Managed MCP servers</span></div></div>
+  <div style="background:light-dark(#dcecf4,#173447)"><b>Orchestration</b><div class="pills"><span class="pill">Cortex Agents: plan, call tools, reflect</span></div></div>
+  <div style="background:light-dark(#fdf1dc,#3a2c12)"><b>Building blocks</b><div class="pills"><span class="pill">AI Functions: AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT…</span><span class="pill">Cortex Search: hybrid retrieval</span><span class="pill">Cortex Analyst: text-to-SQL over semantic views</span></div></div>
+  <div style="background:light-dark(#e9eef2,#1b2834)"><b>Data</b><div class="pills"><span class="pill">Tables</span><span class="pill">Semantic views</span><span class="pill">Documents and files</span></div></div>
+  <div style="background:light-dark(#fbe3dc,#3a1d16)"><b>Safety and cost</b><div class="pills"><span class="pill">Cortex Guard: filters unsafe AI_COMPLETE output</span><span class="pill">AI Guardrails: prompt injection, jailbreaks</span><span class="pill">Restricted Session Scope</span><span class="pill">RBAC on models</span><span class="pill">Budgets and usage views</span></div></div>
+</div>`,
+ say:["Start from the use case and the governance boundary, then pick the capability: Functions, Search, Analyst or Agents.","Analyst answers structured questions through semantic views; Search retrieves documents; Agents chain them.","Govern it: revoke CORTEX_USER from PUBLIC, allow approved models, cap spend, start AI Guardrails in LOG mode."]},
+"19": {t:"SCD Type 2 that survives a replay", f:() => `
+<div class="flow"><div><b>1 Reduce</b>one deterministic record per business key</div><i>→</i><div><b>2 Compare</b>canonical hash vs current row</div><i>→</i><div class="em"><b>3 Expire</b>UPDATE changed current rows</div><i>→</i><div class="em"><b>4 Insert</b>new versions by anti-join</div></div>
+<p class="fnote" style="margin-top:6px">Steps 3 and 4 run in one transaction.</p>
+<div class="two" style="margin-top:10px"><div class="panel"><h4>Replay the same batch</h4><p class="ev">The new current row has the same hash, so nothing is expired and the anti-join inserts nothing.</p></div><div class="panel"><h4>Assumes</h4><p class="ev">One change per key per batch, stable effective timestamps, one current row per key, no concurrent writers. Otherwise process the ordered event history.</p></div></div>`,
+ say:["Reduce the batch deterministically first: the same input must always pick the same row.","Expire, then insert, in one transaction, keyed on a canonical attribute hash.","State the assumptions out loud; out-of-order events need ordered processing instead."]},
+"22": {t:"Three caches, three different things reused", f:() => `
+<div class="buckets">
+  <div class="bucket"><i style="background:var(--core)"></i><b>Persisted result cache</b>A previous query result. Expires after 24 hours; reuse extends it up to 31 days from first run. Only when reuse conditions hold.</div>
+  <div class="bucket"><i style="background:var(--arch)"></i><b>Warehouse data cache</b>Table data blocks read by a running warehouse. Suspending the warehouse drops it.</div>
+  <div class="bucket"><i style="background:var(--hands)"></i><b>Metadata and services</b>Statistics used to plan or answer eligible queries. Not a substitute for scanning data.</div>
+</div>`,
+ say:["Result reuse returns a prior answer; the warehouse cache only speeds up reading table data.","Suspending a warehouse saves credits but drops its cache, so first queries read more.","Don't promise every repeated query is cacheable; reuse has conditions."]},
+"30": {t:"Seven moves for any design answer", f:() => { const t = (byId["30"].blocks.find(b=>b.type==="table")||{rows:[]}).rows.slice(1); return `
+<div class="steps7">${t.map(r=>`<div><b>${esc(r[0])}</b>${esc(r[1])}<br><span>${esc(r[2])}</span></div>`).join("")}</div>`; },
+ say:["Clarify volume, latency, RPO/RTO, users, security and cost before drawing anything.","Give the simplest design that works, then one alternative and why you didn't choose it.","Finish with failure modes, how you'd operate it and the numbers that prove it works."]}
+};
+FIG["26"] = FIG["14"]; FIG["20"] = FIG["8"];
+const FIGNOTE = {"26":"Same map as chapter 14", "20":"Same pipeline as chapter 8"};
+
+/* ---------- shared pieces ---------- */
+function tagChip(t){ const [n, v] = TAG[t] || [t, "--mute"]; return `<span class="tag" style="background:var(${v})">${n}</span>`; }
+function mix(c){ const qs = c.blocks.filter(b => b.type === "q"); if (!qs.length) return ""; return Object.keys(TAG).map(t => { const n = qs.filter(q => q.tag === t).length; return n ? `<i style="flex:${n};background:var(${TAG[t][1]})"></i>` : ""; }).join(""); }
+function ready(c){ const qs = c.blocks.filter(b => b.type === "q"); const got = qs.filter(q => R[q.key] === "got").length; return [got, qs.length]; }
+function rateDot(key){ const v = R[key]; if (!v) return ""; const col = {got:"--lead", shaky:"--hands", miss:"--scen"}[v]; return `<span class="dot" title="${v}" style="background:var(${col})"></span>`; }
+function para(t){ return `<p>${esc(t)}</p>`; }
+function codeBlock(c){ return `<pre><button type="button" data-copy>Copy</button><code>${esc(c)}</code></pre>`; }
+function table(rows){ return `<div class="scroll"><table><thead><tr>${rows[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+function answer(q){
+  let h = "", list = [];
+  const flush = () => { if (list.length){ h += `<ul>${list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; list = []; } };
+  (q.parts || []).forEach(p => { if (p.li){ list.push(p.li); return; } flush(); h += p.code ? codeBlock(p.code) : para(p.p); });
+  flush(); return h;
+}
+
+/* ---------- map ---------- */
+function renderMap(){
+  const role = ROLES[S.role][1];
+  const tiles = c => { const qs = c.blocks.filter(b=>b.type==="q").length; const [g] = ready(c); const on = !role || role.includes(c.id);
+    return `<button class="tile ${on ? "" : "dim"}" data-ch="${slug(c.id)}">${FIG[c.id] ? '<span class="fig" title="Has a diagram"></span>' : ""}<span class="n">${esc(c.id)}</span><span class="t">${esc(c.title)}</span><span class="mix">${mix(c)}</span><span class="meta"><span>${qs ? qs + " questions" : "reference"}</span><span>${qs && g ? g + " ✓" : ""}</span></span></button>`; };
+  const rated = Object.keys(R).length, got = Object.values(R).filter(v=>v==="got").length;
+  view.innerHTML = `
+<section class="hero band"><div class="wrap">
+  <div>
+    <p style="margin:0 0 8px;color:#9fd6ec;font-weight:600">Engineer · Lead · Architect, version 6.0</p>
+    <h1>Snowflake interview handbook, visual edition</h1>
+    <p>Every chapter on one map. Open a chapter for its whiteboard diagram, 30-second talking points and every question, then drill them aloud against a clock.</p>
+    <div class="stats"><div><strong>${QS.length}</strong><span>questions</span></div><div><strong>31</strong><span>chapters + 4 appendices</span></div><div><strong>${got}<span style="font-size:18px;color:#b9cfdd">/${QS.length}</span></strong><span>marked "got it"${rated ? "" : " (start practising)"}</span></div></div>
+    <p style="margin:0;font-weight:600;color:#fff">Focus for</p>
+    <div class="roles">${Object.entries(ROLES).map(([k,[n]])=>`<button data-role="${k}" aria-pressed="${S.role===k}">${n}</button>`).join("")}</div>
+    <div class="legend">${Object.values(TAG).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join("")}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn" href="#practice" style="background:#fff;color:var(--navy);border-color:#fff">Start a drill</a><a class="btn ghost" href="#framework" style="color:#fff;border-color:#ffffff88">How to answer</a></div>
+  </div>
+  <div>${PARTS.map(([n, f]) => `<div class="part"><h4>${n}</h4><div class="tiles">${CH.filter(f).map(tiles).join("")}</div></div>`).join("")}</div>
+</div></section>
+<section class="band"><div class="wrap sec">
+  <div><h2>Diagrams to present</h2><p>Thirteen whiteboard diagrams, each with the three points to say while you draw it.</p>
+    <div class="gal">${Object.entries(FIG).filter(([k])=>!FIGNOTE[k]).map(([k,f])=>`<button data-ch="${slug(k)}"><b>${esc(f.t)}</b><span>Chapter ${esc(k)}: ${esc(byId[slug(k)].title)}</span></button>`).join("")}</div></div>
+  <div class="card"><h3>What a strong answer does</h3><p class="kick" style="margin-top:6px">From the handbook's introduction</p>
+    <ol>${["States the requirement","Explains the Snowflake mechanism","Describes the design or the SQL","Names failure modes and trade-offs","Defines how success is measured"].map(x=>`<li>${x}</li>`).join("")}</ol>
+    <h4 style="margin-top:14px">Tags tell you what's being tested</h4>
+    <ul>${[["CORE","explain concepts and mechanisms accurately"],["HANDS-ON","implement or debug SQL and platform patterns"],["SCENARIO","diagnose production symptoms, decide on evidence"],["ARCHITECT","design for scale, security, resilience and cost"],["LEADERSHIP","set standards, ownership and operating models"]].map(([t,d])=>`<li>${tagChip(t)}${d}</li>`).join("")}</ul></div>
+</div></section>`;
+}
+
+/* ---------- chapter ---------- */
+function renderChapter(id){
+  const c = byId[id]; if (!c){ location.hash = "map"; return; }
+  const idx = CH.indexOf(c), prev = CH[idx-1], next = CH[idx+1];
+  const qs = c.blocks.filter(b=>b.type==="q"); const [g, n] = ready(c);
+  const F = FIG[c.id];
+  let body = "", list = [], ol = false;
+  const flush = () => { if (list.length){ body += ol ? `<ol>${list.join("")}</ol>` : `<ul>${list.join("")}</ul>`; list = []; } };
+  c.blocks.forEach(b => {
+    if (b.type === "li"){ const isNum = b.num !== undefined; if (list.length && isNum !== ol) flush(); ol = isNum; list.push(`<li>${esc(b.text)}</li>`); return; }
+    flush();
+    if (b.type === "q") body += `<article class="q" data-k="${b.key}">${tagChip(b.tag)}<h4>${esc(b.q)}</h4>${rateDot(b.key)}<div class="ans">${answer(b)}</div>${b.f ? `<div class="fu"><b>Follow-up:</b> ${esc(b.f)}</div>` : ""}<button class="btn ghost reveal" type="button">Show answer</button></article>`;
+    else if (b.type === "h2") body += `<h3>${esc(b.text)}</h3>`;
+    else if (b.type === "h3") body += `<h4>${esc(b.text)}</h4>`;
+    else if (b.type === "para") body += b.bold ? `<h4>${esc(b.text)}</h4>` : para(b.text);
+    else if (b.type === "code") body += codeBlock(b.lines.join("\n"));
+    else if (b.type === "table") body += table(b.rows);
+    else if (b.type === "follow") body += `<p class="fu"><b>Follow-up:</b> ${esc(b.text)}</p>`;
+    else if (b.type === "refs") body += `<ul>${b.items.map(([n, u]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}</ul>`;
+  });
+  flush();
+  view.innerHTML = `<section class="band"><div class="wrap">
+  <div class="chead"><div><p class="kick">${isNaN(+c.id) ? "Appendix" : "Chapter " + esc(c.id)} · ${PARTS.find(([,f])=>f(c))[0]}${n ? ` · ${n} questions · ${g} marked got it` : ""}</p><h2>${esc(c.title)}</h2></div>
+    <div class="btns">${n ? `<button class="btn" data-drill="${slug(c.id)}">Drill this chapter</button>` : ""}<a class="btn ghost" href="#map">All chapters</a></div></div>
+  ${F ? `<div class="figwrap"><div class="figure"><h3>${esc(F.t)}</h3>${F.f()}${FIGNOTE[c.id] ? `<p class="fnote">${FIGNOTE[c.id]}.</p>` : ""}</div><div class="say"><h4>Say it in 30 seconds</h4><ol>${F.say.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div></div>` : ""}
+  ${n ? `<div class="toolbar"><label><input type="checkbox" id="quiz" ${S.quiz ? "checked" : ""}> Quiz me: hide the answers</label><span style="color:var(--mute);font-size:14px">${Object.keys(TAG).map(t=>{const k=qs.filter(q=>q.tag===t).length;return k?`<span style="white-space:nowrap;margin-right:6px">${tagChip(t)}${k}</span>`:""}).join("")}</span></div>` : ""}
+  <div class="blocks ${S.quiz ? "quiz" : ""}" id="blocks">${body}</div>
+  <div class="pager">${prev ? `<a class="btn ghost" href="#ch-${slug(prev.id)}">← ${esc(prev.id)}. ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn ghost" href="#ch-${slug(next.id)}">${esc(next.id)}. ${esc(next.title)} →</a>` : ""}</div>
+</div></section>`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- framework ---------- */
+function renderFramework(){
+  const F = FIG["30"];
+  view.innerHTML = `<section class="band"><div class="wrap">
+  <h2>How to answer, and how to present it</h2>
+  <p style="max-width:68ch">The handbook's answer framework for senior and architect interviews, drawn as a path, with the role expectations it is written for.</p>
+  <div class="figure" style="margin:18px 0"><h3>${esc(F.t)}</h3>${F.f()}</div>
+  <div class="sec">
+    <div class="card"><h3>Role expectations</h3><ul style="margin-top:10px">
+      <li><b>Senior Engineer:</b> SQL, ingestion, transformations, debugging, CDC, query tuning and operational ownership.</li>
+      <li><b>Lead Data Engineer:</b> reliable data products, orchestration, engineering standards, SLOs, cost and cross-team delivery.</li>
+      <li><b>Architect:</b> platform topology, governance, security, resilience, integration patterns and long-term trade-offs.</li></ul></div>
+    <div class="card"><h3>Presenting a diagram</h3><ol style="margin-top:10px">
+      <li>Say the requirement you heard back in one line before drawing.</li>
+      <li>Draw the diagram from the chapter, naming each box as you add it.</li>
+      <li>Use the three talking points beside it; stop at about 30 seconds.</li>
+      <li>Invite the follow-up: each question in the handbook lists the one interviewers usually ask next.</li>
+      <li>Close with how you'd measure it working.</li></ol>
+      <p class="fnote">Presenting tips are this edition's suggestions; the steps above come from chapter 30.</p></div>
+  </div>
+  <div class="btns" style="margin-top:18px"><a class="btn" href="#practice">Drill it aloud</a><a class="btn ghost" href="#ch-30">Chapter 30</a><a class="btn ghost" href="#ch-27">Worked architecture answers</a></div>
+</div></section>`;
+}
+
+/* ---------- practice ---------- */
+const FRAME = [["Requirement","what are we solving?"],["Mechanism","how Snowflake does it"],["Design or SQL","what you'd build"],["Failure modes","trade-offs, what breaks"],["Measure","how you'd prove it"]];
+function deck(){
+  let d = QS.slice();
+  if (S.scope !== "all") d = d.filter(q => slug(q.ch.id) === S.scope);
+  if (S.tag !== "all") d = d.filter(q => q.tag === S.tag);
+  if (S.role !== "all" && S.scope === "all") d = d.filter(q => ROLES[S.role][1].includes(q.ch.id));
+  if (S.mode === "shaky") d = d.filter(q => R[q.key] === "shaky" || R[q.key] === "miss");
+  for (let i = d.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+  return d;
+}
+function renderPractice(){
+  const opts = CH.filter(c => c.blocks.some(b=>b.type==="q")).map(c => `<option value="${slug(c.id)}" ${S.scope===slug(c.id)?"selected":""}>${esc(c.id)}. ${esc(c.title)}</option>`).join("");
+  const counts = {got:0, shaky:0, miss:0}; Object.values(R).forEach(v => counts[v] = (counts[v]||0) + 1);
+  view.innerHTML = `<section class="band"><div class="wrap">
+  <h2>Practice</h2><p style="max-width:68ch">Answer out loud before you reveal. In timed mode the five parts of a strong answer light up as the clock runs.</p>
+  <div class="prac" style="margin-top:16px">
+    <div class="card setup">
+      <label for="scope">Chapter</label><select id="scope"><option value="all">All chapters</option>${opts}</select>
+      <label>Competency</label><div class="seg" data-seg="tag">${[["all","All"],...Object.entries(TAG).map(([k,[n]])=>[k,n])].map(([k,n])=>`<button data-v="${k}" aria-pressed="${S.tag===k}">${n}</button>`).join("")}</div>
+      <label>Role focus</label><div class="seg" data-seg="role">${Object.entries(ROLES).map(([k,[n]])=>`<button data-v="${k}" aria-pressed="${S.role===k}">${n}</button>`).join("")}</div>
+      <label>Mode</label><div class="seg" data-seg="mode">${[["cards","Flashcards"],["timed","Timed, aloud"],["shaky","Only shaky or missed"]].map(([k,n])=>`<button data-v="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join("")}</div>
+      <label>Time per answer</label><div class="seg" data-seg="secs">${[60,90,120].map(s=>`<button data-v="${s}" aria-pressed="${S.secs===s}">${s} s</button>`).join("")}</div>
+      <div class="btns" style="margin-top:18px"><button class="btn" id="go">Start</button><button class="btn ghost" id="reset">Clear my ratings</button></div>
+      <div class="score" style="margin-top:14px"><span>Got it <b>${counts.got||0}</b></span><span>Shaky <b>${counts.shaky||0}</b></span><span>Missed <b>${counts.miss||0}</b></span></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div></div></section>`;
+  if (!S.deck.length) S.deck = deck(), S.i = 0, S.shown = false;
+  drawCard();
+}
+function ring(frac){ const r = 30, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--teal)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" transform="rotate(-90 36 36)"/></svg>`; }
+function drawCard(){
+  const st = document.getElementById("stage"); if (!st) return;
+  clearInterval(S.timer);
+  const q = S.deck[S.i];
+  if (!q){ st.innerHTML = `<p class="qq">Nothing to drill here.</p><p class="empty">${S.mode === "shaky" ? "No questions are marked shaky or missed yet for this filter." : "No questions match this filter."} Change the filter and press Start.</p>`; return; }
+  const timed = S.mode === "timed";
+  st.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>${tagChip(q.tag)}<a href="#ch-${slug(q.ch.id)}">${esc(q.ch.id)}. ${esc(q.ch.title)}</a></span><span class="count" style="color:var(--mute)">${S.i + 1} of ${S.deck.length}</span></div>
+  <div class="qq">${esc(q.q)}</div>
+  ${timed ? `<div class="timer" id="timer">${ring(1)}<span id="left" style="font:800 28px 'Inter Tight',Inter,sans-serif">${S.secs}s</span></div><div class="frame" id="frame">${FRAME.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("")}</div>` : ""}
+  <div id="ans" ${S.shown ? "" : "hidden"}><div class="blocks">${answer(q)}</div>${q.f ? `<p class="fu"><b>Follow-up they may ask:</b> ${esc(q.f)}</p>` : ""}</div>
+  <div class="btns" style="margin-top:auto">${S.shown ? `<button class="btn" data-rate="got">Got it</button><button class="btn ghost" data-rate="shaky">Shaky</button><button class="btn ghost" data-rate="miss">Missed</button>` : `<button class="btn" id="show">Show answer</button>`}<button class="btn ghost" id="skip">Skip</button></div>
+  <p class="fnote" style="margin:0">Keys: space shows the answer, 1 got it, 2 shaky, 3 missed, → skip.</p>`;
+  if (timed && !S.shown){
+    S.t0 = performance.now();
+    S.timer = setInterval(() => {
+      const el = (performance.now() - S.t0) / 1000, left = Math.max(0, S.secs - el), frac = left / S.secs;
+      const t = document.getElementById("timer"); if (!t){ clearInterval(S.timer); return; }
+      t.querySelector("svg").outerHTML = ring(frac); document.getElementById("left").textContent = Math.ceil(left) + "s";
+      const k = Math.min(4, Math.floor((el / S.secs) * 5)); document.querySelectorAll("#frame div").forEach((d, i) => d.classList.toggle("on", i === k));
+      if (left <= 0){ clearInterval(S.timer); S.shown = true; drawCard(); }
+    }, 250);
+  }
+}
+function rate(v){ const q = S.deck[S.i]; if (!q) return; R[q.key] = v; store.set(R); next(); }
+function next(){ S.i++; S.shown = false; if (S.i >= S.deck.length){ const st = document.getElementById("stage"); clearInterval(S.timer); const got = S.deck.filter(q=>R[q.key]==="got").length; st.innerHTML = `<p class="qq">Round done: ${got} of ${S.deck.length} marked got it.</p><p>Run it again for a fresh order, or switch to "Only shaky or missed".</p><div class="btns"><button class="btn" id="go">Go again</button></div>`; return; } drawCard(); }
+
+/* ---------- routing and events ---------- */
+function route(){
+  clearInterval(S.timer);
+  const h = location.hash.slice(1) || "map";
+  document.querySelectorAll(".top nav a[data-v]").forEach(a => a.getAttribute("data-v") === h.split("-")[0] || (h.startsWith("ch-") && a.dataset.v === "map") ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if (h.startsWith("ch-")) renderChapter(h.slice(3));
+  else if (h === "practice") renderPractice();
+  else if (h === "framework") renderFramework();
+  else renderMap();
+}
+view.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-ch]"); if (!t) return;
+  if (t.dataset.ch){ location.hash = "ch-" + t.dataset.ch; return; }
+  if (t.dataset.role){ S.role = t.dataset.role; renderMap(); return; }
+  if (t.hasAttribute("data-copy")){ const code = t.parentElement.querySelector("code").textContent; (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => t.textContent = "Copied", () => t.textContent = "Select and copy"); return; }
+  if (t.classList.contains("reveal")){ t.closest(".q").classList.add("open"); return; }
+  if (t.dataset.drill){ S.scope = t.dataset.drill; S.tag = "all"; S.deck = []; location.hash = "practice"; return; }
+  const seg = t.closest("[data-seg]");
+  if (seg){ const k = seg.dataset.seg; S[k] = k === "secs" ? +t.dataset.v : t.dataset.v; seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === t)); return; }
+  if (t.id === "go"){ S.deck = deck(); S.i = 0; S.shown = false; renderPractice(); return; }
+  if (t.id === "reset"){ R = {}; store.set(R); S.deck = deck(); S.i = 0; renderPractice(); return; }
+  if (t.id === "show"){ clearInterval(S.timer); S.shown = true; drawCard(); return; }
+  if (t.id === "skip"){ next(); return; }
+  if (t.dataset.rate){ rate(t.dataset.rate); return; }
+});
+view.addEventListener("change", e => {
+  if (e.target.id === "quiz"){ S.quiz = e.target.checked; document.getElementById("blocks").classList.toggle("quiz", S.quiz); }
+  if (e.target.id === "scope"){ S.scope = e.target.value; }
+});
+document.addEventListener("keydown", e => {
+  if (location.hash !== "#practice" || e.target.closest("select,input,textarea")) return;
+  if (e.key === " " && !S.shown){ e.preventDefault(); clearInterval(S.timer); S.shown = true; drawCard(); }
+  else if (S.shown && ["1","2","3"].includes(e.key)) rate(["got","shaky","miss"][+e.key - 1]);
+  else if (e.key === "ArrowRight") next();
+});
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>

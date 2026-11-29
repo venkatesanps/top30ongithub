@@ -48,6 +48,8 @@ guide, and upload-ready skill zips for the Claude app:
 
 **Study guide: Snowflake data engineering architecture.** The three layers, ingestion, storage, transformation, caches, Time Travel and cloning, governance and sharing, checked against Snowflake's docs, with the 14 places a widely shared cheat sheet is wrong or silent (editions, billing, limits): [`guide/snowflake-de-architecture/`](guide/snowflake-de-architecture/). It comes with a hands-on [lab](guide/snowflake-de-architecture/lab.sql) in 13 short steps (one X-Small Gen1 warehouse, drops everything at the end; written from the docs, not yet run live), 45 [flashcards](guide/snowflake-de-architecture/flashcards/deck.md) (study page and Anki file) and ten scenario questions.
 
+**Interview handbook, visual edition.** The 69-page *Snowflake Engineer, Lead Data Engineer & Architect Interview Handbook* (v6.0, verified 25 November 2026) as a study and rehearsal page: a map of all 31 chapters by competency and role, 13 whiteboard diagrams with 30-second talking points, all 272 questions with a quiz mode, and a timed drill that walks you through the five parts of a strong answer: [`guide/snowflake-interview-handbook/`](guide/snowflake-interview-handbook/) (download `index.html`; the full [PDF](guide/snowflake-interview-handbook/snowflake-interview-handbook-v6.pdf) sits beside it).
+
 A GitHub Action re-checks everything every day:
 
 - **New upstream commits** are re-pinned under `sources/`, and affected skill zips are rebuilt.
