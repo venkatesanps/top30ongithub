@@ -4551,6 +4551,213 @@
     "license": "MIT",
     "default_branch": "main"
    }
+  },
+  {
+   "n": 110,
+   "collection": "uiux17",
+   "row": 4,
+   "name": "Penpot",
+   "repo": "penpot/penpot",
+   "what": "Open-source design and prototyping tool (an alternative to Figma): vector design, components, flex and grid layouts, clickable prototypes, inspect mode, and an MCP server so Claude can read and edit designs.",
+   "needs": [
+    "docker"
+   ],
+   "install": [
+    "mkdir -p ~/penpot && cd ~/penpot && curl -fsSL -o docker-compose.yaml https://raw.githubusercontent.com/penpot/penpot/main/docker/images/docker-compose.yaml && sed -i.bak 's/PENPOT_TELEMETRY_ENABLED: \"true\"/PENPOT_TELEMETRY_ENABLED: \"false\"/' docker-compose.yaml",
+    "cd ~/penpot && docker compose -p penpot -f docker-compose.yaml up -d"
+   ],
+   "alt": "Hosted: design.penpot.app (your designs then live on Penpot's servers). Connect Claude to your local instance: Your account → Integrations → MCP Server, copy the URL with your key, then claude mcp add --transport http penpot \"http://localhost:9001/mcp/stream?userToken=YOUR_KEY\"",
+   "verify": "cd ~/penpot && docker compose -p penpot -f docker-compose.yaml ps --status running | grep -q penpot-frontend",
+   "use": "Open http://localhost:9001 and create an account (email verification is off in the default compose file).",
+   "always_on": "n/a",
+   "tested": "Compose file downloaded, telemetry off, config valid",
+   "note": "The kit's command turns off the compose file's default telemetry. Change PENPOT_SECRET_KEY before anyone but you uses the instance. With MCP connected, Claude can change the open file: start with read-only requests. Runs seven containers (frontend, backend, exporter, MCP, admin console, Postgres, Valkey) plus a test mail catcher.",
+   "ci": {
+    "install": [
+     "mkdir -p ~/penpot && cd ~/penpot && curl -fsSL -o docker-compose.yaml https://raw.githubusercontent.com/penpot/penpot/main/docker/images/docker-compose.yaml && sed -i.bak 's/PENPOT_TELEMETRY_ENABLED: \"true\"/PENPOT_TELEMETRY_ENABLED: \"false\"/' docker-compose.yaml",
+     "cd ~/penpot && docker compose -p penpot -f docker-compose.yaml config -q"
+    ],
+    "verify": "cd ~/penpot && grep -q 'PENPOT_TELEMETRY_ENABLED: \"false\"' docker-compose.yaml && docker compose -p penpot -f docker-compose.yaml config --services | grep -q penpot-frontend"
+   },
+   "source": "sources/110-penpot",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "1cbb532eff328cd96f581f5373c98e91b5f5edbf",
+    "pinned": "1cbb532eff328cd96f581f5373c98e91b5f5edbf",
+    "license": "MPL-2.0",
+    "default_branch": "develop"
+   }
+  },
+  {
+   "n": 111,
+   "collection": "uiux17",
+   "row": 4,
+   "name": "shadcn/ui",
+   "repo": "shadcn-ui/ui",
+   "what": "Components you copy into your project as source and own (built on Radix or Base UI and Tailwind), plus a CLI and an MCP server so Claude can browse registries and add components. Its Command, Toast, Carousel and Chart components wrap cmdk, Sonner, Embla and Recharts.",
+   "needs": [
+    "claude",
+    "node"
+   ],
+   "install": [
+    "claude mcp add --scope user shadcn -- npx shadcn@latest mcp"
+   ],
+   "alt": "Per project: npx shadcn@latest init, then npx shadcn@latest add button card dialog. Project-scoped MCP instead: npx shadcn@latest mcp init --client claude. Agent skill: npx skills add shadcn/ui",
+   "verify": "claude mcp get shadcn >/dev/null",
+   "use": "In a React project: \"add a data table and a command menu with shadcn\"; Claude finds and installs them through the MCP server.",
+   "always_on": "n/a",
+   "tested": "MCP added; CLI runs",
+   "note": "Components land in your repo as source (components/ui), so you own and edit them. Mixing shadcn and BoardUI (109) in one project gives two design languages; pick one.",
+   "packages": [
+    {
+     "npm": "shadcn"
+    }
+   ],
+   "ci": {
+    "install": [
+     "claude mcp add --scope user shadcn -- npx shadcn@latest mcp",
+     "npx -y shadcn@latest --help >/dev/null"
+    ]
+   },
+   "source": "sources/111-shadcn-ui",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4",
+    "pinned": "0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4",
+    "license": "MIT",
+    "default_branch": "main"
+   }
+  },
+  {
+   "n": 112,
+   "collection": "uiux17",
+   "row": 4,
+   "name": "Storybook",
+   "repo": "storybookjs/storybook",
+   "what": "A workshop for building and checking UI components in isolation: every state as a story, docs, interaction tests and accessibility checks, plus agent skills.",
+   "needs": [
+    "node"
+   ],
+   "install": [
+    "STORYBOOK_DISABLE_TELEMETRY=1 npm create storybook@latest -- --yes --no-dev --disable-telemetry"
+   ],
+   "alt": "Run it in the root of an existing React, Vue, Angular or Svelte project. Pick features: add --features docs test a11y ai",
+   "verify": "test -d .storybook",
+   "use": "npm run storybook in the project, then open the URL it prints; ask Claude to write stories for each component state.",
+   "always_on": "n/a",
+   "tested": "Installed into a fresh Vite React app",
+   "note": "Storybook sends anonymous telemetry by default; the kit's command disables it for setup, and STORYBOOK_DISABLE_TELEMETRY=1 in your shell profile keeps it off. Needs an existing app project to install into.",
+   "packages": [
+    {
+     "npm": "storybook"
+    }
+   ],
+   "ci": {
+    "install": [
+     "mkdir -p ~/sb-ci && cd ~/sb-ci && npm create vite@latest app -- --template react-ts --no-interactive && cd app && npm install",
+     "cd ~/sb-ci/app && STORYBOOK_DISABLE_TELEMETRY=1 npm create storybook@latest -- --yes --no-dev --disable-telemetry"
+    ],
+    "verify": "test -d ~/sb-ci/app/.storybook"
+   },
+   "source": "sources/112-storybook",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "01e7d8eedaa63e879f6fae366f95ddf659c7d2c1",
+    "pinned": "01e7d8eedaa63e879f6fae366f95ddf659c7d2c1",
+    "license": "MIT",
+    "default_branch": "next"
+   }
+  },
+  {
+   "n": 113,
+   "collection": "uiux17",
+   "row": 1,
+   "name": "axe-core",
+   "repo": "dequelabs/axe-core",
+   "what": "Deque's accessibility rules engine: scans a rendered page for WCAG problems (contrast, labels, roles, keyboard traps) with no false-positive policy. The kit installs it with its Playwright integration so tests fail on violations.",
+   "needs": [
+    "node"
+   ],
+   "install": [
+    "mkdir -p ~/ui-lab && cd ~/ui-lab && { test -f package.json || npm init -y >/dev/null; } && npm install --save-dev axe-core @axe-core/playwright @playwright/test"
+   ],
+   "alt": "In your own project: npm install --save-dev axe-core @axe-core/playwright. Browser extension for manual checks: axe DevTools.",
+   "verify": "test -d ~/ui-lab/node_modules/axe-core && test -d ~/ui-lab/node_modules/@axe-core/playwright",
+   "use": "In a Playwright test: const r = await new AxeBuilder({ page }).analyze(); expect(r.violations).toEqual([]);",
+   "always_on": "n/a",
+   "tested": "Installed into ~/ui-lab",
+   "note": "Automated rules catch a share of accessibility issues, not all; keep a manual keyboard and screen-reader pass for key flows. @axe-core/playwright lives in Deque's axe-core-npm repo.",
+   "packages": [
+    {
+     "npm": "axe-core"
+    }
+   ],
+   "source": "sources/113-axe-core",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "32d9bd503128d4b52d818ca89140c1debe5d70d5",
+    "pinned": "32d9bd503128d4b52d818ca89140c1debe5d70d5",
+    "license": "MPL-2.0",
+    "default_branch": "develop"
+   }
+  },
+  {
+   "n": 114,
+   "collection": "uiux17",
+   "row": 1,
+   "name": "Playwright",
+   "repo": "microsoft/playwright",
+   "what": "Microsoft's end-to-end test runner for Chromium, Firefox and WebKit: auto-waiting, tracing, screenshots, codegen and parallel runs. The test framework, where 105 Playwright MCP is Claude driving a browser.",
+   "needs": [
+    "node"
+   ],
+   "install": [
+    "mkdir -p ~/ui-lab && cd ~/ui-lab && { test -f package.json || npm init -y >/dev/null; } && npm install --save-dev @playwright/test && npx playwright install chromium"
+   ],
+   "alt": "New project with a config, example test and CI workflow: npm init playwright@latest. All browsers: npx playwright install --with-deps",
+   "verify": "cd ~/ui-lab && npx playwright --version >/dev/null",
+   "use": "npx playwright codegen https://example.com records a test; npx playwright test runs them; npx playwright show-report opens the results.",
+   "always_on": "n/a",
+   "tested": "Package installs; browser download not reachable from the test sandbox",
+   "note": "Browsers download from Playwright's CDN on install. Pairs with 113 axe-core for accessibility checks in the same tests.",
+   "packages": [
+    {
+     "npm": "@playwright/test"
+    }
+   ],
+   "source": "sources/114-playwright",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "",
+    "result": "untested"
+   },
+   "upstream": {
+    "head": "a804c193562095b0da20e5d4679fa87e4c8e5563",
+    "pinned": "a804c193562095b0da20e5d4679fa87e4c8e5563",
+    "license": "Apache-2.0",
+    "default_branch": "main"
+   }
   }
  ],
  "schema": 2,
@@ -4564,7 +4771,8 @@
   "post27": "From the '27 skills, one at a time' post",
   "picks": "Picked since the posts",
   "motion18": "From the '18 repos to copy any animation' post",
-  "repos25": "From the '25 free GitHub repos for Claude Code' post"
+  "repos25": "From the '25 free GitHub repos for Claude Code' post",
+  "uiux17": "From the '17 free UI/UX design repos' post"
  },
  "lists": {
   "open20": {
@@ -4711,6 +4919,32 @@
     "Add Spec Kit or TDD Guard to one real project first; they change how Claude works, the rest change what it can reach.",
     "At work, skip Claude Code Router (it sends code to whichever provider you configure) and Context7 (doc lookups go through Upstash's hosted service) unless your firm has approved them.",
     "Claude Squad's auto-yes mode and Claude Code Templates' analytics are off in this kit's commands; keep them off."
+   ]
+  },
+  "uiux17": {
+   "label": "17 free UI/UX design repos",
+   "items": [
+    23,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "post": [
+    1,
+    2,
+    3,
+    15,
+    16,
+    17
+   ],
+   "heading": "Design, build, then test it",
+   "source": "From the post listing 17 free GitHub repos as a UI/UX design studio. Six are tools and are in this kit; the other eleven are libraries a React project adds, most of them pulled in by shadcn/ui (see the README).",
+   "advice": [
+    "Concept to launch with these six: UI UX Pro Max for the design system, Penpot for mockups and prototypes, shadcn/ui for components, Storybook to check every state, Playwright plus axe-core to test.",
+    "Use self-hosted Penpot for work designs; design.penpot.app keeps files on Penpot's servers.",
+    "Pick shadcn/ui or BoardUI (109) per project, not both."
    ]
   }
  }

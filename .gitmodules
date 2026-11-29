@@ -434,3 +434,23 @@
 	path = sources/109-boardui
 	url = https://github.com/BoardUI/boardui.git
 	shallow = true
+[submodule "sources/110-penpot"]
+	path = sources/110-penpot
+	url = https://github.com/penpot/penpot.git
+	shallow = true
+[submodule "sources/111-shadcn-ui"]
+	path = sources/111-shadcn-ui
+	url = https://github.com/shadcn-ui/ui.git
+	shallow = true
+[submodule "sources/112-storybook"]
+	path = sources/112-storybook
+	url = https://github.com/storybookjs/storybook.git
+	shallow = true
+[submodule "sources/113-axe-core"]
+	path = sources/113-axe-core
+	url = https://github.com/dequelabs/axe-core.git
+	shallow = true
+[submodule "sources/114-playwright"]
+	path = sources/114-playwright
+	url = https://github.com/microsoft/playwright.git
+	shallow = true
