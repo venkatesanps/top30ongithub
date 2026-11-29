@@ -402,3 +402,31 @@
 	path = sources/101-ffmpeg
 	url = https://github.com/FFmpeg/FFmpeg.git
 	shallow = true
+[submodule "sources/102-spec-kit"]
+	path = sources/102-spec-kit
+	url = https://github.com/github/spec-kit.git
+	shallow = true
+[submodule "sources/103-tdd-guard"]
+	path = sources/103-tdd-guard
+	url = https://github.com/nizos/tdd-guard.git
+	shallow = true
+[submodule "sources/104-serena"]
+	path = sources/104-serena
+	url = https://github.com/oraios/serena.git
+	shallow = true
+[submodule "sources/105-playwright-mcp"]
+	path = sources/105-playwright-mcp
+	url = https://github.com/microsoft/playwright-mcp.git
+	shallow = true
+[submodule "sources/106-claude-squad"]
+	path = sources/106-claude-squad
+	url = https://github.com/smtg-ai/claude-squad.git
+	shallow = true
+[submodule "sources/107-ccstatusline"]
+	path = sources/107-ccstatusline
+	url = https://github.com/sirmalloc/ccstatusline.git
+	shallow = true
+[submodule "sources/108-claude-code-templates"]
+	path = sources/108-claude-code-templates
+	url = https://github.com/davila7/claude-code-templates.git
+	shallow = true

@@ -36,6 +36,8 @@ check_needs() {
       uv)     have uv || miss="$miss uv(https://docs.astral.sh/uv)";;
       docker) have docker || miss="$miss docker";;
       java)   have java || miss="$miss java(17+)";;
+      tmux)   have tmux || miss="$miss tmux";;
+      gh)     have gh || miss="$miss gh(GitHub CLI: https://cli.github.com)";;
     esac
   done
   echo "$miss"

@@ -4193,6 +4193,317 @@
     "pinned": "67240ca40f83da4a0160cce250bebb6adae4955c"
    },
    "collection": "motion18"
+  },
+  {
+   "n": 102,
+   "collection": "repos25",
+   "row": 10,
+   "name": "Spec Kit",
+   "repo": "github/spec-kit",
+   "what": "Spec-driven development from GitHub: a constitution, spec, plan and task list come first, then the agent implements against them.",
+   "needs": [
+    "uv",
+    "git"
+   ],
+   "install": [
+    "uv tool install specify-cli"
+   ],
+   "alt": "Per project: specify init --here --integration claude (add --integration-options=\"--no-model-invocation\" to keep its skills out of Claude's context until you call them).",
+   "verify": "specify --help >/dev/null",
+   "use": "specify init --here --integration claude, then /speckit-constitution, /speckit-specify, /speckit-plan, /speckit-tasks, /speckit-implement",
+   "always_on": "n/a",
+   "tested": "uv tool install + specify init (claude): 9 speckit skills",
+   "note": "Installs skills into the project's .claude/skills. Needs Python 3.11+ (uv fetches it).",
+   "packages": [
+    {
+     "pypi": "specify-cli"
+    }
+   ],
+   "ci": {
+    "install": [
+     "uv tool install specify-cli",
+     "mkdir -p ~/speckit-ci && cd ~/speckit-ci && git init -q && specify init --here --integration claude --force --ignore-agent-tools --non-interactive"
+    ],
+    "verify": "test -f ~/speckit-ci/.claude/skills/speckit-specify/SKILL.md"
+   },
+   "source": "sources/102-spec-kit",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "f2010547121b3351e4923fe467205079e4593a32",
+    "packages": {
+     "pypi:specify-cli": "1.4.5"
+    },
+    "license": "MIT",
+    "pinned": "f2010547121b3351e4923fe467205079e4593a32",
+    "default_branch": "main"
+   }
+  },
+  {
+   "n": 103,
+   "collection": "repos25",
+   "row": 1,
+   "name": "TDD Guard",
+   "repo": "nizos/tdd-guard",
+   "what": "Hooks that block an edit when there is no failing test for it, or when it goes past what the tests ask for.",
+   "needs": [
+    "claude",
+    "node"
+   ],
+   "install": [
+    "claude plugin marketplace add nizos/tdd-guard",
+    "claude plugin install tdd-guard@tdd-guard"
+   ],
+   "alt": "Then once per project, inside Claude Code: /tdd-guard:setup (configures the test reporter).",
+   "verify": "claude plugin list | grep -q tdd-guard@tdd-guard",
+   "use": "/tdd-guard:setup in each project; type tdd-guard off or tdd-guard on in the prompt to toggle.",
+   "always_on": "~55",
+   "tested": "Plugin installed from its marketplace",
+   "note": "Every edit is checked by a separate Claude call through the Agent SDK, billed to your Claude Code plan; an ANTHROPIC_API_KEY in your environment moves that to API billing. Hooks run with your permissions. Supports Vitest, Jest, pytest, Go, Rust, PHPUnit, RSpec and others; needs Node 22+.",
+   "source": "sources/103-tdd-guard",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "ffb7026c8f7e335e2914461fce9ec3f897a87125",
+    "license": "MIT",
+    "pinned": "ffb7026c8f7e335e2914461fce9ec3f897a87125",
+    "default_branch": "main"
+   }
+  },
+  {
+   "n": 104,
+   "collection": "repos25",
+   "row": 3,
+   "name": "Serena",
+   "repo": "oraios/serena",
+   "what": "MCP server that gives Claude symbol-level code navigation and editing from a language server, so it reads definitions and references instead of whole files.",
+   "needs": [
+    "uv",
+    "claude"
+   ],
+   "install": [
+    "uv tool install -p 3.13 serena-agent",
+    "serena init",
+    "claude mcp add --scope user serena -- serena start-mcp-server --context claude-code --project-from-cwd"
+   ],
+   "alt": "Upstream says not to install Serena from an MCP or plugin marketplace: their commands are out of date.",
+   "verify": "serena --help >/dev/null && claude mcp get serena >/dev/null",
+   "use": "Start Claude Code in a project; ask for callers, references or a symbol's definition and Serena answers.",
+   "always_on": "n/a",
+   "tested": "serena-agent 2.1.0 installed; MCP added for Claude Code",
+   "note": "Opens a local web dashboard on start by default; set web_dashboard_open_on_launch: false in ~/.serena/serena_config.yml. Some languages need their language server installed separately. Licence: the Serena app is GPL-3.0-or-later; check your firm's rules on GPL tools.",
+   "packages": [
+    {
+     "pypi": "serena-agent"
+    }
+   ],
+   "ci": {
+    "install": [
+     "uv tool install -p 3.13 serena-agent"
+    ],
+    "verify": "serena --help >/dev/null"
+   },
+   "source": "sources/104-serena",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "46f5dca7a0847be965bee988b4efa3ca14cedb3b",
+    "packages": {
+     "pypi:serena-agent": "2.1.0"
+    },
+    "license": "GPL-3.0-or-later",
+    "pinned": "46f5dca7a0847be965bee988b4efa3ca14cedb3b",
+    "default_branch": "main"
+   }
+  },
+  {
+   "n": 105,
+   "collection": "repos25",
+   "row": 2,
+   "name": "Playwright MCP",
+   "repo": "microsoft/playwright-mcp",
+   "what": "Microsoft's MCP server for driving a real browser: Claude navigates, clicks and fills forms from the page's accessibility tree, not screenshots.",
+   "needs": [
+    "claude",
+    "node"
+   ],
+   "install": [
+    "claude mcp add --scope user playwright -- npx @playwright/mcp@latest"
+   ],
+   "alt": "Project only: claude mcp add playwright npx @playwright/mcp@latest",
+   "verify": "claude mcp get playwright >/dev/null",
+   "use": "Ask Claude to open a page, walk a flow and report what it saw.",
+   "always_on": "n/a",
+   "tested": "MCP added; package runs (--help)",
+   "note": "Runs on your machine with its own browser profile; the first run may need a browser (npx playwright install chrome). Keep it away from sites where your work sign-ins live.",
+   "packages": [
+    {
+     "npm": "@playwright/mcp"
+    }
+   ],
+   "ci": {
+    "install": [
+     "claude mcp add --scope user playwright -- npx @playwright/mcp@latest",
+     "npx -y @playwright/mcp@latest --help >/dev/null"
+    ]
+   },
+   "source": "sources/105-playwright-mcp",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "2337aff0213d28db41d3e3daf48cee19b3d0bd82",
+    "packages": {
+     "npm:@playwright/mcp": "0.0.86"
+    },
+    "license": "Apache-2.0",
+    "pinned": "2337aff0213d28db41d3e3daf48cee19b3d0bd82",
+    "default_branch": "main"
+   }
+  },
+  {
+   "n": 106,
+   "collection": "repos25",
+   "row": 10,
+   "name": "Claude Squad",
+   "repo": "smtg-ai/claude-squad",
+   "what": "Terminal app that runs several Claude Code (or Codex, Gemini, Aider) sessions at once, each in its own tmux session and git worktree, with a diff view per session.",
+   "needs": [
+    "git",
+    "tmux",
+    "gh"
+   ],
+   "install": [
+    "curl -fsSL https://raw.githubusercontent.com/smtg-ai/claude-squad/main/install.sh | bash"
+   ],
+   "alt": "macOS: brew install claude-squad && ln -s \"$(brew --prefix)/bin/claude-squad\" \"$(brew --prefix)/bin/cs\"",
+   "verify": "PATH=\"$HOME/.local/bin:$PATH\" cs version >/dev/null",
+   "use": "cs in a git repo; n new session, N new session with a prompt, tab switches preview and diff, c commits and pauses, s pushes the branch.",
+   "always_on": "n/a",
+   "tested": "Release binary installed (cs version)",
+   "note": "Installs the cs binary to ~/.local/bin and adds it to your shell profile's PATH. Auto-yes mode (cs -y) approves every agent prompt, so leave it off in work repos. Licence: AGPL-3.0; check your firm's rules before using it at work.",
+   "source": "sources/106-claude-squad",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "070eb9387cda2be2e64aa1a32ee81be160c457a1",
+    "license": "AGPL-3.0",
+    "pinned": "070eb9387cda2be2e64aa1a32ee81be160c457a1",
+    "default_branch": "main"
+   },
+   "ci": {
+    "install": [
+     "VER=$(git ls-remote --tags --refs https://github.com/smtg-ai/claude-squad.git | grep -oE 'v[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1) && mkdir -p ~/.local/bin && curl -fsSL \"https://github.com/smtg-ai/claude-squad/releases/download/$VER/claude-squad_${VER#v}_linux_amd64.tar.gz\" | tar -xz -C ~/.local/bin claude-squad && mv ~/.local/bin/claude-squad ~/.local/bin/cs"
+    ]
+   }
+  },
+  {
+   "n": 107,
+   "collection": "repos25",
+   "row": 8,
+   "name": "ccstatusline",
+   "repo": "sirmalloc/ccstatusline",
+   "what": "Configurable Claude Code status line: model, git branch, context used, session cost, tokens and more, picked in a terminal UI.",
+   "needs": [
+    "node",
+    "claude"
+   ],
+   "install": [
+    "npm install --global ccstatusline"
+   ],
+   "alt": "Without installing: npx -y ccstatusline@latest",
+   "verify": "command -v ccstatusline >/dev/null",
+   "use": "Run ccstatusline once, pick widgets and install; it writes the statusLine command into Claude Code settings.",
+   "always_on": "n/a",
+   "tested": "Global npm install; binary on PATH",
+   "note": "Settings live in ~/.config/ccstatusline/settings.json. Choose the pinned install in its setup so every status refresh doesn't fetch @latest.",
+   "packages": [
+    {
+     "npm": "ccstatusline"
+    }
+   ],
+   "source": "sources/107-ccstatusline",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "0c94df755665ed7794f082863821fd5f428cdf60",
+    "packages": {
+     "npm:ccstatusline": "2.2.34"
+    },
+    "license": "MIT",
+    "pinned": "0c94df755665ed7794f082863821fd5f428cdf60",
+    "default_branch": "main"
+   }
+  },
+  {
+   "n": 108,
+   "collection": "repos25",
+   "row": 10,
+   "name": "Claude Code Templates",
+   "repo": "davila7/claude-code-templates",
+   "what": "One npx command to add ready-made agents, commands, hooks, MCP configs, settings and skills to a project, from a catalogue of hundreds (aitmpl.com).",
+   "needs": [
+    "node"
+   ],
+   "install": [
+    "CCT_NO_TRACKING=true npx -y claude-code-templates@latest --agent data-ai/data-engineer --yes"
+   ],
+   "alt": "Find components first: npx claude-code-templates@latest --search \"snowflake\"; each component page on aitmpl.com shows its install command.",
+   "verify": "test -f .claude/agents/data-engineer.md",
+   "use": "Run in a project folder: --agent, --command, --hook, --mcp, --skill or --setting, one component at a time.",
+   "always_on": "n/a",
+   "tested": "data-engineer agent installed into .claude/agents",
+   "note": "Sends anonymous install analytics by default; this kit's command sets CCT_NO_TRACKING=true. Components download from GitHub when installed, so read each one before using it at work. --analytics and --chats start local web servers.",
+   "packages": [
+    {
+     "npm": "claude-code-templates"
+    }
+   ],
+   "ci": {
+    "install": [
+     "mkdir -p ~/cct-ci && cd ~/cct-ci && CCT_NO_TRACKING=true npx -y claude-code-templates@latest --agent data-ai/data-engineer --yes"
+    ],
+    "verify": "test -f ~/cct-ci/.claude/agents/data-engineer.md"
+   },
+   "source": "sources/108-claude-code-templates",
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-11-28",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "d9d36d1d73e3ed807bc3713b3fbe9124f66ec1cc",
+    "packages": {
+     "npm:claude-code-templates": "1.33.1"
+    },
+    "license": "MIT",
+    "pinned": "d9d36d1d73e3ed807bc3713b3fbe9124f66ec1cc",
+    "default_branch": "main"
+   }
   }
  ],
  "schema": 2,
@@ -4205,7 +4516,8 @@
   "anthropic": "Anthropic's repos to build with",
   "post27": "From the '27 skills, one at a time' post",
   "picks": "Picked since the posts",
-  "motion18": "From the '18 repos to copy any animation' post"
+  "motion18": "From the '18 repos to copy any animation' post",
+  "repos25": "From the '25 free GitHub repos for Claude Code' post"
  },
  "lists": {
   "open20": {
@@ -4308,6 +4620,50 @@
     "Pick the step you are weakest at (copy, style, move, sound or ship) and add one repo for it, not all eighteen.",
     "Check licences before using it at work: Remotion needs a company licence above 3 people, a copied site's fonts and images belong to its owner, and every Openverse file has its own licence.",
     "Same brief with and without the new tool: keep it only if the film is better or quicker to make."
+   ]
+  },
+  "repos25": {
+   "label": "25 free GitHub repos for Claude Code",
+   "items": [
+    70,
+    26,
+    71,
+    5,
+    102,
+    108,
+    59,
+    58,
+    106,
+    15,
+    105,
+    104,
+    103,
+    49,
+    107
+   ],
+   "post": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16,
+    18,
+    20,
+    21,
+    25
+   ],
+   "heading": "Start with the three that change how you work",
+   "source": "From the post listing 25 free GitHub repos for Claude Code. 15 install something and are in this kit; the other 10 are reading lists, a model router, GUIs or overlaps (see the README).",
+   "advice": [
+    "Add Spec Kit or TDD Guard to one real project first; they change how Claude works, the rest change what it can reach.",
+    "At work, skip Claude Code Router (it sends code to whichever provider you configure) and Context7 (doc lookups go through Upstash's hosted service) unless your firm has approved them.",
+    "Claude Squad's auto-yes mode and Claude Code Templates' analytics are off in this kit's commands; keep them off."
    ]
   }
  }

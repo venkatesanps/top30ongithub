@@ -587,7 +587,8 @@ def render_readme(c):
     by_n = {i["n"]: i for i in c["items"]}
     for key, lst in c.get("lists", {}).items():
         ll = ["| Post # | Catalog # | Name | Repo | Tokens/session | Install test |", "|---|---|---|---|---|---|"]
-        for pos, n in enumerate(lst["items"], 1):
+        posts = lst.get("post") or range(1, len(lst["items"]) + 1)
+        for pos, n in zip(posts, lst["items"]):
             it = by_n[n]
             ll.append(f"| {pos} | [{n}](#status) | {it['name']} | [{it['repo']}](https://github.com/{it['repo']}) | "
                       f"{it['always_on']} | {it['verified']['result']} |")
