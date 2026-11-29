@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a Tiny GPT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a precise lab bench, calm and exact
+   IDEA an oscilloscope bench for a neural net: the real 85k-parameter model runs live and every tensor is a plate of coloured cells
+   PICTURE the tensors themselves: heatmaps of activations (channels down, token positions across), the current position lit
+   COLOUR white ground, ink; diverging blue (negative) to vermilion (positive); one green for the chosen output
+   TYPE IBM Plex Sans 700 for titles, IBM Plex Sans text, IBM Plex Mono for numbers
+   LAYOUT laptop: input strip on top, chapter list + text left, tensor plates right; phone: input, plates, text, chapters */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15171c,#e8eaee);--mute:light-dark(#5c6270,#9aa1ad);--line:light-dark(#e2e5ea,#272b33);--panel:light-dark(#f6f7f9,#171a20);--neg:light-dark(#1f5fbf,#5b9bff);--pos:light-dark(#d6461f,#ff7b52);--ok:light-dark(#1f8a4c,#5fd394);--hi:light-dark(#15171c,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:700}
+h3{font-size:17px;font-weight:600;letter-spacing:0}
+.mono,code{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:var(--neg)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:18px 36px;align-items:end;border-bottom:1px solid var(--line)}
+.lede{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.bench{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lab{font-size:14px;color:var(--mute);width:76px;flex:none}
+.tok{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 20px "IBM Plex Mono",monospace;cursor:pointer}
+.tok.out{border-color:var(--ok);color:var(--ok);cursor:default}
+.tok.out.bad{border-color:var(--pos);color:var(--pos)}
+.tok small{display:block;font:400 11px "IBM Plex Mono",monospace;color:var(--mute);margin-top:-3px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--neg);outline-offset:2px}
+.verdict{font-size:14px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.chapters button{width:100%;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.chapters button span{color:var(--mute);font:600 13px "IBM Plex Mono",monospace;width:22px;flex:none}
+.chapters button[aria-current=true]{background:var(--panel);border-color:var(--ink);font-weight:600}
+.text{border-left:3px solid var(--ink);padding:2px 0 2px 16px;margin:16px 0}
+.text p{margin:0 0 10px}
+.text .eq{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--panel);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px}
+.ctrls .g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrls .g>b{font-size:14px;font-weight:600;margin-right:2px}
+.chip{min-width:40px;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Mono",monospace;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.g0{box-shadow:inset 0 -3px 0 var(--ok)}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.plate{border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;background:var(--bg)}
+.plate.wide{grid-column:1/-1}
+.plate h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.plate h3 small{font:400 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.cv{position:relative;width:100%}
+.cv canvas{display:block;width:100%;touch-action:manipulation;cursor:crosshair}
+.axis{display:flex;justify-content:space-between;font:400 13px "IBM Plex Mono",monospace;color:var(--mute);margin-top:3px}
+.read{font:400 13px "IBM Plex Mono",monospace;color:var(--mute);min-height:20px;margin-top:4px}
+.scale{display:flex;align-items:center;gap:8px;font:400 13px "IBM Plex Mono",monospace;color:var(--mute);margin:4px 0 12px}
+.scale i{display:block;width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--neg),var(--bg) 50%,var(--pos));border:1px solid var(--line)}
+.tower{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px;font-size:13px}
+.tower span{padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tower span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tower i{color:var(--mute);font-style:normal;align-self:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin:10px 0}
+.facts div{border-top:2px solid var(--ink);padding-top:4px}
+.facts b{display:block;font:700 22px "IBM Plex Mono",monospace}
+.facts span{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:900px){.head,.main{grid-template-columns:minmax(0,1fr)}.main .side{order:2}}
+@media(max-width:600px){.lab{width:100%}.tok{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<header class="band head">
+  <div class="wrap" style="margin:0">
+    <h1>Inside a tiny GPT</h1>
+    <p class="lede">A real, trained 85,000-parameter GPT that sorts six letters. Pick the letters, run it, then step through every layer and watch the actual numbers flow.</p>
+  </div>
+  <div class="bench" aria-label="Model input and output">
+    <div class="row"><span class="lab">Input</span><span id="inp" class="row"></span><button class="btn" id="run">Sort it</button><button class="btn ghost" id="rnd">Shuffle</button></div>
+    <div class="row"><span class="lab">Model says</span><span id="out" class="row"></span></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap main">
+    <div class="side">
+      <ol class="chapters" id="chapters"></ol>
+    </div>
+    <div>
+      <h2 id="title"></h2>
+      <div class="tower" id="tower" aria-label="Where this step sits in the model"></div>
+      <div class="ctrls" id="ctrls"></div>
+      <div class="scale"><span>−</span><i></i><span>+</span><span id="scaleNote">colour scaled to each plate's largest value; tap a cell to read it</span></div>
+      <div class="plates" id="plates"></div>
+      <div class="text" id="text"></div>
+      <div class="nav"><button class="btn ghost" id="prev">← Back</button><button class="btn" id="next">Next →</button></div>
+    </div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Weights: the gpt-nano sorting model from Andrej Karpathy's <a href="https://github.com/karpathy/minGPT">minGPT</a> demo, as published (MIT licence) in Brendan Bycroft's <a href="https://github.com/bbycroft/llm-viz">llm-viz</a>, whose 3D <a href="https://bbycroft.net/llm">LLM Visualization</a> inspired this page. The forward pass, layout and text here are new; <span id="selftest">checking the forward pass against the reference activations…</span></p>
+    <p>Use ← and → to move between steps. Everything runs in your browser; nothing is sent anywhere.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="weights">__WEIGHTS__</script>
+<script type="application/json" id="ref">__REF__</script>
+<script>
+{
+/* ---------- model ---------- */
+const RAW = JSON.parse(document.getElementById("weights").textContent);
+const REF = JSON.parse(document.getElementById("ref").textContent);
+const CFG = RAW.config, C = CFG.n_embd, NH = CFG.n_head, HS = C / NH, NL = CFG.n_layer, T = CFG.block_size, V = CFG.vocab_size, LEN = 6;
+const LET = ["A", "B", "C"];
+const dec = t => { const b = atob(t.data), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return {shape: t.shape, d: new Float32Array(u.buffer)}; };
+const W = {}; for (const k in RAW) if (k !== "config") W[k] = dec(RAW[k]);
+const PARAMS = Object.entries(W).filter(([k]) => !k.endsWith("attn.bias")).reduce((s, [, v]) => s + v.d.length, 0);
+const M = (r, c) => Array.from({length:r}, () => new Float64Array(c));
+const row = (w, i) => w.d.subarray(i * w.shape[1], (i + 1) * w.shape[1]);
+function linear(x, w, b){ const out = w.shape[0], inn = w.shape[1], y = M(x.length, out);
+  for (let t = 0; t < x.length; t++) for (let o = 0; o < out; o++){ let s = b ? b.d[o] : 0; const wr = row(w, o); for (let i = 0; i < inn; i++) s += x[t][i] * wr[i]; y[t][o] = s; } return y; }
+function layernorm(x, g, b){ return x.map(v => { let m = 0; for (const a of v) m += a; m /= v.length; let s = 0; for (const a of v) s += (a - m) ** 2; s /= v.length; const r = 1 / Math.sqrt(s + 1e-5); return Float64Array.from(v, (a, i) => (a - m) * r * g.d[i] + b.d[i]); }); }
+const gelu = a => 0.5 * a * (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (a + 0.044715 * a ** 3)));
+const add = (a, b) => a.map((v, t) => Float64Array.from(v, (x, i) => x + b[t][i]));
+function forward(idx){
+  const n = idx.length, S = {idx, tok: idx.map(t => Float64Array.from(row(W["transformer.wte.weight"], t))), pos: Array.from({length:n}, (_, t) => Float64Array.from(row(W["transformer.wpe.weight"], t))), L: []};
+  S.x0 = add(S.tok, S.pos); let x = S.x0;
+  for (let l = 0; l < NL; l++){
+    const p = `transformer.h.${l}.`, B = {xin: x};
+    B.ln1 = layernorm(x, W[p + "ln_1.weight"], W[p + "ln_1.bias"]);
+    B.qkv = linear(B.ln1, W[p + "attn.c_attn.weight"], W[p + "attn.c_attn.bias"]);
+    B.q = []; B.k = []; B.v = []; B.att = []; B.sm = [];
+    const y = M(n, C);
+    for (let h = 0; h < NH; h++){
+      const q = B.qkv.map(r => r.slice(h * HS, (h + 1) * HS)), k = B.qkv.map(r => r.slice(C + h * HS, C + (h + 1) * HS)), v = B.qkv.map(r => r.slice(2 * C + h * HS, 2 * C + (h + 1) * HS));
+      const att = M(n, n), sm = M(n, n);
+      for (let i = 0; i < n; i++){ let mx = -Infinity;
+        for (let j = 0; j < n; j++){ if (j > i){ att[i][j] = -Infinity; continue; } let s = 0; for (let d = 0; d < HS; d++) s += q[i][d] * k[j][d]; att[i][j] = s / Math.sqrt(HS); mx = Math.max(mx, att[i][j]); }
+        let z = 0; for (let j = 0; j <= i; j++){ sm[i][j] = Math.exp(att[i][j] - mx); z += sm[i][j]; } for (let j = 0; j <= i; j++) sm[i][j] /= z;
+        for (let d = 0; d < HS; d++){ let s = 0; for (let j = 0; j <= i; j++) s += sm[i][j] * v[j][d]; y[i][h * HS + d] = s; } }
+      B.q.push(q); B.k.push(k); B.v.push(v); B.att.push(att); B.sm.push(sm);
+    }
+    B.y = y; B.proj = linear(y, W[p + "attn.c_proj.weight"], W[p + "attn.c_proj.bias"]); B.res1 = add(x, B.proj);
+    B.ln2 = layernorm(B.res1, W[p + "ln_2.weight"], W[p + "ln_2.bias"]);
+    B.fc = linear(B.ln2, W[p + "mlp.c_fc.weight"], W[p + "mlp.c_fc.bias"]); B.gelu = B.fc.map(r => Float64Array.from(r, gelu));
+    B.mlp = linear(B.gelu, W[p + "mlp.c_proj.weight"], W[p + "mlp.c_proj.bias"]); B.out = add(B.res1, B.mlp);
+    S.L.push(B); x = B.out;
+  }
+  S.lnf = layernorm(x, W["transformer.ln_f.weight"], W["transformer.ln_f.bias"]);
+  S.logits = linear(S.lnf, W["lm_head.weight"], null);
+  S.probs = S.logits.map(r => { const m = Math.max(...r), e = r.map(v => Math.exp(v - m)), z = e.reduce((a, b) => a + b, 0); return Float64Array.from(e, v => v / z); });
+  return S;
+}
+function generate(inp){ let seq = inp.slice(), last = null; for (let i = 0; i < LEN; i++){ last = forward(seq.slice(0, T)); const p = last.probs[seq.length - 1]; seq.push(p.indexOf(Math.max(...p))); } return {seq, S: forward(seq.slice(0, T))}; }
+
+/* ---------- state ---------- */
+const st = {inp:[2,0,1,1,2,0], seq:null, S:null, step:0, t:5, h:0, l:0};
+function run(){ const g = generate(st.inp); st.seq = g.seq; st.S = g.S; renderBench(); render(); }
+
+/* ---------- colour ---------- */
+const probe = document.createElement("span"); probe.style.display = "none"; document.body.append(probe);
+function rgb(v){ probe.style.color = `var(${v})`; const m = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number); return m.slice(0, 3); }
+let PAL;
+function pal(){ PAL = {neg:rgb("--neg"), pos:rgb("--pos"), bg:rgb("--bg"), ink:rgb("--ink"), line:rgb("--line"), ok:rgb("--ok")}; }
+const mix = (a, b, f) => a.map((x, i) => Math.round(x + (b[i] - x) * f));
+const css = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+/* ---------- plates ---------- */
+/* A plate draws a matrix: rows down, columns across. m(r,c) returns a number or null (masked). */
+const plates = [];
+function plate({title, note, rows, cols, get, colLabels, rowNote, hiCol, hiRow, band, wide, cell, ok}){
+  const id = "p" + plates.length; plates.push({id, rows, cols, get, title, hiCol, hiRow, band, cell, ok});
+  return `<div class="plate${wide ? " wide" : ""}"><h3>${title}<small>${note || rows + " × " + cols}</small></h3><div class="cv"><canvas id="${id}" aria-label="${title}, ${rows} by ${cols}"></canvas></div>${colLabels ? `<div class="axis"><span>${colLabels[0]}</span><span>${colLabels[1]}</span></div>` : ""}<div class="read" id="${id}r">${rowNote || ""}</div></div>`;
+}
+function draw(pl){
+  const cv = document.getElementById(pl.id); if (!cv) return;
+  const W0 = cv.parentElement.clientWidth || 200, dpr = window.devicePixelRatio || 1;
+  const cw = Math.max(2, Math.min(pl.cell || 40, Math.floor(W0 / pl.cols))), ch = Math.max(3, Math.min(pl.cell ? pl.cell : 12, Math.round(cw * (pl.rows > 40 ? 0.3 : 0.75)), 40));
+  const w = cw * pl.cols, h = ch * pl.rows;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + "px"; cv.style.height = h + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  let mx = 1e-9; for (let r = 0; r < pl.rows; r++) for (let c = 0; c < pl.cols; c++){ const v = pl.get(r, c); if (v !== null && isFinite(v)) mx = Math.max(mx, Math.abs(v)); }
+  pl.max = mx; pl.cw = cw; pl.ch = ch;
+  for (let r = 0; r < pl.rows; r++) for (let c = 0; c < pl.cols; c++){
+    const v = pl.get(r, c);
+    if (v === null || !isFinite(v)){ g.fillStyle = css(mix(PAL.bg, PAL.line, 0.9)); g.fillRect(c * cw, r * ch, cw, ch); g.strokeStyle = css(mix(PAL.bg, PAL.ink, 0.15)); g.beginPath(); g.moveTo(c * cw, (r + 1) * ch); g.lineTo((c + 1) * cw, r * ch); g.stroke(); continue; }
+    const f = Math.min(1, Math.abs(v) / mx) ** 0.7;
+    g.fillStyle = css(mix(PAL.bg, v < 0 ? PAL.neg : PAL.pos, f)); g.fillRect(c * cw, r * ch, cw, ch);
+  }
+  if (pl.band){ g.fillStyle = css(PAL.ink); g.globalAlpha = .08; g.fillRect(0, pl.band[0] * ch, w, (pl.band[1] - pl.band[0]) * ch); g.globalAlpha = 1; g.strokeStyle = css(PAL.ink); g.lineWidth = 1; g.strokeRect(0.5, pl.band[0] * ch + .5, w - 1, (pl.band[1] - pl.band[0]) * ch - 1); }
+  g.lineWidth = 2; g.strokeStyle = css(PAL.ink);
+  if (pl.hiCol !== undefined && pl.hiCol !== null) g.strokeRect(pl.hiCol * cw + 1, 1, cw - 2, h - 2);
+  if (pl.hiRow !== undefined && pl.hiRow !== null) g.strokeRect(1, pl.hiRow * ch + 1, w - 2, ch - 2);
+  if (pl.ok) pl.ok.forEach(([r, c]) => { g.strokeStyle = css(PAL.ok); g.lineWidth = 3; g.strokeRect(c * cw + 2, r * ch + 2, cw - 4, ch - 4); });
+}
+function drawAll(){ plates.forEach(draw); }
+document.addEventListener("pointerdown", e => {
+  const cv = e.target.closest("canvas"); if (!cv) return; const pl = plates.find(p => p.id === cv.id); if (!pl) return;
+  const b = cv.getBoundingClientRect(), c = Math.floor((e.clientX - b.left) / pl.cw), r = Math.floor((e.clientY - b.top) / pl.ch);
+  if (r < 0 || c < 0 || r >= pl.rows || c >= pl.cols) return; const v = pl.get(r, c);
+  document.getElementById(pl.id + "r").textContent = `row ${r}, column ${c}: ${v === null || !isFinite(v) ? "masked (−∞)" : v.toFixed(4)}`;
+});
+
+/* ---------- helpers for steps ---------- */
+const S = () => st.S, B = () => st.S.L[st.l];
+const n = () => st.S.idx.length;
+const tokLetter = t => LET[st.S.idx[t]];
+const posLabel = ["position 0", "position " + (T - 1)];
+const colAct = arr => (r, c) => arr[c][r];      // channels down, positions across
+const fmt = (v, d = 3) => (v >= 0 ? " " : "") + v.toFixed(d);
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const std = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+const norm = a => Math.sqrt(a.reduce((s, x) => s + x * x, 0));
+const argmax = a => a.indexOf(Math.max(...a));
+
+const STEPS = [
+ {id:"overview", title:"The whole model, at a glance", tower:"all", ctrl:["t"], plates:() => [
+   plate({title:"Output probabilities", note:"rows A, B, C × 11 positions", rows:V, cols:n(), get:(r, c) => S().probs[c][r], hiCol:st.t, cell:40, wide:true, colLabels:posLabel, ok:S().probs.map((p, c) => [argmax(p), c]).filter(([, c]) => c >= LEN - 1)}) ],
+  text:() => { const p = S().probs[st.t]; return `<p>The task: given six letters, each A, B or C, write them back in sorted order. The model reads the six letters, then predicts the output one letter at a time, feeding each prediction back in.</p>
+   <div class="facts"><div><b>${PARAMS.toLocaleString()}</b><span>parameters</span></div><div><b>${NL}</b><span>transformer blocks</span></div><div><b>${NH} × ${HS}</b><span>attention heads × size</span></div><div><b>${C}</b><span>channels per token</span></div><div><b>${T}</b><span>positions it can see</span></div></div>
+   <p>The plate shows the model's final answer at every position: rows are A, B and C, columns are positions. Green squares mark the letter it picks at positions ${LEN - 1} to ${T - 1}, which are the sorted output. Here, after reading position ${st.t} (<b>${tokLetter(st.t)}</b>), it gives A ${(p[0] * 100).toFixed(1)}%, B ${(p[1] * 100).toFixed(1)}%, C ${(p[2] * 100).toFixed(1)}%.</p>
+   <p>The rest of this walk-through follows those numbers from the start: letters become vectors, the vectors pass through ${NL} blocks of attention and MLP, and a final layer turns them back into letter probabilities. GPT-2 and its successors are the same shape, only far bigger.</p>`; }},
+ {id:"embed", title:"Letters become vectors", tower:"embed", ctrl:["t"], plates:() => [
+   plate({title:"Token embedding table", note:`${C} × 3: columns A, B, C`, rows:C, cols:V, get:(r, c) => W["transformer.wte.weight"].d[c * C + r], hiCol:S().idx[st.t], cell:40, colLabels:["A", "C"]}),
+   plate({title:"Token embeddings", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(S().tok), hiCol:st.t, colLabels:posLabel}),
+   plate({title:"Position embedding table", note:`${C} × ${T} learned`, rows:C, cols:T, get:(r, c) => W["transformer.wpe.weight"].d[c * C + r], hiCol:st.t, colLabels:posLabel}),
+   plate({title:"Input embedding: token + position", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(S().x0), hiCol:st.t, colLabels:posLabel}) ],
+  text:() => `<p>The model can't do arithmetic on letters, so each letter is looked up in a learned table: A, B and C each own a column of ${C} numbers. Position ${st.t} holds <b>${tokLetter(st.t)}</b>, so it copies the ${tokLetter(st.t)} column.</p>
+   <p>Attention by itself doesn't know order, so a second table adds a learned vector for each position. The sum is the <i>input embedding</i>: one ${C}-number column per position, and the starting point of the residual stream that every later layer reads from and adds to.</p>
+   <p class="eq">x[t] = token_table[${tokLetter(st.t)}] + position_table[${st.t}]</p>`},
+ {id:"layernorm", title:"Layer norm steadies each column", tower:"ln1", ctrl:["t", "l"], plates:() => [
+   plate({title:`Block ${st.l} input`, note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(B().xin), hiCol:st.t, colLabels:posLabel}),
+   plate({title:`After layer norm 1`, note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(B().ln1), hiCol:st.t, colLabels:posLabel}) ],
+  text:() => { const a = Array.from(B().xin[st.t]), z = a.map(v => (v - mean(a)) / Math.sqrt(std(a) ** 2 + 1e-5)); return `<p>Before attention, each column is normalised on its own: subtract its mean, divide by its standard deviation, then scale and shift by two learned vectors (γ and β). That keeps the numbers in a stable range however much the residual stream has grown.</p>
+   <p class="eq">column ${st.t}: mean ${fmt(mean(a))}, std ${std(a).toFixed(3)} → mean ${fmt(mean(z))}, std ${std(z).toFixed(3)}, then × γ + β</p>
+   <p>Compare the two plates: the input's columns differ in strength; after normalisation they're on the same footing. Every block normalises twice, before attention and before the MLP.</p>`; }},
+ {id:"qkv", title:"Queries, keys and values", tower:"attn", ctrl:["t", "l", "h"], plates:() => [
+   plate({title:`Q, head ${st.h}`, note:`${HS} × ${n()}`, rows:HS, cols:n(), get:colAct(B().q[st.h]), hiCol:st.t, colLabels:posLabel}),
+   plate({title:`K, head ${st.h}`, note:`${HS} × ${n()}`, rows:HS, cols:n(), get:colAct(B().k[st.h]), hiCol:st.t, colLabels:posLabel}),
+   plate({title:`V, head ${st.h}`, note:`${HS} × ${n()}`, rows:HS, cols:n(), get:colAct(B().v[st.h]), hiCol:st.t, colLabels:posLabel}) ],
+  text:() => `<p>Self-attention lets each position gather information from earlier positions. Three learned matrices turn every normalised column into three smaller vectors, split across ${NH} heads of ${HS} numbers each:</p>
+   <p><b>Query</b>: what this position is looking for. <b>Key</b>: what each position offers. <b>Value</b>: what it hands over if chosen.</p>
+   <p class="eq">[Q K V] = LN(x) · W_qkv + b   (${C} → ${3 * C} numbers, ${NH} heads × ${HS} each)</p>
+   <p>Each head works independently, so different heads can learn to track different things. Switch heads above to see how their vectors differ.</p>`},
+ {id:"scores", title:"Each position scores the ones before it", tower:"attn", ctrl:["t", "l", "h"], plates:() => [
+   plate({title:`Attention scores, head ${st.h}`, note:`${n()} × ${n()}: query row, key column`, rows:n(), cols:n(), get:(r, c) => B().att[st.h][r][c], hiRow:st.t, cell:30, wide:true}) ],
+  text:() => { const r = B().att[st.h][st.t].slice(0, st.t + 1); return `<p>Position ${st.t}'s query is compared with the key of every position up to and including itself: a dot product, divided by √${HS} = ${Math.sqrt(HS)} to keep the scores in a sensible range.</p>
+   <p class="eq">score[${st.t}, j] = Q[${st.t}] · K[j] / √${HS}   for j ≤ ${st.t}</p>
+   <p>Hatched cells are the <b>causal mask</b>: a position may not look at the future, so those scores are set to −∞. That is what lets the same network generate text one token at a time.</p>
+   <p>Row ${st.t} here: highest score at position ${argmax(Array.from(r))} (${fmt(Math.max(...r), 2)}), lowest ${fmt(Math.min(...r), 2)}.</p>`; }},
+ {id:"softmax", title:"Softmax turns scores into weights", tower:"attn", ctrl:["t", "l", "h"], plates:() => [
+   plate({title:`Attention weights, head ${st.h}`, note:`each row sums to 1`, rows:n(), cols:n(), get:(r, c) => c > r ? null : B().sm[st.h][r][c], hiRow:st.t, cell:30, wide:true}) ],
+  text:() => { const r = Array.from(B().sm[st.h][st.t]).slice(0, st.t + 1), top = argmax(r); return `<p>Softmax exponentiates each score and divides by the row's total, so every row becomes a set of positive weights that add up to 1. Big scores win by a lot; −∞ becomes exactly 0.</p>
+   <p class="eq">w[${st.t}, j] = exp(score[${st.t}, j]) / Σₖ exp(score[${st.t}, k])</p>
+   <p>Position ${st.t} (${tokLetter(st.t)}) puts ${(r[top] * 100).toFixed(0)}% of head ${st.h}'s attention on position ${top} (${tokLetter(top)}). In a sorting model, heads often learn to find the letters still to be written.</p>`; }},
+ {id:"project", title:"Mix the values, project, add back", tower:"proj", ctrl:["t", "l", "h"], plates:() => [
+   plate({title:"Attention output, all heads", note:`${C} × ${n()}, head ${st.h} boxed`, rows:C, cols:n(), get:colAct(B().y), hiCol:st.t, band:[st.h * HS, (st.h + 1) * HS], colLabels:posLabel}),
+   plate({title:"After projection", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(B().proj), hiCol:st.t, colLabels:posLabel}),
+   plate({title:"Residual: input + attention", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(B().res1), hiCol:st.t, colLabels:posLabel}) ],
+  text:() => `<p>Each head takes a weighted average of the value vectors, using the weights from the last step. The ${NH} heads' ${HS}-number results are stacked back into ${C} numbers per position.</p>
+   <p class="eq">out[${st.t}] = Σⱼ w[${st.t}, j] · V[j]   → concat heads → · W_proj + b</p>
+   <p>A projection matrix mixes the heads together, and the result is <b>added</b> to the block's input rather than replacing it. That residual connection is why information from the embedding survives all the way to the end.</p>`},
+ {id:"mlp", title:"The MLP thinks about each position alone", tower:"mlp", ctrl:["t", "l"], plates:() => [
+   plate({title:"After layer norm 2", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(B().ln2), hiCol:st.t, colLabels:posLabel}),
+   plate({title:"Expanded, after GELU", note:`${4 * C} × ${n()}`, rows:4 * C, cols:n(), get:colAct(B().gelu), hiCol:st.t, colLabels:posLabel}),
+   plate({title:"Block output: residual + MLP", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(B().out), hiCol:st.t, colLabels:posLabel}) ],
+  text:() => { const g = Array.from(B().gelu[st.t]), on = g.filter(v => v > 0.05).length; return `<p>Attention moved information between positions. The MLP now works on each column separately: normalise, expand ${C} numbers to ${4 * C}, pass them through GELU (a smooth version of "keep positives, squash negatives"), then project back to ${C} and add to the residual stream again.</p>
+   <p class="eq">x = x + W₂ · GELU(W₁ · LN(x) + b₁) + b₂</p>
+   <p>At position ${st.t}, ${on} of the ${4 * C} expanded units are clearly active (above 0.05). Most of a GPT's parameters live in these MLPs: here ${(2 * 4 * C * C + 5 * C) * NL} of ${PARAMS.toLocaleString()}.</p>`; }},
+ {id:"stack", title:"Three blocks, one residual stream", tower:"stack", ctrl:["t"], plates:() => [
+   plate({title:"Embedding", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(S().x0), hiCol:st.t, colLabels:posLabel}),
+   ...S().L.map((b, i) => plate({title:`After block ${i}`, note:`|x[${st.t}]| = ${norm(Array.from(b.out[st.t])).toFixed(2)}`, rows:C, cols:n(), get:colAct(b.out), hiCol:st.t, colLabels:posLabel})) ],
+  text:() => `<p>The same block shape repeats ${NL} times, each with its own weights. Each block reads the residual stream, computes attention and MLP updates, and adds them on. The stream keeps its ${C}-number width throughout.</p>
+   <p>The length of position ${st.t}'s column grows from ${norm(Array.from(S().x0[st.t])).toFixed(2)} at the embedding to ${norm(Array.from(S().L[NL - 1].out[st.t])).toFixed(2)} after the last block, as blocks write more into it. Each plate is scaled to its own maximum, so compare patterns, not brightness.</p>
+   <p>GPT-2 small runs 12 blocks of 768 channels; the largest models run around a hundred.</p>`},
+ {id:"output", title:"Back to letters", tower:"out", ctrl:["t"], plates:() => [
+   plate({title:"Final layer norm", note:`${C} × ${n()}`, rows:C, cols:n(), get:colAct(S().lnf), hiCol:st.t, colLabels:posLabel}),
+   plate({title:"Logits", note:`rows A, B, C × ${n()}`, rows:V, cols:n(), get:(r, c) => S().logits[c][r], hiCol:st.t, cell:40, colLabels:posLabel}),
+   plate({title:"Probabilities", note:`rows A, B, C; softmax per column`, rows:V, cols:n(), get:(r, c) => S().probs[c][r], hiCol:st.t, cell:40, colLabels:posLabel, ok:S().probs.map((p, c) => [argmax(p), c]).filter(([, c]) => c >= LEN - 1)}) ],
+  text:() => { const lg = S().logits[st.t], p = S().probs[st.t], k = argmax(Array.from(p)); return `<p>A last layer norm, then a ${C} × 3 matrix scores each letter: the <i>logits</i>. Softmax turns them into probabilities.</p>
+   <p class="eq">position ${st.t}: logits A ${fmt(lg[0], 2)}, B ${fmt(lg[1], 2)}, C ${fmt(lg[2], 2)} → ${LET[k]} at ${(p[k] * 100).toFixed(1)}%</p>
+   <p>${st.t >= LEN - 1 ? `This is the model's guess for output letter ${st.t - LEN + 2}. It's appended to the sequence, and the whole pass runs again for the next one.` : `Position ${st.t} is still inside the input, so its prediction isn't used: only positions ${LEN - 1} onward produce the sorted answer.`} Sampling would pick randomly by these probabilities; this page always takes the most likely letter.</p>`; }}
+];
+const TOWER = [["embed","Embedding"],["ln1","Layer norm"],["attn","Self-attention"],["proj","Projection + residual"],["mlp","MLP + residual"],["stack","× " + NL + " blocks"],["out","Output"]];
+
+/* ---------- render ---------- */
+function renderBench(){
+  document.getElementById("inp").innerHTML = st.inp.map((v, i) => `<button class="tok" data-i="${i}" aria-label="Input ${i + 1}: ${LET[v]}, tap to change">${LET[v]}</button>`).join("");
+  const out = st.seq ? st.seq.slice(LEN) : [], want = st.inp.slice().sort((a, b) => a - b);
+  document.getElementById("out").innerHTML = out.map((v, i) => { const p = i < T - LEN + 1 ? st.S.probs[LEN - 1 + i][v] : null; return `<span class="tok out ${v !== want[i] ? "bad" : ""}" role="img" aria-label="${LET[v]}">${LET[v]}<small>${p !== null ? (p * 100).toFixed(0) + "%" : ""}</small></span>`; }).join("");
+  const right = out.every((v, i) => v === want[i]);
+  document.getElementById("verdict").textContent = right ? "Correct: the model sorted it. Tap any input letter to change it." : "The model got this one wrong: tiny models make mistakes too.";
+}
+function render(){
+  const s = STEPS[st.step];
+  document.getElementById("chapters").innerHTML = STEPS.map((x, i) => `<li><button data-s="${i}" aria-current="${i === st.step}"><span>${i + 1}</span>${x.title}</button></li>`).join("");
+  document.getElementById("title").textContent = s.title;
+  document.getElementById("tower").innerHTML = TOWER.map(([id, n]) => `<span class="${s.tower === id || s.tower === "all" || (s.tower === "stack" && id !== "embed" && id !== "out") ? "on" : ""}">${n}</span>`).join("<i>→</i>");
+  const c = [];
+  if (s.ctrl.includes("t")) c.push(`<div class="g"><b>Position</b>${st.S.idx.map((v, i) => `<button class="chip ${i >= LEN - 1 ? "g0" : ""}" data-t="${i}" aria-pressed="${i === st.t}" aria-label="Position ${i}, ${LET[v]}">${LET[v]}<sub>${i}</sub></button>`).join("")}</div>`);
+  if (s.ctrl.includes("l")) c.push(`<div class="g"><b>Block</b>${Array.from({length:NL}, (_, i) => `<button class="chip" data-l="${i}" aria-pressed="${i === st.l}">${i}</button>`).join("")}</div>`);
+  if (s.ctrl.includes("h")) c.push(`<div class="g"><b>Head</b>${Array.from({length:NH}, (_, i) => `<button class="chip" data-h="${i}" aria-pressed="${i === st.h}">${i}</button>`).join("")}</div>`);
+  document.getElementById("ctrls").innerHTML = c.join("");
+  plates.length = 0;
+  document.getElementById("plates").innerHTML = s.plates().join("");
+  document.getElementById("text").innerHTML = s.text();
+  document.getElementById("prev").disabled = st.step === 0;
+  document.getElementById("next").textContent = st.step === STEPS.length - 1 ? "Start over" : "Next →";
+  drawAll();
+  try { history.replaceState(null, "", "#" + s.id); } catch(e) {}
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.i !== undefined){ st.inp[+b.dataset.i] = (st.inp[+b.dataset.i] + 1) % 3; run(); return; }
+  if (b.id === "run"){ run(); return; }
+  if (b.id === "rnd"){ st.inp = st.inp.map(() => Math.floor(Math.random() * 3)); run(); return; }
+  if (b.dataset.s !== undefined){ st.step = +b.dataset.s; render(); return; }
+  if (b.dataset.t !== undefined){ st.t = +b.dataset.t; render(); return; }
+  if (b.dataset.l !== undefined){ st.l = +b.dataset.l; render(); return; }
+  if (b.dataset.h !== undefined){ st.h = +b.dataset.h; render(); return; }
+  if (b.id === "next"){ st.step = (st.step + 1) % STEPS.length; render(); scrollTo({top:document.getElementById("title").offsetTop - 16, behavior:"smooth"}); return; }
+  if (b.id === "prev" && st.step > 0){ st.step--; render(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight"){ st.step = Math.min(STEPS.length - 1, st.step + 1); render(); } if (e.key === "ArrowLeft"){ st.step = Math.max(0, st.step - 1); render(); } });
+const ro = new ResizeObserver(() => drawAll()); ro.observe(document.getElementById("plates"));
+const retheme = () => { pal(); drawAll(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
+new MutationObserver(retheme).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+
+/* ---------- self-test against the reference activations ---------- */
+{
+  const R = forward(REF.idx), err = Math.max(...REF.logits.map((r, t) => Math.max(...r.map((v, j) => Math.abs(v - R.logits[t][j])))));
+  document.getElementById("selftest").textContent = `the forward pass matches the reference logits for a sample input to within ${err.toExponential(1)}.`;
+}
+const h = location.hash.slice(1), si = STEPS.findIndex(s => s.id === h); if (si >= 0) st.step = si;
+pal(); run();
+}
+</script>
+</body>
+</html>

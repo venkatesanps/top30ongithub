@@ -54,6 +54,8 @@ guide, and upload-ready skill zips for the Claude app:
 
 **Interview handbook, visual edition.** The 69-page *Snowflake Engineer, Lead Data Engineer & Architect Interview Handbook* (v6.0, verified 25 November 2026) as a study and rehearsal page: a map of all 31 chapters by competency and role, 13 whiteboard diagrams with 30-second talking points, all 272 questions with a quiz mode, and a timed drill that walks you through the five parts of a strong answer: [`guide/snowflake-interview-handbook/`](guide/snowflake-interview-handbook/) (download `index.html`; the full [PDF](guide/snowflake-interview-handbook/snowflake-interview-handbook-v6.pdf) sits beside it).
 
+**Inside a tiny GPT.** A real, trained 85,296-parameter GPT (minGPT's letter-sorting model) running in the browser, with a ten-chapter walk-through that shows the actual activations of every layer as heatmaps: embeddings, layer norm, queries/keys/values, causal attention, softmax, MLP, the three-block residual stream and the output. Inspired by Brendan Bycroft's LLM Visualization, mapped with REA (item 8), new code and text: [`guide/inside-a-tiny-gpt/`](guide/inside-a-tiny-gpt/) (download `index.html`).
+
 A GitHub Action re-checks everything every day:
 
 - **New upstream commits** are re-pinned under `sources/`, and affected skill zips are rebuilt.
