@@ -152,15 +152,17 @@ class Figure:
                         "top": (x0 + (x1 - x0) * t, y0), "bottom": (x0 + (x1 - x0) * t, y1)}[side]
         raise KeyError(f"no box {id!r}")
 
-    def arrow(self, points, label="", tn="ink", dashed=False, label_side="above", both=False, label_at=None):
+    def arrow(self, points, label="", tn="ink", dashed=False, label_side="above", both=False, label_at=None,
+              label_size=12, head=True):
         """A polyline arrow through points [(x,y), ...]; the head is at the last point."""
         st = tone(tn)[0]
-        self.markers.add(tn)
+        if head or both:
+            self.markers.add(tn)
         d = "M" + " L".join(f"{num(x)} {num(y)}" for x, y in points)
         dash = ' stroke-dasharray="5 4"' if dashed else ""
         start = f' marker-start="url(#ar-{tn})"' if both else ""
-        self.items.append(f'<path d="{d}" fill="none" stroke="{st}" stroke-width="1.6"{dash} '
-                          f'marker-end="url(#ar-{tn})"{start}/>')
+        end = f' marker-end="url(#ar-{tn})"' if head else ""
+        self.items.append(f'<path d="{d}" fill="none" stroke="{st}" stroke-width="1.6"{dash}{end}{start}/>')
         for x, y in points:
             self._bounds(x, y, x, y, "arrow point")
         if label:
@@ -169,10 +171,10 @@ class Figure:
                 segs, key=lambda s: math.dist(*s))
             mx, my = (ax + bx) / 2, (ay + by) / 2
             if abs(by - ay) > abs(bx - ax):        # vertical segment: label to the right
-                self.text(mx + 8, my + 4, label, 12, "muted", "mono", halo=True)
+                self.text(mx + 8, my + 4, label, label_size, "muted", "mono", halo=True)
             else:
-                self.text(mx, my - 7 if label_side == "above" else my + 16, label, 12, "muted", "mono",
-                          "middle", halo=True)
+                self.text(mx, my - 7 if label_side == "above" else my + label_size + 4, label, label_size, "muted",
+                          "mono", "middle", halo=True)
 
     def connect(self, a, b, label="", tn="ink", dashed=False, sides=("right", "left"), via=None, **kw):
         """Arrow from box a to box b, straight or with elbows through `via` points."""
@@ -235,7 +237,7 @@ class Figure:
         """A small upper-case section label."""
         self.text(x, y, s.upper(), size, tn, "mono", bold=False)
 
-    def table(self, x, y, cols, rows, col_w, row_h=30, head_tn="muted", zebra=True):
+    def table(self, x, y, cols, rows, col_w, row_h=30, head_tn="muted", zebra=True, size=13, head_size=12):
         """rows: lists of cells; a cell is text or (text, tone) to tint it (good/bad/accent)."""
         if len(col_w) != len(cols):
             raise ValueError("col_w needs one width per column")
@@ -247,7 +249,7 @@ class Figure:
         for i, c in enumerate(cols):
             anchor = "start" if i == 0 else "middle"
             tx = cx[i] + 8 if i == 0 else (cx[i] + cx[i + 1]) / 2
-            self.text(tx, y + row_h * 0.62, str(c).upper(), 12, head_tn, "mono", anchor, fit=col_w[i] - 8,
+            self.text(tx, y + row_h * 0.62, str(c).upper(), head_size, head_tn, "mono", anchor, fit=col_w[i] - 8,
                       _track=False)
         self.items.append(f'<line x1="{num(x)}" y1="{num(y + row_h)}" x2="{num(cx[-1])}" y2="{num(y + row_h)}" '
                           f'stroke="{TONES["ink"][0]}" stroke-width="1"/>')
@@ -266,7 +268,7 @@ class Figure:
                                       f'stroke-width="1"/>')
                 anchor = "start" if i == 0 else "middle"
                 tx = cx[i] + 8 if i == 0 else (cx[i] + cx[i + 1]) / 2
-                self.text(tx, ry + row_h * 0.64, txt, 13, tn or "ink", "sans" if i == 0 else "mono", anchor,
+                self.text(tx, ry + row_h * 0.64, txt, size, tn or "ink", "sans" if i == 0 else "mono", anchor,
                           bold=(tn in ("good", "bad")), fit=col_w[i] - 12, _track=False)
         return cx[-1], y + row_h * (len(rows) + 1)
 
@@ -290,7 +292,7 @@ class Figure:
         self.boxes.append((x, y, x + w, end, "bars"))
         return end
 
-    def cards(self, x, y, w, items, h=64, gap=14):
+    def cards(self, x, y, w, items, h=64, gap=14, label_size=12, value_size=22):
         """Stat cards in a row: items = [(label, value, tone), ...]."""
         cw = (w - gap * (len(items) - 1)) / len(items)
         for i, (label, value, tn) in enumerate(items):
@@ -298,8 +300,8 @@ class Figure:
             self.boxes.append((cx, y, cx + cw, y + h, f"card {label}"))
             self._bounds(cx, y, cx + cw, y + h, f"card {label!r}")
             self._rect(cx, y, cw, h, tn)
-            self.text(cx + 12, y + 22, label, 12, "muted", "mono", fit=cw - 20, _track=False)
-            self.text(cx + 12, y + h - 14, value, 22, tn, "sans", bold=True, fit=cw - 20, _track=False)
+            self.text(cx + 12, y + label_size + 10, label, label_size, "muted", "mono", fit=cw - 20, _track=False)
+            self.text(cx + 12, y + h - 14, value, value_size, tn, "sans", bold=True, fit=cw - 20, _track=False)
         return y + h
 
     def notes(self, x, y, lines, w, size=13, gap=8, tn="ink", font="sans", bullet="·"):
@@ -325,7 +327,7 @@ class Figure:
             yy += gap
         return yy
 
-    def legend(self, x, y, items):
+    def legend(self, x, y, items, size=12):
         """items = [(tone, label), ...] in one row."""
         cx = x
         for tn, label in items:
@@ -333,7 +335,7 @@ class Figure:
             self.tones.add(tn)
             self.items.append(f'<rect x="{num(cx)}" y="{num(y - 10)}" width="12" height="12" rx="2" fill="{fl}" '
                               f'stroke="{st}" stroke-width="1.2"/>')
-            cx += 18 + self.text(cx + 18, y, label, 12, "muted", "mono") + 18
+            cx += 18 + self.text(cx + 18, y, label, size, "muted", "mono") + 18
 
     def divider(self, x, y0, y1):
         self.items.append(f'<line x1="{num(x)}" y1="{num(y0)}" x2="{num(x)}" y2="{num(y1)}" stroke="#d9d9d4" '
@@ -427,6 +429,11 @@ class Figure:
         if wdt > self.w - 80:
             self.issues.append(("error", f"header/footer text too wide: {s[:50]!r}"))
         return f'<text {" ".join(a)}>{escape(s)}</text>'
+
+    def fit_height(self, content_bottom, pad=56):
+        """Shrink or grow the canvas so the footer sits just below the content."""
+        self.h = int(content_bottom + pad)
+        self.bottom = self.h - 40
 
     def save(self, path):
         Path(path).write_text(self.svg(), encoding="utf-8")

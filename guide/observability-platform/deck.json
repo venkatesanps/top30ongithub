@@ -1,0 +1,348 @@
+{
+ "deck": "Logging and monitoring platform",
+ "description": "Observability platform design: instrumentation, collection, the signals, Kafka ingestion, storage, correlation, alerting and SLOs, security, capacity. Checked November 2026.",
+ "cards": [
+  {
+   "type": "cloze",
+   "front": "The pipeline: instrumentation → {{c1::collection}} → ingestion → processing → storage → query → dashboards → alerting.",
+   "tags": [
+    "pipeline"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "Monitoring vs observability, in one line each?",
+   "back": "Monitoring tracks indicators chosen in advance; observability lets you ask new questions of existing telemetry",
+   "tags": [
+    "pipeline"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "What should an SDK do when its export queue is full?",
+   "back": "Drop and count the drop; never block or crash the request",
+   "tags": [
+    "instrumentation"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "What does the OpenTelemetry API do with no SDK installed?",
+   "back": "Nothing: it's a no-op",
+   "tags": [
+    "instrumentation"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "Switching observability vendor means changing what?",
+   "back": "Exporter config, not application code",
+   "tags": [
+    "instrumentation"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "OTLP default ports?",
+   "back": "4317 gRPC, 4318 HTTP",
+   "tags": [
+    "collection"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "Which Collector processor goes first, and which last?",
+   "back": "memory_limiter first, batch last",
+   "tags": [
+    "collection"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "Agent, sidecar or gateway: which one does tail sampling and central redaction?",
+   "back": "Gateway (a Deployment behind a load balancer)",
+   "tags": [
+    "collection"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "Tail sampling on N gateways needs what in front?",
+   "back": "A load-balancing exporter tier that routes by trace_id",
+   "tags": [
+    "collection",
+    "traces"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What drives the cost of logs, metrics and traces?",
+   "back": "Bytes ingested and indexed; active series; spans kept after sampling",
+   "tags": [
+    "signals",
+    "cost"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Elasticsearch vs Loki: what does each index?",
+   "back": "Elasticsearch every field; Loki only labels (content is scanned)",
+   "tags": [
+    "logs",
+    "storage"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Read a counter with which PromQL functions?",
+   "back": "rate() or increase()",
+   "tags": [
+    "metrics"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Histogram or summary for a fleet-wide p95?",
+   "back": "Histogram: summaries can't be aggregated across instances",
+   "tags": [
+    "metrics"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "50 routes × 3 methods × 5 statuses × 200 pods = how many series?",
+   "back": "150,000",
+   "tags": [
+    "metrics",
+    "cardinality"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Name four things never to use as metric labels.",
+   "back": "user_id, request_id, email, raw URL",
+   "tags": [
+    "metrics",
+    "cardinality"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "What does a failed Prometheus scrape give you for free?",
+   "back": "up == 0, a health check",
+   "tags": [
+    "metrics"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "What is Pushgateway for?",
+   "back": "Batch jobs only",
+   "tags": [
+    "metrics"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "type": "cloze",
+   "front": "traceparent = version - {{c1::trace-id (16 bytes)}} - {{c2::parent span-id (8 bytes)}} - flags.",
+   "tags": [
+    "traces"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Head vs tail sampling: the main trade-off?",
+   "back": "Head is cheap and stateless but blind; tail keeps errors and slow traces but needs buffering",
+   "tags": [
+    "traces"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Why key trace topics by trace_id in Kafka?",
+   "back": "So a whole trace lands on one consumer",
+   "tags": [
+    "ingestion",
+    "traces"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Consumers beyond the partition count add what?",
+   "back": "Nothing: each partition goes to one consumer per group",
+   "tags": [
+    "ingestion"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Storage is down: what do consumers do?",
+   "back": "Stop committing offsets and retry with bounded backoff; data waits in Kafka",
+   "tags": [
+    "ingestion",
+    "failure"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Alert on consumer lag in what unit?",
+   "back": "Seconds, compared with retention headroom",
+   "tags": [
+    "ingestion",
+    "failure"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "The rule about buffers and retries?",
+   "back": "Every queue has a size, every retry a deadline, every drop is counted",
+   "tags": [
+    "ingestion",
+    "failure"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Redact before or after indexing?",
+   "back": "Before: an indexed, replicated secret is very hard to purge",
+   "tags": [
+    "processing",
+    "security"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "Prometheus local storage: block size and default retention?",
+   "back": "2-hour blocks, 15 days",
+   "tags": [
+    "storage",
+    "metrics"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "How does Tempo find a trace by ID?",
+   "back": "Bloom filters over trace blocks in object storage",
+   "tags": [
+    "storage",
+    "traces"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "Which metrics should you keep at 100%?",
+   "back": "All of them: they're already aggregated",
+   "tags": [
+    "storage",
+    "cost"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "How does a 30-day dashboard stay fast?",
+   "back": "The query frontend splits by day, runs pieces in parallel and caches them",
+   "tags": [
+    "query"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "front": "What attaches a trace_id to a histogram bucket?",
+   "back": "An exemplar",
+   "tags": [
+    "correlation"
+   ],
+   "source": "README.md, 8"
+  },
+  {
+   "front": "How does trace context cross a Kafka hop?",
+   "back": "Copy traceparent into the message headers",
+   "tags": [
+    "correlation"
+   ],
+   "source": "README.md, 8"
+  },
+  {
+   "front": "Alert rule states, in order?",
+   "back": "Inactive → pending → firing (after the for: duration)",
+   "tags": [
+    "alerting"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "Alert vs incident?",
+   "back": "An alert is a rule that held true; an incident is user impact managed by people",
+   "tags": [
+    "alerting"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "SLO 99.9% over 30 days: error budget as time?",
+   "back": "43.2 minutes of full outage",
+   "tags": [
+    "slo"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "Burn rate formula?",
+   "back": "Observed error rate ÷ (1 − SLO)",
+   "tags": [
+    "slo"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "Fast-burn page: burn rate and windows?",
+   "back": "14.4× over 1 h AND 5 m (2% of budget)",
+   "tags": [
+    "slo"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "Which method do you alert on, and which do you debug with?",
+   "back": "Alert on RED (rate, errors, duration); debug with USE",
+   "tags": [
+    "alerting"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "What is a dead man's switch?",
+   "back": "An always-firing alert to an external heartbeat that pages when it stops",
+   "tags": [
+    "meta"
+   ],
+   "source": "README.md, 11"
+  },
+  {
+   "front": "10,000 instances × 100 events/s × 500 B is how much a day?",
+   "back": "43.2 TB (500 MB/s)",
+   "tags": [
+    "capacity"
+   ],
+   "source": "README.md, 11"
+  },
+  {
+   "front": "What replaced the Span Event API in 2026?",
+   "back": "Emitting events through the Logs API",
+   "tags": [
+    "changes",
+    "traces"
+   ],
+   "source": "README.md, What's changed"
+  },
+  {
+   "front": "What's OpenTelemetry's fourth signal, and its status?",
+   "back": "Profiles, public alpha since March 2026",
+   "tags": [
+    "changes"
+   ],
+   "source": "README.md, What's changed"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="637" viewBox="0 0 720 637" role="img" aria-label="Page on burn rate, not on a threshold. SLO 99.9% over 30 days: three alerts that each spend a set share of the budget.">
+<title>Page on burn rate, not on a threshold</title>
+<defs></defs>
+<rect width="720" height="637" fill="#fbfbf9"/>
+<text x="40" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d4f9e" letter-spacing="1.5">OBSERVABILITY · SLOS</text>
+<text x="40" y="74" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" fill="#22252a" font-weight="700">Page on burn rate, not on a threshold</text>
+<text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#5d626b" font-style="italic">SLO 99.9% over 30 days: three alerts that each spend a set share of the budget.</text>
+<line x1="40" y1="118" x2="680" y2="118" stroke="#d9d9d4" stroke-width="1"/>
+<rect x="40" y="140" width="313" height="76" rx="8" fill="#e8f0fc" stroke="#2f6fd6" stroke-width="1.5"/>
+<text x="52" y="164" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">error budget</text>
+<text x="52" y="202" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" fill="#1d4f9e" font-weight="700">0.1% of requests</text>
+<rect x="367" y="140" width="313" height="76" rx="8" fill="#e8f0fc" stroke="#2f6fd6" stroke-width="1.5"/>
+<text x="379" y="164" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">as time</text>
+<text x="379" y="202" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" fill="#1d4f9e" font-weight="700">43.2 min / 30 d</text>
+<text x="48" y="273.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#5d626b">BURN RATE</text>
+<text x="295" y="273.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#5d626b" text-anchor="middle">LONG AND SHORT WINDOW</text>
+<text x="485" y="273.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#5d626b" text-anchor="middle">BUDGET USED</text>
+<text x="615" y="273.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#5d626b" text-anchor="middle">ACTION</text>
+<line x1="40" y1="292" x2="680" y2="292" stroke="#22252a" stroke-width="1"/>
+<rect x="43" y="295" width="124" height="42" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="48" y="322.7" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#992626" font-weight="700">14.4×</text>
+<text x="295" y="322.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">1 h AND 5 m</text>
+<text x="485" y="322.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">2%</text>
+<rect x="553" y="295" width="124" height="42" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="615" y="322.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#992626" text-anchor="middle" font-weight="700">page</text>
+<rect x="40" y="340" width="640" height="48" fill="#f2f2ef"/>
+<rect x="43" y="343" width="124" height="42" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="48" y="370.7" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#992626" font-weight="700">6×</text>
+<text x="295" y="370.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">6 h AND 30 m</text>
+<text x="485" y="370.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">5%</text>
+<rect x="553" y="343" width="124" height="42" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="615" y="370.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#992626" text-anchor="middle" font-weight="700">page</text>
+<rect x="43" y="391" width="124" height="42" rx="4" fill="#fcf0e2" stroke="#d07a1f" stroke-width="1"/>
+<text x="48" y="418.7" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#94520c">1×</text>
+<text x="295" y="418.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">3 d AND 6 h</text>
+<text x="485" y="418.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">10%</text>
+<rect x="553" y="391" width="124" height="42" rx="4" fill="#fcf0e2" stroke="#d07a1f" stroke-width="1"/>
+<text x="615" y="418.7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#94520c" text-anchor="middle">ticket</text>
+<text x="40" y="468" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Burn rate = observed error rate ÷ (1 − SLO). At 99.9%, 14.4× means</text>
+<text x="58.6" y="489" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">1.44% of requests failing.</text>
+<text x="40" y="518" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· The long window says it's significant; the short window says it's</text>
+<text x="58.6" y="539" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">still happening, so the alert clears soon after the fix.</text>
+<text x="40" y="568" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· A burn rate of 1 spends the whole budget in exactly 30 days.</text>
+<text x="40" y="621" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#5d626b">source: Google SRE Workbook, alerting on SLOs; 5-sheet series, sheet 4 §10</text>
+</svg>

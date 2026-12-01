@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1028" viewBox="0 0 720 1028" role="img" aria-label="One incident, three signals. “Payment requests are slow”: seven hops from a metric to the cause.">
+<title>One incident, three signals</title>
+<defs><marker id="ar-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22252a"/></marker></defs>
+<rect width="720" height="1028" fill="#fbfbf9"/>
+<text x="40" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d4f9e" letter-spacing="1.5">OBSERVABILITY · CORRELATION</text>
+<text x="40" y="74" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" fill="#22252a" font-weight="700">One incident, three signals</text>
+<text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#5d626b" font-style="italic">“Payment requests are slow”: seven hops from a metric to the cause.</text>
+<line x1="40" y1="118" x2="680" y2="118" stroke="#d9d9d4" stroke-width="1"/>
+<rect x="40" y="140" width="640" height="76" rx="8" fill="#e8f0fc" stroke="#2f6fd6" stroke-width="1.5"/>
+<text x="52" y="176" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#1d4f9e" font-weight="700">1 · Metric</text>
+<text x="52" y="196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">payment-service latency is over its SLO line</text>
+<rect x="40" y="246" width="640" height="76" rx="8" fill="#e8f0fc" stroke="#2f6fd6" stroke-width="1.5"/>
+<text x="52" y="282" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#1d4f9e" font-weight="700">2 · Dashboard</text>
+<text x="52" y="302" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">p95 180 ms → 2.1 s at ~10:28; errors 0.2% → 3.8%</text>
+<path d="M360 216 L360 246" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<rect x="40" y="352" width="640" height="76" rx="8" fill="#e2f4f1" stroke="#16897c" stroke-width="1.5"/>
+<text x="52" y="388" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#0d5f56" font-weight="700">3 · Error logs</text>
+<text x="52" y="408" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">{service="payment-service"} | json | level="ERROR"</text>
+<path d="M360 322 L360 352" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<rect x="40" y="458" width="640" height="76" rx="8" fill="#e2f4f1" stroke="#16897c" stroke-width="1.5"/>
+<text x="52" y="494" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#0d5f56" font-weight="700">4 · trace_id in the log line</text>
+<text x="52" y="514" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">trace_id=abc123: click through to the trace</text>
+<path d="M360 428 L360 458" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<rect x="40" y="564" width="640" height="76" rx="8" fill="#f0eafa" stroke="#7e57c6" stroke-width="1.5"/>
+<text x="52" y="600" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#56368f" font-weight="700">5 · Open the trace</text>
+<text x="52" y="620" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">the waterfall for that one failed request</text>
+<path d="M360 534 L360 564" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<rect x="40" y="670" width="640" height="76" rx="8" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1.5"/>
+<text x="52" y="706" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#992626" font-weight="700">6 · Slow dependency</text>
+<text x="52" y="726" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">payment → acme POST /charge: 1,640 ms of 1,900 ms</text>
+<path d="M360 640 L360 670" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<rect x="40" y="776" width="640" height="76" rx="8" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1.5"/>
+<text x="52" y="812" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#1f6438" font-weight="700">7 · Root cause</text>
+<text x="52" y="832" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">acme gateway degraded; our 5 s timeout lets requests pile up</text>
+<path d="M360 746 L360 776" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<text x="40" y="888" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Fix: a tighter timeout and a circuit breaker, then alert on</text>
+<text x="58.6" y="909" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">dependency latency.</text>
+<text x="40" y="938" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Every hop works only because the signals share keys: service.name</text>
+<text x="58.6" y="959" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">and trace_id.</text>
+<text x="40" y="1012" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#5d626b">source: 5-sheet system design series, sheet 4 §8 (illustrative timeline)</text>
+</svg>

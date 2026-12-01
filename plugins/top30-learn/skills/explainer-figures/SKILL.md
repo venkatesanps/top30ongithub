@@ -67,7 +67,10 @@ path inside this skill folder). Python standard library only; PNG output needs `
 - Same script, same bytes: commit the `.py` next to the `.svg` so anyone can rebuild it.
 
 On a phone a 960px figure shows at about 40%, so 12px text becomes about 5px. For phone-first
-reading, use `Figure(..., width=640, height=720)` and fewer elements rather than smaller text.
+reading, use `Figure(..., width=600)` with 16px or larger body text (`size=` on `notes`, `table`,
+`legend`; `label_size=`/`value_size=` on `cards`; `label_size=` on arrows) and fewer elements.
+Build top to bottom, then call `fig.fit_height(last_y)` so the footer sits under the content.
+`connect(..., head=False)` draws a plain line, e.g. for a star schema.
 
 ## When it fails
 

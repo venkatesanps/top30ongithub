@@ -1,6 +1,6 @@
 {
   "name": "top30-learn",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ChatGPT-style learning commands for Claude Code: /mindmap (SVG, HTML, Mermaid, OPML), /sketchnotes (hand-drawn SVG with doodle icons), /flashcards (Anki, printable, spaced-repetition study page) and /educationalcomics (SVG pages plus image prompts), each with a linter, plus explainer-figures (one-idea SVG figures from a Python script, with real numbers, a layout linter and deterministic output), study-pack-builder, study-pack-reviewer and figure-maker agents.",
   "author": {
     "name": "venkatesanps"

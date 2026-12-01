@@ -99,6 +99,25 @@ def main():
     f.notes(40, 150, ["word " * 60], 400)
     check(not errors(f) and f.svg().count("<text") > 6, "notes wrap inside their width")
 
+    # phone-sized options: bigger table/card/legend/arrow text, headless lines, fit_height
+    f = fig(width=600, height=900)
+    f.box(40, 150, 150, 50, "a", id="a")
+    f.box(300, 150, 150, 50, "b", id="b")
+    f.connect("a", "b", head=False)
+    check("marker-end" not in f.svg() and "<marker" not in f.svg(), "head=False draws a plain line, no marker")
+    f.connect("a", "b", "with head", label_size=15, sides=("bottom", "bottom"), via=[(115, 240), (375, 240)])
+    check('font-size="15"' in f.svg() and "marker-end" in f.svg(), "label_size and heads still work")
+    f.table(40, 260, ["k", "v"], [["one", ("ok", "good")]], [200, 120], row_h=44, size=18, head_size=14)
+    f.cards(40, 360, 520, [("label", "Value", "teal")], h=80, label_size=15, value_size=24)
+    f.legend(40, 470, [("good", "fine")], size=15)
+    svg2 = f.svg()
+    for size in ("18", "14", "24"):
+        check(f'font-size="{size}"' in svg2, f"size {size} reaches the SVG")
+    f.fit_height(480)
+    check(f.h == 536 and not errors(f), f"fit_height moves the footer under the content: h={f.h} {errors(f)}")
+    f.fit_height(300)
+    check(any("footer" in m for m in errors(f)), "fit_height too small is caught by the footer lint")
+
     # SVG lint for figures made elsewhere
     bad = '<svg xmlns="http://www.w3.org/2000/svg"><script>x()</script><image href="https://x/y.png"/>' \
           '<text font-size="9">a</text></svg>'

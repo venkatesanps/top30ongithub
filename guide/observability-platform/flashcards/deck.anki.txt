@@ -1,0 +1,46 @@
+#separator:tab
+#html:true
+#notetype column:1
+#deck column:2
+#tags column:5
+Cloze	Logging and monitoring platform	The pipeline: instrumentation → {{c1::collection}} → ingestion → processing → storage → query → dashboards → alerting.	<br><small>README.md, 1</small>	pipeline
+Basic	Logging and monitoring platform	Monitoring vs observability, in one line each?	Monitoring tracks indicators chosen in advance; observability lets you ask new questions of existing telemetry<br><small>README.md, 1</small>	pipeline
+Basic	Logging and monitoring platform	What should an SDK do when its export queue is full?	Drop and count the drop; never block or crash the request<br><small>README.md, 2</small>	instrumentation
+Basic	Logging and monitoring platform	What does the OpenTelemetry API do with no SDK installed?	Nothing: it's a no-op<br><small>README.md, 2</small>	instrumentation
+Basic	Logging and monitoring platform	Switching observability vendor means changing what?	Exporter config, not application code<br><small>README.md, 2</small>	instrumentation
+Basic	Logging and monitoring platform	OTLP default ports?	4317 gRPC, 4318 HTTP<br><small>README.md, 3</small>	collection
+Basic	Logging and monitoring platform	Which Collector processor goes first, and which last?	memory_limiter first, batch last<br><small>README.md, 3</small>	collection
+Basic	Logging and monitoring platform	Agent, sidecar or gateway: which one does tail sampling and central redaction?	Gateway (a Deployment behind a load balancer)<br><small>README.md, 3</small>	collection
+Basic	Logging and monitoring platform	Tail sampling on N gateways needs what in front?	A load-balancing exporter tier that routes by trace_id<br><small>README.md, 3</small>	collection traces
+Basic	Logging and monitoring platform	What drives the cost of logs, metrics and traces?	Bytes ingested and indexed; active series; spans kept after sampling<br><small>README.md, 4</small>	signals cost
+Basic	Logging and monitoring platform	Elasticsearch vs Loki: what does each index?	Elasticsearch every field; Loki only labels (content is scanned)<br><small>README.md, 4</small>	logs storage
+Basic	Logging and monitoring platform	Read a counter with which PromQL functions?	rate() or increase()<br><small>README.md, 4</small>	metrics
+Basic	Logging and monitoring platform	Histogram or summary for a fleet-wide p95?	Histogram: summaries can't be aggregated across instances<br><small>README.md, 4</small>	metrics
+Basic	Logging and monitoring platform	50 routes × 3 methods × 5 statuses × 200 pods = how many series?	150,000<br><small>README.md, 4</small>	metrics cardinality
+Basic	Logging and monitoring platform	Name four things never to use as metric labels.	user_id, request_id, email, raw URL<br><small>README.md, 4</small>	metrics cardinality
+Basic	Logging and monitoring platform	What does a failed Prometheus scrape give you for free?	up == 0, a health check<br><small>README.md, 4</small>	metrics
+Basic	Logging and monitoring platform	What is Pushgateway for?	Batch jobs only<br><small>README.md, 4</small>	metrics
+Cloze	Logging and monitoring platform	traceparent = version - {{c1::trace-id (16 bytes)}} - {{c2::parent span-id (8 bytes)}} - flags.	<br><small>README.md, 4</small>	traces
+Basic	Logging and monitoring platform	Head vs tail sampling: the main trade-off?	Head is cheap and stateless but blind; tail keeps errors and slow traces but needs buffering<br><small>README.md, 4</small>	traces
+Basic	Logging and monitoring platform	Why key trace topics by trace_id in Kafka?	So a whole trace lands on one consumer<br><small>README.md, 5</small>	ingestion traces
+Basic	Logging and monitoring platform	Consumers beyond the partition count add what?	Nothing: each partition goes to one consumer per group<br><small>README.md, 5</small>	ingestion
+Basic	Logging and monitoring platform	Storage is down: what do consumers do?	Stop committing offsets and retry with bounded backoff; data waits in Kafka<br><small>README.md, 5</small>	ingestion failure
+Basic	Logging and monitoring platform	Alert on consumer lag in what unit?	Seconds, compared with retention headroom<br><small>README.md, 5</small>	ingestion failure
+Basic	Logging and monitoring platform	The rule about buffers and retries?	Every queue has a size, every retry a deadline, every drop is counted<br><small>README.md, 5</small>	ingestion failure
+Basic	Logging and monitoring platform	Redact before or after indexing?	Before: an indexed, replicated secret is very hard to purge<br><small>README.md, 6</small>	processing security
+Basic	Logging and monitoring platform	Prometheus local storage: block size and default retention?	2-hour blocks, 15 days<br><small>README.md, 6</small>	storage metrics
+Basic	Logging and monitoring platform	How does Tempo find a trace by ID?	Bloom filters over trace blocks in object storage<br><small>README.md, 6</small>	storage traces
+Basic	Logging and monitoring platform	Which metrics should you keep at 100%?	All of them: they're already aggregated<br><small>README.md, 6</small>	storage cost
+Basic	Logging and monitoring platform	How does a 30-day dashboard stay fast?	The query frontend splits by day, runs pieces in parallel and caches them<br><small>README.md, 7</small>	query
+Basic	Logging and monitoring platform	What attaches a trace_id to a histogram bucket?	An exemplar<br><small>README.md, 8</small>	correlation
+Basic	Logging and monitoring platform	How does trace context cross a Kafka hop?	Copy traceparent into the message headers<br><small>README.md, 8</small>	correlation
+Basic	Logging and monitoring platform	Alert rule states, in order?	Inactive → pending → firing (after the for: duration)<br><small>README.md, 9</small>	alerting
+Basic	Logging and monitoring platform	Alert vs incident?	An alert is a rule that held true; an incident is user impact managed by people<br><small>README.md, 9</small>	alerting
+Basic	Logging and monitoring platform	SLO 99.9% over 30 days: error budget as time?	43.2 minutes of full outage<br><small>README.md, 9</small>	slo
+Basic	Logging and monitoring platform	Burn rate formula?	Observed error rate ÷ (1 − SLO)<br><small>README.md, 9</small>	slo
+Basic	Logging and monitoring platform	Fast-burn page: burn rate and windows?	14.4× over 1 h AND 5 m (2% of budget)<br><small>README.md, 9</small>	slo
+Basic	Logging and monitoring platform	Which method do you alert on, and which do you debug with?	Alert on RED (rate, errors, duration); debug with USE<br><small>README.md, 9</small>	alerting
+Basic	Logging and monitoring platform	What is a dead man's switch?	An always-firing alert to an external heartbeat that pages when it stops<br><small>README.md, 11</small>	meta
+Basic	Logging and monitoring platform	10,000 instances × 100 events/s × 500 B is how much a day?	43.2 TB (500 MB/s)<br><small>README.md, 11</small>	capacity
+Basic	Logging and monitoring platform	What replaced the Span Event API in 2026?	Emitting events through the Logs API<br><small>README.md, What's changed</small>	changes traces
+Basic	Logging and monitoring platform	What's OpenTelemetry's fourth signal, and its status?	Profiles, public alpha since March 2026<br><small>README.md, What's changed</small>	changes
