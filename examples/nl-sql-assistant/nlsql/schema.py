@@ -63,6 +63,12 @@ def describe_sqlite(runner, extra_sensitive=None, not_sensitive=None):
     return _finish(sch, extra_sensitive, not_sensitive)
 
 
+def _comment(text):
+    """A COMMENT is free text someone typed and it goes to the model: mask emails, phones, IDs, cards."""
+    from .llm import mask_value
+    return mask_value(" ".join(str(text).split()))[:300]
+
+
 def describe_snowflake(runner, database, schema_name, extra_sensitive=None, not_sensitive=None):
     for v in (database, schema_name):
         if not re.match(r"^[A-Za-z_][A-Za-z0-9_$]*$", v or ""):
@@ -76,12 +82,12 @@ def describe_snowflake(runner, database, schema_name, extra_sensitive=None, not_
         key = f"{database}.{schema_name}.{t}".lower()
         sch.tables.setdefault(key, []).append((c.lower(), ty))
         if len(row) > 3 and row[3]:
-            sch.notes[f"{key}.{c.lower()}"] = str(row[3])[:300]  # column COMMENTs become descriptions
+            sch.notes[f"{key}.{c.lower()}"] = _comment(row[3])  # column COMMENTs become descriptions
     _, trows = runner._raw(
         f"SELECT table_name, comment FROM {database}.INFORMATION_SCHEMA.TABLES WHERE table_schema = %s",
         (schema_name.upper(),))
     for row in trows:
         key = f"{database}.{schema_name}.{row[0]}".lower()
         if key in sch.tables and len(row) > 1 and row[1]:
-            sch.notes[key] = str(row[1])[:300]
+            sch.notes[key] = _comment(row[1])
     return _finish(sch, extra_sensitive, not_sensitive)

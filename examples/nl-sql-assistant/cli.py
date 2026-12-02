@@ -9,9 +9,11 @@
   python3 cli.py --domain merchant_services --eval           # score answers against known-good SQL
 
 Model: Claude through the Anthropic API (ANTHROPIC_API_KEY), or --provider bedrock (AWS credentials,
-pass the Bedrock model id with --model). What is sent: the question and table/column names and
-types; for the explanation, computed facts plus up to 20 rows with personal values masked
-(--explain facts sends no rows, --explain none makes no second call).
+pass the Bedrock model id with --model). What is sent: the question; table/column names, types and
+descriptions (Snowflake COMMENTs, masked, or a domain pack's); a domain pack's metric definitions,
+rules and examples; for the explanation, computed facts plus up to 20 rows with personal values
+masked (--explain facts sends no rows, --explain none makes no second call). --schema prints it.
+On Snowflake each query's EXPLAIN scan estimate is checked first (--max-scan-gb, 0 = off).
 """
 import argparse
 import json

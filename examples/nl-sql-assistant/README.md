@@ -49,7 +49,8 @@ role could write through this session. For a service user, also set `DEFAULT_SEC
 and don't grant privileges directly to the user.
 
 Before each query it runs `EXPLAIN USING JSON` and refuses anything whose scan estimate
-(`bytesAssigned`) is over `--max-scan-gb` (default 10; 0 turns the check off). The refusal goes back
+(`bytesAssigned`) is over `--max-scan-gb` (default 10; 0 turns the check off; the app has the same
+setting in its sidebar). The refusal goes back
 to Claude, which usually retries with a date filter. The estimate is an upper bound: pruning at run
 time can make the real scan smaller. If the plan can't be read, the query isn't run.
 
@@ -108,7 +109,7 @@ optionally `evals.json`), then `--domain <folder>`. The app has a pack picker in
 | Sent | Never sent |
 |---|---|
 | Your question | Values from columns flagged sensitive (name, email, phone, SSN, address, birth date, card or account number, salary, IP...) |
-| Table and column names, types and descriptions (Snowflake COMMENTs, or a domain pack's), plus the pack's metric definitions, rules and examples. `--schema` prints exactly this | Personal data found inside other values (emails, phone numbers, SSNs, card numbers are masked) |
+| Table and column names, types and descriptions (Snowflake COMMENTs with personal data masked, or a domain pack's), plus the pack's metric definitions, rules and examples. `--schema` prints exactly this | Personal data found inside other values (emails, phone numbers, SSNs, card numbers are masked) |
 | Errors from a refused or failed query, for a retry | Rows at all with `--explain facts`, or anything after the SQL with `--explain none` |
 | For the explanation: computed totals and up to 20 rows, masked | |
 
@@ -143,9 +144,10 @@ They cover 30+ refused statements, writes blocked by the database even with the 
 schema flags, masking, self-correction, the audit log, and that no personal value reaches the
 model.
 
-`python3 tests/nl_sql_merchant/test_merchant.py`: 102 checks for the merchant pack. Every example,
+`python3 tests/nl_sql_merchant/test_merchant.py`: 115 checks for the merchant pack. Every example,
 gold and naive query passes the guard as SQLite and as Snowflake and runs on the demo data; gold
-SQL scores 9/9 and naive 0/9 through a fake client; no contact value reaches the model; the
+SQL scores 9/9 and naive 0/9 through a fake client; rounded answers pass but rounding too coarse to
+tell gold from naive fails; no contact value reaches the model; Snowflake COMMENTs are masked; the
 Snowflake session turns secondary roles off; the scan check refuses before running, fails closed
 on an unreadable plan, and feeds back so a narrower retry runs; and the setup script grants no
 writes, no future or direct-to-user grants, and nothing on the contact table.

@@ -108,6 +108,10 @@ def main():
         g = r.run(dom.render(c["gold"], sch), 1000)[1]
         n = r.run(dom.render(c["naive"], sch), 1000)[1]
         check(not evals.compare(g, n, c.get("ordered", False))[0], f"{c['id']}: naive answer differs from gold")
+        gaps = [abs(a - b) / abs(a) for gr, nr in zip(g, n) for a, b in zip(gr, nr)
+                if evals._num(a) and evals._num(b) and a]
+        check(not gaps or max(gaps) > evals.MIN_PRECISION,
+              f"{c['id']}: naive stays wrong even rounded as coarsely as compare allows")
 
     # ---------- compare() ----------
     check(evals.compare([("A", 0.25), ("B", 0.5)], [("B", 50.0, "x"), ("A", 25.0, "y")])[0],
@@ -116,6 +120,12 @@ def main():
     check(not evals.compare([(1,)], [(1,), (2,)])[0], "compare: row count matters")
     check(not evals.compare([(1.0,)], [(1.01,)])[0] and evals.compare([(1.0,)], [(1.0000000001,)])[0],
           "compare: numbers within 1e-6")
+    check(evals.compare([(1970981.08,)], [(1970981,)])[0] and evals.compare([(89.170813,)], [(89.17,)])[0],
+          "compare: rounded money passes")
+    check(evals.compare([(0.0284924,)], [(0.0285,)])[0] and evals.compare([(0.0284924,)], [(2.85,)])[0],
+          "compare: rounded fraction and rounded percent pass")
+    check(not evals.compare([(0.0284924,)], [(0.03,)])[0] and not evals.compare([(0.2925,)], [(0.3,)])[0],
+          "compare: rounding too coarse to tell answers apart fails")
     lo, hi = evals.wilson(9, 9)
     check(hi == 1.0 and lo < 0.75, f"wilson interval is wide on 9 cases ({lo:.2f})")
 
@@ -219,6 +229,26 @@ def main():
     res = assistant.Assistant(sfr, sf, ClaudeSQL(client=fake, model="m"), explain="none").ask("November sales")
     fb = fake.messages.requests[1]["messages"][0]["content"]
     check(res.ok and res.attempts == 2 and "GB" in fb, "scan refusal feeds back and the narrower retry runs")
+
+    # Snowflake COMMENTs are free text that goes to the model: masked like row values
+    class InfoCur(Cur):
+        def execute(self, sql, *a):
+            self.conn.log.append(sql)
+            if "INFORMATION_SCHEMA.COLUMNS" in sql:
+                self.description = [("TABLE_NAME",), ("COLUMN_NAME",), ("DATA_TYPE",), ("COMMENT",)]
+                self.rows = [("FCT_FUNDING", "NET_DEPOSIT", "NUMBER", "Ask jane.doe@corp.example or 214-555-0182"),
+                             ("FCT_FUNDING", "COMPANY_ID", "TEXT", None)]
+            elif "INFORMATION_SCHEMA.TABLES" in sql:
+                self.description, self.rows = [("TABLE_NAME",), ("COMMENT",)], [("FCT_FUNDING", "Owner: 123-45-6789")]
+
+    class InfoConn(Conn):
+        def cursor(self):
+            return InfoCur(self)
+
+    ssch = schema.describe_snowflake(db.SnowflakeRunner(conn=InfoConn(), role="R"), "MERCHANT_DEMO", "MART")
+    stext = ssch.text()
+    check("[masked]" in stext and "jane.doe" not in stext and "214-555" not in stext and "123-45-6789" not in stext,
+          "Snowflake COMMENTs are masked before they reach the schema text")
 
     # ---------- snowflake_setup.sql (static: never run here) ----------
     setup = (PACK / "snowflake_setup.sql").read_text()

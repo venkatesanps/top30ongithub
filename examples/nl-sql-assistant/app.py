@@ -43,7 +43,8 @@ with st.sidebar:
         database = st.text_input("Database", "")
         sf_schema = st.text_input("Schema", "")
         warehouse = st.text_input("Warehouse (optional)", "")
-        conn_args = ("snowflake", conn_name, role, database, sf_schema, warehouse or None)
+        scan_gb = st.number_input("Max scan (GB, EXPLAIN estimate; 0 = no check)", 0.0, 10000.0, 10.0, step=1.0)
+        conn_args = ("snowflake", conn_name, role, database, sf_schema, warehouse or None, scan_gb)
     st.header("Model")
     provider = st.radio("Provider", ["anthropic", "bedrock"], horizontal=True,
                         help="Bedrock keeps traffic in your AWS account (AWS credentials, Bedrock model id).")
@@ -68,8 +69,9 @@ def connect(args):
             mod.build(p)
         r = db.SQLiteRunner(p)
         return r, schema.describe_sqlite(r)
-    _, conn_name, role, database, sf_schema, warehouse = args
-    r = db.SnowflakeRunner(connection_name=conn_name or None, role=role, warehouse=warehouse)
+    _, conn_name, role, database, sf_schema, warehouse, scan_gb = args
+    r = db.SnowflakeRunner(connection_name=conn_name or None, role=role, warehouse=warehouse,
+                           max_scan_bytes=int(scan_gb * 1e9) or None)
     return r, schema.describe_snowflake(r, database, sf_schema)
 
 

@@ -133,8 +133,8 @@ class SnowflakeRunner:
             plan = json.loads(plan) if isinstance(plan, str) else plan
             return int(plan["GlobalStats"]["bytesAssigned"])
         except (IndexError, KeyError, TypeError, ValueError):
-            raise ScanLimitError("couldn't read the scan estimate from EXPLAIN, so the query wasn't run "
-                                 "(a scan limit is set)") from None
+            raise ScanLimitError("couldn't read the scan estimate from EXPLAIN, so the query wasn't run; "
+                                 "if this keeps happening, turn the check off with --max-scan-gb 0") from None
 
     def run(self, sql, max_rows=1000):
         if self.max_scan_bytes:
