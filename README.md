@@ -180,6 +180,9 @@ projects to. To make that concrete for a data team, this kit includes one:
   in plain English. Claude writes one query through tool calling; a sqlglot guard, a read-only
   session and a read-only role each block writes on their own; personal columns are flagged and
   their values never reach the model. CLI and Streamlit, built test-first with Superpowers (5).
+  A merchant services domain pack adds card-acquiring metric definitions, a demo database, gold-vs-naive
+  evals and a Snowflake setup script; on Snowflake it turns secondary roles off and refuses queries whose
+  EXPLAIN scan estimate is too big.
 - **[templates/claude-code-action](templates/claude-code-action/)**: `claude.yml` (tag @claude on
   issues and PRs) and `sql-review-bedrock.yml` (reviews every PR that touches `.sql`, on Amazon
   Bedrock through GitHub OIDC, so there's no Anthropic API key and traffic stays in your AWS account).

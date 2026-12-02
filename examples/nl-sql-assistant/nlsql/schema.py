@@ -20,6 +20,7 @@ class Schema:
     dialect: str
     tables: dict = field(default_factory=dict)  # name -> [(column, type)]
     sensitive: set = field(default_factory=set)  # {"table.column"}, lowercase
+    notes: dict = field(default_factory=dict)  # "table" or "table.column" -> description (from a domain pack or DB comments)
 
     def known_tables(self):
         return set(self.tables)
@@ -31,8 +32,15 @@ class Schema:
         lines = [f"-- dialect: {self.dialect}. Columns marked [sensitive] hold personal data:"
                  " don't select them unless the question asks for them."]
         for t, cols in sorted(self.tables.items()):
-            parts = [f"{c} {ty}" + (" [sensitive]" if f"{t}.{c}".lower() in self.sensitive else "") for c, ty in cols]
-            lines.append(f"{t}({', '.join(parts)})")
+            flag = lambda c: " [sensitive]" if f"{t}.{c}".lower() in self.sensitive else ""  # noqa: E731
+            if not any(k == t or k.startswith(t + ".") for k in self.notes):
+                lines.append(f"{t}({', '.join(f'{c} {ty}{flag(c)}' for c, ty in cols)})")
+                continue
+            lines.append(f"{t}(" + (f"  -- {self.notes[t]}" if t in self.notes else ""))
+            for i, (c, ty) in enumerate(cols):
+                note = self.notes.get(f"{t}.{c}")
+                lines.append(f"  {c} {ty}{flag(c)}{',' if i < len(cols) - 1 else ''}" + (f"  -- {note}" if note else ""))
+            lines.append(")")
         return "\n".join(lines)
 
 
@@ -61,8 +69,19 @@ def describe_snowflake(runner, database, schema_name, extra_sensitive=None, not_
             raise ValueError(f"not a valid identifier: {v}")
     sch = Schema("snowflake")
     _, rows = runner._raw(
-        f"SELECT table_name, column_name, data_type FROM {database}.INFORMATION_SCHEMA.COLUMNS "
+        f"SELECT table_name, column_name, data_type, comment FROM {database}.INFORMATION_SCHEMA.COLUMNS "
         f"WHERE table_schema = %s ORDER BY table_name, ordinal_position", (schema_name.upper(),))
-    for t, c, ty in rows:
-        sch.tables.setdefault(f"{database}.{schema_name}.{t}".lower(), []).append((c.lower(), ty))
+    for row in rows:
+        t, c, ty = row[0], row[1], row[2]
+        key = f"{database}.{schema_name}.{t}".lower()
+        sch.tables.setdefault(key, []).append((c.lower(), ty))
+        if len(row) > 3 and row[3]:
+            sch.notes[f"{key}.{c.lower()}"] = str(row[3])[:300]  # column COMMENTs become descriptions
+    _, trows = runner._raw(
+        f"SELECT table_name, comment FROM {database}.INFORMATION_SCHEMA.TABLES WHERE table_schema = %s",
+        (schema_name.upper(),))
+    for row in trows:
+        key = f"{database}.{schema_name}.{row[0]}".lower()
+        if key in sch.tables and len(row) > 1 and row[1]:
+            sch.notes[key] = str(row[1])[:300]
     return _finish(sch, extra_sensitive, not_sensitive)

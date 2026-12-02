@@ -6,3 +6,4 @@ node_modules/
 graphify-out/
 build/
 examples/nl-sql-assistant/sample/shop.db
+examples/nl-sql-assistant/domains/*/*.db

@@ -73,8 +73,9 @@ class ClaudeSQL:
         for k in self.usage:
             self.usage[k] += int(getattr(u, k, 0) or 0)
 
-    def generate(self, question, schema_text, dialect, feedback=None):
-        """Return (sql, intent). feedback: list of (previous_sql, error) from earlier attempts."""
+    def generate(self, question, schema_text, dialect, feedback=None, context=""):
+        """Return (sql, intent). feedback: list of (previous_sql, error) from earlier attempts.
+        context: business definitions from a domain pack (sent with the schema, prompt-cached)."""
         content = f"Question: {question}"
         for prev, err in feedback or []:
             content += f"\n\nYour previous query:\n{prev}\nwas rejected: {err}\nWrite a corrected query."
@@ -83,7 +84,9 @@ class ClaudeSQL:
             max_tokens=self.max_tokens,
             system=[
                 {"type": "text", "text": SYSTEM.format(dialect=dialect)},
-                {"type": "text", "text": "Schema:\n" + schema_text, "cache_control": {"type": "ephemeral"}},
+                {"type": "text", "cache_control": {"type": "ephemeral"},
+                 "text": "Schema:\n" + schema_text + (
+                     "\n\nBusiness definitions (follow these over your own assumptions):\n" + context if context else "")},
             ],
             tools=[TOOL],
             tool_choice={"type": "tool", "name": "run_sql"},

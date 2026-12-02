@@ -5,6 +5,8 @@
   python3 cli.py --snowflake my_conn --role ANALYST_RO --database ANALYTICS --sf-schema MART "Revenue by month this year"
   python3 cli.py --sqlite sample/shop.db --schema          # print exactly what schema text is sent
   python3 cli.py --sqlite sample/shop.db --sql "SELECT ..." # guard + run your own SQL, no model call
+  python3 cli.py --domain merchant_services "Chargeback rate by company for November 2026"   # merchant demo DB
+  python3 cli.py --domain merchant_services --eval           # score answers against known-good SQL
 
 Model: Claude through the Anthropic API (ANTHROPIC_API_KEY), or --provider bedrock (AWS credentials,
 pass the Bedrock model id with --model). What is sent: the question and table/column names and
@@ -19,25 +21,43 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from nlsql import db, schema  # noqa: E402
+from nlsql import db, schema, domain as domains  # noqa: E402
 from nlsql.assistant import Assistant  # noqa: E402
 
 
 def build(a):
+    dom = domains.load(a.domain) if a.domain else None
+    if dom and not a.sqlite and not a.snowflake:
+        a.sqlite = str(dom.folder / dom.sample_db)  # the domain's demo database
     if a.sqlite:
         p = Path(a.sqlite).expanduser()
         if not p.exists() and p.name == "shop.db":
             sys.path.insert(0, str(HERE / "sample"))
             import make_sample
             make_sample.build(p)
+        elif not p.exists() and dom and p.name == dom.sample_db:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("domain_sample", dom.folder / "make_sample.py")
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mod.build(p)
         runner = db.SQLiteRunner(p, timeout=a.timeout)
         sch = schema.describe_sqlite(runner, a.sensitive, a.not_sensitive)
     else:
         if not (a.role and a.database and a.sf_schema):
             sys.exit("--snowflake needs --role (read-only), --database and --sf-schema")
-        runner = db.SnowflakeRunner(connection_name=a.snowflake, role=a.role, warehouse=a.warehouse, timeout=a.timeout)
+        limit = int(a.max_scan_gb * 1e9) if a.max_scan_gb else None
+        runner = db.SnowflakeRunner(connection_name=a.snowflake, role=a.role, warehouse=a.warehouse, timeout=a.timeout,
+                                    max_scan_bytes=limit)
         sch = schema.describe_snowflake(runner, a.database, a.sf_schema, a.sensitive, a.not_sensitive)
-    return runner, sch
+    context = ""
+    if dom:
+        missing = dom.missing_tables(sch)
+        if missing:  # e.g. the role can't see the personal-data table, which is the safer setup
+            print(f"note: domain {dom.name} describes tables this role can't see: {', '.join(missing)}", file=sys.stderr)
+        dom.apply(sch)
+        context = dom.context_text(sch)
+    return runner, sch, context, dom
 
 
 def show(res, as_json):
@@ -63,10 +83,16 @@ def show(res, as_json):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    src = ap.add_mutually_exclusive_group(required=True)
+    src = ap.add_mutually_exclusive_group()
     src.add_argument("--sqlite", help="path to a SQLite file (sample/shop.db is created if missing)")
     src.add_argument("--snowflake", metavar="CONNECTION", help="connection name in ~/.snowflake/connections.toml")
     ap.add_argument("question", nargs="?")
+    ap.add_argument("--domain", help="business definitions pack under domains/, e.g. merchant_services "
+                                     "(uses its demo database unless --sqlite or --snowflake is given)")
+    ap.add_argument("--eval", nargs="?", const="", metavar="EVALS_JSON",
+                    help="score the assistant on known-good questions (default: the domain's evals.json)")
+    ap.add_argument("--max-scan-gb", type=float, default=10.0,
+                    help="Snowflake: refuse queries whose EXPLAIN scan estimate is above this (0 = no check)")
     ap.add_argument("--role", help="Snowflake read-only role (required; admin roles are refused)")
     ap.add_argument("--database")
     ap.add_argument("--sf-schema")
@@ -84,13 +110,28 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
 
+    if not (a.sqlite or a.snowflake or a.domain):
+        ap.error("pick a source: --sqlite, --snowflake or --domain")
     try:
-        runner, sch = build(a)
-    except (db.ReadOnlyError, FileNotFoundError, ValueError) as e:
+        runner, sch, context, dom = build(a)
+    except (db.ReadOnlyError, FileNotFoundError, ValueError, KeyError) as e:
         sys.exit(f"error: {e}")
     if a.schema:
         print(sch.text())
+        if context:
+            print("\nBusiness definitions (follow these over your own assumptions):\n" + context)
         return 0
+    if a.eval is not None:
+        from nlsql import evals
+        path = Path(a.eval) if a.eval else (dom.folder / "evals.json" if dom else None)
+        if not path:
+            ap.error("--eval needs a file, or --domain with an evals.json")
+        from nlsql.llm import ClaudeSQL, DEFAULT_MODEL
+        llm = ClaudeSQL(model=a.model or DEFAULT_MODEL, provider=a.provider)
+        asst = Assistant(runner, sch, llm, explain="none", max_rows=a.max_rows, audit_path=a.audit, context=context)
+        report = evals.run(asst, json.loads(path.read_text()), dom)
+        print(evals.format_report(report))
+        return 0 if report["passed"] == report["total"] else 1
     if a.sql:
         res = Assistant(runner, sch, llm=None, max_rows=a.max_rows, audit_path=a.audit).run_sql(a.sql)
     else:
@@ -98,7 +139,8 @@ def main(argv=None):
             ap.error("ask a question, or use --sql / --schema")
         from nlsql.llm import ClaudeSQL, DEFAULT_MODEL
         llm = ClaudeSQL(model=a.model or DEFAULT_MODEL, provider=a.provider)
-        res = Assistant(runner, sch, llm, explain=a.explain, max_rows=a.max_rows, audit_path=a.audit).ask(a.question)
+        res = Assistant(runner, sch, llm, explain=a.explain, max_rows=a.max_rows, audit_path=a.audit,
+                        context=context).ask(a.question)
     show(res, a.json)
     return 0 if res.ok else 2
 

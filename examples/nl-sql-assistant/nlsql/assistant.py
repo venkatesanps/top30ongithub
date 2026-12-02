@@ -60,12 +60,13 @@ def sensitive_output_columns(sql, dialect, columns, sensitive_names):
 
 
 class Assistant:
-    def __init__(self, runner, schema, llm, explain="sample", max_rows=1000, max_attempts=3, audit_path=None):
+    def __init__(self, runner, schema, llm, explain="sample", max_rows=1000, max_attempts=3, audit_path=None, context=""):
         if explain not in ("sample", "facts", "none"):
             raise ValueError("explain must be sample, facts or none")
         self.runner, self.schema, self.llm = runner, schema, llm
         self.explain, self.max_rows, self.max_attempts = explain, max_rows, max_attempts
         self.audit_path = Path(audit_path).expanduser() if audit_path else None
+        self.context = context  # business definitions (domain pack), sent with the schema
 
     def run_sql(self, sql, question="(your SQL)"):
         """Guard and run SQL you wrote yourself. No model call."""
@@ -92,7 +93,11 @@ class Assistant:
         feedback = []
         for attempt in range(1, self.max_attempts + 1):
             res.attempts = attempt
-            sql, intent = self.llm.generate(question, self.schema.text(), self.runner.dialect, feedback)
+            if self.context:
+                sql, intent = self.llm.generate(question, self.schema.text(), self.runner.dialect, feedback,
+                                                context=self.context)
+            else:
+                sql, intent = self.llm.generate(question, self.schema.text(), self.runner.dialect, feedback)
             res.sql, res.intent = sql, intent
             v = guard.validate(sql, self.runner.dialect, self.schema.known_tables(), self.max_rows)
             if not v.ok:

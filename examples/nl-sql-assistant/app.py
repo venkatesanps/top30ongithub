@@ -4,6 +4,7 @@
     export ANTHROPIC_API_KEY=...                       # or pick Bedrock in the sidebar
     streamlit run examples/nl-sql-assistant/app.py
 """
+import copy
 import os
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "sample"))
 
-from nlsql import db, schema  # noqa: E402
+from nlsql import db, schema, domain as domains  # noqa: E402
 from nlsql.assistant import Assistant  # noqa: E402
 from nlsql.llm import ClaudeSQL, DEFAULT_MODEL  # noqa: E402
 
@@ -23,11 +24,18 @@ st.title("Ask your data")
 st.caption("Plain English in, read-only SQL out. Every query is parsed and checked before it runs, "
            "on a read-only connection.")
 
+packs = sorted(d.name for d in domains.DOMAINS.iterdir() if (d / "domain.json").exists())
+
 with st.sidebar:
+    st.header("Business definitions")
+    pack = st.selectbox("Domain pack", ["(none)"] + packs,
+                        help="Metric definitions, rules and examples sent with the schema, e.g. merchant_services.")
+    dom = domains.load(pack) if pack != "(none)" else None
     st.header("Database")
     kind = st.radio("Source", ["SQLite", "Snowflake"], horizontal=True)
     if kind == "SQLite":
-        path = st.text_input("SQLite file", str(HERE / "sample" / "shop.db"))
+        default_db = dom.folder / dom.sample_db if dom and dom.sample_db else HERE / "sample" / "shop.db"
+        path = st.text_input("SQLite file", str(default_db))
         conn_args = ("sqlite", path)
     else:
         conn_name = st.text_input("Connection (connections.toml)", "")
@@ -52,6 +60,12 @@ def connect(args):
         if not p.exists() and p.name == "shop.db":
             import make_sample
             make_sample.build(p)
+        elif not p.exists() and dom and p.name == dom.sample_db:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("domain_sample", dom.folder / "make_sample.py")
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mod.build(p)
         r = db.SQLiteRunner(p)
         return r, schema.describe_sqlite(r)
     _, conn_name, role, database, sf_schema, warehouse = args
@@ -61,13 +75,24 @@ def connect(args):
 
 try:
     runner, sch = connect(conn_args)
+    sch = copy.deepcopy(sch)  # the cached schema stays plain; the pack is applied per run
+    context = ""
+    if dom:
+        missing = dom.missing_tables(sch)
+        if missing:
+            st.warning(f"The {dom.name} pack describes tables this connection can't see: {', '.join(missing)}")
+        dom.apply(sch)
+        context = dom.context_text(sch)
 except Exception as e:  # show the reason, don't crash the page
     st.error(f"Can't connect: {e}")
     st.stop()
 
 with st.expander(f"Schema sent to the model ({len(sch.tables)} tables, {len(sch.sensitive)} sensitive columns)"):
     st.code(sch.text(), language="sql")
-    st.caption("Names and types only. Values from [sensitive] columns are never sent.")
+    st.caption("Names, types and descriptions only. Values from [sensitive] columns are never sent.")
+if context:
+    with st.expander(f"Business definitions sent with it ({dom.title or dom.name})"):
+        st.code(context, language="text")
 
 
 def render(res):
@@ -85,7 +110,8 @@ def render(res):
 
 
 audit = Path("~/.nl-sql-assistant/audit.jsonl").expanduser()
-q = st.text_input("Question", placeholder="Show top 5 products by revenue")
+q = st.text_input("Question", placeholder=(dom.examples[0]["question"] if dom and dom.examples
+                                          else "Show top 5 products by revenue"))
 if st.button("Ask", type="primary", disabled=not q):
     try:
         llm = ClaudeSQL(model=model, provider=provider)
@@ -93,10 +119,12 @@ if st.button("Ask", type="primary", disabled=not q):
         st.error(f"Model not available: {e}")
         st.stop()
     with st.spinner("Writing and checking SQL..."):
-        res = Assistant(runner, sch, llm, explain=explain, max_rows=int(max_rows), audit_path=audit).ask(q)
+        res = Assistant(runner, sch, llm, explain=explain, max_rows=int(max_rows), audit_path=audit, context=context).ask(q)
     render(res)
 
 with st.expander("Run your own SQL (no model call)"):
-    own = st.text_area("SQL", "SELECT category, COUNT(*) AS products FROM products GROUP BY category")
+    starter = (dom.render(dom.examples[0]["sql"], sch) if dom and dom.examples
+               else "SELECT category, COUNT(*) AS products FROM products GROUP BY category")
+    own = st.text_area("SQL", starter)
     if st.button("Check and run"):
         render(Assistant(runner, sch, llm=None, max_rows=int(max_rows), audit_path=audit).run_sql(own))

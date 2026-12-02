@@ -1,0 +1,98 @@
+{
+ "name": "merchant_services",
+ "title": "Merchant services (card acquiring)",
+ "description": "A payment processor's view of its merchants: the merchant hierarchy, card authorizations, settled sales and refunds with their fees, chargebacks, and daily funding to merchants. Synthetic demo data covering 2026-09-01 to 2026-11-30.",
+ "sample_db": "merchant.db",
+ "tables": {
+  "dim_merchant_hierarchy": {
+   "about": "One row per merchant location (the level transactions post at), with its business unit, company and organization above it.",
+   "columns": {
+    "location_id": "Location (store or website) ID, e.g. LOC-001. Transactions post here.",
+    "company_id": "Company ID. Funding, contacts and pricing are set at this level.",
+    "org_id": "Top of the hierarchy: a group that owns several companies.",
+    "mcc": "Merchant category code (4 digits, as text).",
+    "status": "ACTIVE or CLOSED.",
+    "risk_tier": "LOW, MEDIUM or HIGH.",
+    "pricing_plan": "INTERCHANGE_PLUS, TIERED or FLAT.",
+    "open_date": "Date the location started processing."
+   }
+  },
+  "dim_company_contact": {
+   "about": "Owner contact and banking details per company. Personal data: select only when explicitly asked.",
+   "columns": {"tax_id": "Company tax ID.", "bank_account_number": "Account that receives funding."}
+  },
+  "fct_authorization": {
+   "about": "One row per authorization request, approved or declined.",
+   "columns": {
+    "auth_date": "Date of the authorization.",
+    "entry_mode": "CHIP, CONTACTLESS, SWIPED (card present) or ECOMMERCE, KEYED (card not present).",
+    "amount": "Requested amount in USD.",
+    "is_approved": "1 = approved, 0 = declined.",
+    "decline_reason": "Why it was declined; NULL when approved."
+   }
+  },
+  "fct_settled_transaction": {
+   "about": "One row per settled sale or refund. Declined authorizations never appear here.",
+   "columns": {
+    "settle_date": "Date the transaction settled.",
+    "txn_type": "SALE or REFUND.",
+    "amount": "USD, always positive. Refunds are rows with txn_type = 'REFUND', not negative amounts.",
+    "settlement_type": "SETTLED (the processor funds the merchant and charges fees) or CONVEYED (the card brand funds the merchant directly; no processor fees, not in funding).",
+    "interchange_fee": "Paid to the card issuer, USD. 0 for conveyed and refund rows.",
+    "network_fee": "Card network assessment, USD.",
+    "processor_fee": "The processor's own markup, USD.",
+    "downgrade_reason": "Why the sale earned a worse interchange rate (e.g. KEYED_ENTRY); NULL if it qualified."
+   }
+  },
+  "fct_chargeback": {
+   "about": "One row per chargeback (dispute) received from a card issuer, linked to the disputed sale.",
+   "columns": {
+    "received_date": "Date the chargeback arrived.",
+    "reason_category": "FRAUD, CONSUMER_DISPUTE, PROCESSING_ERROR or AUTHORIZATION.",
+    "amount": "Disputed amount, USD.",
+    "status": "OPEN, WON (merchant kept the money) or LOST."
+   }
+  },
+  "fct_funding": {
+   "about": "One row per company per funding day: what the processor paid into the merchant's bank account. Company level only.",
+   "columns": {
+    "settled_sales": "Settled (not conveyed) sales that day.",
+    "net_deposit": "settled_sales - refunds - chargebacks - fees - reserve_hold: the amount actually deposited.",
+    "reserve_hold": "Funds held back against chargeback risk."
+   }
+  }
+ },
+ "sensitive": ["dim_company_contact.owner_name", "dim_company_contact.tax_id", "dim_company_contact.bank_account_number"],
+ "metrics": [
+  {"name": "Sales volume", "aka": ["processing volume", "gross sales", "volume", "revenue"],
+   "definition": "SUM(amount) over {fct_settled_transaction} WHERE txn_type = 'SALE'. Includes CONVEYED sales unless the question says funded or settled-only. Never count REFUND rows as sales."},
+  {"name": "Refund volume", "definition": "SUM(amount) over {fct_settled_transaction} WHERE txn_type = 'REFUND'."},
+  {"name": "Net sales volume", "aka": ["net volume", "net sales"],
+   "definition": "Sales volume minus refund volume, over the same period and scope."},
+  {"name": "Average ticket", "aka": ["average transaction size", "average sale"],
+   "definition": "AVG(amount) over SALE rows of {fct_settled_transaction}."},
+  {"name": "Approval rate", "aka": ["auth rate", "approval %"],
+   "definition": "SUM(is_approved) * 1.0 / COUNT(*) over {fct_authorization}. It needs the declines, so never compute it from {fct_settled_transaction}."},
+  {"name": "Chargeback rate", "aka": ["chargeback ratio", "dispute rate"],
+   "definition": "COUNT of chargebacks received in the period / COUNT of SALE transactions settled in the same period, for the same scope. Count-based, not amount-based. Compute the two counts separately (subqueries or CTEs), then divide."},
+  {"name": "Effective rate", "aka": ["processing cost %", "fee rate"],
+   "definition": "SUM(interchange_fee + network_fee + processor_fee) / SUM(amount) over SALE rows WHERE settlement_type = 'SETTLED'. Conveyed sales carry no processor fees, so leave them out of the denominator."},
+  {"name": "Card not present (CNP)", "aka": ["online", "e-commerce", "CNP"],
+   "definition": "entry_mode IN ('ECOMMERCE', 'KEYED'). Card present is CHIP, CONTACTLESS or SWIPED."},
+  {"name": "Funded amount", "aka": ["deposits", "paid out", "funding"],
+   "definition": "SUM(net_deposit) over {fct_funding}."}
+ ],
+ "rules": [
+  "\"Merchant\" means a company (company_id, company_name) unless the question says location, store, site or MID.",
+  "Transactions, authorizations and chargebacks post at location_id; join them to {dim_merchant_hierarchy} on location_id to roll up to business unit, company or org.",
+  "{fct_funding} is company-level. Never join it to location-level rows: each company has several locations, so the totals would multiply. Filter companies with WHERE company_id IN (SELECT company_id FROM {dim_merchant_hierarchy} WHERE ...).",
+  "Use the date that belongs to the measure: settle_date for sales, refunds and fees; auth_date for approvals; received_date for chargebacks; funding_date for funding.",
+  "For a month, filter with a half-open range, e.g. settle_date >= '2026-11-01' AND settle_date < '2026-12-01'. The data covers 2026-09-01 to 2026-11-30.",
+  "Rates are fractions (0.0123); say they're fractions or multiply by 100 AS ..._pct.",
+  "Location count per company varies, so use COUNT(DISTINCT ...) when counting merchants or locations through a join."
+ ],
+ "examples": [
+  {"question": "Sales volume by company for October 2026, highest first",
+   "sql": "SELECT h.company_name, SUM(t.amount) AS sales_volume FROM {fct_settled_transaction} t JOIN {dim_merchant_hierarchy} h ON h.location_id = t.location_id WHERE t.txn_type = 'SALE' AND t.settle_date >= '2026-10-01' AND t.settle_date < '2026-11-01' GROUP BY h.company_name ORDER BY sales_volume DESC"}
+ ]
+}

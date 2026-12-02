@@ -2,9 +2,12 @@
 
 SQLiteRunner     opens the file read-only (mode=ro), sets PRAGMA query_only, and installs an
                  authorizer that denies everything except reading. Long queries are cut off.
-SnowflakeRunner  runs under a named role (never an admin role), with a statement timeout and a
-                 query tag. Lock 3 is yours: give that role USAGE + SELECT only (see README).
+SnowflakeRunner  runs under a named role (never an admin role) with secondary roles switched off,
+                 a statement timeout and a query tag. Optionally checks EXPLAIN's scan
+                 estimate first and refuses queries that would scan too much. Lock 3 is
+                 yours: give that role USAGE + SELECT only (see README).
 """
+import json
 import re
 import sqlite3
 import time
@@ -17,6 +20,10 @@ class ReadOnlyError(Exception):
 
 class QueryError(Exception):
     """The query is a read but failed (bad column, syntax the engine rejects, timeout)."""
+
+
+class ScanLimitError(QueryError):
+    """EXPLAIN says the query could scan more than the limit (or the plan couldn't be read)."""
 
 
 _DENY_FUNCS = {"load_extension", "writefile", "readfile", "edit", "fts3_tokenizer"}
@@ -76,7 +83,8 @@ _IDENT = re.compile(r'^[A-Za-z_][A-Za-z0-9_$]*$|^"[^"]+"$')
 class SnowflakeRunner:
     dialect = "snowflake"
 
-    def __init__(self, conn=None, connection_name=None, role="", timeout=60, warehouse=None, tag="nl-sql-assistant"):
+    def __init__(self, conn=None, connection_name=None, role="", timeout=60, warehouse=None, tag="nl-sql-assistant",
+                 max_scan_bytes=None):
         role = (role or "").strip()
         if not role:
             raise ReadOnlyError("name a read-only role (--role): the assistant won't run under your default role")
@@ -88,8 +96,11 @@ class SnowflakeRunner:
         if conn is None:
             import snowflake.connector  # pip install snowflake-connector-python
             conn = snowflake.connector.connect(connection_name=connection_name) if connection_name else snowflake.connector.connect()
-        self.conn, self.role = conn, role
+        self.conn, self.role, self.max_scan_bytes = conn, role, max_scan_bytes
         self._raw_exec(f"USE ROLE {role}")
+        # New users default to ALL secondary roles, and secondary roles authorize SQL too: a user who
+        # also holds a write role could write through it. Authorization must come from this role alone.
+        self._raw_exec("USE SECONDARY ROLES NONE")
         if warehouse:
             self._raw_exec(f"USE WAREHOUSE {warehouse}")
         self._raw_exec(f"ALTER SESSION SET STATEMENT_TIMEOUT_IN_SECONDS = {int(timeout)}")
@@ -110,7 +121,28 @@ class SnowflakeRunner:
         finally:
             cur.close()
 
+    def scan_estimate(self, sql):
+        """Upper-bound bytes the query may scan: GlobalStats.bytesAssigned from EXPLAIN USING JSON,
+        which compiles the query without running it. Runtime pruning can make the real scan smaller."""
+        try:
+            _, rows = self._raw("EXPLAIN USING JSON " + sql, max_rows=1)
+        except Exception as e:
+            raise QueryError(str(e).splitlines()[0][:500]) from None
+        try:
+            plan = rows[0][0]
+            plan = json.loads(plan) if isinstance(plan, str) else plan
+            return int(plan["GlobalStats"]["bytesAssigned"])
+        except (IndexError, KeyError, TypeError, ValueError):
+            raise ScanLimitError("couldn't read the scan estimate from EXPLAIN, so the query wasn't run "
+                                 "(a scan limit is set)") from None
+
     def run(self, sql, max_rows=1000):
+        if self.max_scan_bytes:
+            est = self.scan_estimate(sql)
+            if est > self.max_scan_bytes:
+                raise ScanLimitError(f"EXPLAIN estimates this query may scan {est / 1e9:,.2f} GB, over the "
+                                     f"{self.max_scan_bytes / 1e9:,.2f} GB limit: filter on a date range or "
+                                     f"aggregate a smaller table")
         try:
             return self._raw(sql, max_rows=max_rows)
         except Exception as e:  # snowflake.connector.errors.ProgrammingError and friends
