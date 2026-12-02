@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="953" viewBox="0 0 600 953" role="img" aria-label="Used: metrics and AI. Clean data only pays off if people and AI read it the same way.">
+<title>Used: metrics and AI</title>
+<defs></defs>
+<rect width="600" height="953" fill="#fbfbf9"/>
+<text x="40" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d4f9e" letter-spacing="1.5">DATA ENGINEERING, EXPLAINED · 5 OF 5</text>
+<text x="40" y="74" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" fill="#22252a" font-weight="700">Used: metrics and AI</text>
+<text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#5d626b" font-style="italic">Clean data only pays off if people and AI read it the same way.</text>
+<line x1="40" y1="118" x2="560" y2="118" stroke="#d9d9d4" stroke-width="1"/>
+<text x="40" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">1 · METRICS: ONE DEFINITION</text>
+<rect x="40" y="160" width="245" height="70" rx="8" fill="#fcf0e2" stroke="#d07a1f" stroke-width="1.5"/>
+<text x="162.5" y="193" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#94520c" text-anchor="middle" font-weight="700">Finance</text>
+<text x="162.5" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#5d626b" text-anchor="middle">checkout minus refunds</text>
+<rect x="315" y="160" width="245" height="70" rx="8" fill="#e8f0fc" stroke="#2f6fd6" stroke-width="1.5"/>
+<text x="437.5" y="193" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#1d4f9e" text-anchor="middle" font-weight="700">Shop managers</text>
+<text x="437.5" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#5d626b" text-anchor="middle">sales at the checkout</text>
+<text x="40" y="260" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Two teams, two meanings of “sales”, two different</text>
+<text x="58.6" y="281" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">numbers.</text>
+<text x="40" y="310" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Agree one definition, write it down once, and have</text>
+<text x="58.6" y="331" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">every report use it.</text>
+<text x="40" y="364" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">2 · AI: AN INTERN WITH MILLIONS OF RECEIPTS</text>
+<text x="40" y="392" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· A forecasting tool learns from millions of receipts.</text>
+<text x="58.6" y="413" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">Feed it bad data and it gives confident garbage.</text>
+<text x="40" y="442" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Give it gold tables that pass validation tests.</text>
+<text x="40" y="471" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Give each metric a name and a description (“sale total</text>
+<text x="58.6" y="492" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">in dollars after refund”) so it reads them right.</text>
+<text x="40" y="525" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">3 · SAME LIMITS AS THE PERSON ASKING</text>
+<text x="48" y="567.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">PRODUCT</text>
+<text x="300" y="567.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">STOCK</text>
+<text x="470" y="567.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">HOME ADDRESS</text>
+<line x1="40" y1="583" x2="560" y2="583" stroke="#22252a" stroke-width="1"/>
+<text x="48" y="608.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">Bananas</text>
+<rect x="223" y="586" width="154" height="34" rx="4" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1"/>
+<text x="300" y="608.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#1f6438" text-anchor="middle" font-weight="700">in stock</text>
+<rect x="383" y="586" width="174" height="34" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="470" y="608.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#992626" text-anchor="middle" font-weight="700">hidden</text>
+<rect x="40" y="623" width="520" height="40" fill="#f2f2ef"/>
+<text x="48" y="648.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">Apples</text>
+<rect x="223" y="626" width="154" height="34" rx="4" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1"/>
+<text x="300" y="648.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#1f6438" text-anchor="middle" font-weight="700">in stock</text>
+<rect x="383" y="626" width="174" height="34" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="470" y="648.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#992626" text-anchor="middle" font-weight="700">hidden</text>
+<text x="40" y="687" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#5d626b">· A shelf stacker's question gets stock numbers, never</text>
+<text x="58.6" y="708" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#5d626b">customers' addresses.</text>
+<text x="40" y="741" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">4 · GOVERNANCE AND AGENTS</text>
+<text x="40" y="769" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Data governance: who owns the data, who can see it,</text>
+<text x="58.6" y="790" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">how it's used. The owner decides who may open it and</text>
+<text x="58.6" y="811" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">looks after fixing it.</text>
+<text x="40" y="840" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· An AI agent is an assistant that takes actions, like</text>
+<text x="58.6" y="861" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">booking a meeting with the banana supplier from email</text>
+<text x="58.6" y="882" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">and files. So the rules above matter even more.</text>
+<text x="40" y="937" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#5d626b">source: @sdw_online video "How I wish data engineering..." ch. 12, 16</text>
+</svg>

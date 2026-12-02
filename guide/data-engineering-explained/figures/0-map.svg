@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1407" viewBox="0 0 600 1407" role="img" aria-label="Data engineering on one page. Follow one banana sale from the checkout to AI, in five stages.">
+<title>Data engineering on one page</title>
+<defs></defs>
+<rect width="600" height="1407" fill="#fbfbf9"/>
+<text x="40" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d4f9e" letter-spacing="1.5">DATA ENGINEERING, EXPLAINED · MAP</text>
+<text x="40" y="74" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" fill="#22252a" font-weight="700">Data engineering on one page</text>
+<text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#5d626b" font-style="italic">Follow one banana sale from the checkout to AI, in five stages.</text>
+<line x1="40" y1="118" x2="560" y2="118" stroke="#d9d9d4" stroke-width="1"/>
+<rect x="40" y="140" width="520" height="34" rx="8" fill="#e8f0fc" stroke="#2f6fd6" stroke-width="1.5"/>
+<text x="52" y="162.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a">BORN</text>
+<text x="44" y="203" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Lines</text>
+<text x="190" y="201" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">every scan, web order and app tap writes</text>
+<text x="190" y="221" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">a line of data</text>
+<text x="44" y="255" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Born</text>
+<text x="190" y="253" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">a line records what, how many, how much</text>
+<text x="190" y="273" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">and when</text>
+<text x="44" y="307" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Sources</text>
+<text x="190" y="305" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">each shop, the website and the stock</text>
+<text x="190" y="325" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">system is a source</text>
+<rect x="40" y="354" width="520" height="34" rx="8" fill="#fcf0e2" stroke="#d07a1f" stroke-width="1.5"/>
+<text x="52" y="376.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a">MOVED</text>
+<text x="44" y="417" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Pipeline</text>
+<text x="190" y="415" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">copies data from its sources to one</text>
+<text x="190" y="435" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">central place, in batches</text>
+<text x="44" y="469" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Orchestrator</text>
+<text x="190" y="467" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">runs the steps in order every night and</text>
+<text x="190" y="487" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">reruns them safely</text>
+<text x="44" y="521" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Streaming</text>
+<text x="190" y="519" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">moves each sale as it happens, for things</text>
+<text x="190" y="539" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">that can't wait</text>
+<rect x="40" y="568" width="520" height="34" rx="8" fill="#e2f4f1" stroke="#16897c" stroke-width="1.5"/>
+<text x="52" y="590.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a">STORED</text>
+<text x="44" y="631" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Spreadsheet</text>
+<text x="190" y="629" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">fine for one shop; copies drift into</text>
+<text x="190" y="649" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">different answers</text>
+<text x="44" y="683" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Database</text>
+<text x="190" y="681" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">tables linked by IDs, so a rename changes</text>
+<text x="190" y="701" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">one row</text>
+<text x="44" y="735" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Warehouse</text>
+<text x="190" y="733" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">a central store with rules, built for</text>
+<text x="190" y="753" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">questions</text>
+<text x="44" y="787" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Lake</text>
+<text x="190" y="785" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">any format, cheap, but no rules</text>
+<text x="44" y="819" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Lakehouse</text>
+<text x="190" y="817" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">lake files plus a rulebook: cheap and</text>
+<text x="190" y="837" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">trustworthy</text>
+<rect x="40" y="866" width="520" height="34" rx="8" fill="#f0eafa" stroke="#7e57c6" stroke-width="1.5"/>
+<text x="52" y="888.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a">CLEANED</text>
+<text x="44" y="929" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Layers</text>
+<text x="190" y="927" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">bronze (raw) to silver (clean) to gold</text>
+<text x="190" y="947" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">(answers)</text>
+<text x="44" y="981" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Shape</text>
+<text x="190" y="979" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">facts in the middle, dimensions around</text>
+<text x="190" y="999" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">them</text>
+<text x="44" y="1033" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Tests</text>
+<text x="190" y="1031" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">check the data before anyone uses it</text>
+<rect x="40" y="1060" width="520" height="34" rx="8" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1.5"/>
+<text x="52" y="1082.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a">USED</text>
+<text x="44" y="1123" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">Metrics</text>
+<text x="190" y="1121" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">one agreed definition per number, stored</text>
+<text x="190" y="1141" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">once</text>
+<text x="44" y="1175" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" font-weight="700">AI</text>
+<text x="190" y="1173" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">needs gold data, tests, and the asker's</text>
+<text x="190" y="1193" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#5d626b">access limits</text>
+<text x="40" y="1230" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#22252a">THREE JOBS</text>
+<text x="40" y="1258" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Collect, clean, deliver: so analysts, data scientists,</text>
+<text x="58.6" y="1279" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">reports, managers and AI get the right numbers.</text>
+<text x="40" y="1308" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#22252a">TOOLS NAMED AT THE END</text>
+<text x="40" y="1336" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Airflow, Spark, Snowflake, Databricks.</text>
+<text x="40" y="1391" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#5d626b">source: @sdw_online video "How I wish data engineering..." ch. 1-17</text>
+</svg>

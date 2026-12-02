@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="991" viewBox="0 0 600 991" role="img" aria-label="Moved: pipeline, orchestrator, streaming. How copies of the data get where they're needed, and when.">
+<title>Moved: pipeline, orchestrator, streaming</title>
+<defs><marker id="ar-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22252a"/></marker></defs>
+<rect width="600" height="991" fill="#fbfbf9"/>
+<text x="40" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d4f9e" letter-spacing="1.5">DATA ENGINEERING, EXPLAINED · 2 OF 5</text>
+<text x="40" y="74" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" fill="#22252a" font-weight="700">Moved: pipeline, orchestrator, streaming</text>
+<text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#5d626b" font-style="italic">How copies of the data get where they're needed, and when.</text>
+<line x1="40" y1="118" x2="560" y2="118" stroke="#d9d9d4" stroke-width="1"/>
+<text x="40" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">1 · PIPELINE: COPY TO ONE PLACE</text>
+<rect x="40" y="160" width="140" height="60" rx="8" fill="#f1f1ef" stroke="#22252a" stroke-width="1.5"/>
+<text x="110" y="188" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" text-anchor="middle" font-weight="700">Sources</text>
+<text x="110" y="208" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">shops, web</text>
+<rect x="220" y="160" width="140" height="60" rx="8" fill="#fcf0e2" stroke="#d07a1f" stroke-width="1.5"/>
+<text x="290" y="188" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#94520c" text-anchor="middle" font-weight="700">Pipeline</text>
+<text x="290" y="208" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">ingestion</text>
+<rect x="400" y="160" width="160" height="60" rx="8" fill="#e2f4f1" stroke="#16897c" stroke-width="1.5"/>
+<text x="480" y="195.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#0d5f56" text-anchor="middle" font-weight="700">Central place</text>
+<path d="M180 190 L220 190" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<path d="M360 190 L400 190" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<text x="40" y="250" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· A batch pipeline waits, then moves the day's data in</text>
+<text x="58.6" y="271" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">one go, usually once a night.</text>
+<text x="40" y="304" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">2 · ORCHESTRATOR: THE NIGHTLY RUN</text>
+<rect x="40" y="322" width="115" height="44" rx="8" fill="#f1f1ef" stroke="#22252a" stroke-width="1.5"/>
+<text x="97.5" y="349.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a" text-anchor="middle" font-weight="700">Bring in</text>
+<rect x="173" y="322" width="115" height="44" rx="8" fill="#f1f1ef" stroke="#22252a" stroke-width="1.5"/>
+<text x="230.5" y="349.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a" text-anchor="middle" font-weight="700">Clean</text>
+<path d="M155 344 L173 344" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<rect x="306" y="322" width="115" height="44" rx="8" fill="#f1f1ef" stroke="#22252a" stroke-width="1.5"/>
+<text x="363.5" y="349.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a" text-anchor="middle" font-weight="700">Shape</text>
+<path d="M288 344 L306 344" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<rect x="439" y="322" width="115" height="44" rx="8" fill="#f1f1ef" stroke="#22252a" stroke-width="1.5"/>
+<text x="496.5" y="349.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a" text-anchor="middle" font-weight="700">Check</text>
+<path d="M421 344 L439 344" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<text x="300" y="388" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#992626" text-anchor="middle">one step fails at 3 a.m.</text>
+<text x="40" y="420" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· The orchestrator runs the steps in order every night</text>
+<text x="58.6" y="441" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">and retries what fails.</text>
+<text x="40" y="470" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· But rerunning Monday must not count Monday twice (a</text>
+<text x="58.6" y="491" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">fake “record day”).</text>
+<rect x="40" y="508" width="520" height="72" rx="8" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1.5"/>
+<text x="52" y="532" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">idempotence</text>
+<text x="52" y="566" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" fill="#1f6438" font-weight="700">Run it 3 times, same Monday</text>
+<text x="40" y="606" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#5d626b">· Like a lift button: press it 10 times and the lift</text>
+<text x="58.6" y="627" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#5d626b">still comes once.</text>
+<text x="40" y="660" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">3 · STREAMING: WHEN A NIGHT IS TOO LATE</text>
+<text x="40" y="688" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· On Christmas Eve, a stock report fed once a night is</text>
+<text x="58.6" y="709" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">one night behind the shops.</text>
+<text x="40" y="738" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Streaming moves each sale as it happens, day and</text>
+<text x="58.6" y="759" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">night, so Leeds gets a live report. It costs more to</text>
+<text x="58.6" y="780" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">run.</text>
+<rect x="40" y="799" width="253" height="72" rx="8" fill="#fcf0e2" stroke="#d07a1f" stroke-width="1.5"/>
+<text x="52" y="823" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">nightly batch</text>
+<text x="52" y="857" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" fill="#94520c" font-weight="700">Can wait</text>
+<rect x="307" y="799" width="253" height="72" rx="8" fill="#e2f4f1" stroke="#16897c" stroke-width="1.5"/>
+<text x="319" y="823" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">streaming</text>
+<text x="319" y="857" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" fill="#0d5f56" font-weight="700">Live</text>
+<text x="40" y="899" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#5d626b">· Last month's sales report can wait for the nightly</text>
+<text x="58.6" y="920" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#5d626b">batch.</text>
+<text x="40" y="975" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#5d626b">source: @sdw_online video "How I wish data engineering..." ch. 6, 10, 15</text>
+</svg>

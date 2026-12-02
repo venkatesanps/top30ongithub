@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="984" viewBox="0 0 600 984" role="img" aria-label="Born: from a receipt to a database. Why one spreadsheet stops working, and what replaces it.">
+<title>Born: from a receipt to a database</title>
+<defs><marker id="ar-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22252a"/></marker></defs>
+<rect width="600" height="984" fill="#fbfbf9"/>
+<text x="40" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d4f9e" letter-spacing="1.5">DATA ENGINEERING, EXPLAINED · 1 OF 5</text>
+<text x="40" y="74" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" fill="#22252a" font-weight="700">Born: from a receipt to a database</text>
+<text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#5d626b" font-style="italic">Why one spreadsheet stops working, and what replaces it.</text>
+<line x1="40" y1="118" x2="560" y2="118" stroke="#d9d9d4" stroke-width="1"/>
+<text x="40" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">1 · WHO NEEDS THE DATA</text>
+<text x="40" y="170" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Analysts: what happened.</text>
+<text x="40" y="199" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Data scientists: what might happen next.</text>
+<text x="40" y="228" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Reporting team and managers: reports and decisions.</text>
+<text x="40" y="257" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· AI systems: the boring tasks.</text>
+<text x="40" y="290" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">2 · ONE SALE IS BORN AS ONE LINE</text>
+<text x="48" y="330.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b">WHAT</text>
+<text x="270" y="330.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">HOW MANY</text>
+<text x="390" y="330.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">HOW MUCH</text>
+<text x="505" y="330.8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">WHEN</text>
+<line x1="40" y1="346" x2="560" y2="346" stroke="#22252a" stroke-width="1"/>
+<text x="48" y="371.6" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a">Bananas</text>
+<text x="270" y="371.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">3</text>
+<text x="390" y="371.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">$1.20</text>
+<text x="505" y="371.6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#22252a" text-anchor="middle">Mon</text>
+<text x="40" y="420" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">3 · SPREADSHEET: COPIES DRIFT</text>
+<text x="40" y="448" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Totals go into a spreadsheet every night. Then Emma,</text>
+<text x="58.6" y="469" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">Sam and Alex each keep a copy, and “how much did we</text>
+<text x="58.6" y="490" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">sell this month?” gets three answers.</text>
+<text x="40" y="519" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· One shared copy gives everyone the same answer.</text>
+<text x="40" y="552" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">4 · DATABASE: CHANGE ONE ROW, NOT MILLIONS</text>
+<rect x="40" y="568" width="190" height="70" rx="8" fill="#e2f4f1" stroke="#16897c" stroke-width="1.5"/>
+<text x="135" y="601" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#0d5f56" text-anchor="middle" font-weight="700">Products</text>
+<text x="135" y="622" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#5d626b" text-anchor="middle">101 = Bananas</text>
+<rect x="370" y="568" width="190" height="70" rx="8" fill="#f1f1ef" stroke="#22252a" stroke-width="1.5"/>
+<text x="465" y="601" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#22252a" text-anchor="middle" font-weight="700">Sales</text>
+<text x="465" y="622" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#5d626b" text-anchor="middle">101, 101, 101</text>
+<path d="M370 603 L230 603" fill="none" stroke="#22252a" stroke-width="1.6" marker-end="url(#ar-ink)"/>
+<text x="300" y="596" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle" stroke="#fbfbf9" stroke-width="4" paint-order="stroke" stroke-linejoin="round">product id</text>
+<text x="40" y="668" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Renaming Bananas to Fairtrade Bananas changes one row</text>
+<text x="58.6" y="689" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">in Products; millions of sales just point at 101.</text>
+<text x="40" y="718" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· You ask it questions in SQL: SELECT ... FROM sales</text>
+<text x="58.6" y="739" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">WHERE product = 101.</text>
+<text x="40" y="772" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">5 · SOURCES: DON'T ASK THE CHECKOUT</text>
+<text x="40" y="800" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Every shop, the website and the stock system is a</text>
+<text x="58.6" y="821" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">separate source.</text>
+<text x="40" y="850" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· A big question (bananas on Mondays, every shop, two</text>
+<text x="58.6" y="871" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">years) run on the checkout database slows the</text>
+<text x="58.6" y="892" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">checkouts. So copy the sales data somewhere else</text>
+<text x="58.6" y="913" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">first.</text>
+<text x="40" y="968" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#5d626b">source: @sdw_online video "How I wish data engineering..." ch. 1-5</text>
+</svg>

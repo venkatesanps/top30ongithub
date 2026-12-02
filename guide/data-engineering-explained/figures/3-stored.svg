@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="896" viewBox="0 0 600 896" role="img" aria-label="Stored: warehouse, lake, lakehouse. Where the copies live, and the rules that keep them honest.">
+<title>Stored: warehouse, lake, lakehouse</title>
+<defs></defs>
+<rect width="600" height="896" fill="#fbfbf9"/>
+<text x="40" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d4f9e" letter-spacing="1.5">DATA ENGINEERING, EXPLAINED · 3 OF 5</text>
+<text x="40" y="74" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" fill="#22252a" font-weight="700">Stored: warehouse, lake, lakehouse</text>
+<text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#5d626b" font-style="italic">Where the copies live, and the rules that keep them honest.</text>
+<line x1="40" y1="118" x2="560" y2="118" stroke="#d9d9d4" stroke-width="1"/>
+<text x="40" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">1 · WAREHOUSE: ORGANISED FOR QUESTIONS</text>
+<text x="40" y="170" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Products, shops, sales and days, arranged so questions</text>
+<text x="58.6" y="191" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">are fast. It runs on rules, not too few and not too</text>
+<text x="58.6" y="212" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">many:</text>
+<text x="56" y="243" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Only valid data gets in: a price must be a price.</text>
+<text x="56" y="272" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· A load appears all at once: a report sees all five</text>
+<text x="74.6" y="293" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">shops or none.</text>
+<text x="56" y="322" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Two changes at once (a pipeline update and a price</text>
+<text x="74.6" y="343" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">fix) don't clash.</text>
+<text x="40" y="376" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">2 · LAKE: EVERYTHING ELSE</text>
+<text x="40" y="404" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· Product photos, website clicks and angry reviews don't</text>
+<text x="58.6" y="425" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">fit tables. A data lake keeps any format, cheaply,</text>
+<text x="58.6" y="446" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">with no rules.</text>
+<text x="40" y="481" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#992626">· Keeping both causes trouble: the warehouse and lake</text>
+<text x="58.6" y="502" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#992626">reports disagree on the same day's banana sales, and a</text>
+<text x="58.6" y="523" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#992626">half-finished save in the lake shows half a day.</text>
+<text x="40" y="556" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15" fill="#0d5f56">3 · LAKEHOUSE: LAKE FILES PLUS A RULEBOOK</text>
+<text x="40" y="584" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">· One copy of the files, plus a rulebook that records</text>
+<text x="58.6" y="605" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">which files make the table, what each column holds and</text>
+<text x="58.6" y="626" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">every change ever made. So no half-finished or</text>
+<text x="58.6" y="647" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">clashing saves.</text>
+<text x="48" y="694" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b"></text>
+<text x="260" y="694" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">FORMAT</text>
+<text x="380" y="694" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">RULES</text>
+<text x="500" y="694" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#5d626b" text-anchor="middle">COST</text>
+<line x1="40" y1="710" x2="560" y2="710" stroke="#22252a" stroke-width="1"/>
+<text x="48" y="736.9" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">Warehouse</text>
+<text x="260" y="736.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a" text-anchor="middle">tables</text>
+<rect x="323" y="713" width="114" height="36" rx="4" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1"/>
+<text x="380" y="736.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#1f6438" text-anchor="middle" font-weight="700">yes</text>
+<rect x="443" y="713" width="114" height="36" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="500" y="736.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#992626" text-anchor="middle" font-weight="700">more</text>
+<rect x="40" y="752" width="520" height="42" fill="#f2f2ef"/>
+<text x="48" y="778.9" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">Lake</text>
+<text x="260" y="778.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a" text-anchor="middle">any</text>
+<rect x="323" y="755" width="114" height="36" rx="4" fill="#fbe9e8" stroke="#cc3f3f" stroke-width="1"/>
+<text x="380" y="778.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#992626" text-anchor="middle" font-weight="700">no</text>
+<rect x="443" y="755" width="114" height="36" rx="4" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1"/>
+<text x="500" y="778.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#1f6438" text-anchor="middle" font-weight="700">cheap</text>
+<text x="48" y="820.9" font-family="'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#22252a">Lakehouse</text>
+<text x="260" y="820.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#22252a" text-anchor="middle">any</text>
+<rect x="323" y="797" width="114" height="36" rx="4" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1"/>
+<text x="380" y="820.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#1f6438" text-anchor="middle" font-weight="700">yes</text>
+<rect x="443" y="797" width="114" height="36" rx="4" fill="#e5f4ea" stroke="#2e8b4f" stroke-width="1"/>
+<text x="500" y="820.9" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#1f6438" text-anchor="middle" font-weight="700">cheap</text>
+<text x="40" y="880" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#5d626b">source: @sdw_online video "How I wish data engineering..." ch. 7, 13, 14</text>
+</svg>
