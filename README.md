@@ -16,11 +16,13 @@ guide, and upload-ready skill zips for the Claude app:
 - **[27 skills, one at a time](#27-skills-one-at-a-time)** (items 72–78, row 14, plus 25 and 28): notes
   and research, writing, marketing, n8n automation, and build & ship, mapped skill by skill to the
   repos they come from.
-- **Picked since the posts** (items 79–83 and 109): EasyUI's animated component registry, the
+- **Picked since the posts** (items 79–83, 109 and 115): EasyUI's animated component registry, the
   Interfaces skills its author builds with, Amicro's micro-interaction components and Cult UI's
   components and agent skills (row 4), Busabase, a shared, reviewable memory for agents
-  (row 10), and BoardUI's free dashboard and agent-UI design system with its skill and MCP server
-  (row 4: data grid, stat and chart cards, agent chat; Pro components are paid).
+  (row 10), BoardUI's free dashboard and agent-UI design system with its skill and MCP server
+  (row 4: data grid, stat and chart cards, agent chat; Pro components are paid), and the AI
+  Website Cloner Template (row 4), driven by the `top30-ui` **site-cloner** agent: a full
+  `/clone-website` rebuild for sites you own, a brand-free design study for anyone else's.
 - **[18 repos to copy any animation](#18-repos-to-copy-any-animation)** (items 84–101, row 15):
   copy, style, paint, VFX, beat, captions and ship, with a `top30-motion` plugin for the parts
   the repos leave to you (beat cues, word captions, licensed sound, platform-ready exports).
@@ -44,7 +46,7 @@ guide, and upload-ready skill zips for the Claude app:
 [harness engineering reading path](playbooks/harness-engineering.md). Read
 [Before you try this at work](playbooks/before-you-try-at-work.md) first.
 
-**Field guide:** https://venkatesanps.github.io/top30ongithub/ (refreshed daily)
+**Field guide:** https://venkatesanps.github.io/top30ongithub/ (refreshed daily); the newest guides first on the [home page](https://venkatesanps.github.io/top30ongithub/home/) ([source](guide/home/))
 
 **Explainer: how a Snowflake query runs.** An animated walk from Run to rows (caches, pruning, warehouse, spill, credits), checked against Snowflake's docs: [`guide/snowflake-query-execution/`](guide/snowflake-query-execution/) ([what it corrects](guide/snowflake-query-execution/README.md)). The `snowflake-query-advisor` skill applies it to your own SQL.
 
@@ -457,6 +459,7 @@ claude plugin install top30-learn@top30ongithub   # /mindmap, /sketchnotes, /fla
 | `top30-ui` | `motion-component-builder` | The standard behind those components: shared spring tokens (template adapted from EasyUI, MIT notice kept), every state designed, real elements, focus-visible rings, reduced motion, transform/opacity only, metadata and a test per component. | ~180 |
 | `top30-ui` | `ui-reverse-engineer` (agent) | Point it at a live component, recording or open-source code: it writes a behavior spec (anatomy, states, motion, keyboard, screen reader), rebuilds an original in your stack, and packages it for your registry. Copies behavior, not code or branding, unless the license allows and the notice is kept. | ~130 |
 | `top30-ui` | `motion-forensics` | Diagnoses how a site's motion is really built before anyone tries to copy it. `motion_probe.js` runs in the page (or `probe_page.py` in headless Chromium) and `motion_report.py` names the architecture (procedural canvas, WebGL, library timelines, smooth scroll, CSS keyframes, scroll-driven CSS, Lottie, video), why DOM copying fails, and the numbers to reuse. Ships `scroll-scene.js`, a dependency-free engine for scroll-driven canvas scenes, with a demo. Built from zeromark.io, whose motion is ~2,150 lines of hand-written Canvas 2D. Tests: `tests/motion_forensics/`. | ~180 |
+| `top30-ui` | `site-study` | Learns a site's design language without taking its brand. `design_probe.js` runs in the page and reads its tokens, type scale, eyebrow labels, buttons, pills, cards, grids, breakpoints and easings; `study_report.py brief` writes a design brief and a neutral `tokens.css` (with `--accent` for your own colour) and lists what to leave out; `study_report.py lint` fails a rebuilt page that carries the source's brand words, asset hosts, licensed fonts, class prefixes, keyframe names or text. The **site-cloner** agent picks the mode: the AI Website Cloner Template (**115**) for a site you own, this skill for anyone else's. Worked example: [`examples/site-study-zeromark/`](examples/site-study-zeromark/) and the [field guide home page](guide/home/) built from it. Tests: `tests/site_study/`. | ~150 |
 | `top30-ui` | `motion-detective` (agent) | Probes a live page, explains why earlier reverse-engineering failed, writes a motion spec, rebuilds an original with the matching technique, and proves it with side-by-side scroll strips. | ~170 |
 | `top30-ui` | `motion-budget` | Checks that interface motion is fast. `motion_budget.py lint` flags one-shot animations over a time budget (300 ms by default) in Motion, Tailwind and CSS, springs whose computed settle time is too long, ease-in, uncapped stagger and Recharts' 1500 ms default; loops are exempt. `spring` gives a spring's settle time and the fix. The rule is from Amicro's design system (item **82**). `motion-component-builder` also gains a `use-feedback.ts` hook for vibration and optional sound cues. Tests: `tests/motion_budget/`. | ~110 |
 | `top30-ui` | `motion-perf` | Finds animation that is expensive to render. `motion_perf.py lint` flags layout properties animated (`width`, `height`, `left`, `margin`... in Motion targets and variants, motion values in `style`, CSS keyframes and transitions, Tailwind `transition-[width]`; louder when it loops), `transition-all`, scroll handlers that write styles or state, `requestAnimationFrame` loops that never stop, layout reads mixed with style writes, animated blur over 8px, and (as notes) permanent `will-change` and mixed animation libraries. `height: "auto"` and Motion's `layout` are allowed. Warnings only: it's a pattern check. From Cult UI's fixing-motion-performance skill (item **83**); on Cult UI's 141 components: 136 warnings in 51 files. Tests: `tests/motion_perf/`. | ~130 |
@@ -507,7 +510,7 @@ description to every chat.
 ## Status
 
 <!-- status:start -->
-_Checked 2026-12-02: 114 repos, 108 of 110 install-tested items passing, 3 needing attention. Token costs measured with 2.1.334 (Claude Code) on 2026-12-02._
+_Checked 2026-12-02: 115 repos, 109 of 111 install-tested items passing, 3 needing attention. Token costs measured with 2.1.334 (Claude Code) on 2026-12-02._
 
 **Top 30 from the post**
 
@@ -622,6 +625,7 @@ _Checked 2026-12-02: 114 repos, 108 of 110 install-tested items passing, 3 needi
 | 82 | Amicro | [Subhan-code/Amicro--Micro-transitions-](https://github.com/Subhan-code/Amicro--Micro-transitions-) | 2.9k | 2026-11-17 | pass (2026-11-23) | n/a (copied source) | OK |
 | 83 | Cult UI | [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | 7.8k | 2026-10-29 | pass (2026-11-23) | n/a (copied source) | OK |
 | 109 | BoardUI | [BoardUI/boardui](https://github.com/BoardUI/boardui) | 1.4k | 2026-11-26 | pass (2026-11-28) | ~140 | OK |
+| 115 | AI Website Cloner Template | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) | 37.2k | 2026-11-25 | pass (2026-12-02) | n/a (project command) | OK |
 
 **From the '18 repos to copy any animation' post**
 

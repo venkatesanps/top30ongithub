@@ -1,0 +1,23 @@
+/* Design tokens studied from https://www.zeromark.io/ on 2026-12-03 by site-study.
+   Values are rules (colour, size, rhythm); no brand names, assets or copy. */
+:root {
+  --bg: #faf7f0;
+  --surface: #fffdf8;
+  --line: #e2dacb;
+  --text: #1c1917;
+  --text-2: #44403c;
+  --text-3: #6a645c;
+  --accent: #2f4fd6;
+  --accent-strong: #233fb3;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --h1-size: 62px; --h1-weight: 700; --h1-tracking: -1.86px;
+  --h2-size: 24px; --h2-weight: 700; --h2-tracking: -0.24px;
+  --h3-size: 22px; --h3-weight: 700;
+  --p-size: 16px; --p-weight: 700;
+  --radius-card: 14px; --pad-card: 22px 22px 20px;
+  --radius-button: 999px; --pad-button: 14px 26px;
+  --eyebrow-size: 14px; --eyebrow-tracking: 1.96px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

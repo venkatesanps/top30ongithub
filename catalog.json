@@ -4799,6 +4799,46 @@
      "npm:@playwright/test": "1.65.2"
     }
    }
+  },
+  {
+   "n": 115,
+   "row": 4,
+   "collection": "picks",
+   "name": "AI Website Cloner Template",
+   "repo": "JCodesMore/ai-website-cloner-template",
+   "what": "Next.js 16 + shadcn/ui + Tailwind v4 starter that a coding agent fills in with /clone-website <url>: map the routes, inspect desktop and mobile, extract real assets and fonts, build editable components, then compare screenshots and fix the drift. One canonical skill in .agents/skills/clone-website, read by Claude Code through a thin command.",
+   "needs": [
+    "claude",
+    "node",
+    "git"
+   ],
+   "install": [
+    "test -d ~/site-cloner || git clone --depth 1 https://github.com/JCodesMore/ai-website-cloner-template.git ~/site-cloner",
+    "cd ~/site-cloner && npm install"
+   ],
+   "verify": "test -f ~/site-cloner/.agents/skills/clone-website/SKILL.md && test -f ~/site-cloner/node_modules/next/package.json",
+   "use": "cd ~/site-cloner && claude, then /clone-website https://your-old-site.example for a site you own. For someone else's site, use the top30-ui site-cloner agent's study mode: it keeps the layout and design rules and leaves their brand, copy and assets out.",
+   "alt": "Without the template: the top30-ui site-cloner agent's study mode writes a design brief and an unbranded single-file page, no Next.js project needed.",
+   "always_on": "n/a (project command)",
+   "note": "Its README limits it to sites you own or have permission to copy, and to learning; check a site's terms first. The template wants Node 24 (.nvmrc, engines). Its build fetches Google Fonts, so it fails offline until fonts are self-hosted. Run it in its own folder: it's a Next.js app, not a plugin.",
+   "packages": [],
+   "problems": [],
+   "source": "sources/115-ai-website-cloner-template",
+   "status": "ok",
+   "tested": "npm install, lint and typecheck pass on Node 22; production build needs fonts.googleapis.com, not reachable from the test sandbox",
+   "upstream": {
+    "default_branch": "main",
+    "head": "14085f8ba2a15b5e7f509c78dfc4017dbbfced6d",
+    "license": "MIT",
+    "packages": {},
+    "pinned": "14085f8ba2a15b5e7f509c78dfc4017dbbfced6d",
+    "pushed": "2026-11-25",
+    "stars": 37200
+   },
+   "verified": {
+    "date": "2026-12-02",
+    "result": "pass"
+   }
   }
  ],
  "schema": 2,

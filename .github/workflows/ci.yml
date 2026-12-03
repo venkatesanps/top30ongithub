@@ -81,6 +81,7 @@ jobs:
           python3 tests/agent_loop/test_agent_loop.py
           python3 tests/registry_kit/test_registry_kit.py
           python3 tests/motion_forensics/test_motion_report.py
+          python3 tests/site_study/test_site_study.py
           python3 tests/motion_budget/test_motion_budget.py
           python3 tests/motion_perf/test_motion_perf.py
           python3 tests/design_md/test_design_drift.py

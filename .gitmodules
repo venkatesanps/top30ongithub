@@ -454,3 +454,7 @@
 	path = sources/114-playwright
 	url = https://github.com/microsoft/playwright.git
 	shallow = true
+[submodule "sources/115-ai-website-cloner-template"]
+	path = sources/115-ai-website-cloner-template
+	url = https://github.com/JCodesMore/ai-website-cloner-template.git
+	shallow = true

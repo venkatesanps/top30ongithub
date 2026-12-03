@@ -1,0 +1,157 @@
+{
+ "source": "https://www.zeromark.io/",
+ "probed": "2026-12-03",
+ "viewport": [
+  1440,
+  900
+ ],
+ "palette": {
+  "--bg": "#faf7f0",
+  "--surface": "#fffdf8",
+  "--line": "#e2dacb",
+  "--text": "#1c1917",
+  "--text-2": "#44403c",
+  "--text-3": "#6a645c",
+  "--accent": "#2f4fd6",
+  "--accent-strong": "#233fb3"
+ },
+ "accent_overridden": true,
+ "fonts": {
+  "open": [
+   "IBM Plex Mono",
+   "Instrument Sans",
+   "Source Serif 4",
+   "Space Grotesk"
+  ],
+  "licensed_or_unknown": [
+   "Akmorn Grotesque",
+   "Akmorn Grotesque Bold"
+  ]
+ },
+ "type": [
+  {
+   "tag": "h1",
+   "family": "Akmorn Grotesque",
+   "size": "62px",
+   "weight": "700",
+   "lineHeight": "64.48px",
+   "tracking": "-1.86px",
+   "transform": "none"
+  },
+  {
+   "tag": "h2",
+   "family": "Space Grotesk",
+   "size": "24px",
+   "weight": "700",
+   "lineHeight": "normal",
+   "tracking": "-0.24px",
+   "transform": "none"
+  },
+  {
+   "tag": "h3",
+   "family": "Space Grotesk",
+   "size": "22px",
+   "weight": "700",
+   "lineHeight": "normal",
+   "tracking": "normal",
+   "transform": "none"
+  },
+  {
+   "tag": "p",
+   "family": "Space Grotesk",
+   "size": "16px",
+   "weight": "700",
+   "lineHeight": "normal",
+   "tracking": "normal",
+   "transform": "none"
+  }
+ ],
+ "eyebrow": {
+  "family": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+  "size": "14px",
+  "tracking": "1.96px",
+  "transform": "uppercase"
+ },
+ "button": {
+  "radius": "999px",
+  "padding": "14px 26px",
+  "size": "15px",
+  "weight": "700"
+ },
+ "card": {
+  "radius": "14px",
+  "border": "1px solid rgb(226, 218, 203)",
+  "padding": "22px 22px 20px"
+ },
+ "pill": {
+  "radius": "999px",
+  "padding": "8px 16px"
+ },
+ "grids": [
+  {
+   "sel": "div.zm-inside-grid",
+   "columns": 2,
+   "gap": "16px",
+   "children": 4
+  }
+ ],
+ "max_widths": [
+  "633.209px",
+  "696.06px",
+  "672px",
+  "520px"
+ ],
+ "breakpoints": [
+  "520px",
+  "640px",
+  "360px",
+  "641px",
+  "900px",
+  "700px",
+  "701px"
+ ],
+ "motion": {
+  "easings": [
+   "cubic-bezier(0.45, 0, 0.55, 1)",
+   "cubic-bezier(0.32, 0.72, 0, 1)",
+   "cubic-bezier(0.2, 0.9, 0.2, 1)",
+   "cubic-bezier(0.2, 1.7, 0.4, 1)",
+   "cubic-bezier(0.22, 1, 0.36, 1)"
+  ],
+  "keyframe_count": 13,
+  "canvases": 6,
+  "reduced_motion": true
+ },
+ "leave_out": {
+  "brand_words": [
+   "Zero Mark",
+   "ZeroMark"
+  ],
+  "asset_hosts": [
+   "www.zeromark.io"
+  ],
+  "class_prefixes": [
+   "zm-"
+  ],
+  "keyframes": [
+   "zm-beckon",
+   "zm-chev",
+   "zm-halo",
+   "zm-mini-in",
+   "zm-row-form",
+   "zm-node-form",
+   "zm-edge-draw",
+   "zm-file",
+   "zm-rise",
+   "zm-pop",
+   "calcLedPulse",
+   "calcCardFloatIn",
+   "calcValuePop"
+  ],
+  "licensed_fonts": [
+   "Akmorn Grotesque",
+   "Akmorn Grotesque Bold"
+  ]
+ },
+ "h1_to_body_ratio": 3.88
+}

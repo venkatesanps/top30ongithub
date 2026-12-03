@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>top30ongithub · the field guide home</title>
+<meta name="description" content="Claude plugins and skills, re-checked every day, plus study guides for data engineers: the newest pages first.">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('fx');</script>
+<style>
+/* Tokens from the site study in guide/home/README.md, with this kit's own accent. */
+:root {
+  --bg: #faf7f0;
+  --surface: #fffdf8;
+  --line: #e2dacb;
+  --text: #1c1917;
+  --text-2: #44403c;
+  --text-3: #6a645c;
+  --accent: #2f4fd6;
+  --accent-strong: #2440b4;
+  --accent-wash: rgba(47, 79, 214, .1);
+  --warn: #c2410c;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --radius-card: 14px;
+  --radius-button: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --measure: 680px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font-sans); }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+.wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+.narrow { width: min(var(--measure), 100% - 32px); margin: 0 auto; }
+
+/* top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+.mark i { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; color: #fff; font: 500 12px/1 var(--font-mono); font-style: normal; }
+.bar nav { display: flex; gap: 22px; font-size: 15px; }
+.bar nav a { text-decoration: none; color: var(--text-2); }
+.bar nav a:hover { color: var(--text); }
+
+/* labels */
+.cap { font: 400 13px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 10px; }
+.k { font: 400 11px/1.6 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 8px; }
+
+/* hero */
+.hero { text-align: center; padding: 72px 0 40px; }
+.tag { color: var(--text-3); font-weight: 700; margin: 0 0 14px; }
+h1 { font-size: clamp(40px, 6.4vw, 66px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 700; }
+h1 .line { display: block; }
+h1 .line.accent { color: var(--accent); }
+.lede { font-size: 18px; color: var(--text-2); max-width: 560px; margin: 0 auto 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 26px; border-radius: var(--radius-button); transition: background .2s var(--ease-out), transform .2s var(--ease-out); }
+.btn:hover { background: var(--accent-strong); transform: translateY(-1px); }
+.fine { color: var(--text-3); font-size: 13px; margin: 12px 0 26px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0; margin: 0; list-style: none; }
+.pills a { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(250, 247, 240, .96); text-decoration: none; font-weight: 500; font-size: 15px; }
+.pills a:hover { border-color: var(--accent); }
+.cue { margin-top: 44px; font: 400 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+.cue span { display: block; width: 36px; height: 36px; margin: 10px auto 0; border: 1px solid var(--line); border-radius: 50%; position: relative; }
+.cue span::after { content: ""; position: absolute; left: 12px; top: 10px; width: 9px; height: 9px; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg); }
+
+/* entrance: one rise, staggered by 120 ms */
+.fx .rise { opacity: 0; transform: translateY(14px); animation: rise .62s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* sections */
+section { padding: 64px 0; }
+h2 { font-size: clamp(24px, 3vw, 30px); letter-spacing: -.01em; line-height: 1.2; margin: 0 0 26px; }
+h3 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; }
+.center { text-align: center; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 22px 22px 20px; }
+.card p { margin: 0; color: var(--text-2); font-size: 15px; }
+.card p.k { font-size: 11px; color: var(--accent-strong); margin-bottom: 8px; }
+.card a.more { color: var(--accent-strong); font-weight: 500; }
+
+/* latest pages */
+.page { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-decoration: none; transition: border-color .2s var(--ease-out), transform .2s var(--ease-out); }
+.page:hover { border-color: var(--accent); transform: translateY(-2px); }
+.page .shot { aspect-ratio: 16 / 10; background: var(--bg); border-bottom: 1px solid var(--line); overflow: hidden; }
+.page .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.page .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.page .go { margin-top: auto; padding-top: 10px; font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+.page.new .k::after { content: "new"; margin-left: 8px; padding: 2px 7px; border-radius: 999px; background: var(--accent-wash); color: var(--accent-strong); }
+
+/* the sorting story */
+.story { position: relative; height: 320vh; padding: 0; }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .say { position: absolute; left: 0; right: 0; top: 9vh; text-align: center; pointer-events: none; }
+.count { font: 400 clamp(56px, 9vw, 92px)/1 var(--font-mono); letter-spacing: -.03em; display: inline-flex; align-items: baseline; gap: 14px; }
+.count small { font: 400 15px var(--font-mono); letter-spacing: .08em; color: var(--text-3); text-transform: uppercase; }
+.steps { position: absolute; left: 0; right: 0; bottom: 7vh; display: grid; place-items: center; }
+.steps p { grid-area: 1 / 1; margin: 0; max-width: 520px; padding: 0 16px; text-align: center; color: var(--text-2); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
+.steps p:not(.on) { opacity: 0; transform: translateY(8px); }
+.anchors { position: absolute; inset: 0; pointer-events: none; }
+.anchors i { position: absolute; left: 0; height: 1px; width: 1px; }
+
+/* install */
+.code { display: flex; align-items: center; gap: 12px; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 14px 16px; font: 400 13px/1.5 var(--font-mono); text-align: left; overflow-x: auto; }
+.code code { white-space: pre; }
+.copy { flex: none; font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--text-2); }
+.copy:hover { border-color: var(--accent); color: var(--text); }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 44px; font-size: 13px; color: var(--text-3); }
+footer .cols { display: flex; flex-wrap: wrap; gap: 18px 40px; margin-bottom: 18px; }
+footer .cols div { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+footer b { font: 400 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); margin-right: 4px; }
+footer a { color: var(--text-2); text-decoration: none; }
+footer a:hover { color: var(--accent-strong); }
+
+@media (max-width: 900px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .bar nav a.wide { display: none; }
+  .hero { padding-top: 40px; }
+  .story { height: 260vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx .rise { animation: none; opacity: 1; transform: none; }
+  .btn, .page, .steps p { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#latest">Skip to the latest pages</a>
+
+<header class="wrap bar">
+  <a class="mark" href="./"><i>30</i>top30ongithub</a>
+  <nav aria-label="Main">
+    <a href="#latest">Latest</a>
+    <a class="wide" href="../">Field guide</a>
+    <a class="wide" href="https://github.com/venkatesanps/top30ongithub/tree/main/playbooks">Playbooks</a>
+    <a href="https://github.com/venkatesanps/top30ongithub">GitHub →</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <p class="tag rise" style="--i:0">A working kit for one data engineering team.</p>
+    <h1><span class="line rise" style="--i:1">Claude plugins, re-checked daily.</span><span class="line accent rise" style="--i:2">Study guides you can build on.</span></h1>
+    <p class="lede rise" style="--i:3"><span data-n="repos">115</span> repos traced to their source, eleven plugins of our own, and explainers for Snowflake, observability and payments. The newest pages are first.</p>
+    <a class="btn rise" style="--i:4" href="#latest">See the latest pages →</a>
+    <p class="fine rise" style="--i:4">MIT · one installer · status refreshed by a GitHub Action every morning</p>
+    <ul class="pills rise" style="--i:5" aria-label="Jump to">
+      <li><a href="../">Plugins</a></li>
+      <li><a href="#latest">Guides</a></li>
+      <li><a href="https://github.com/venkatesanps/top30ongithub/tree/main/playbooks">Playbooks</a></li>
+      <li><a href="https://github.com/venkatesanps/top30ongithub/tree/main/examples">Examples</a></li>
+    </ul>
+    <p class="cue rise" style="--i:6" aria-hidden="true">Scroll: the kit sorts itself<span></span></p>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-h">
+    <div class="anchors" aria-hidden="true"><i data-phase="gather" style="top:22%"></i><i data-phase="sort" style="top:52%"></i><i data-phase="check" style="top:84%"></i></div>
+    <div class="stage">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="say">
+        <p class="cap" id="story-h">How the kit stays current</p>
+        <p class="count" aria-live="polite"><span id="count-n">115</span><small id="count-l">repos, unsorted</small></p>
+      </div>
+      <div class="steps">
+        <p data-step="0" class="on">Every item starts as a post someone shared: plugins, skills, dashboards, repos to open first.</p>
+        <p data-step="1">Each one is traced to its real repository and filed into one of nine lists, with a pinned commit.</p>
+        <p data-step="2">Every morning a GitHub Action installs what changed on a clean machine and flags what broke.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="cap center">In the kit</p>
+    <h2 class="center">Four ways in, one repo.</h2>
+    <div class="grid2">
+      <div class="card"><p class="k">Install</p><h3>Plugins, checked</h3><p><code>./install.sh --list</code> shows every item with its GitHub link and per-session token cost. <a class="more" href="../">The field guide</a>.</p></div>
+      <div class="card"><p class="k">Build</p><h3>Eleven plugins of our own</h3><p>Agents for code review, harness design and loops; data, ops, UI and motion skills, each with tests in CI.</p></div>
+      <div class="card"><p class="k">Learn</p><h3>Study guides, fact-checked</h3><p>Snowflake architecture and query execution, observability, payments, a live tiny GPT, each with sources and the date checked.</p></div>
+      <div class="card"><p class="k">Lead</p><h3>Playbooks for the team</h3><p>Rollout, production and SRE, a lead data engineer's week, and what to try at work first. <a class="more" href="https://github.com/venkatesanps/top30ongithub/tree/main/playbooks">Read them</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="latest" aria-labelledby="latest-h">
+    <p class="cap center">Latest pages</p>
+    <h2 class="center" id="latest-h">What's new this week.</h2>
+    <div class="grid3">
+      <a class="card page new" href="https://github.com/venkatesanps/top30ongithub/tree/main/guide/data-engineering-explained">
+        <div class="shot"><img src="../data-engineering-explained/figures/0-map.svg" alt="A one-page map of a banana sale moving from checkout to AI in five stages" loading="lazy" width="600" height="375"></div>
+        <div class="body"><p class="k">2 Dec · six cards</p><h3>Data engineering, explained</h3><p>One sale from the till to AI: born, moved, stored, cleaned and used. Phone-sized cards and a PDF.</p><span class="go">Open the cards →</span></div>
+      </a>
+      <a class="card page new" href="https://github.com/venkatesanps/top30ongithub/tree/main/guide/observability-platform">
+        <div class="shot"><img src="../observability-platform/figures/incident-walkthrough.svg" alt="One incident traced through metrics, traces and logs in seven hops" loading="lazy" width="720" height="450"></div>
+        <div class="body"><p class="k">30 Nov · study guide</p><h3>Logging and monitoring platform</h3><p>OpenTelemetry to burn-rate alerts, checked against current docs, with 41 flashcards.</p><span class="go">Read the guide →</span></div>
+      </a>
+      <a class="card page" href="../inside-a-tiny-gpt/">
+        <div class="shot"><img src="../inside-a-tiny-gpt/preview.jpg" alt="Attention scores for one head of a tiny GPT shown as a heatmap" loading="lazy" width="1280" height="800"></div>
+        <div class="body"><p class="k">29 Nov · interactive</p><h3>Inside a tiny GPT</h3><p>A trained 85,296-parameter model running in your browser, ten chapters of real activations.</p><span class="go">Run it →</span></div>
+      </a>
+      <a class="card page" href="../snowflake-interview-handbook/">
+        <div class="shot"><img src="../snowflake-interview-handbook/preview.jpg" alt="Chapter map of the interview handbook, tiles coloured by competency" loading="lazy" width="1280" height="800"></div>
+        <div class="body"><p class="k">28 Nov · rehearsal page</p><h3>Snowflake interview handbook</h3><p>272 questions, 13 whiteboard diagrams, a quiz mode and a timed drill.</p><span class="go">Start a drill →</span></div>
+      </a>
+      <a class="card page" href="https://github.com/venkatesanps/top30ongithub/tree/main/merchant-services-guide">
+        <div class="shot shot-text" aria-hidden="true"><svg viewBox="0 0 320 200" width="100%" height="100%" role="presentation"><rect width="320" height="200" fill="#faf7f0"/><g font-family="IBM Plex Mono, monospace" font-size="10" fill="#44403c"><rect x="24" y="80" width="56" height="34" rx="8" fill="#fffdf8" stroke="#e2dacb"/><text x="52" y="101" text-anchor="middle">card</text><rect x="104" y="80" width="56" height="34" rx="8" fill="#fffdf8" stroke="#e2dacb"/><text x="132" y="101" text-anchor="middle">auth</text><rect x="184" y="80" width="56" height="34" rx="8" fill="#fffdf8" stroke="#e2dacb"/><text x="212" y="101" text-anchor="middle">settle</text><rect x="264" y="80" width="40" height="34" rx="8" fill="#2f4fd6"/><text x="284" y="101" text-anchor="middle" fill="#fff">fund</text></g><g stroke="#2f4fd6" stroke-width="1.5"><line x1="80" y1="97" x2="104" y2="97"/><line x1="160" y1="97" x2="184" y2="97"/><line x1="240" y1="97" x2="264" y2="97"/></g></svg></div>
+        <div class="body"><p class="k">28 Nov · course</p><h3>Built to Settle</h3><p>Merchant services end to end: authorization, settlement, funding, fees, chargebacks and the merchant hierarchy.</p><span class="go">Take the course →</span></div>
+      </a>
+      <a class="card page" href="../snowflake-query-execution/">
+        <div class="shot"><img src="../snowflake-query-execution/infographic.png" alt="How a Snowflake query moves through cloud services, the warehouse and storage" loading="lazy" width="1400" height="875"></div>
+        <div class="body"><p class="k">19 Nov · explainer</p><h3>How a Snowflake query runs</h3><p>Caches, pruning, queueing, spill and credits, animated from Run to rows.</p><span class="go">Watch it run →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="narrow center" aria-labelledby="install-h">
+    <p class="cap">Install</p>
+    <h2 id="install-h">Clone it, list it, pick one.</h2>
+    <div class="code"><code id="cmd">git clone https://github.com/venkatesanps/top30ongithub.git &amp;&amp; cd top30ongithub &amp;&amp; ./install.sh --list</code><button class="copy" type="button" data-copy="cmd">Copy</button></div>
+    <p class="fine">Read <a href="https://github.com/venkatesanps/top30ongithub/blob/main/playbooks/before-you-try-at-work.md">Before you try this at work</a> first.</p>
+    <a class="btn" href="../">Open the field guide →</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="cols">
+    <div><b>Kit</b><a href="../">Field guide</a><a href="https://github.com/venkatesanps/top30ongithub#status">Status</a><a href="https://github.com/venkatesanps/top30ongithub/blob/main/CHANGELOG.md">Changelog</a></div>
+    <div><b>Guides</b><a href="../snowflake-query-execution/">Query execution</a><a href="../inside-a-tiny-gpt/">Tiny GPT</a><a href="../snowflake-interview-handbook/">Interview handbook</a></div>
+    <div><b>Source</b><a href="https://github.com/venkatesanps/top30ongithub">GitHub</a><a href="https://github.com/venkatesanps/top30ongithub/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></div>
+  </div>
+  <p>top30ongithub by venkatesanps · MIT · counts load from the live catalog when they can, otherwise from <span id="snap">a 2 Dec 2026 snapshot</span>.</p>
+</footer>
+
+<script>
+(() => {
+  // ---- data: one entry per catalog item, collection index + status (p ok, m manual, a attention)
+  const LISTS = ['Top 30', 'Data & ops', 'Open first', 'Anthropic', '27 skills', 'Picks', 'Animation', 'Claude Code', 'UI/UX'];
+  const KEYS = ['top30', 'dataops', 'open20', 'anthropic', 'post27', 'picks', 'motion18', 'repos25', 'uiux17'];
+  const SNAPSHOT = '0p0p0p0p0p0p0p0p0p0p0p0p0p0a0p0p0p0p0p0p0p0p0p0p0p0p0p0p0p0p1p1p1p1p1m1p1p1p1p1p1p1p1p1p1p1a1p1p1p1p1p1p1p1p1p1p1p2p2p2p2p2p2p2m2p2p3p3p3p3p3p4p4a4p4p4p4p4p5p5p5p5p5p6p6p6p6p6p6p6p6p6p6p6p6p6m6p6p6m6p6p7p7p7p7p7p7p7p5p8p8p8p8p8p5p';
+  let items = [];
+  for (let i = 0; i < SNAPSHOT.length; i += 2) items.push({ c: +SNAPSHOT[i], s: SNAPSHOT[i + 1] });
+
+  // ---- copy button
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1400); }, () => {});
+  }));
+
+  // ---- scene helpers (same pattern as top30-ui's scroll-scene.js)
+  const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const phase = (p, s, e, lag, spread = 0.35) => { const run = e - s; return inOut(clamp01((p - s - lag * spread * run) / (run * (1 - spread)))); };
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const story = document.getElementById('story');
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const col = (n) => css.getPropertyValue(n).trim();
+  const C = { text3: col('--text-3'), line: col('--line'), accent: col('--accent'), warn: col('--warn'), text2: col('--text-2') };
+  const countN = document.getElementById('count-n');
+  const countL = document.getElementById('count-l');
+  const steps = [...document.querySelectorAll('.steps p')];
+  let W = 0, H = 0, dpr = 1, dots = [], anchors = { gather: 0.15, sort: 0.5, check: 0.82 }, visible = true, raf = 0, lastStep = -1;
+
+  function layout() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const random = rng(30);
+    const lists = KEYS.length;
+    const colW = Math.min(112, (W - 32) / lists);
+    const left = (W - colW * lists) / 2;
+    const size = Math.max(5, Math.min(13, colW / 4.4));
+    const perRow = Math.max(2, Math.floor((colW - 10) / (size + 3)));
+    const base = H * (W < 640 ? 0.74 : 0.66);
+    const filled = new Array(lists).fill(0);
+    dots = items.map((it) => {
+      const k = filled[it.c]++;
+      const cx = left + it.c * colW + 5 + (k % perRow) * (size + 3);
+      const cy = base - Math.floor(k / perRow) * (size + 3);
+      return { it, x0: 16 + random() * (W - 32), y0: H * 0.3 + random() * H * (W < 640 ? 0.48 : 0.4), x1: cx, y1: cy, lag: random(), wob: random() * Math.PI * 2, size };
+    });
+    // where each list label goes
+    dots.labels = KEYS.map((_, i) => ({ x: left + i * colW + colW / 2, y: base + size + 18, name: LISTS[i] }));
+    // anchors: progress at which each marker crosses the middle of the screen
+    const top = story.offsetTop, span = story.offsetHeight - innerHeight;
+    document.querySelectorAll('[data-phase]').forEach((a) => {
+      const y = top + a.offsetTop - innerHeight / 2;
+      anchors[a.dataset.phase] = clamp01((y - top) / span);
+    });
+  }
+
+  function progress() {
+    const span = story.offsetHeight - innerHeight;
+    return span > 0 ? clamp01(-story.getBoundingClientRect().top / span) : 1;
+  }
+
+  function render(p, t) {
+    ctx.clearRect(0, 0, W, H);
+    const sortS = anchors.gather, sortE = anchors.sort, checkS = anchors.sort + 0.04, checkE = anchors.check;
+    const ok = items.filter((i) => i.s !== 'a').length, bad = items.length - ok;
+    for (const d of dots) {
+      const m = phase(p, sortS, sortE, d.lag);
+      const drift = (1 - m) * 3;
+      const x = mix(d.x0 + Math.cos(t / 1400 + d.wob) * drift, d.x1, m);
+      const y = mix(d.y0 + Math.sin(t / 1700 + d.wob) * drift, d.y1, m);
+      const c = phase(p, checkS, checkE, d.lag, 0.6);
+      const r = d.size / 2;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x - r, y - r, d.size, d.size, Math.min(3, r)) : ctx.rect(x - r, y - r, d.size, d.size);
+      if (c > 0.5 && d.it.s !== 'm') {
+        ctx.fillStyle = d.it.s === 'a' ? C.warn : C.accent;
+        ctx.globalAlpha = 0.35 + 0.65 * (c - 0.5) * 2;
+        ctx.fill();
+      } else {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = c > 0.5 ? C.text2 : C.text3;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = clamp01((p - sortE + 0.06) / 0.06);
+    if (ctx.globalAlpha > 0) {
+      ctx.fillStyle = C.text3;
+      ctx.font = `400 ${W < 640 ? 8 : 10}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.textAlign = 'center';
+      for (const l of dots.labels) ctx.fillText(W < 640 ? l.name.split(' ')[0] : l.name, l.x, l.y);
+    }
+    ctx.globalAlpha = 1;
+    const step = p < (sortS + sortE) / 2 ? 0 : p < (checkS + checkE) / 2 ? 1 : 2;
+    if (step !== lastStep) {
+      lastStep = step;
+      steps.forEach((s, i) => s.classList.toggle('on', i === step));
+      if (step === 0) { countN.textContent = items.length; countL.textContent = 'repos, unsorted'; }
+      if (step === 1) { countN.textContent = items.length; countL.textContent = `sorted into ${KEYS.length} lists`; }
+      if (step === 2) { countN.textContent = ok; countL.textContent = `OK · ${bad} need attention`; }
+    }
+    canvas.dataset.progress = p.toFixed(3);
+  }
+
+  function frame(t) {
+    raf = 0;
+    const p = progress();
+    render(p, t);
+    // only keep a loop running for the idle drift at the start of the story
+    if (visible && !reduce.matches && p < anchors.sort) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  function start() {
+    layout();
+    if (reduce.matches) { render(1, 0); return; }
+    kick();
+  }
+  addEventListener('scroll', kick, { passive: true });
+  new ResizeObserver(() => { layout(); kick(); }).observe(canvas);
+  addEventListener('pageshow', () => { layout(); kick(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(story);
+  reduce.addEventListener && reduce.addEventListener('change', start);
+  start();
+
+  // ---- live counts from the catalog (falls back to the snapshot above)
+  fetch('https://raw.githubusercontent.com/venkatesanps/top30ongithub/main/catalog.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((cat) => {
+      const fresh = cat.items.filter((i) => KEYS.includes(i.collection)).sort((a, b) => a.n - b.n).map((i) => ({
+        c: KEYS.indexOf(i.collection),
+        s: i.status === 'attention' ? 'a' : (i.verified || {}).result === 'manual' ? 'm' : 'p',
+      }));
+      if (!fresh.length) return;
+      items = fresh;
+      document.querySelectorAll('[data-n="repos"]').forEach((e) => (e.textContent = items.length));
+      document.getElementById('snap').textContent = `the catalog checked ${cat.checked || 'today'}`;
+      lastStep = -1;
+      start();
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
