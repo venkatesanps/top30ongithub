@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merchant services, end to end · top30ongithub</title>
+<meta name="description" content="An onboarding guide for merchant services (card acquiring) teams: one card payment from tap to statement, the fees behind it and the merchant hierarchy it posts to.">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('fx');</script>
+<style>
+/* Same tokens as guide/home/ (site study in guide/home/README.md), this kit's own accent. */
+:root {
+  --bg: #faf7f0;
+  --surface: #fffdf8;
+  --line: #e2dacb;
+  --text: #1c1917;
+  --text-2: #44403c;
+  --text-3: #6a645c;
+  --accent: #2f4fd6;
+  --accent-strong: #2440b4;
+  --accent-wash: rgba(47, 79, 214, .1);
+  --fee: #c2410c;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --radius-card: 14px;
+  --radius-button: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font-sans); overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.skip:focus { top: 12px; }
+.wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+.narrow { width: min(680px, 100% - 32px); margin: 0 auto; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 16px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; }
+.mark i { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; color: #fff; font: 500 12px/1 var(--font-mono); font-style: normal; }
+.bar nav { display: flex; gap: 22px; font-size: 15px; }
+.bar nav a { text-decoration: none; color: var(--text-2); }
+.bar nav a:hover { color: var(--text); }
+
+.cap { font: 400 13px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 10px; }
+.k { font: 400 11px/1.6 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 8px; }
+
+.hero { text-align: center; padding: 64px 0 36px; }
+.tag { color: var(--text-3); font-weight: 700; margin: 0 0 14px; }
+h1 { font-size: clamp(38px, 6.2vw, 64px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 700; }
+h1 .line { display: block; }
+h1 .line.accent { color: var(--accent); }
+.lede { font-size: 18px; color: var(--text-2); max-width: 580px; margin: 0 auto 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 26px; border-radius: var(--radius-button); transition: background .2s var(--ease-out), transform .2s var(--ease-out); }
+.btn:hover { background: var(--accent-strong); transform: translateY(-1px); }
+.fine { color: var(--text-3); font-size: 13px; margin: 12px 0 26px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0; margin: 0; list-style: none; }
+.pills a { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(250, 247, 240, .96); text-decoration: none; font-weight: 500; font-size: 15px; }
+.pills a:hover { border-color: var(--accent); }
+.cue { margin-top: 40px; font: 400 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+.cue span { display: block; width: 36px; height: 36px; margin: 10px auto 0; border: 1px solid var(--line); border-radius: 50%; position: relative; }
+.cue span::after { content: ""; position: absolute; left: 12px; top: 10px; width: 9px; height: 9px; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg); }
+.fx .rise { opacity: 0; transform: translateY(14px); animation: rise .62s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+section { padding: 64px 0; }
+h2 { font-size: clamp(24px, 3vw, 30px); letter-spacing: -.01em; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; }
+.center { text-align: center; }
+.sub { color: var(--text-2); max-width: 600px; margin: 0 auto 28px; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 22px 22px 20px; }
+.card p { margin: 0; color: var(--text-2); font-size: 15px; }
+.card p.k { font-size: 11px; color: var(--accent-strong); margin-bottom: 8px; }
+a.card { text-decoration: none; display: flex; flex-direction: column; transition: border-color .2s var(--ease-out), transform .2s var(--ease-out); }
+a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card .go { margin-top: auto; padding-top: 12px; font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+.card ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; }
+.card svg { display: block; width: 100%; height: auto; margin: -4px 0 14px; }
+
+/* story */
+.story { position: relative; height: 300vh; padding: 0; }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.say { position: absolute; left: 0; right: 0; top: 9vh; text-align: center; pointer-events: none; }
+.count { font: 400 clamp(56px, 9vw, 92px)/1 var(--font-mono); letter-spacing: -.03em; display: inline-flex; align-items: baseline; gap: 14px; margin: 0; flex-wrap: wrap; justify-content: center; }
+.count small { font: 400 15px var(--font-mono); letter-spacing: .08em; color: var(--text-3); text-transform: uppercase; }
+.steps { position: absolute; left: 0; right: 0; bottom: 7vh; display: grid; place-items: center; }
+.steps p { grid-area: 1 / 1; margin: 0; max-width: 540px; padding: 0 16px; text-align: center; color: var(--text-2); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
+.steps p:not(.on) { opacity: 0; transform: translateY(8px); }
+.anchors { position: absolute; inset: 0; pointer-events: none; }
+.anchors i { position: absolute; left: 0; width: 1px; height: 1px; }
+.legend { position: absolute; left: 0; right: 0; bottom: 18vh; display: flex; gap: 20px; justify-content: center; font: 400 12px var(--font-mono); color: var(--text-3); letter-spacing: .06em; }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; background: var(--accent); }
+.legend span.fee::before { background: none; border: 1.5px solid var(--fee); }
+
+/* timeline */
+.time { position: relative; }
+.time .card { position: relative; }
+.card p.when { color: var(--text); font: 400 clamp(26px, 3vw, 34px)/1 var(--font-mono); letter-spacing: -.02em; margin: 0 0 12px; }
+.card p.when small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); margin-top: 6px; }
+.card p.rec { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font: 400 12px/1.5 var(--font-mono); color: var(--text-3); }
+
+/* hierarchy */
+.tree { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; margin-top: 8px; }
+.lvl { position: relative; }
+.lvl .card { height: 100%; }
+.lvl:not(:last-child)::after { content: ""; position: absolute; right: -12px; top: 50%; width: 12px; height: 1.5px; background: var(--accent); }
+.card p.code { font: 500 28px/1 var(--font-mono); color: var(--accent); margin: 0 0 8px; }
+.lvl.leaf .card { border-color: var(--accent); background: linear-gradient(var(--accent-wash), var(--accent-wash)), var(--surface); }
+.note { color: var(--text-3); font-size: 13px; margin: 14px 0 0; }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 44px; font-size: 13px; color: var(--text-3); }
+footer .cols { display: flex; flex-wrap: wrap; gap: 18px 40px; margin-bottom: 18px; }
+footer .cols div { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+footer b { font: 400 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); margin-right: 4px; }
+footer a { color: var(--text-2); text-decoration: none; }
+footer a:hover { color: var(--accent-strong); }
+
+@media (max-width: 900px) { .grid4, .tree { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lvl::after { display: none; } .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .bar nav a.wide { display: none; }
+  .hero { padding-top: 36px; }
+  .story { height: 260vh; }
+  .legend { bottom: 21vh; }
+}
+@media (max-width: 420px) { .grid4, .tree { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .fx .rise { animation: none; opacity: 1; transform: none; }
+  .btn, a.card, .steps p { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#parts">Skip to the four parts</a>
+
+<header class="wrap bar">
+  <a class="mark" href="https://venkatesanps.github.io/top30ongithub/home/"><i>30</i>top30ongithub</a>
+  <nav aria-label="Main">
+    <a href="#parts">Parts</a>
+    <a class="wide" href="#order">One order</a>
+    <a class="wide" href="#tree">Hierarchy</a>
+    <a href="https://github.com/venkatesanps/top30ongithub/tree/main/merchant-services-guide">GitHub →</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="tag rise" style="--i:0">An onboarding guide for card acquiring teams.</p>
+    <h1><span class="line rise" style="--i:1">Follow one card payment</span><span class="line accent rise" style="--i:2">from tap to statement.</span></h1>
+    <p class="lede rise" style="--i:3">How a payment is authorized, settled, funded, billed, disputed and reported, the data each step leaves behind, and the merchant hierarchy all of it posts to. Written for developers and data engineers in their first weeks.</p>
+    <a class="btn rise" style="--i:4" href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md">Read the guide →</a>
+    <p class="fine rise" style="--i:4">Four parts · public sources, linked in each section · compiled November 2026</p>
+    <ul class="pills rise" style="--i:5" aria-label="Jump to a part">
+      <li><a href="#parts">Payment flow</a></li>
+      <li><a href="#parts">Scenarios</a></li>
+      <li><a href="#parts">Fee dictionary</a></li>
+      <li><a href="#tree">Hierarchy</a></li>
+    </ul>
+    <p class="cue rise" style="--i:6" aria-hidden="true">Scroll: watch the money move<span></span></p>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-h">
+    <div class="anchors" aria-hidden="true"><i data-phase="parties" style="top:20%"></i><i data-phase="sale" style="top:50%"></i><i data-phase="fees" style="top:82%"></i></div>
+    <div class="stage">
+      <canvas id="flow" aria-hidden="true"></canvas>
+      <div class="say">
+        <p class="cap" id="story-h">Two flows, opposite ways</p>
+        <p class="count" aria-live="polite"><span id="count-n">5</span><small id="count-l">parties</small></p>
+      </div>
+      <div class="legend" aria-hidden="true"><span>sale amount</span><span class="fee">fees</span></div>
+      <div class="steps">
+        <p data-step="0" class="on">Every card payment involves five parties: the cardholder, the merchant, the acquirer that serves the merchant, the card network and the cardholder's issuing bank.</p>
+        <p data-step="1">The sale amount travels from the issuer through the card network and the acquirer to the merchant's bank account.</p>
+        <p data-step="2">Fees travel back the other way: the merchant pays the acquirer, which passes interchange to issuers and assessments to the networks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="parts" aria-labelledby="parts-h">
+    <p class="cap center">The guide</p>
+    <h2 class="center" id="parts-h">Four parts, read in order once.</h2>
+    <p class="sub center">Then keep the glossary, the data model and the fee dictionary open as references.</p>
+    <div class="grid2">
+      <a class="card" href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md#part-1-end-to-end-payment-flow">
+        <svg viewBox="0 0 320 64" role="presentation" aria-hidden="true"><g font-family="IBM Plex Mono, monospace" font-size="8" fill="#6a645c" text-anchor="middle"><circle cx="20" cy="26" r="7" fill="#2f4fd6"/><circle cx="66" cy="26" r="7" fill="#2f4fd6" opacity=".9"/><circle cx="112" cy="26" r="7" fill="#2f4fd6" opacity=".8"/><circle cx="158" cy="26" r="7" fill="#2f4fd6" opacity=".7"/><circle cx="204" cy="26" r="7" fill="none" stroke="#c2410c" stroke-width="1.5"/><circle cx="250" cy="26" r="7" fill="none" stroke="#c2410c" stroke-width="1.5"/><circle cx="296" cy="26" r="7" fill="#fffdf8" stroke="#44403c"/><text x="20" y="52">entry</text><text x="66" y="52">auth</text><text x="112" y="52">settle</text><text x="158" y="52">fund</text><text x="204" y="52">fees</text><text x="250" y="52">disputes</text><text x="296" y="52">reports</text></g><path d="M27 26h32M73 26h32M119 26h32M165 26h32M211 26h32M257 26h32" stroke="#e2dacb" stroke-width="1.5"/></svg>
+        <p class="k">Part 1 · end-to-end flow</p>
+        <h3>Seven layers, one payment</h3>
+        <p>Entry, authorization, capture and settlement, funding, fees, chargebacks and reporting: the systems in each and the records they write. Authorization takes about a second; everything after it runs in daily and monthly batches.</p>
+        <span class="go">Read Part 1 →</span>
+      </a>
+      <a class="card" href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md#part-2-card-transaction-scenarios">
+        <svg viewBox="0 0 320 64" role="presentation" aria-hidden="true"><g font-family="IBM Plex Mono, monospace" font-size="8" fill="#44403c" text-anchor="middle"><rect x="4" y="8" width="70" height="26" rx="8" fill="#fffdf8" stroke="#e2dacb"/><text x="39" y="24">in store</text><rect x="84" y="8" width="70" height="26" rx="8" fill="#fffdf8" stroke="#e2dacb"/><text x="119" y="24">website</text><rect x="164" y="8" width="70" height="26" rx="8" fill="#fffdf8" stroke="#e2dacb"/><text x="199" y="24">on the go</text><rect x="244" y="8" width="72" height="26" rx="8" fill="#fffdf8" stroke="#e2dacb"/><text x="280" y="24">invoices</text><rect x="4" y="46" width="312" height="14" rx="7" fill="#2f4fd6"/><text x="160" y="56" fill="#fff">one shared back end</text></g><path d="M39 34v12M119 34v12M199 34v12M280 34v12" stroke="#2f4fd6" stroke-width="1.5"/></svg>
+        <p class="k">Part 2 · scenarios</p>
+        <h3>Four ways a card gets taken</h3>
+        <p>In store, on a website, on a phone, and by invoice or payment link. The channel changes the first steps and the pricing; settlement, funding, fees, disputes and reporting stay the same.</p>
+        <span class="go">Read Part 2 →</span>
+      </a>
+      <a class="card" href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md#part-3-fee-dictionary">
+        <svg viewBox="0 0 320 64" role="presentation" aria-hidden="true"><g font-family="IBM Plex Mono, monospace" font-size="8" fill="#44403c"><rect x="4" y="10" width="150" height="14" rx="4" fill="#2f4fd6"/><rect x="156" y="10" width="62" height="14" rx="4" fill="#2f4fd6" opacity=".55"/><rect x="220" y="10" width="96" height="14" rx="4" fill="#fffdf8" stroke="#c2410c" stroke-width="1.5"/><text x="4" y="40">issuer: interchange</text><text x="156" y="40">brands</text><text x="220" y="40">acquirer</text><text x="4" y="56" fill="#6a645c">illustrative split, not real rates</text></g></svg>
+        <p class="k">Part 3 · fee dictionary</p>
+        <h3>Where every fee dollar goes</h3>
+        <p>How to read a fee line, interchange and qualification, Visa, Mastercard and Discover fees, the acquirer's own fees, and why penalty fees are a data-quality signal.</p>
+        <span class="go">Read Part 3 →</span>
+      </a>
+      <a class="card" href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md#part-4-merchant-hierarchy">
+        <svg viewBox="0 0 320 64" role="presentation" aria-hidden="true"><g font-family="IBM Plex Mono, monospace" font-size="8" fill="#fff" text-anchor="middle"><rect x="138" y="2" width="44" height="14" rx="4" fill="#2440b4"/><text x="160" y="12">PE</text><rect x="78" y="24" width="44" height="14" rx="4" fill="#2f4fd6"/><text x="100" y="34">CO</text><rect x="198" y="24" width="44" height="14" rx="4" fill="#2f4fd6"/><text x="220" y="34">CO</text><g fill="#44403c"><rect x="40" y="46" width="44" height="14" rx="4" fill="#fffdf8" stroke="#2f4fd6"/><text x="62" y="56">TD</text><rect x="116" y="46" width="44" height="14" rx="4" fill="#fffdf8" stroke="#2f4fd6"/><text x="138" y="56">TD</text><rect x="236" y="46" width="44" height="14" rx="4" fill="#fffdf8" stroke="#2f4fd6"/><text x="258" y="56">TD</text></g></g><path d="M160 16v4H100v4M160 20h60v4M100 38v4H62v4M100 42h38v4M220 38v8h38" fill="none" stroke="#e2dacb" stroke-width="1.5"/></svg>
+        <p class="k">Part 4 · merchant hierarchy</p>
+        <h3>The tree every step hangs off</h3>
+        <p>Processing Entity, Company, Business Unit and Transaction Division; funding instructions, reporting groups and tax IDs; and how to model the tree in a warehouse.</p>
+        <span class="go">Read Part 4 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" id="order" aria-labelledby="order-h">
+    <p class="cap center">Worked example</p>
+    <h2 class="center" id="order-h">One $100 online order leaves records for weeks.</h2>
+    <p class="sub center">The guide's example, condensed. Timing is illustrative: real cutoffs depend on the host, the schedule and the funding set-up.</p>
+    <div class="grid4 time">
+      <div class="card"><p class="when">Day 0<small>checkout to batch</small></p><p>The issuer approves the authorization, the merchant captures the order when it ships, and the batch settles at end of day.</p><p class="rec">auth record · capture · settled sale</p></div>
+      <div class="card"><p class="when">Day 1<small>funding</small></p><p>The net deposit goes out by ACH. Interchange, assessments and per-item fees post if the merchant is billed daily.</p><p class="rec">funds transfer · fee lines</p></div>
+      <div class="card"><p class="when">Month end<small>billing</small></p><p>Monthly and PCI fees post and the statement is published.</p><p class="rec">non-transaction fees · statement</p></div>
+      <div class="card"><p class="when">Weeks later<small>disputes</small></p><p>The cardholder disputes; a chargeback debit lands in the next funding, and a representment credit follows if the issuer accepts the proof.</p><p class="rec">case · chargeback debit · credit</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="tree" aria-labelledby="tree-h">
+    <p class="cap center">Merchant hierarchy</p>
+    <h2 class="center" id="tree-h">Every transaction posts at the leaf.</h2>
+    <p class="sub center">Each level above it groups that activity for contracts, fees, statements and reports. Funding follows its own line, the funds transfer instruction, which needn't match any branch.</p>
+    <div class="tree">
+      <div class="lvl"><div class="card"><p class="code">PE</p><h3>Processing Entity</h3><p>The top of the tree and the level report files are produced for.</p></div></div>
+      <div class="lvl"><div class="card"><p class="code">CO</p><h3>Company</h3><p>The organization that holds the contract with the acquirer.</p></div></div>
+      <div class="lvl"><div class="card"><p class="code">BU</p><h3>Business Unit</h3><p>Groups locations or channels inside a company, by region or channel.</p></div></div>
+      <div class="lvl leaf"><div class="card"><p class="code">TD</p><h3>Transaction Division</h3><p>A location or channel with its own merchant ID. Every transaction posts here.</p></div></div>
+    </div>
+    <p class="note center">Try it with a made-up merchant in the clickable <a href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/merchant-hierarchy-interactive.html">hierarchy explorer</a> (download and open it in a browser).</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="read-h">
+    <p class="cap center">Ways to read it</p>
+    <h2 class="center" id="read-h">Pick the format that fits the day.</h2>
+    <div class="grid3" style="margin-top:26px">
+      <a class="card" href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/built-to-settle/index.html"><p class="k">Interactive course</p><h3>Built to Settle</h3><p>The same layers as step-through animated diagrams: one course for any acquirer, one for Chase Merchant Services. Public sources only.</p><span class="go">Download and open →</span></a>
+      <a class="card" href="https://github.com/venkatesanps/top30ongithub/tree/main/merchant-services-guide/confluence"><p class="k">For the wiki</p><h3>Confluence versions</h3><p>HTML to paste, or wiki markup with the 16 diagrams as image attachments. Rebuilt from the guide with one script.</p><span class="go">Get the files →</span></a>
+      <a class="card" href="https://github.com/venkatesanps/top30ongithub/tree/main/merchant-services-guide/diagrams"><p class="k">Diagrams</p><h3>16 Mermaid sources</h3><p>Money flow, authorization sequence, chargeback lifecycle, fee breakdown and the hierarchy, each as editable Mermaid and PNG.</p><span class="go">Browse diagrams →</span></a>
+    </div>
+  </section>
+
+  <section class="narrow center" aria-labelledby="start-h">
+    <p class="cap">Start here</p>
+    <h2 id="start-h">Read Part 1 top to bottom, once.</h2>
+    <p class="fine" style="margin-bottom:24px">Points marked <b>Confirm internally</b> are where public material stops; check them against your team's runbooks and data dictionaries.</p>
+    <a class="btn" href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md#part-1-end-to-end-payment-flow">Open Part 1 →</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="cols">
+    <div><b>Guide</b><a href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md">Read on GitHub</a><a href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md#glossary-of-terms-and-ids">Glossary</a><a href="https://github.com/venkatesanps/top30ongithub/blob/main/merchant-services-guide/README.md#onboarding-checklist-and-references">Onboarding checklist</a></div>
+    <div><b>Kit</b><a href="https://venkatesanps.github.io/top30ongithub/home/">Home</a><a href="https://venkatesanps.github.io/top30ongithub/">Field guide</a></div>
+  </div>
+  <p>Compiled from public sources, linked in each section of the guide. Not official documentation of any provider. top30ongithub · MIT.</p>
+</footer>
+
+<script>
+{
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const phase = (p, s, e, lag = 0, spread = 0.4) => { const run = e - s; return inOut(clamp01((p - s - lag * spread * run) / (run * (1 - spread)))); };
+  const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+  const PARTIES = [
+    { name: 'Cardholder', short: 'Cardholder' },
+    { name: 'Issuer', short: 'Issuer' },
+    { name: 'Card network', short: 'Network' },
+    { name: 'Acquirer', short: 'Acquirer' },
+    { name: 'Merchant', short: 'Merchant' },
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const story = document.getElementById('story');
+  const canvas = document.getElementById('flow');
+  const ctx = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const C = Object.fromEntries(['--accent', '--fee', '--line', '--text', '--text-2', '--text-3', '--surface'].map((n) => [n, css.getPropertyValue(n).trim()]));
+  const countN = document.getElementById('count-n');
+  const countL = document.getElementById('count-l');
+  const steps = [...document.querySelectorAll('.steps p')];
+  const random = rng(7);
+  const sale = Array.from({ length: 26 }, () => ({ off: random(), lane: random() * 2 - 1, lag: random() }));
+  const fees = Array.from({ length: 20 }, () => ({ off: random(), lane: random() * 2 - 1, lag: random(), stop: 1 + Math.floor(random() * 3) }));
+  let W = 0, H = 0, nodes = [], anchors = { parties: 0.12, sale: 0.48, fees: 0.8 }, visible = true, raf = 0, lastStep = -1;
+
+  function layout() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const span = Math.min(W - (W < 640 ? 84 : 48), 860);
+    const left = (W - span) / 2;
+    const y = H * (W < 640 ? 0.56 : 0.5);
+    nodes = PARTIES.map((p, i) => ({ ...p, x: left + (span * i) / (PARTIES.length - 1), y, lag: i / PARTIES.length }));
+    const top = story.offsetTop, range = story.offsetHeight - innerHeight;
+    document.querySelectorAll('[data-phase]').forEach((a) => { anchors[a.dataset.phase] = clamp01((a.offsetTop - innerHeight / 2) / range); });
+    void top;
+  }
+  const progress = () => { const range = story.offsetHeight - innerHeight; return range > 0 ? clamp01(-story.getBoundingClientRect().top / range) : 1; };
+
+  // position along the issuer(1) -> merchant(4) line, f in 0..1
+  const along = (f) => { const a = nodes[1], b = nodes[4]; return mix(a.x, b.x, f); };
+
+  function render(p, t) {
+    ctx.clearRect(0, 0, W, H);
+    const small = W < 640;
+    const nodeR = small ? 13 : 20;
+    const appear = (n) => phase(p, 0, anchors.parties, n.lag, 0.5);
+    const saleOn = phase(p, anchors.parties, anchors.sale, 0, 0);
+    const feeOn = phase(p, anchors.sale + 0.03, anchors.fees, 0, 0);
+    const y = nodes[0].y;
+    // line
+    ctx.strokeStyle = C['--line']; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(nodes[1].x, y); ctx.lineTo(nodes[4].x, y); ctx.stroke();
+    ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(nodes[0].x, y); ctx.lineTo(nodes[1].x, y); ctx.stroke(); ctx.setLineDash([]);
+    // sale dots: issuer -> merchant, just above the line
+    const speed = reduce.matches ? 0 : t / 5200;
+    if (saleOn > 0) {
+      for (const d of sale) {
+        const f = (d.off + speed) % 1;
+        const vis = saleOn * Math.min(1, f * 8, (1 - f) * 8);
+        ctx.globalAlpha = vis;
+        ctx.fillStyle = C['--accent'];
+        ctx.beginPath(); ctx.arc(along(f), y - nodeR - 10 - d.lane * 5, small ? 2.5 : 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    // fee rings: merchant -> back toward issuer (some stop at acquirer, network), just below the line
+    if (feeOn > 0) {
+      for (const d of fees) {
+        const end = d.stop === 1 ? 2 / 3 : d.stop === 2 ? 1 / 3 : 0;
+        const f = (d.off + speed * 0.8) % 1;
+        const x = mix(nodes[4].x, mix(nodes[1].x, nodes[4].x, end), f);
+        const vis = feeOn * Math.min(1, f * 8, (1 - f) * 8);
+        ctx.globalAlpha = vis;
+        ctx.strokeStyle = C['--fee']; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y + nodeR + 10 + d.lane * 5, small ? 2.5 : 3.5, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    // nodes
+    for (const n of nodes) {
+      const a = appear(n);
+      if (a <= 0) continue;
+      const r = nodeR * (0.6 + 0.4 * a);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = C['--surface']; ctx.strokeStyle = n.name === 'Acquirer' ? C['--accent'] : C['--text-3']; ctx.lineWidth = n.name === 'Acquirer' ? 2 : 1;
+      ctx.beginPath(); ctx.arc(n.x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = n.name === 'Acquirer' ? C['--accent'] : C['--text-2'];
+      ctx.font = `500 ${small ? 9 : 12}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.textAlign = 'center';
+      ctx.fillText(small ? n.short : n.name, n.x, y + r + (small ? 46 : 58));
+    }
+    ctx.globalAlpha = 1;
+    const step = p < (anchors.parties + anchors.sale) / 2 ? 0 : p < (anchors.sale + anchors.fees) / 2 ? 1 : 2;
+    if (step !== lastStep) {
+      lastStep = step;
+      steps.forEach((s, i) => s.classList.toggle('on', i === step));
+      const [n, l] = [['5', 'parties'], ['$100', 'sale, issuer to merchant'], ['3', 'places every fee dollar goes']][step];
+      countN.textContent = n; countL.textContent = l;
+    }
+    canvas.dataset.progress = p.toFixed(3);
+  }
+
+  function frame(t) {
+    raf = 0;
+    const p = progress();
+    render(p, t);
+    if (visible && !reduce.matches && p > anchors.parties * 0.5) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  function start() { layout(); if (reduce.matches) { render(1, 0); return; } kick(); }
+  addEventListener('scroll', kick, { passive: true });
+  const ro = new ResizeObserver(() => { layout(); kick(); });
+  ro.observe(canvas);
+  addEventListener('pageshow', start);
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); });
+  io.observe(story);
+  if (reduce.addEventListener) reduce.addEventListener('change', start);
+  start();
+}
+</script>
+</body>
+</html>

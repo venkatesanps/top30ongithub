@@ -73,8 +73,10 @@ def main():
         notprobe.write_text('{"probe": "motion_probe/1"}')
         check(run("brief", notprobe).returncode == 2, "a motion probe is refused with a pointer to design_probe.js")
 
-    r = run("lint", HOME, PROBE)
-    check(r.returncode == 0, "guide/home/index.html passes the lint against its source")
+    for page in (HOME, ROOT / "guide/merchant-services/index.html"):
+        r = run("lint", page, PROBE)
+        check(r.returncode == 0, f"{page.relative_to(ROOT)} passes the lint against its source")
+        check("prefers-reduced-motion" in page.read_text(), f"{page.relative_to(ROOT)} handles reduced motion")
     html = HOME.read_text()
     check("prefers-reduced-motion" in html, "home page handles reduced motion")
     check("Space Grotesk" in html and "IBM Plex Mono" in html and "Akmorn" not in html, "home page loads open fonts only")

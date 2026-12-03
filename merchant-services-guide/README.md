@@ -4,6 +4,8 @@ An onboarding guide for developers and data engineers joining a merchant service
 
 *Compiled November 2026 from public sources, which are linked in each section. Points marked **Confirm internally** are where public material stops and internal runbooks and data dictionaries take over. Diagrams are written in Mermaid and render on GitHub.*
 
+**Web page:** [venkatesanps.github.io/top30ongithub/merchant-services/](https://venkatesanps.github.io/top30ongithub/merchant-services/) introduces the four parts, the two money flows and the worked example ([source](../guide/merchant-services/)).
+
 **Interactive version:** [Built to Settle](built-to-settle/index.html) walks through the same layers as step-through animated diagrams, one course for any acquirer and one for Chase Merchant Services. Download the file and open it in a browser; it uses public sources only.
 
 ## Contents
