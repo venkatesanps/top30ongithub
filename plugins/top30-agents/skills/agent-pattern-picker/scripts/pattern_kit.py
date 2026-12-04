@@ -6,7 +6,7 @@ that pattern breaks and against ten production rules. No model calls, no network
                       [--path-unknown] [--approve-plan] [--fast-changing] [--self-correct]
                       [--risk] [--broad] [--no-right-answer] [--event] [--stages]
                       [--independent] [--repeat] [--json]
-  pattern_kit.py scaffold <pattern>            # a design.json to fill in
+  pattern_kit.py scaffold <pattern>            # a design.json to fill in (Anthropic workflow names work too)
   pattern_kit.py audit <design.json> [--json] [--fail-on error|warn]
   pattern_kit.py list                          # the 15 patterns and how to build each in Claude Code
 
@@ -66,6 +66,33 @@ PATTERNS = {
                      "`/schedule` (cloud), launchd/cron with `claude -p --permission-mode dontAsk`, GitHub Actions, or `/autofix-pr` for PRs."),
 }
 ORDER = list(PATTERNS)
+# The workflow names in Anthropic's "Building effective agents" (and guides based on it) for the same patterns.
+ALIASES = {"augmented-llm": "single", "agent": "single", "prompt-chaining": "sequential", "chaining": "sequential",
+           "routing": "coordinator", "router": "coordinator", "parallelization": "parallel", "sectioning": "parallel",
+           "voting": "parallel", "orchestrator-workers": "hierarchical", "orchestrator": "hierarchical",
+           "evaluator-optimizer": "refine", "generator-critic": "review"}
+ANTHROPIC_NAME = {"single": "agent (augmented LLM in a loop)", "sequential": "prompt chaining", "coordinator": "routing",
+                  "parallel": "parallelization (sectioning or voting)", "hierarchical": "orchestrator-workers",
+                  "refine": "evaluator-optimizer", "review": "evaluator-optimizer (one critique round)"}
+# Model tier per role, as Claude Code `model:` aliases (haiku < sonnet < opus); the alias follows the current model.
+# "code" means a script, not a model. Start every role on sonnet and move it only when evals say so.
+MODELS = {
+    "single": {"agent": "sonnet", "hard planning (only if evals show sonnet misses)": "opus"},
+    "sequential": {"each stage": "sonnet", "gate between stages": "code first; haiku if it needs judgement"},
+    "parallel": {"workers": "sonnet (haiku for simple, high-volume parts)", "merge or vote count": "code; sonnet to merge prose"},
+    "loop": {"attempt": "sonnet", "exit check": "code"},
+    "review": {"writer": "sonnet", "critic": "a different model from the writer (opus), own context"},
+    "refine": {"generator": "sonnet", "evaluator": "code, or a different model (opus) with written criteria"},
+    "coordinator": {"router": "haiku (or code: keywords, a classifier)", "lanes": "per class: haiku for easy, sonnet or opus for hard"},
+    "hierarchical": {"orchestrator and synthesis": "opus", "workers": "sonnet"},
+    "swarm": {"role agents": "sonnet", "facilitator": "opus"},
+    "react": {"agent": "sonnet; opus for long, ambiguous investigations"},
+    "hitl": {"recommender": "same as the wrapped pattern", "decision": "a person"},
+    "plan-execute": {"planner": "opus", "executor": "sonnet", "precondition re-check": "code"},
+    "reflexion": {"attempt": "sonnet", "lesson writer": "sonnet", "check": "code"},
+    "custom-logic": {"rules": "code", "drafting and judgement": "sonnet"},
+    "event-driven": {"trigger condition": "code", "triage": "haiku", "action": "sonnet"},
+}
 # The smaller the number, the less autonomy. pick() prefers the smallest that fits.
 COMPLEXITY = {"single": 1, "sequential": 2, "loop": 2, "custom-logic": 2, "react": 3, "review": 3, "refine": 3,
               "parallel": 3, "coordinator": 4, "plan-execute": 4, "reflexion": 4, "hitl": 3, "event-driven": 4,
@@ -160,6 +187,9 @@ def print_pick(r):
             print(f"  because {y}")
         print(f"  Breaks when {breaks}.")
         print(f"  In Claude Code: {build}")
+        if p in ANTHROPIC_NAME:
+            print(f"  Anthropic calls it: {ANTHROPIC_NAME[p]}.")
+        print("  Models: " + "; ".join(f"{role} = {m}" for role, m in MODELS[p].items()) + ".")
         for q in r["also"]:
             print(f"\nIf that isn't enough: {PATTERNS[q][0]} ({q}), because {'; '.join(r['why_also'][q])}.")
     for p, reason in r["wrap"]:
@@ -213,6 +243,7 @@ EXTRA = {
 
 
 def scaffold(p):
+    p = ALIASES.get(p, p)
     d = json.loads(json.dumps(BASE))
     d["pattern"] = p
     for k, v in EXTRA.get(p, {}).items():
@@ -403,7 +434,7 @@ def main(argv=None):
         p.add_argument("--" + flag, action="store_true", help=h)
     p.add_argument("--json", action="store_true")
     s = sub.add_parser("scaffold")
-    s.add_argument("pattern", choices=ORDER)
+    s.add_argument("pattern", choices=ORDER + sorted(ALIASES))
     au = sub.add_parser("audit")
     au.add_argument("design")
     au.add_argument("--json", action="store_true")
@@ -414,10 +445,16 @@ def main(argv=None):
     if a.cmd == "list":
         for k in ORDER:
             name, what, breaks, build = PATTERNS[k]
-            print(f"{k:13} {name}: {what}\n{'':13} breaks when {breaks}.\n{'':13} Claude Code: {build}\n")
+            aka = f" (Anthropic: {ANTHROPIC_NAME[k]})" if k in ANTHROPIC_NAME else ""
+            models = "; ".join(f"{role} = {m}" for role, m in MODELS[k].items())
+            print(f"{k:13} {name}{aka}: {what}\n{'':13} breaks when {breaks}.\n{'':13} Claude Code: {build}\n"
+                  f"{'':13} Models: {models}\n")
         return 0
     if a.cmd == "pick":
         r = pick(a)
+        if r.get("primary"):
+            r["models"] = MODELS[r["primary"]]
+            r["anthropic_name"] = ANTHROPIC_NAME.get(r["primary"])
         if a.json:
             print(json.dumps(r, indent=2))
         else:

@@ -1,6 +1,6 @@
 ---
 name: agent-pattern-picker
-description: Choose the smallest agent design pattern that fits a task - or decide it needs no agent - from 15 patterns (single agent, sequential, parallel, loop, review and critique, iterative refinement, coordinator, hierarchical decomposition, swarm, ReAct, human-in-the-loop, plan-and-execute, reflexion, custom logic, event-driven), then audit the design against how that pattern breaks and ten production rules (tool contracts, budgets, traces, gates on irreversible actions, failure-case evals). Says how to build each pattern in Claude Code. Use when the user is designing an agent or multi-agent system, asks which pattern or architecture to use, whether something needs an agent at all, or wants an agent design reviewed.
+description: Choose the smallest agent design pattern that fits a task - or decide it needs no agent - from 15 patterns (single agent, sequential, parallel, loop, review and critique, iterative refinement, coordinator, hierarchical decomposition, swarm, ReAct, human-in-the-loop, plan-and-execute, reflexion, custom logic, event-driven), then audit the design against how that pattern breaks and ten production rules (tool contracts, budgets, traces, gates on irreversible actions, failure-case evals). Says how to build each pattern in Claude Code, gives Anthropic's workflow name (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer) and a model tier per role. Use when the user is designing an agent or multi-agent system, asks which pattern or architecture to use, whether something needs an agent at all, or wants an agent design reviewed.
 ---
 
 # Agent pattern picker
@@ -43,6 +43,14 @@ Ask the user which of these are true, then pass them as flags:
 Claude Code, the next pattern up if that isn't enough, and wrappers (`--risk` adds custom
 logic and a human step around whatever was picked). When scores are close it picks the
 simpler pattern: a swarm is not an upgrade from one agent that needs one tool call.
+
+**Anthropic's names and model tiers.** `pick` and `list` also give Anthropic's workflow
+name for the pattern (prompt chaining, routing, parallelization, orchestrator-workers,
+evaluator-optimizer) and a model tier per role as Claude Code `model:` aliases: a haiku or
+code router, sonnet workers, an opus orchestrator, an evaluator that isn't the writer, and
+code for gates and exit checks. `scaffold` accepts those names too (`scaffold routing`).
+How the eight Claude agent pattern cards map onto this skill and the rest of the kit
+(harness, evals), with corrections: `references/claude-workflow-cards.md`.
 
 ## 3. Write the design and audit it
 

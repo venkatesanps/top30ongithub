@@ -149,6 +149,41 @@ def main():
     out = run("list").stdout
     check(all(p in out for p in ALL) and out.count("Claude Code:") == 15, "list covers all 15 with a Claude Code build")
 
+    # Anthropic's workflow names and model tiers
+    sys.path.insert(0, str(SCRIPT.parent))
+    import pattern_kit as pk
+    check(set(pk.MODELS) == set(pk.PATTERNS), "every pattern has model tiers")
+    check(all(v in pk.PATTERNS for v in pk.ALIASES.values()) and set(pk.ANTHROPIC_NAME) <= set(pk.PATTERNS),
+          "aliases point at real patterns")
+    for alias, want in (("routing", "coordinator"), ("prompt-chaining", "sequential"), ("parallelization", "parallel"),
+                        ("orchestrator-workers", "hierarchical"), ("evaluator-optimizer", "refine")):
+        r = run("scaffold", alias)
+        check(r.returncode == 0 and json.loads(r.stdout)["pattern"] == want, f"scaffold {alias} -> {want}")
+    r = run("pick", "--route")
+    check("Anthropic calls it: routing." in r.stdout and "router = haiku" in r.stdout, "pick prints Anthropic name and model tiers")
+    j = json.loads(run("pick", "--broad", "--json").stdout)
+    check(j["models"]["workers"] == "sonnet" and "opus" in j["models"]["orchestrator and synthesis"]
+          and j["anthropic_name"] == "orchestrator-workers", "pick --json carries models")
+    check("code" in pk.MODELS["refine"]["evaluator"] and "writer" not in pk.MODELS["refine"]["evaluator"]
+          and "different model" in pk.MODELS["review"]["critic"], "evaluators are code or a different model, never the writer")
+    check(all("code" in pk.MODELS[p][k] for p, k in (("loop", "exit check"), ("custom-logic", "rules"),
+                                                      ("event-driven", "trigger condition"))), "checks and rules stay in code")
+    check("Models:" in run("list").stdout, "list shows model tiers")
+    ref = (SCRIPT.parent.parent / "references/claude-workflow-cards.md").read_text()
+    check("tool_result" in ref and "Hooks are scripts" in ref and "aren't an Anthropic" in ref,
+          "card corrections: tool results, hooks, attribution")
+    check(ref.count("\n| ") >= 16, "cards reference maps all eight cards")
+
+    # the Claude app zip matches the skill folder
+    import zipfile
+    skill = SCRIPT.parent.parent
+    zp = ROOT / "plugins/top30-agents/claude-ai/agent-pattern-picker.zip"
+    with zipfile.ZipFile(zp) as z:
+        files = {n: z.read(n) for n in z.namelist() if not n.endswith("/")}
+    want_files = {f"agent-pattern-picker/{f.relative_to(skill)}": f.read_bytes() for f in skill.rglob("*")
+                  if f.is_file() and "__pycache__" not in f.parts}
+    check(files == want_files, "claude-ai zip matches the skill folder")
+
     print(f"\n{'All passed' if not failures else f'{len(failures)} failed'}")
     sys.exit(1 if failures else 0)
 
