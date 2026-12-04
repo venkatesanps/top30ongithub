@@ -1,0 +1,326 @@
+{
+ "deck": "40 Claude Code features",
+ "description": "Claude Code features in eight chapters, from CLAUDE.md to /ship, checked against the Claude Code docs in December 2026.",
+ "cards": [
+  {
+   "front": "The three phases of Claude Code's agentic loop?",
+   "back": "Gather context, take action, verify results",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "What writes a first CLAUDE.md?",
+   "back": "/init",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "Key that cycles permission modes, including plan mode?",
+   "back": "Shift+Tab",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "Two ways to undo Claude's edits?",
+   "back": "/rewind, or Esc twice",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "What does /rewind not undo?",
+   "back": "Side effects of commands Claude ran, such as pushes or database writes",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "Flags that pick up an earlier session?",
+   "back": "--continue (latest) and --resume (pick one)",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "Which docs page simulates what fills the context window?",
+   "back": "Explore the context window (context-window)",
+   "tags": [
+    "context"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "When should you run /compact?",
+   "back": "Between tasks, saying what must survive; it costs an uncached turn",
+   "tags": [
+    "context"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "Where do you set model and effort level?",
+   "back": "Model configuration: /model and /effort",
+   "tags": [
+    "context"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "What does /fast do?",
+   "back": "Faster Opus and Fable responses (fast mode)",
+   "tags": [
+    "context"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "What is the advisor?",
+   "back": "A stronger model the main model consults at key moments (research preview)",
+   "tags": [
+    "context"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "When does a skill's content load?",
+   "back": "Only when it's used; its description decides when",
+   "tags": [
+    "extend"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What are hooks?",
+   "back": "Shell commands that run on events: edits, finishing, needing input",
+   "tags": [
+    "extend"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What connects Claude Code to your tools and data?",
+   "back": "MCP (Model Context Protocol) servers",
+   "tags": [
+    "extend"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What is a subagent?",
+   "back": "A specialist that works in its own context and returns a summary",
+   "tags": [
+    "extend"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What can one plugin bundle?",
+   "back": "Skills, agents, hooks and MCP servers, in one install",
+   "tags": [
+    "extend"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "How do parallel sessions avoid colliding edits?",
+   "back": "Git worktrees (--worktree)",
+   "tags": [
+    "parallel"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Command that opens agent view?",
+   "back": "claude agents",
+   "tags": [
+    "parallel"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Is agent view generally available?",
+   "back": "No: research preview, Claude Code v2.1.139+",
+   "tags": [
+    "parallel"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Agent teams vs subagents?",
+   "back": "Teams are sessions sharing a task list and messaging each other; subagents report to one parent",
+   "tags": [
+    "parallel"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "What is a dynamic workflow?",
+   "back": "A JavaScript script Claude writes that a runtime executes to orchestrate many subagents",
+   "tags": [
+    "parallel"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "The cost catch with dynamic workflows?",
+   "back": "They use far more tokens than a normal session; start scoped",
+   "tags": [
+    "parallel"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "What does cross-session messaging do?",
+   "back": "Lets one of your sessions send a finding to another mid-task",
+   "tags": [
+    "parallel"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "How do you run Claude Code from a script?",
+   "back": "claude -p (headless), or the Agent SDK from Python or TypeScript",
+   "tags": [
+    "automate"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "What does /loop do, and its limit?",
+   "back": "Repeats a prompt on an interval, only while the session stays open",
+   "tags": [
+    "automate"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Three triggers for cloud scheduled tasks?",
+   "back": "A schedule, an API call, a GitHub event",
+   "tags": [
+    "automate"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "What were cloud scheduled tasks called before?",
+   "back": "Routines",
+   "tags": [
+    "automate"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "What makes a /goal condition work?",
+   "back": "A stated check command and a bound; a model judges it from the chat",
+   "tags": [
+    "automate"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "What do channels push into a running session?",
+   "back": "Messages, alerts and webhooks (CI results, chat) via an MCP server; research preview",
+   "tags": [
+    "automate"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "How do you apply /code-review findings?",
+   "back": "/code-review --fix",
+   "tags": [
+    "ship"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "How do you run ultrareview?",
+   "back": "/code-review ultra (multi-agent, in the cloud)",
+   "tags": [
+    "ship"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "Code Review (GitHub PRs) vs /code-review?",
+   "back": "The PR reviewer is for Team and Enterprise; /code-review reviews your branch locally",
+   "tags": [
+    "ship"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "What does /ship do?",
+   "back": "Opens the PR, gets a review, then works on feedback and failing checks",
+   "tags": [
+    "ship"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "/steward vs /ship?",
+   "back": "/steward skips the review and starts watching an open PR",
+   "tags": [
+    "ship"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "How do you trigger Claude in GitHub issues and PRs?",
+   "back": "@claude, via Claude Code GitHub Actions",
+   "tags": [
+    "ship"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "The security-guidance plugin vs /security-review?",
+   "back": "The plugin reviews Claude's own changes as it writes; /security-review is a read-only pass over the diff",
+   "tags": [
+    "ship"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "What does Remote Control let you do?",
+   "back": "Continue a local session from your phone or a browser; it still runs on your computer",
+   "tags": [
+    "anywhere"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "front": "Flags that move a session to or from the cloud?",
+   "back": "--cloud and --teleport",
+   "tags": [
+    "anywhere"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "front": "Permissions vs sandbox?",
+   "back": "Permissions: allow and deny rules per tool. Sandbox: which files and hosts shell commands can reach",
+   "tags": [
+    "settings"
+   ],
+   "source": "README.md, 8"
+  },
+  {
+   "front": "The two best-practice habits the docs lead with?",
+   "back": "Tell Claude what it can't see; give it a check to run",
+   "tags": [
+    "settings"
+   ],
+   "source": "README.md, 8"
+  }
+ ]
+}

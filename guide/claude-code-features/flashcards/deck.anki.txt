@@ -1,0 +1,45 @@
+#separator:tab
+#html:true
+#notetype column:1
+#deck column:2
+#tags column:5
+Basic	40 Claude Code features	The three phases of Claude Code's agentic loop?	Gather context, take action, verify results<br><small>README.md, 1</small>	basics
+Basic	40 Claude Code features	What writes a first CLAUDE.md?	/init<br><small>README.md, 1</small>	basics
+Basic	40 Claude Code features	Key that cycles permission modes, including plan mode?	Shift+Tab<br><small>README.md, 1</small>	basics
+Basic	40 Claude Code features	Two ways to undo Claude's edits?	/rewind, or Esc twice<br><small>README.md, 1</small>	basics
+Basic	40 Claude Code features	What does /rewind not undo?	Side effects of commands Claude ran, such as pushes or database writes<br><small>README.md, 1</small>	basics
+Basic	40 Claude Code features	Flags that pick up an earlier session?	--continue (latest) and --resume (pick one)<br><small>README.md, 1</small>	basics
+Basic	40 Claude Code features	Which docs page simulates what fills the context window?	Explore the context window (context-window)<br><small>README.md, 2</small>	context
+Basic	40 Claude Code features	When should you run /compact?	Between tasks, saying what must survive; it costs an uncached turn<br><small>README.md, 2</small>	context
+Basic	40 Claude Code features	Where do you set model and effort level?	Model configuration: /model and /effort<br><small>README.md, 2</small>	context
+Basic	40 Claude Code features	What does /fast do?	Faster Opus and Fable responses (fast mode)<br><small>README.md, 2</small>	context
+Basic	40 Claude Code features	What is the advisor?	A stronger model the main model consults at key moments (research preview)<br><small>README.md, 2</small>	context
+Basic	40 Claude Code features	When does a skill's content load?	Only when it's used; its description decides when<br><small>README.md, 3</small>	extend
+Basic	40 Claude Code features	What are hooks?	Shell commands that run on events: edits, finishing, needing input<br><small>README.md, 3</small>	extend
+Basic	40 Claude Code features	What connects Claude Code to your tools and data?	MCP (Model Context Protocol) servers<br><small>README.md, 3</small>	extend
+Basic	40 Claude Code features	What is a subagent?	A specialist that works in its own context and returns a summary<br><small>README.md, 3</small>	extend
+Basic	40 Claude Code features	What can one plugin bundle?	Skills, agents, hooks and MCP servers, in one install<br><small>README.md, 3</small>	extend
+Basic	40 Claude Code features	How do parallel sessions avoid colliding edits?	Git worktrees (--worktree)<br><small>README.md, 4</small>	parallel
+Basic	40 Claude Code features	Command that opens agent view?	claude agents<br><small>README.md, 4</small>	parallel
+Basic	40 Claude Code features	Is agent view generally available?	No: research preview, Claude Code v2.1.139+<br><small>README.md, 4</small>	parallel
+Basic	40 Claude Code features	Agent teams vs subagents?	Teams are sessions sharing a task list and messaging each other; subagents report to one parent<br><small>README.md, 4</small>	parallel
+Basic	40 Claude Code features	What is a dynamic workflow?	A JavaScript script Claude writes that a runtime executes to orchestrate many subagents<br><small>README.md, 4</small>	parallel
+Basic	40 Claude Code features	The cost catch with dynamic workflows?	They use far more tokens than a normal session; start scoped<br><small>README.md, 4</small>	parallel
+Basic	40 Claude Code features	What does cross-session messaging do?	Lets one of your sessions send a finding to another mid-task<br><small>README.md, 4</small>	parallel
+Basic	40 Claude Code features	How do you run Claude Code from a script?	claude -p (headless), or the Agent SDK from Python or TypeScript<br><small>README.md, 5</small>	automate
+Basic	40 Claude Code features	What does /loop do, and its limit?	Repeats a prompt on an interval, only while the session stays open<br><small>README.md, 5</small>	automate
+Basic	40 Claude Code features	Three triggers for cloud scheduled tasks?	A schedule, an API call, a GitHub event<br><small>README.md, 5</small>	automate
+Basic	40 Claude Code features	What were cloud scheduled tasks called before?	Routines<br><small>README.md, 5</small>	automate
+Basic	40 Claude Code features	What makes a /goal condition work?	A stated check command and a bound; a model judges it from the chat<br><small>README.md, 5</small>	automate
+Basic	40 Claude Code features	What do channels push into a running session?	Messages, alerts and webhooks (CI results, chat) via an MCP server; research preview<br><small>README.md, 5</small>	automate
+Basic	40 Claude Code features	How do you apply /code-review findings?	/code-review --fix<br><small>README.md, 6</small>	ship
+Basic	40 Claude Code features	How do you run ultrareview?	/code-review ultra (multi-agent, in the cloud)<br><small>README.md, 6</small>	ship
+Basic	40 Claude Code features	Code Review (GitHub PRs) vs /code-review?	The PR reviewer is for Team and Enterprise; /code-review reviews your branch locally<br><small>README.md, 6</small>	ship
+Basic	40 Claude Code features	What does /ship do?	Opens the PR, gets a review, then works on feedback and failing checks<br><small>README.md, 6</small>	ship
+Basic	40 Claude Code features	/steward vs /ship?	/steward skips the review and starts watching an open PR<br><small>README.md, 6</small>	ship
+Basic	40 Claude Code features	How do you trigger Claude in GitHub issues and PRs?	@claude, via Claude Code GitHub Actions<br><small>README.md, 6</small>	ship
+Basic	40 Claude Code features	The security-guidance plugin vs /security-review?	The plugin reviews Claude's own changes as it writes; /security-review is a read-only pass over the diff<br><small>README.md, 6</small>	ship
+Basic	40 Claude Code features	What does Remote Control let you do?	Continue a local session from your phone or a browser; it still runs on your computer<br><small>README.md, 7</small>	anywhere
+Basic	40 Claude Code features	Flags that move a session to or from the cloud?	--cloud and --teleport<br><small>README.md, 7</small>	anywhere
+Basic	40 Claude Code features	Permissions vs sandbox?	Permissions: allow and deny rules per tool. Sandbox: which files and hosts shell commands can reach<br><small>README.md, 8</small>	settings
+Basic	40 Claude Code features	The two best-practice habits the docs lead with?	Tell Claude what it can't see; give it a check to run<br><small>README.md, 8</small>	settings
