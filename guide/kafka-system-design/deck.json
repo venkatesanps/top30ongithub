@@ -1,0 +1,334 @@
+{
+ "deck": "Apache Kafka system design",
+ "description": "Kafka architecture, producer, durability, storage, replication, consumer groups, delivery semantics, transactions and operations. Defaults checked against Kafka 4.4, December 2026.",
+ "cards": [
+  {
+   "front": "Where does ordering hold in Kafka?",
+   "back": "Inside a partition only, never across a topic",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "Do replicas let more consumers read a partition?",
+   "back": "No: replicas are for fault tolerance; consumers read the leader (or a nearby follower with rack-aware fetching)",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "Does reading a record delete it?",
+   "back": "No: records stay until retention or compaction removes them",
+   "tags": [
+    "basics"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "front": "In a consumer group, how many members can own one partition?",
+   "back": "At most one at a time",
+   "tags": [
+    "groups"
+   ],
+   "source": "README.md, 1"
+  },
+  {
+   "type": "cloze",
+   "front": "Clients start from {{c1::bootstrap.servers}}, fetch metadata, then talk to each partition's leader directly.",
+   "tags": [
+    "cluster"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "What does a client do on NOT_LEADER_OR_FOLLOWER?",
+   "back": "Refresh metadata and retry against the new leader",
+   "tags": [
+    "cluster"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "How many controller failures do 3 KRaft voters survive, and 5?",
+   "back": "One; two (a majority must remain)",
+   "tags": [
+    "cluster"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "In which release was ZooKeeper removed?",
+   "back": "Kafka 4.0",
+   "tags": [
+    "cluster"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "Who leads a partition: the controller or a broker?",
+   "back": "A broker; the active controller chooses it",
+   "tags": [
+    "cluster"
+   ],
+   "source": "README.md, 2"
+  },
+  {
+   "front": "Three triggers that send a producer batch?",
+   "back": "batch.size full, linger.ms elapsed, flush()/close()",
+   "tags": [
+    "producer"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "linger.ms default in Kafka 4.x, and before 4.0?",
+   "back": "5 ms; 0 ms",
+   "tags": [
+    "producer"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What happens when buffer.memory is full?",
+   "back": "send() blocks up to max.block.ms (60 s), then throws",
+   "tags": [
+    "producer"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What bounds producer retries in practice?",
+   "back": "delivery.timeout.ms (2 min); retries defaults to the max int",
+   "tags": [
+    "producer"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "delivery.timeout.ms must be at least what?",
+   "back": "linger.ms + request.timeout.ms, or the client won't start",
+   "tags": [
+    "producer"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "What does adding partitions do to keyed records?",
+   "back": "Changes hash % n, so keys move: old and new records for a key end up in different partitions",
+   "tags": [
+    "producer"
+   ],
+   "source": "README.md, 3"
+  },
+  {
+   "front": "acks=1: when is an acknowledged record lost?",
+   "back": "When the leader dies before a follower copies it",
+   "tags": [
+    "durability"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "acks=all waits for which replicas?",
+   "back": "Every replica in the current ISR, not every assigned replica",
+   "tags": [
+    "durability"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "RF 3, min.insync.replicas=2, acks=all, only the leader in sync: result?",
+   "back": "Writes refused with NOT_ENOUGH_REPLICAS; reads continue",
+   "tags": [
+    "durability"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Does min.insync.replicas protect acks=1 writes?",
+   "back": "No: it only applies to acks=all",
+   "tags": [
+    "durability"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Three requirements for the idempotent producer?",
+   "back": "acks=all, retries > 0, max.in.flight.requests.per.connection ≤ 5",
+   "tags": [
+    "durability"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "enable.idempotence unset, acks=1: what happens to idempotence?",
+   "back": "It's switched off silently, so retries can duplicate",
+   "tags": [
+    "durability"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "type": "cloze",
+   "front": "A replica is in the ISR while it's caught up within {{c1::replica.lag.time.max.ms}} (30 s).",
+   "tags": [
+    "durability"
+   ],
+   "source": "README.md, 4"
+  },
+  {
+   "front": "Default segment roll limits?",
+   "back": "segment.bytes 1 GiB or segment.ms 7 days",
+   "tags": [
+    "storage"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "How does Kafka find offset 1500 on disk?",
+   "back": "Segment with the largest base offset ≤ 1500, nearest sparse index entry, scan forward",
+   "tags": [
+    "storage"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Does Kafka fsync every write by default?",
+   "back": "No: it relies on replication; writes land in the page cache",
+   "tags": [
+    "storage"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Why no zero-copy with TLS?",
+   "back": "Encryption happens in user space, so sendfile can't be used",
+   "tags": [
+    "storage"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "What is a tombstone, and how long is it kept?",
+   "back": "A record with a key and null value; kept delete.retention.ms (1 day) after compaction",
+   "tags": [
+    "storage"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "Is compaction instant?",
+   "back": "No: background cleaner, closed segments only, after the dirty ratio is passed",
+   "tags": [
+    "storage"
+   ],
+   "source": "README.md, 5"
+  },
+  {
+   "front": "What is the high watermark?",
+   "back": "The lowest log-end offset in the ISR; consumers only see records below it",
+   "tags": [
+    "replication"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "unclean.leader.election.enable=true trades what for what?",
+   "back": "Availability for consistency: an out-of-sync replica leads and acknowledged records are lost",
+   "tags": [
+    "replication"
+   ],
+   "source": "README.md, 6"
+  },
+  {
+   "front": "max.poll.interval.ms default, and what happens past it?",
+   "back": "5 min; the member is removed and its partitions reassigned",
+   "tags": [
+    "groups"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "front": "How is a group's coordinator chosen?",
+   "back": "Leader of __consumer_offsets partition hash(group.id) % 50",
+   "tags": [
+    "groups"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "front": "Eager vs cooperative rebalancing?",
+   "back": "Eager stops everyone and reassigns; cooperative only pauses partitions that move, with an extra round",
+   "tags": [
+    "groups"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "front": "What does group.instance.id give you?",
+   "back": "Static membership: a restart within the session timeout causes no rebalance",
+   "tags": [
+    "groups"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "front": "group.protocol default in Kafka 4.4?",
+   "back": "classic (the consumer protocol is GA since 4.0 but opt-in)",
+   "tags": [
+    "groups"
+   ],
+   "source": "README.md, 7"
+  },
+  {
+   "type": "cloze",
+   "front": "The committed offset is the {{c1::next offset to read}}: last processed + 1.",
+   "tags": [
+    "offsets"
+   ],
+   "source": "README.md, 8"
+  },
+  {
+   "front": "Delivery guarantee of commit-then-process, and of process-then-commit?",
+   "back": "At-most-once; at-least-once",
+   "tags": [
+    "offsets"
+   ],
+   "source": "README.md, 8"
+  },
+  {
+   "front": "What does auto-commit actually commit?",
+   "back": "What poll() returned, not what you finished",
+   "tags": [
+    "offsets"
+   ],
+   "source": "README.md, 8"
+  },
+  {
+   "front": "Can Kafka transactions make a payment API call exactly-once?",
+   "back": "No: only Kafka writes and offsets; use an idempotency key or offsets in the DB transaction",
+   "tags": [
+    "transactions"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "Which consumers skip aborted transactional records?",
+   "back": "isolation.level=read_committed (the default read_uncommitted sees them)",
+   "tags": [
+    "transactions"
+   ],
+   "source": "README.md, 9"
+  },
+  {
+   "front": "What lets many consumers share one partition, and since when?",
+   "back": "Share groups (Queues for Kafka, KIP-932), production-ready in 4.2",
+   "tags": [
+    "changes"
+   ],
+   "source": "README.md, What's changed"
+  }
+ ]
+}
