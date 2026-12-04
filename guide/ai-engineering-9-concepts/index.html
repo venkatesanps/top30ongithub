@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering in 9 Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and exact, like a lab instrument rack
+   IDEA a rack of nine instrument modules, each running its mechanism live
+   PICTURE nine animated modules in three bands: knowledge, action, reliability
+   COLOUR aluminium ground, black ink, one orange pointer colour for what matters
+   TYPE Geist for everything, Geist Mono only for code tokens
+   LAYOUT laptop: title row, then three bands of three modules; 600-1179px: one module per row, picture beside text; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f8f8f9,#1c1e21);--ink:light-dark(#121314,#eceef0);--mute:light-dark(#5b5f66,#9ea3ab);--line:light-dark(#c4c7cc,#3a3d42);--soft:light-dark(#dcdee2,#2c2f34);--acc:light-dark(#ff4f00,#ff6a26);--T:9s}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.lede{margin:12px 0 0;color:var(--mute);font-size:17px;max-width:60ch}
+.ctl{display:flex;gap:8px}
+.ctl button{font:500 16px Geist,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.ctl button:hover{background:var(--soft)}
+.ctl button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){header .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band" style="padding-bottom:8px">
+  <div class="wrap">
+    <div>
+      <h1>AI engineering in 9 concepts</h1>
+      <p class="lede">If you're not familiar with at least a few of these, you're using less than 10% of what AI can do.</p>
+    </div>
+    <div class="ctl">
+      <button id="pp" type="button" aria-pressed="false">Pause</button>
+      <button id="sp" type="button" aria-pressed="false">Slow</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.layer{margin-top:clamp(20px,3vw,36px)}
+.layer h2{font-size:22px;line-height:1.1;margin:0 0 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.layer h2 span{font-size:16px;font-weight:400;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-rows:auto 1fr;gap:12px}
+.stage{aspect-ratio:4/3;border-radius:10px;background:var(--bg);position:relative;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.mod h3{font-size:20px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.mod p{margin:0;font-size:16px}
+.mod p.note{margin-top:8px;color:var(--mute);font-size:15px}
+@media(max-width:1179px){.grid{grid-template-columns:1fr}.mod{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:20px}}
+@media(max-width:600px){.mod{grid-template-columns:1fr;gap:12px}}
+/* svg text */
+.t{font:500 18px Geist,system-ui,sans-serif;fill:var(--ink)}
+.m{font:400 16px Geist,system-ui,sans-serif;fill:var(--mute)}
+.c{font:500 16px "Geist Mono",ui-monospace,monospace;fill:var(--ink)}
+.inv{fill:var(--bg)}.ac{fill:var(--acc)}
+.ln{stroke:var(--line);stroke-width:2;fill:none}
+.dash{stroke-dasharray:5 6}
+/* one timeline, five arrival phases: offset state = translate(--dx,--dy) and scaleX(--sx) */
+@keyframes p1{0%,4%{transform:translate(var(--dx,0px),var(--dy,0px)) scaleX(var(--sx,1));opacity:0}14%,90%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+@keyframes p2{0%,20%{transform:translate(var(--dx,0px),var(--dy,0px)) scaleX(var(--sx,1));opacity:0}30%,90%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+@keyframes p3{0%,35%{transform:translate(var(--dx,0px),var(--dy,0px)) scaleX(var(--sx,1));opacity:0}45%,90%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+@keyframes p4{0%,50%{transform:translate(var(--dx,0px),var(--dy,0px)) scaleX(var(--sx,1));opacity:0}60%,90%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+@keyframes p5{0%,64%{transform:translate(var(--dx,0px),var(--dy,0px)) scaleX(var(--sx,1));opacity:0}74%,90%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+.a1,.a2,.a3,.a4,.a5{animation:var(--T) cubic-bezier(.45,0,.2,1) infinite both}
+.a1{animation-name:p1}.a2{animation-name:p2}.a3{animation-name:p3}.a4{animation-name:p4}.a5{animation-name:p5}
+.bar{transform-box:fill-box;transform-origin:left center}
+.paused *{animation-play-state:paused!important}
+</style>
+<main class="band" style="padding-top:0">
+<div class="wrap">
+
+<section class="layer" aria-labelledby="l1">
+<h2 id="l1">Knowledge <span>what the model can use</span></h2>
+<div class="grid">
+
+<article class="mod">
+  <div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="Four pieces slot into a context window in order; stale tool logs are left out; the window fills to 72% of its token budget">
+    <text class="m" x="16" y="46">candidates</text>
+    <rect x="200" y="22" width="184" height="228" rx="12" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+    <text class="m" x="214" y="48">context window</text>
+    <g class="a1" style="--dx:-186px"><rect x="212" y="62" width="160" height="36" rx="8" fill="var(--ink)"/><text class="t inv" x="226" y="86">instructions</text></g>
+    <g class="a2" style="--dx:-186px"><rect x="212" y="106" width="160" height="36" rx="8" fill="var(--soft)"/><text class="t" x="226" y="130">retrieved docs</text></g>
+    <g class="a3" style="--dx:-186px"><rect x="212" y="150" width="160" height="36" rx="8" fill="var(--soft)"/><text class="t" x="226" y="174">recent history</text></g>
+    <g class="a4" style="--dx:-186px"><rect x="212" y="194" width="160" height="36" rx="8" fill="var(--acc)"/><text class="t inv" x="226" y="218">the question</text></g>
+    <g class="a5"><rect x="16" y="150" width="150" height="36" rx="8" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/><text class="m" x="30" y="174" text-decoration="line-through">old tool logs</text><text class="m ac" x="16" y="208">left out</text></g>
+    <rect x="200" y="266" width="184" height="8" rx="4" fill="var(--soft)"/>
+    <rect class="a5 bar" style="--sx:0" x="200" y="266" width="132" height="8" rx="4" fill="var(--ink)"/>
+    <text class="m" x="16" y="275">72% of token budget</text>
+  </svg></div>
+  <div><h3>Context engineering</h3><p>Decide what goes into the prompt and in what order. This matters more than clever wording.</p></div>
+</article>
+
+<article class="mod">
+  <div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="Words plotted as points: animals, vehicles and food form clusters; the new word truck lands next to car and bus, far from cat">
+    <path class="ln" d="M30 20V268H384"/>
+    <circle cx="96" cy="94" r="44" fill="var(--soft)"/><circle cx="300" cy="92" r="46" fill="var(--soft)"/><circle cx="152" cy="196" r="42" fill="var(--soft)"/>
+    <g fill="var(--ink)"><circle cx="82" cy="86" r="7"/><circle cx="110" cy="104" r="7"/><circle cx="288" cy="82" r="7"/><circle cx="314" cy="100" r="7"/><circle cx="138" cy="190" r="7"/><circle cx="166" cy="206" r="7"/></g>
+    <text class="m" x="96" y="160" text-anchor="middle">cat · dog</text>
+    <text class="m" x="276" y="160" text-anchor="middle">car · bus</text>
+    <text class="m" x="152" y="258" text-anchor="middle">pizza · taco</text>
+    <g class="a4"><path d="M330 124L288 82" stroke="var(--acc)" stroke-width="2" stroke-dasharray="4 4"/><path d="M330 124L82 86" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="3 7"/><text class="m ac" x="360" y="70" text-anchor="middle">close</text><text class="m" x="212" y="96">far</text></g>
+    <g class="a2" style="--dx:-150px;--dy:-100px"><circle cx="330" cy="124" r="9" fill="var(--acc)"/><text class="t" x="346" y="130">truck</text></g>
+  </svg></div>
+  <div><h3>Embeddings</h3><p>Turn text into numbers, so similar meaning ends up close together.</p></div>
+</article>
+
+<article class="mod">
+  <div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="A question arrives, two matching passages light up in the documents, they are copied into the prompt, and the answer, within 30 days, appears with its source">
+    <g class="a1" style="--dy:-14px"><rect x="16" y="14" width="368" height="36" rx="8" fill="var(--soft)"/><text class="t" x="30" y="38">Refund window on annual plans?</text></g>
+    <rect x="28" y="78" width="160" height="176" rx="8" fill="none" stroke="var(--line)"/><rect x="22" y="72" width="160" height="176" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+    <rect x="16" y="66" width="160" height="176" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+    <g fill="var(--soft)"><rect x="30" y="84" width="128" height="7" rx="3"/><rect x="30" y="104" width="110" height="7" rx="3"/><rect x="30" y="124" width="124" height="7" rx="3"/><rect x="30" y="144" width="96" height="7" rx="3"/><rect x="30" y="164" width="120" height="7" rx="3"/><rect x="30" y="184" width="104" height="7" rx="3"/><rect x="30" y="204" width="126" height="7" rx="3"/><rect x="30" y="224" width="90" height="7" rx="3"/></g>
+    <rect class="a2" x="30" y="124" width="124" height="7" rx="3" fill="var(--acc)"/><rect class="a2" x="30" y="184" width="104" height="7" rx="3" fill="var(--acc)"/>
+    <text class="m" x="16" y="278">your docs</text>
+    <rect x="210" y="66" width="174" height="86" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text class="m" x="222" y="88">prompt</text>
+    <rect class="a3" style="--dx:-194px;--dy:22px" x="224" y="102" width="124" height="7" rx="3" fill="var(--acc)"/>
+    <rect class="a3" style="--dx:-194px;--dy:64px" x="224" y="120" width="104" height="7" rx="3" fill="var(--acc)"/>
+    <rect x="210" y="166" width="174" height="88" rx="8" fill="var(--ink)"/><text class="m" x="222" y="188" style="fill:var(--bg);opacity:.7">answer</text>
+    <text class="t inv a4" x="222" y="214">Within 30 days</text>
+    <text class="m ac a5" x="222" y="240">source: policy §4.2</text>
+  </svg></div>
+  <div><h3>RAG</h3><p>Find the right pieces of your data and add them before the model answers.</p></div>
+</article>
+
+</div>
+</section>
+
+<section class="layer" aria-labelledby="l2">
+<h2 id="l2">Action <span>what the model can do</span></h2>
+<div class="grid">
+
+<article class="mod">
+  <div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="The model asks for get_weather Oslo; your code checks the arguments and runs it; the result 4 degrees and rain goes back to the model">
+    <path class="ln dash" d="M72 110V62H328V110"/><path class="ln dash" d="M328 190V238H72V190"/>
+    <rect x="16" y="110" width="112" height="80" rx="12" fill="var(--ink)"/><text class="t inv" x="72" y="156" text-anchor="middle">model</text>
+    <rect x="272" y="110" width="112" height="80" rx="12" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text class="t" x="328" y="148" text-anchor="middle">your code</text><text class="m" x="328" y="172" text-anchor="middle">checks args</text>
+    <g class="a1" style="--dx:-150px"><rect x="180" y="46" width="176" height="32" rx="16" fill="var(--panel)" stroke="var(--ink)"/><text class="c" x="268" y="67" text-anchor="middle">get_weather(Oslo)</text></g>
+    <g class="a2"><circle cx="384" cy="110" r="14" fill="var(--acc)"/><path d="M377 110l5 5 9-10" stroke="var(--bg)" stroke-width="2.5" fill="none"/></g>
+    <g class="a3" style="--dx:180px"><rect x="40" y="222" width="130" height="32" rx="16" fill="var(--acc)"/><text class="t inv" x="105" y="244" text-anchor="middle">4 °C, rain</text></g>
+    <text class="m a4" x="200" y="290" text-anchor="middle">model writes the reply</text>
+  </svg></div>
+  <div><h3>Tool calling</h3><p>The model asks for a function, your code checks it and runs it.</p></div>
+</article>
+
+<article class="mod">
+  <div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="Three tools (db, files, git) connect once to an MCP hub, and three apps (IDE, chat, agent) reach all of them through it">
+    <path class="ln" d="M104 70L166 138M104 150H164M104 230L166 162M234 138L296 70M236 150H296M234 162L296 230"/>
+    <g class="a2"><circle cx="200" cy="150" r="48" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 5"/></g>
+    <circle cx="200" cy="150" r="36" fill="var(--ink)"/><text class="t inv" x="200" y="156" text-anchor="middle">MCP</text>
+    <g fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"><rect x="16" y="50" width="88" height="40" rx="8"/><rect x="16" y="130" width="88" height="40" rx="8"/><rect x="16" y="210" width="88" height="40" rx="8"/></g>
+    <g fill="var(--soft)"><rect x="296" y="50" width="88" height="40" rx="20"/><rect x="296" y="130" width="88" height="40" rx="20"/><rect x="296" y="210" width="88" height="40" rx="20"/></g>
+    <g class="c" text-anchor="middle"><text x="60" y="76">db</text><text x="60" y="156">files</text><text x="60" y="236">git</text></g>
+    <g class="t" text-anchor="middle"><text x="340" y="76">IDE</text><text x="340" y="156">chat</text><text x="340" y="236">agent</text></g>
+    <g fill="var(--acc)"><circle class="a1" style="--dx:-62px;--dy:-68px" cx="166" cy="138" r="6"/><circle class="a1" style="--dx:-60px" cx="164" cy="150" r="6"/><circle class="a1" style="--dx:-62px;--dy:68px" cx="166" cy="162" r="6"/>
+    <circle class="a3" style="--dx:-62px;--dy:68px" cx="296" cy="70" r="6"/><circle class="a3" style="--dx:-60px" cx="296" cy="150" r="6"/><circle class="a3" style="--dx:-62px;--dy:-68px" cx="296" cy="230" r="6"/></g>
+    <text class="m" x="200" y="38" text-anchor="middle">tools</text><text class="m" x="200" y="282" text-anchor="middle">apps that support MCP</text>
+  </svg></div>
+  <div><h3>MCP</h3><p>One standard way to plug in tools. Build it once, use it in any app that supports it.</p><p class="note">3 tools and 3 apps need 6 connections through MCP, not 9 one-off integrations.</p></div>
+</article>
+
+<article class="mod">
+  <div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="An agent loops think, act, check; the step count rises until the check passes and it stops, with a cap of 10 steps">
+    <circle class="ln" cx="200" cy="145" r="80"/>
+    <g id="agNodes" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"><circle cx="200" cy="65" r="16"/><circle cx="269.3" cy="185" r="16"/><circle cx="130.7" cy="185" r="16"/></g>
+    <text class="t" x="200" y="38" text-anchor="middle">think</text><text class="t" x="269" y="226" text-anchor="middle">act</text><text class="t" x="131" y="226" text-anchor="middle">check</text>
+    <circle id="agTok" cx="200" cy="65" r="8" fill="var(--acc)"/>
+    <text id="agStep" x="200" y="156" text-anchor="middle" style="font:700 40px Geist,system-ui,sans-serif;fill:var(--ink)">6</text>
+    <text class="m" x="200" y="178" text-anchor="middle">step</text>
+    <text id="agState" class="t ac" x="200" y="266" text-anchor="middle">check passed: stop</text>
+    <text class="m" x="200" y="290" text-anchor="middle">cap: 10 steps</text>
+  </svg></div>
+  <div><h3>Agents</h3><p>A loop of think, act, check until the job is done. The hard part is knowing when to stop.</p></div>
+</article>
+
+</div>
+</section>
+
+<section class="layer" aria-labelledby="l3">
+<h2 id="l3">Reliability <span>whether you can trust it</span></h2>
+<div class="grid">
+
+<article class="mod">
+  <div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="Three requests travel through an input check, the model and an output check: one passes, a prompt injection is stopped at input, a reply leaking an ID number is stopped at output">
+    <path class="ln" d="M16 150H384"/>
+    <rect x="114" y="104" width="12" height="92" rx="3" fill="var(--ink)"/><text class="m" x="120" y="92" text-anchor="middle">input check</text>
+    <rect x="168" y="122" width="64" height="56" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text class="m" x="200" y="156" text-anchor="middle" style="fill:var(--ink)">model</text>
+    <rect x="274" y="104" width="12" height="92" rx="3" fill="var(--ink)"/><text class="m" x="280" y="92" text-anchor="middle">output check</text>
+    <text class="m" x="16" y="186">in</text><text class="m" x="384" y="186" text-anchor="end">out</text>
+    <g class="a1" style="--dx:-330px"><circle cx="356" cy="150" r="12" fill="var(--ink)"/><path d="M350 150l4 4 8-8" stroke="var(--bg)" stroke-width="2.5" fill="none"/></g>
+    <g class="a2" style="--dx:-66px"><circle cx="92" cy="150" r="12" fill="var(--acc)"/><path d="M87 145l10 10M97 145l-10 10" stroke="var(--bg)" stroke-width="2.5"/></g>
+    <text class="m ac a3" x="92" y="226" text-anchor="middle">injection</text>
+    <g class="a3" style="--dx:-226px"><circle cx="254" cy="150" r="12" fill="var(--acc)"/><path d="M249 145l10 10M259 145l-10 10" stroke="var(--bg)" stroke-width="2.5"/></g>
+    <text class="m ac a4" x="254" y="226" text-anchor="middle">ID in reply</text>
+    <text class="t a5" x="200" y="276" text-anchor="middle">1 passed · 2 blocked</text>
+  </svg></div>
+  <div><h3>Guardrails</h3><p>Check what goes in and what comes out.</p></div>
+</article>
+
+<article class="mod">
+  <div class="stage"><svg id="ev" viewBox="0 0 400 300" role="img" aria-label="Thirty-two test cases run against prompt v14: 30 pass; case 23 passed on v13 and now fails">
+    <text class="m" x="16" y="32">prompt v14, same 32 cases as v13</text>
+    <g id="evCells"></g>
+    <text id="evN" x="16" y="250" style="font:700 30px Geist,system-ui,sans-serif;fill:var(--ink)">30 of 32 pass</text>
+    <text id="evD" class="m ac" x="16" y="282">new failure: case 23 (passed on v13)</text>
+  </svg></div>
+  <div><h3>Evals</h3><p>A test set you run on every change, so you see what broke.</p></div>
+</article>
+
+<style>
+.obs{position:absolute;inset:0;padding:6% 5%;display:grid;align-content:center;gap:10px;font-size:15px}
+.row{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.2em;gap:8px;align-items:center}
+.row b{font-weight:500}
+.row i{font-style:normal;color:var(--mute);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trk{height:14px;background:var(--soft);border-radius:7px;position:relative}
+.trk span{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--ink);transform-origin:left center}
+.trk span.hot{background:var(--acc)}
+.tot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:15px}
+.tot b{white-space:nowrap}
+</style>
+<article class="mod">
+  <div class="stage"><div class="obs" role="img" aria-label="A trace of one request: retrieve 442 ms, model 662 ms (the slowest), tool call 294 ms, model 331 ms; 1.84 seconds and 1.2 cents in total">
+    <div class="row"><b>request</b><div class="trk"><span class="a1" style="--sx:0;left:0;width:100%"></span></div><i>1,840 ms</i></div>
+    <div class="row"><b>retrieve</b><div class="trk"><span class="a2" style="--sx:0;left:2%;width:24%"></span></div><i>442 ms</i></div>
+    <div class="row"><b>model</b><div class="trk"><span class="a3 hot" style="--sx:0;left:26%;width:36%"></span></div><i>662 ms</i></div>
+    <div class="row"><b>tool call</b><div class="trk"><span class="a4" style="--sx:0;left:62%;width:16%"></span></div><i>294 ms</i></div>
+    <div class="row"><b>model</b><div class="trk"><span class="a5" style="--sx:0;left:78%;width:18%"></span></div><i>331 ms</i></div>
+    <div class="tot a5"><span>slowest: first model call</span><b>1.84 s · $0.012</b></div>
+  </div></div>
+  <div><h3>Observability</h3><p>Log every step, so you see why it failed and what it cost.</p></div>
+</article>
+
+</div>
+</section>
+
+</div>
+</main>
+
+<style>
+footer .wrap{border-top:2px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:end}
+.close{font-size:clamp(24px,3.2vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;max-width:24ch}
+.close em{font-style:normal;color:var(--acc)}
+.small{color:var(--mute);font-size:14px;margin:0}
+@media(max-width:600px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band" style="padding-top:8px">
+  <div class="wrap">
+    <p class="close">Demos stop at the first two layers. Production lives in <em>the third</em>.</p>
+    <p class="small">Concept list after “AI Engineering in 9 concepts” by @undefinedKi. Numbers in the panels are examples.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = false, speed = 1;
+  const pp = document.getElementById('pp'), sp = document.getElementById('sp');
+  pp.addEventListener('click', () => {
+    paused = !paused;
+    document.body.classList.toggle('paused', paused);
+    pp.textContent = paused ? 'Play' : 'Pause';
+    pp.setAttribute('aria-pressed', String(paused));
+  });
+  sp.addEventListener('click', () => {
+    speed = speed === 1 ? 0.5 : 1;
+    document.documentElement.style.setProperty('--T', speed === 1 ? '9s' : '18s');
+    sp.textContent = speed === 1 ? 'Slow' : 'Normal speed';
+    sp.setAttribute('aria-pressed', String(speed !== 1));
+  });
+
+  /* evals grid: 8 x 4 cases; case 12 failed before, case 23 is the new failure */
+  const cellsG = document.getElementById('evCells');
+  const FAIL = [11, 22], OLD = [11], N = 32;
+  cellsG.innerHTML = Array.from({length: N}, (_, i) => {
+    const x = 16 + (i % 8) * 42, y = 48 + Math.floor(i / 8) * 42;
+    return `<rect x="${x}" y="${y}" width="34" height="34" rx="7" data-i="${i}" fill="var(--soft)"/>`;
+  }).join('');
+  const cells = [...cellsG.children];
+  const evN = document.getElementById('evN'), evD = document.getElementById('evD');
+  const paint = k => {
+    let pass = 0;
+    cells.forEach((c, i) => {
+      const done = i < k, bad = FAIL.includes(i);
+      c.setAttribute('fill', !done ? 'var(--soft)' : bad ? 'var(--acc)' : 'var(--ink)');
+      c.setAttribute('stroke', done && bad && !OLD.includes(i) ? 'var(--ink)' : 'none');
+      c.setAttribute('stroke-width', '2');
+      if (done && !bad) pass++;
+    });
+    evN.textContent = `${pass} of ${k} pass`;
+    evD.style.opacity = k >= N ? 1 : 0;
+  };
+
+  /* agent loop: one lap per step, stop when the check passes on step 6 */
+  const tok = document.getElementById('agTok'), stepEl = document.getElementById('agStep'),
+        stEl = document.getElementById('agState'), nodes = [...document.getElementById('agNodes').children];
+  const CX = 200, CY = 145, R = 80, DONE = 6;
+  let ang = -90, steps = 1, hold = 0;
+  const drawAgent = () => {
+    const a = ang * Math.PI / 180;
+    tok.setAttribute('cx', (CX + R * Math.cos(a)).toFixed(1));
+    tok.setAttribute('cy', (CY + R * Math.sin(a)).toFixed(1));
+    const ph = ((ang + 90) % 360 + 360) % 360;
+    const on = hold > 0 ? 2 : ph < 100 ? 0 : ph < 220 ? 1 : 2;
+    nodes.forEach((n, i) => n.setAttribute('fill', i === on ? 'var(--ink)' : 'var(--panel)'));
+    stepEl.textContent = steps;
+    stEl.textContent = hold > 0 ? 'check passed: stop' : 'not done yet';
+  };
+
+  if (reduce) {
+    paint(N); hold = 1; drawAgent();
+  } else {
+    let k = 0, evT = 0, evHold = 0, last = performance.now();
+    const frame = t => {
+      const dt = Math.min(64, t - last) * speed; last = t;
+      if (!paused) {
+        if (hold > 0) { hold -= dt; if (hold <= 0) { hold = 0; steps = 1; ang = -90; } }
+        else {
+          ang += dt * 0.28;
+          if (ang >= 270) { ang -= 360; steps++; if (steps >= DONE) { steps = DONE; ang = 30 + 120; hold = 2600; } }
+        }
+        drawAgent();
+        if (evHold > 0) { evHold -= dt; if (evHold <= 0) { k = 0; paint(0); } }
+        else { evT += dt; if (evT > 190) { evT = 0; k++; paint(k); if (k >= N) evHold = 2800; } }
+      }
+      requestAnimationFrame(frame);
+    };
+    paint(0); drawAgent();
+    requestAnimationFrame(frame);
+  }
+}
+</script>
+</body>
+</html>
