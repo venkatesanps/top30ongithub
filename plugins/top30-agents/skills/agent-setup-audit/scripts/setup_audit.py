@@ -5,6 +5,10 @@
                               hooks, pre-commit and CI against what an agent needs; with
                               --untrusted (a repo you just cloned) also look for injected
                               instructions, hidden characters and config that runs code
+  agents PATH...              subagent files (a downloaded pack, or .claude/agents): frontmatter,
+                              tools each agent gets, reviewers that can edit, web tools next to
+                              the shell, pinned model ids, and what the descriptions cost every
+                              session; run it before copying a pack into .claude/agents
   scan FILE...                hidden Unicode, ANSI escapes and injection phrases in any text
   guard                       PreToolUse hook for Bash: blocks pipe-to-shell, hidden characters,
                               rm -rf on broad paths, force-push to main, reading .env or keys,
@@ -112,6 +116,100 @@ def est_tokens(text):
     return len(text) // 4
 
 
+# ---------------------------------------------------------------- subagent files
+
+WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+WEB_TOOLS = {"WebFetch", "WebSearch"}
+REVIEWER = re.compile(r"review|audit|inspector", re.I)  # judged by the agent's name: builders also "review"
+MODEL_ALIASES = {"sonnet", "opus", "haiku", "inherit", "fable"}
+
+
+def frontmatter(text):
+    """Parse the simple YAML frontmatter agent files use: key: value, quoted strings, and - list items."""
+    m = re.match(r"^---\n(.*?)\n---\n?", text, re.S)
+    if not m:
+        return None, text
+    out, key = {}, None
+    for line in m.group(1).splitlines():
+        item = re.match(r"^\s+-\s+(.*)$", line)
+        if item and key:
+            out[key] = (out.get(key) or "") + ("," if out.get(key) else "") + item.group(1).strip()
+            continue
+        kv = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
+        if kv:
+            key, val = kv.group(1), kv.group(2).strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
+                val = val[1:-1].replace("\\n", "\n")
+            out[key] = val
+        elif key and line.strip():
+            out[key] += " " + line.strip()
+    return out, text[m.end():]
+
+
+def agent_checks(text, name, stem):
+    """Findings for one subagent file, plus the description's size in characters."""
+    fs = []
+
+    def add(sev, check, msg):
+        fs.append({"severity": sev, "layer": "config", "check": check, "file": name, "line": None, "msg": msg})
+
+    fm, body = frontmatter(text)
+    if fm is None:
+        add("error", "agent-frontmatter", "no frontmatter: Claude Code can't load this as an agent")
+        return fs, 0
+    desc = fm.get("description", "")
+    if not fm.get("name"):
+        add("error", "agent-frontmatter", "no name in frontmatter")
+    elif fm["name"] != stem:
+        add("warn", "agent-name", f"name '{fm['name']}' differs from the file name '{stem}': people will ask for the wrong one")
+    if not desc:
+        add("error", "agent-frontmatter", "no description: Claude can't tell when to use it")
+    elif len(desc) < 40:
+        add("warn", "agent-description", "description under 40 characters: say what it does and when to use it")
+    elif len(desc) > 1024:
+        ex = desc.count("<example>")
+        add("warn", "agent-description",
+            f"description is {len(desc):,} characters (~{est_tokens(desc):,} tokens) and loads in every session, "
+            f"used or not{f'; {ex} worked examples are most of it' if ex else ''}. Keep it to what it does and when, "
+            "under ~500 characters, and move examples into the body")
+    if re.search(r"MUST BE USED|PROACTIVELY", desc):
+        add("info", "agent-proactive", "description tells Claude to use it proactively: expect it to start on small tasks "
+            "too, each a separate run with its own context and cost")
+    tools_raw = fm.get("tools")
+    tools = {t.strip() for t in re.split(r"[,\s]+", tools_raw or "") if t.strip()}
+    if tools_raw is None:
+        add("warn", "agent-tools", "no tools line: it inherits every tool, including Write, Bash and all MCP servers. "
+            "List only what its job needs")
+    reviewer = bool(REVIEWER.search(stem) or REVIEWER.search(fm.get("name", "")))
+    if reviewer and tools & WRITE_TOOLS:
+        add("warn", "agent-reviewer-writes", f"a reviewer with {', '.join(sorted(tools & WRITE_TOOLS))}: it can change the code "
+            "it is judging. Give it Read, Grep, Glob (and Bash for read commands) and let the main session apply fixes")
+    if tools & WEB_TOOLS and (tools & WRITE_TOOLS or "Bash" in tools):
+        add("warn", "agent-web-and-write", f"{', '.join(sorted(tools & WEB_TOOLS))} next to "
+            f"{', '.join(sorted((tools & WRITE_TOOLS) | ({'Bash'} & tools)))}: a page it reads can steer what it writes or runs. "
+            "Split research from editing, or keep permissions on ask")
+    model = fm.get("model")
+    if model is None:
+        add("info", "agent-model", "no model: it runs on Claude Code's default for subagents. Set sonnet, haiku, opus or inherit on purpose")
+    elif model not in MODEL_ALIASES:
+        add("warn", "agent-model-pinned", f"model '{model}' pins one version, which goes stale or gets retired; "
+            "use an alias (sonnet, opus, haiku) or inherit")
+    n = len(body.splitlines())
+    if n > 500:
+        add("warn", "agent-length", f"{n} lines of instructions load every time it runs; cut to what changes its output, "
+            "or move reference parts into files it reads on demand")
+    fs.extend(dict(f, layer="injection") for f in scan_text(text, name))
+    return fs, len(desc)
+
+
+def agent_files(paths):
+    files = []
+    for raw in paths:
+        p = Path(raw)
+        files += sorted(p.rglob("*.md")) if p.is_dir() else [p]
+    return [f for f in files if f.name.lower() not in ("readme.md", "claude.md", "agents.md")]
+
+
 def audit(root, untrusted=False):
     fs = []
 
@@ -174,7 +272,10 @@ def audit(root, untrusted=False):
     if not (skills or commands):
         add("info", "config", "workflow-files", "no project skills or commands: write one for a task you repeat "
             "(tests, PR review, migrations), from a real run, not generated")
-    for p in skills + agents:
+    for p in agents:
+        afs, _ = agent_checks(p.read_text(errors="replace"), rel(p), p.stem)
+        fs.extend(f for f in afs if untrusted or f["layer"] != "injection")
+    for p in skills:
         text = p.read_text(errors="replace")
         fm = re.match(r"^---\n(.*?)\n---", text, re.S)
         if not fm or not re.search(r"^description:\s*\S", fm.group(1), re.M):
@@ -419,6 +520,8 @@ def main(argv=None):
     p = sub.add_parser("audit"); p.add_argument("dir", nargs="?", default=".")
     p.add_argument("--untrusted", action="store_true"); p.add_argument("--json", action="store_true")
     p.add_argument("--fail-on", default="error", choices=SEV)
+    p = sub.add_parser("agents"); p.add_argument("paths", nargs="+"); p.add_argument("--json", action="store_true")
+    p.add_argument("--fail-on", default="error", choices=SEV)
     p = sub.add_parser("scan"); p.add_argument("files", nargs="+"); p.add_argument("--json", action="store_true")
     p.add_argument("--fail-on", default="error", choices=SEV)
     p = sub.add_parser("guard"); p.add_argument("--command", help="check this command instead of reading hook JSON")
@@ -444,7 +547,37 @@ def main(argv=None):
                                                      "permissionDecisionReason": "; ".join(why)}}))
         return 0
 
-    if a.cmd == "scan":
+    if a.cmd == "agents":
+        files = agent_files(a.paths)
+        if not files:
+            print("no agent .md files found", file=sys.stderr)
+            return 2
+        fs, sizes = [], {}
+        for f in files:
+            try:
+                afs, n = agent_checks(f.read_text(errors="replace"), str(f), f.stem)
+            except OSError as e:
+                print(f"can't read {f}: {e}", file=sys.stderr)
+                return 2
+            fs += afs
+            sizes[str(f)] = n
+        total = sum(sizes.values())
+        if a.json:
+            print(json.dumps({"files": len(files), "description_chars": total, "description_tokens": total // 4,
+                              "findings": fs}, indent=2))
+        else:
+            print(f"{len(files)} agent file(s). Their descriptions load in every session: {total:,} characters, "
+                  f"about {total // 4:,} tokens.\n")
+            for f in files:
+                part = [x for x in fs if x["file"] == str(f)]
+                worst = max((SEV[x["severity"]] for x in part), default=-1)
+                print(f"{({-1: 'ok  ', 0: 'ok  ', 1: 'WARN', 2: 'FAIL'})[worst]} {f.name}  (description {sizes[str(f)]:,} chars)")
+                for x in part:
+                    print(f"  [{x['severity']}] {x['check']}: {x['msg']}")
+            e = sum(x["severity"] == "error" for x in fs)
+            w = sum(x["severity"] == "warn" for x in fs)
+            print(f"\n{e} error(s), {w} warning(s)")
+    elif a.cmd == "scan":
         fs = []
         for f in a.files:
             try:

