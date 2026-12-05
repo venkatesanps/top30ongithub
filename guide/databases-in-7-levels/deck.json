@@ -1,0 +1,371 @@
+{
+  "deck": "Databases in 7 levels",
+  "description": "Tables, indexes, transactions, concurrency, storage, scaling and picking an engine, with Postgres, MySQL, Oracle, SQL Server, Snowflake and BigQuery differences.",
+  "cards": [
+    {
+      "front": "What does a primary key guarantee?",
+      "back": "Each row is named exactly once: no two rows share the key, and it's never NULL (where the engine enforces it).",
+      "tags": [
+        "l1"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "INNER JOIN vs LEFT JOIN: what's the difference?",
+      "back": "INNER keeps only rows that match on both sides. LEFT keeps every row of the left table and fills the missing right side with NULL.",
+      "tags": [
+        "l1"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Which engines don't enforce PRIMARY KEY, UNIQUE or FOREIGN KEY on ordinary tables?",
+      "back": "Snowflake standard tables and BigQuery (keys must be declared NOT ENFORCED). Both still enforce NOT NULL.",
+      "tags": [
+        "l1",
+        "snowflake",
+        "bigquery"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "How do you keep keys honest in a warehouse that won't enforce them?",
+      "back": "Test in the pipeline: uniqueness, not-null and relationship tests after each load (dbt tests or GROUP BY key HAVING count(*) > 1), and load with idempotent MERGEs.",
+      "tags": [
+        "l1",
+        "warehouse"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Which Snowflake table type enforces primary and foreign keys?",
+      "back": "Hybrid tables: they enforce PRIMARY KEY (required), UNIQUE, FOREIGN KEY and CHECK. Standard tables don't enforce key constraints.",
+      "tags": [
+        "l1",
+        "snowflake"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What's the catch with foreign keys in SQLite?",
+      "back": "They're off by default; each connection must run PRAGMA foreign_keys = ON, outside a transaction.",
+      "tags": [
+        "l1",
+        "sqlite"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Since which MySQL version are CHECK constraints enforced?",
+      "back": "MySQL 8.0.16. Older versions parsed CHECK and ignored it.",
+      "tags": [
+        "l1",
+        "mysql"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What does a B-tree index save you?",
+      "back": "A full scan: it keeps the column's values sorted with pointers to rows, so a lookup reads a handful of pages instead of the whole table.",
+      "tags": [
+        "l2"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "State the leftmost-prefix rule for composite indexes.",
+      "back": "An index on (a, b) serves filters on a, or a then b, but not b alone. Put the equality column first and the range or sort column second.",
+      "tags": [
+        "l2"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Why does WHERE lower(email) = :x ignore an index on email?",
+      "back": "The index is sorted by email, not lower(email). Index the expression itself, or store a normalized column.",
+      "tags": [
+        "l2"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What's the cost of adding an index?",
+      "back": "Every insert, update and delete must maintain it, and it takes storage. Index for the queries you actually run.",
+      "tags": [
+        "l2"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Is a sequential scan always a missing index?",
+      "back": "No. When a filter matches a large share of rows, or the table is small, a full scan is cheaper and the planner picks it on purpose.",
+      "tags": [
+        "l2",
+        "correction"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What is a covering index?",
+      "back": "An index that holds every column the query needs, so the engine answers from the index alone without visiting the table.",
+      "tags": [
+        "l2"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "How do Snowflake and BigQuery find rows without B-tree indexes?",
+      "back": "Pruning: they keep min/max metadata per storage block and skip blocks that can't match. You tune data layout (partitioning, clustering), not indexes.",
+      "tags": [
+        "l2",
+        "warehouse"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "How do you read a query plan in Postgres, Oracle and Snowflake?",
+      "back": "Postgres: EXPLAIN (ANALYZE, BUFFERS). Oracle: EXPLAIN PLAN FOR, then DBMS_XPLAN.DISPLAY. Snowflake: EXPLAIN or the Query Profile's partitions scanned vs total.",
+      "tags": [
+        "l2",
+        "plans"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "How does SQL Server index an expression like LOWER(email)?",
+      "back": "Add a computed column AS LOWER(email) and index it. Its default collations are case-insensitive, so it's often unnecessary.",
+      "tags": [
+        "l2",
+        "sqlserver"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What are BigQuery's main tools for cutting bytes scanned?",
+      "back": "Partitioning (one column) and clustering (up to four columns); search and vector indexes for special lookups. A dry run shows bytes before you pay.",
+      "tags": [
+        "l2",
+        "bigquery"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What do the four letters of ACID promise?",
+      "back": "Atomic: all or nothing. Consistent: constraints hold after commit. Isolated: no half-done work seen. Durable: committed changes survive a crash.",
+      "tags": [
+        "l3"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "A transfer debits A, then the process dies before crediting B. What does atomicity give you?",
+      "back": "The whole transaction rolls back: A isn't debited.",
+      "tags": [
+        "l3"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What happens to a Snowflake transaction when DDL runs in the middle of it?",
+      "back": "DDL runs as its own transaction, so it commits what came before it. Keep DDL out of multi-statement transactions.",
+      "tags": [
+        "l3",
+        "snowflake"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What isolation do BigQuery multi-statement transactions use?",
+      "back": "Snapshot isolation; a DML statement inside one locks the table for writes.",
+      "tags": [
+        "l3",
+        "bigquery"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What is a lost update?",
+      "back": "Two transactions read the same value, both compute from it, and the second write overwrites the first: e.g., two orders for the last item.",
+      "tags": [
+        "l4"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What's the simplest fix for read-then-write stock bugs?",
+      "back": "One atomic statement: UPDATE items SET stock = stock - 1 WHERE id = :id AND stock > 0, then check rows affected (0 means sold out).",
+      "tags": [
+        "l4"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "How does optimistic concurrency work?",
+      "back": "Keep a version column and update WHERE version = :seen, bumping it. Zero rows affected means someone else changed it: re-read and retry.",
+      "tags": [
+        "l4"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What is pessimistic locking?",
+      "back": "Lock the row when you read it (SELECT ... FOR UPDATE), so others wait until you commit.",
+      "tags": [
+        "l4"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Name the four standard isolation levels, weakest first.",
+      "back": "READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE. Many engines add SNAPSHOT.",
+      "tags": [
+        "l4"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Which default isolation level stands out among Postgres, MySQL, Oracle and SQL Server?",
+      "back": "MySQL InnoDB defaults to REPEATABLE READ; the others default to READ COMMITTED.",
+      "tags": [
+        "l4"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Why do SQL Server reports block writers when Azure SQL Database reports don't?",
+      "back": "SQL Server's READ COMMITTED uses shared locks by default; Azure SQL Database turns READ_COMMITTED_SNAPSHOT on, so readers read row versions.",
+      "tags": [
+        "l4",
+        "sqlserver"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What isolation levels does Snowflake offer?",
+      "back": "Only READ COMMITTED.",
+      "tags": [
+        "l4",
+        "snowflake"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Can you SELECT ... FOR UPDATE in Snowflake?",
+      "back": "Only on hybrid tables. On standard tables, rely on atomic statements; UPDATE, DELETE and MERGE on one table wait for each other.",
+      "tags": [
+        "l4",
+        "snowflake"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "How do you get rows affected in Oracle, SQL Server and BigQuery?",
+      "back": "Oracle: SQL%ROWCOUNT. SQL Server: @@ROWCOUNT. BigQuery: @@row_count in a multi-statement query.",
+      "tags": [
+        "l4",
+        "rowcount"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Why does a commit write to a log instead of the data pages?",
+      "back": "Appending to the log is sequential and fast; pages catch up later at a checkpoint, and after a crash the log is replayed.",
+      "tags": [
+        "l5"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Does a commit always mean the change is on disk?",
+      "back": "Only if the log is flushed at commit, the default. Postgres synchronous_commit = off or MySQL innodb_flush_log_at_trx_commit = 0 or 2 can lose the last commits in a crash.",
+      "tags": [
+        "l5",
+        "correction"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Default page size in Postgres, MySQL InnoDB and SQLite?",
+      "back": "Postgres 8 KB, InnoDB 16 KB, SQLite 4 KB. Oracle's default block and SQL Server's page are 8 KB.",
+      "tags": [
+        "l5"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What problem does MVCC solve?",
+      "back": "Readers don't wait for writers: a writer creates a new row version and readers keep seeing the version current when they started.",
+      "tags": [
+        "l5"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Where does Postgres keep old row versions, and what's the consequence?",
+      "back": "In the table itself: each UPDATE writes a new version. VACUUM reclaims dead ones, and long transactions cause bloat.",
+      "tags": [
+        "l5",
+        "postgres"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "Where do InnoDB and Oracle keep old row versions?",
+      "back": "In undo: the row is updated in place and the old values go to the undo log or undo segments.",
+      "tags": [
+        "l5"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "How does Snowflake handle a change to existing rows?",
+      "back": "Micro-partitions are immutable, so it writes new ones; old ones stay for Time Travel (1 day default, up to 90 on Enterprise), then 7 days of Fail-safe.",
+      "tags": [
+        "l5",
+        "snowflake"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "A user saves a change and sometimes sees the old value. Likely cause?",
+      "back": "They read from a replica that lags the primary. Read your own writes from the primary for a short time after a write.",
+      "tags": [
+        "l6"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What should you try before sharding?",
+      "back": "Fix queries and indexes, scale up, add read replicas, partition big tables, cache hot reads. Sharding makes cross-shard joins and transactions hard.",
+      "tags": [
+        "l6"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What's different about scaling Snowflake or BigQuery?",
+      "back": "Storage and compute are separate: scale compute for a workload (bigger or multi-cluster warehouses, slots) without moving data.",
+      "tags": [
+        "l6",
+        "warehouse"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "OLTP vs OLAP: which engine shape fits each?",
+      "back": "OLTP (many small keyed reads and writes): row stores with constraints and indexes. OLAP (big scans and aggregates): column stores with pruning and separate compute.",
+      "tags": [
+        "l7"
+      ],
+      "source": "Databases in 7 levels guide"
+    },
+    {
+      "front": "What does PACELC add to CAP?",
+      "back": "CAP: during a partition, choose consistency or availability. PACELC: even without one, choose latency or consistency.",
+      "tags": [
+        "l7"
+      ],
+      "source": "Databases in 7 levels guide"
+    }
+  ]
+}
