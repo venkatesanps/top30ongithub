@@ -46,7 +46,34 @@ first.** The agents are reasonable, but:
 | 14 | devops-engineer | Read, Write, Edit, Bash, Glob, Grep | default | 3,462 chars | Optional; it edits CI and deploy files, keep permissions on ask. |
 | 15 | documentation-expert | adds WebFetch, WebSearch | default | 858 chars | Keep if you write docs; permissions on ask. |
 
-## Install the ones you want, safely
+## The four to start with, ready to install
+
+[`agents/`](agents/) holds the four I'd start with, with the fixes already made: short
+descriptions (1,064 characters for all four, about 270 tokens a session instead of about 2,400),
+`model: sonnet` on each, explicit tools, `security-auditor` read-only, no "PROACTIVELY", and
+`test-engineer` cut from 930 lines to 80 (its code templates out, a working method in). Each
+file says at the top what was changed; the MIT license is beside them.
+
+| Agent | Use it for |
+|---|---|
+| [task-decomposition-expert](agents/task-decomposition-expert.md) | Splitting a big goal into tasks, dependencies, parallel tracks, risks and checkpoints. Read-only. |
+| [debugger](agents/debugger.md) | Root cause of a bug, failing test or regression, then the smallest fix. |
+| [test-engineer](agents/test-engineer.md) | Tests in your existing framework, coverage for a change, flaky tests. |
+| [security-auditor](agents/security-auditor.md) | Security and compliance review with evidence and severity. Changes nothing. |
+
+Install for every project (user level), or for one project:
+
+```bash
+git clone --depth 1 https://github.com/venkatesanps/top30ongithub /tmp/top30
+mkdir -p ~/.claude/agents && cp -n /tmp/top30/guide/agent-starter-pack/agents/*.md ~/.claude/agents/
+# or, inside a project:  mkdir -p .claude/agents && cp -n /tmp/top30/guide/agent-starter-pack/agents/*.md .claude/agents/
+```
+
+`cp -n` won't overwrite an agent you already have with the same name. Restart Claude Code,
+then ask for one by name: "use task-decomposition-expert to plan the migration", then
+"use test-engineer to add tests for it".
+
+## Install others from the pack, safely
 
 ```bash
 # 1. get the files without installing anything

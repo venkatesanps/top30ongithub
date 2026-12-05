@@ -34,6 +34,23 @@ def main():
         check((G.parent / target).exists(), f"link {target} resolves")
     check("setup_audit.py agents" in text and "MIT" in text, "names the audit command and the license")
 
+    # the four fixed-up agents ship clean
+    four = sorted((G.parent / "agents").glob("*.md"))
+    check([f.stem for f in four] == ["debugger", "security-auditor", "task-decomposition-expert", "test-engineer"], "four agents ship")
+    d4 = json.loads(subprocess.run([sys.executable, str(AUDIT), "agents", str(G.parent / "agents"), "--json"], capture_output=True,
+                                   text=True, stdin=subprocess.DEVNULL).stdout)
+    check(not [f for f in d4["findings"] if f["severity"] != "info"], "the four pass the agent audit")
+    check(f"{d4['description_chars']:,} characters for all four" in text, f"page states their description total ({d4['description_chars']:,})")
+    for f in four:
+        body = f.read_text()
+        check("model: sonnet" in body and "From davila7/claude-code-templates (MIT" in body and "Changed:" in body,
+              f"{f.name}: sonnet, attribution, list of changes")
+        check("PROACTIVELY" not in body and "MUST BE USED" not in body and "context manager" not in body.lower(),
+              f"{f.name}: no proactive trigger or missing-agent steps")
+    check("tools: Read, Grep, Glob\n" in (G.parent / "agents/security-auditor.md").read_text(), "security-auditor is read-only")
+    check(len((G.parent / "agents/test-engineer.md").read_text().splitlines()) < 120, "test-engineer trimmed")
+    check("MIT License" in (G.parent / "agents/LICENSE-claude-code-templates").read_text(), "license shipped beside them")
+
     src = ROOT / "sources/108-claude-code-templates/cli-tool/components/agents"
     if src.is_dir():
         files = [str(src / f"{p}.md") for p in PACK]
