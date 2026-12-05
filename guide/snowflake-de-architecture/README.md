@@ -21,6 +21,7 @@ Credit figures below are for **Gen1 standard warehouses**. Gen2 is covered in it
 | 2. Run [`lab.sql`](lab.sql) | 60–90 min | In a **trial or sandbox account**, never at work without approval. It uses one X-Small Gen1 warehouse that suspends after 60 seconds, so it should cost well under 1 credit. The last step drops everything it made. It's written from the docs and hasn't been run end to end on a live account yet, so treat a mismatch with an `-- expect:` line as a bug in the lab |
 | 3. Drill the [flashcards](flashcards/) | 10 min a day | 45 cards. Download [`deck.html`](flashcards/deck.html) and open it in a browser (Space to flip, 1/2 to grade; it also goes live on the [field guide site](https://venkatesanps.github.io/top30ongithub/snowflake-de-architecture/flashcards/deck.html) when the daily Refresh next deploys), import [`deck.anki.txt`](flashcards/deck.anki.txt) into Anki, or read [`deck.md`](flashcards/deck.md) |
 | 4. Answer the [self-check](#self-check-10-scenarios) | 20 min | Ten work scenarios. Answers are folded under each question |
+| 5. Get tutored | 20 min a session | Ask the [`socratic-tutor`](../../plugins/top30-learn/skills/socratic-tutor/) skill: "teach me Snowflake DE architecture using guide/snowflake-de-architecture/README.md". It quizzes you one question at a time and tracks a 0-5 level per area |
 
 ## The whole picture
 

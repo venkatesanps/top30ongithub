@@ -19,6 +19,7 @@ tasks. ◇ = research preview or experimental, per the docs.
 | 1. One chapter a day | 10 min | Eight chapters, five features each |
 | 2. Drill the [flashcards](flashcards/) | 5 min a day | 40 cards. [`deck.html`](flashcards/deck.html) in a browser, [`deck.anki.txt`](flashcards/deck.anki.txt) for Anki, [`deck.md`](flashcards/deck.md) anywhere |
 | 3. Can't remember which command? | | The [`which-command`](../../plugins/top30-agents/skills/which-command/) skill matches a situation to the command and its catch |
+| 4. Get tutored | 20 min a session | Ask the [`socratic-tutor`](../../plugins/top30-learn/skills/socratic-tutor/) skill: "teach me Claude Code features using guide/claude-code-features/README.md". It quizzes you one question at a time and tracks a 0-5 level per chapter |
 
 ## 1. Basics
 

@@ -42,6 +42,7 @@ know while you use it:
 | 2. Drill the [flashcards](flashcards/) | 10 min a day | 41 cards. [`deck.html`](flashcards/deck.html) works in a browser (Space to flip, 1/2 to grade); [`deck.anki.txt`](flashcards/deck.anki.txt) imports into Anki; [`deck.md`](flashcards/deck.md) reads anywhere |
 | 3. Answer the [self-check](#self-check-8-scenarios) | 20 min | Eight scenarios, answers folded |
 | 4. Lint a real config | 10 min | [`kafka-design-check`](../../plugins/top30-data/skills/kafka-design-check/) on one of your producer, consumer or topic configs |
+| 5. Get tutored | 20 min a session | Ask the [`socratic-tutor`](../../plugins/top30-learn/skills/socratic-tutor/) skill: "teach me Kafka system design using guide/kafka-system-design/README.md". It quizzes you one question at a time and tracks a 0-5 level per section |
 
 ## 1. What Kafka is, and who does what
 

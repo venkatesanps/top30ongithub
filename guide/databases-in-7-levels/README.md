@@ -19,6 +19,7 @@ differently: keys aren't enforced, there are no B-tree indexes, and isolation is
 | 2 | 5 min | Run the lab: `python3 lab.py` (Python's built-in SQLite, nothing to install, nothing sent anywhere) |
 | 3 | 15 min | Answer the [self-check scenarios](#self-check) before opening them |
 | 4 | ongoing | Review the 43 cards: [`flashcards/`](flashcards/) (Anki import, printable cards, a study page, Markdown) |
+| 5 | 20 min a session | Get tutored: ask the [`socratic-tutor`](../../plugins/top30-learn/skills/socratic-tutor/) skill "teach me databases in 7 levels using guide/databases-in-7-levels/README.md". It quizzes you one question at a time and tracks a 0-5 level per level |
 
 The lab runs levels 1 to 5 for real and checks every result, so a wrong claim fails loudly.
 `python3 lab.py --step 4` runs one level; `--quick` uses 20,000 rows instead of 200,000.

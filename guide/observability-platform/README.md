@@ -22,6 +22,7 @@ the mistake people make most often.
 | 2. Look at the two [figures](figures/) | 5 min | The incident walk-through and the burn-rate alerts |
 | 3. Drill the [flashcards](flashcards/) | 10 min a day | 41 cards. [`deck.html`](flashcards/deck.html) works in a browser (Space to flip, 1/2 to grade) and on the [field guide site](https://venkatesanps.github.io/top30ongithub/observability-platform/flashcards/deck.html); [`deck.anki.txt`](flashcards/deck.anki.txt) imports into Anki; [`deck.md`](flashcards/deck.md) reads anywhere |
 | 4. Answer the [self-check](#self-check-8-scenarios) | 20 min | Eight scenarios, answers folded |
+| 5. Get tutored | 20 min a session | Ask the [`socratic-tutor`](../../plugins/top30-learn/skills/socratic-tutor/) skill: "teach me observability using guide/observability-platform/README.md". It quizzes you one question at a time and tracks a 0-5 level per section |
 
 ## 1. The pipeline and the difference between monitoring and observability
 
