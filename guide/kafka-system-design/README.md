@@ -10,6 +10,30 @@ configuration reference, and the capacity worksheet adds up. Two things are miss
 groups and tiered storage), and two traps deserve more weight than the sheets give them; see
 [What's changed since the sheets](#whats-changed-since-the-sheets).
 
+## New to Kafka? Start with Kafka Kitchen
+
+[Kafka Kitchen](https://kafka-kitchen.vercel.app/) ([source](https://github.com/mani-bellan/concept-playgrounds/tree/main/kafka))
+is a free, hands-on primer built around a food-delivery company. In about 33 minutes plus
+labs it covers why Kafka, topics and offsets, partitions and keys, consumer groups and lag,
+and delivery guarantees, with eight incidents to fix in a browser simulator and five Python
+labs on a real Confluent broker (Codespaces or Docker). Its numbers are checked: the
+simulator's CRC-32 partitioner and range assignor are tested against a real broker in CI.
+
+Use it before this guide, then come here for what it leaves out: replication, acks and
+`min.insync.replicas` (section 4), storage, retention and compaction (5), leader failure (6),
+rebalancing protocols (7), transactions (9) and operations and capacity (10). Two things to
+know while you use it:
+
+- **It teaches the Python client's defaults** (librdkafka): `auto.offset.reset=latest`,
+  auto-commit every 5 s, CRC-32 key hashing, range assignment. The Java client hashes keys
+  with murmur2 instead, and librdkafka leaves the idempotent producer **off** unless you set
+  `enable.idempotence=true`. `kafka_kit.py lint --client librdkafka` checks configs against
+  librdkafka's defaults.
+- **"Within Kafka, the idempotent producer and transactions give exactly once without extra
+  work"** (chapter 5) is too generous: you have to turn idempotence on, use a
+  `transactional.id` with `send_offsets_to_transaction`, and read downstream with
+  `read_committed` (librdkafka's default, not Java's). See section 9.
+
 ## How to use this
 
 | Step | Time | What |
@@ -306,7 +330,8 @@ consumer while committing only completed offsets.
 ## Tools in this repo
 
 - [`kafka-design-check`](../../plugins/top30-data/skills/kafka-design-check/): `kafka_kit.py lint`
-  for producer, consumer and topic configs, `size` for the capacity worksheet.
+  for producer, consumer and topic configs (`--client librdkafka` for Python, Go and .NET),
+  `size` for the capacity worksheet.
 - `kafka-reviewer` agent (`plugins/top30-data/agents/kafka-reviewer.md`): read-only review of
   Kafka client code.
 - [Snowflake data engineering architecture](../snowflake-de-architecture/): Kafka is one of its

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills built in the top30ongithub kit",
-    "version": "0.27.3"
+    "version": "0.27.4"
   },
   "plugins": [
     {
@@ -19,7 +19,7 @@
       "name": "top30-data",
       "source": "./plugins/top30-data",
       "description": "Oracle-to-Snowflake translation with silent-difference checks, a Snowflake cost investigator, a per-query plan and tuning advisor, a Snowflake data-engineering agent team (researcher, drafter, critic, refiner) with a prod-write gate, and a read-only pipeline failure triage agent, plus a setup for any warehouse (CLAUDE.md, read-only MCP, prod-blocking rules, project skills) and a read-only warehouse explorer agent, and a Kafka config linter and cluster sizer with a read-only Kafka code reviewer agent.",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "data"
     },
     {

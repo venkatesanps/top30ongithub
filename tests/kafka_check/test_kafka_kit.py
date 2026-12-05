@@ -18,6 +18,16 @@ SCRIPT = SK / "scripts/kafka_kit.py"
 EX = SK / "examples"
 
 
+def kk_defaults_lib():
+    sys.path.insert(0, str(SCRIPT.parent))
+    import kafka_kit as kk
+    p, c = kk.LIBRDKAFKA["producer"], kk.LIBRDKAFKA["consumer"]
+    return (p["enable.idempotence"] == "false" and p["acks"] == "-1" and p["partitioner"] == "consistent_random"
+            and p["delivery.timeout.ms"] == "300000" and p["batch.size"] == "1000000"
+            and c["isolation.level"] == "read_committed" and c["partition.assignment.strategy"] == "range,roundrobin"
+            and c["auto.offset.reset"] == "latest" and c["session.timeout.ms"] == "45000")
+
+
 def run(*args):
     return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True,
                           stdin=subprocess.DEVNULL)
@@ -69,6 +79,27 @@ def main():
     unset = {f["key"] for f in out["findings"] if f["rule"] == "unset-key"}
     check({"acks", "enable.idempotence"} <= unset and "reorder-on-retry" not in rules,
           "--client other reports unset acks/idempotence instead of assuming Java's")
+
+    # ---- librdkafka (confluent-kafka) defaults ----
+    _, rules, out, _ = lint("bootstrap.servers=localhost:9092\nkey.serializer=x\n", "--client", "librdkafka")
+    check({"idempotence-off", "reorder-on-retry", "partitioner-mismatch"} <= rules and "unset-key" not in rules,
+          "librdkafka: idempotence off by default, reordering, CRC-32 partitioner")
+    check(any("librdkafka's default" in f["msg"] for f in out["findings"]), "says the default is librdkafka's")
+    _, rules, _, _ = lint("enable.idempotence=true\npartitioner=murmur2_random\nkey.serializer=x\n", "--client", "librdkafka")
+    check(not rules & {"idempotence-off", "idempotence-conflict", "reorder-on-retry", "partitioner-mismatch"},
+          "librdkafka: idempotence on lowers in-flight itself; murmur2 matches Java")
+    rc, rules, _, _ = lint("enable.idempotence=true\nacks=1\nkey.serializer=x\n", "--client", "librdkafka")
+    check(rc == 1 and "idempotence-conflict" in rules, "librdkafka: idempotence with acks=1 won't start")
+    rc, rules, _, _ = lint("enable.idempotence=true\nmax.in.flight.requests.per.connection=10\nkey.serializer=x\n", "--client", "librdkafka")
+    check("idempotence-conflict" in rules, "librdkafka: explicit in-flight above 5 conflicts")
+    _, rules, _, _ = lint("delivery.timeout.ms=20000\nkey.serializer=x\n", "--client", "librdkafka")
+    check("delivery-timeout" not in rules, "the Java-only delivery timeout rule stays off for librdkafka")
+    _, rules, _, _ = lint("group.id=g\n", "--client", "librdkafka")
+    check({"eager-rebalance", "auto-commit", "offset-reset-latest"} <= rules and "read-uncommitted" not in rules,
+          "librdkafka consumer: range,roundrobin is eager; read_committed is its default")
+    _, rules, _, _ = lint("group.id=g\npartition.assignment.strategy=cooperative-sticky\n", "--client", "librdkafka")
+    check("eager-rebalance" not in rules, "cooperative-sticky passes")
+    check(kk_defaults_lib(), "librdkafka defaults match CONFIGURATION.md (checked Dec 2026)")
 
     # ---- consumer ----
     rc, rules, _, _ = lint("group.id=g\nenable.auto.commit=true\n", "--ms-per-record", "800")

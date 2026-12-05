@@ -27,17 +27,24 @@ Look for `*.properties`, `application.yml` Kafka blocks, Helm values, Terraform
 consumer, topic (topics: `replication.factor`, `partitions`, then any topic configs).
 
 Then settle which client library it is, because unset keys take that library's defaults:
-the Java client (also Kafka Streams, Connect, Spring Kafka) uses the defaults in
-`$K defaults`; librdkafka-based clients (Python `confluent-kafka`, Go, .NET, Node) and
-others such as kafkajs and Sarama differ. Check: `$K defaults --role producer` prints what
-will be assumed.
+the Java client (also Kafka Streams, Connect, Spring Kafka) uses `--client java` (the
+default); librdkafka-based clients (Python `confluent-kafka`, Go, .NET) use
+`--client librdkafka`; others such as kafkajs and Sarama use `--client other`, which assumes
+nothing. Check: `$K defaults --client librdkafka --role producer` prints what will be assumed.
+
+librdkafka differs from Java where it matters: idempotence is **off** by default (so retries
+can duplicate and reorder), keys are hashed with CRC-32 (`consistent_random`) where Java uses
+murmur2 (a key lands in a different partition if both write one topic; set
+`partitioner=murmur2_random`), the default assignors `range,roundrobin` are eager, and
+`isolation.level` defaults to `read_committed`.
 
 ## 2. Lint
 
 ```bash
 $K lint producer.properties orders-topic.properties     # several files: also checks producer against topic
 $K lint consumer.properties --ms-per-record 40          # handler time per record, to check the poll budget
-$K lint producer.properties --client other              # not the Java client: don't assume defaults
+$K lint producer.properties --client librdkafka         # Python confluent-kafka, Go, .NET
+$K lint producer.properties --client other              # kafkajs, Sarama...: don't assume defaults
 ```
 
 Exit 1 on errors (`--fail-on warn` for stricter, `--json` for CI). Expect each finding to
@@ -83,7 +90,7 @@ shutdown. Confirm each of its findings against the code before acting on it.
 |---|---|
 | `can't tell if this is a producer, consumer or topic config` | Pass `--role producer` (or `consumer`, `topic`). |
 | Config lives in YAML or code | Copy the Kafka keys into a `.properties` file (`key=value`), one per role, then lint that. |
-| Findings about defaults that don't match the app | The client isn't Java: rerun with `--client other`, then set the flagged keys explicitly. |
+| Findings about defaults that don't match the app | The client isn't Java: rerun with `--client librdkafka` (confluent-kafka) or `--client other`, then set the flagged keys explicitly. |
 | `size` refuses the inputs | All values must be positive and `--max-fill` at most 1 (0.7 means disks at most 70% full). |
 | The user needs live numbers (lag, ISR, partition counts) | Out of scope: this skill never touches a cluster. Ask them to run `kafka-consumer-groups.sh --describe` or read their monitoring, and paste the output. |
 
@@ -91,7 +98,7 @@ shutdown. Confirm each of its findings against the code before acting on it.
 
 | Sheet | Here |
 |---|---|
-| Producer defaults table | Correct for the Java client in Kafka 4.x (`linger.ms` 5, `acks=all`, idempotence on). Other clients have their own defaults; `--client other` stops the linter assuming Java's. |
+| Producer defaults table | Correct for the Java client in Kafka 4.x (`linger.ms` 5, `acks=all`, idempotence on). librdkafka (Python, Go, .NET) has idempotence off, a CRC-32 partitioner and eager assignors by default; `--client librdkafka` checks against those. |
 | Idempotence "needs acks=all, retries>0, in-flight <= 5" | And the trap: if you don't set `enable.idempotence` and set a conflicting value, idempotence is turned off without an error. The linter flags that case. |
 | Consumer group: more consumers than partitions sit idle | True for consumer groups. Share groups (Queues for Kafka, KIP-932, production-ready in Kafka 4.2) let many consumers read the same partitions with per-record acknowledgement, for work queues where per-partition order doesn't matter. |
 | Rebalancing: new protocol GA in 4.0 | With `group.protocol=consumer`, `session.timeout.ms` and `heartbeat.interval.ms` move to the broker (`group.consumer.*`); the client default is still `classic` in 4.4. |

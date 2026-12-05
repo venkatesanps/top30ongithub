@@ -3,17 +3,19 @@
 delivery rules that bite in production, and size a cluster from a few assumptions.
 Reads files only: no cluster connection, no network, no secrets echoed.
 
-  kafka_kit.py lint FILE [FILE...] [--role auto|producer|consumer|topic] [--client java|other]
+  kafka_kit.py lint FILE [FILE...] [--role auto|producer|consumer|topic] [--client java|librdkafka|other]
                    [--ms-per-record N] [--json] [--fail-on error|warn]
   kafka_kit.py size --msgs-per-min N --bytes N [--rf 3] [--retention-days 7] [--peak 5] [--groups 3]
                     [--partitions 20] [--per-consumer-msgs N] [--compression 1] [--overhead 1.1]
                     [--max-fill 0.7] [--producers N] [--json]
-  kafka_kit.py defaults [--role producer|consumer|topic]
+  kafka_kit.py defaults [--role producer|consumer|topic] [--client java|librdkafka]
 
 FILE is a Java .properties file (key=value, # comments) or a JSON object. Unset keys take the
-Java client and broker defaults of Kafka 4.x (`defaults` prints them). Other clients
-(librdkafka, kafkajs, Sarama...) have their own defaults: with --client other, a rule that
-depends on an unset key says so instead of assuming the Java value.
+Java client and broker defaults of Kafka 4.x (`defaults` prints them). --client librdkafka
+uses librdkafka's defaults instead (confluent-kafka for Python, Go and .NET, and other
+librdkafka bindings), which differ where it matters: idempotence off, a CRC-32 partitioner,
+eager assignors, read_committed. For other clients (kafkajs, Sarama...) use --client other: a
+rule that depends on an unset key says so instead of assuming a default.
 
 Exit codes: lint returns 1 when a finding at --fail-on level (default error) exists, 2 on bad input.
 """
@@ -37,6 +39,16 @@ DEFAULTS = {
     "topic": {"cleanup.policy": "delete", "min.insync.replicas": "1", "unclean.leader.election.enable": "false",
               "retention.ms": "604800000", "retention.bytes": "-1", "delete.retention.ms": "86400000",
               "segment.bytes": "1073741824", "replication.factor": "1 (broker default.replication.factor)"},
+}
+LIB_SOURCE = "librdkafka CONFIGURATION.md (github.com/confluentinc/librdkafka, checked December 2026)"
+LIBRDKAFKA = {
+    "producer": {"acks": "-1", "enable.idempotence": "false", "max.in.flight.requests.per.connection": "1000000",
+                 "retries": "2147483647", "linger.ms": "5", "batch.size": "1000000", "compression.type": "none",
+                 "delivery.timeout.ms": "300000", "request.timeout.ms": "30000", "partitioner": "consistent_random"},
+    "consumer": {"enable.auto.commit": "true", "auto.commit.interval.ms": "5000", "auto.offset.reset": "latest",
+                 "max.poll.interval.ms": "300000", "session.timeout.ms": "45000", "heartbeat.interval.ms": "3000",
+                 "isolation.level": "read_committed", "group.protocol": "classic",
+                 "partition.assignment.strategy": "range,roundrobin", "enable.auto.offset.store": "true"},
 }
 ROLE_KEYS = {
     "producer": {"acks", "linger.ms", "batch.size", "enable.idempotence", "key.serializer", "value.serializer",
@@ -110,11 +122,13 @@ class Linter:
         self.findings = []
 
     def get(self, key):
-        """(value, explicit). Unset keys fall back to the Java default only for the Java client."""
+        """(value, explicit). Unset keys take the chosen client's default; none for --client other."""
         if key in self.conf:
             return self.conf[key], True
-        if self.client == "java":
+        if self.client == "java" or (self.client == "librdkafka" and self.role == "topic"):
             return DEFAULTS.get(self.role, {}).get(key), False
+        if self.client == "librdkafka":
+            return LIBRDKAFKA.get(self.role, {}).get(key), False
         return None, False
 
     def add(self, sev, rule, key, msg, fix):
@@ -123,7 +137,7 @@ class Linter:
         self.findings.append({"severity": sev, "rule": rule, "where": where, "key": key, "msg": msg, "fix": fix})
 
     def unknown(self, key, why):
-        if key not in self.conf and self.client != "java":
+        if key not in self.conf and self.client == "other":
             self.add("info", "unset-key", key, f"`{key}` is unset and this client's default may differ from Java's; {why}",
                      f"set `{key}` explicitly")
             return True
@@ -150,22 +164,25 @@ class Linter:
             conflicts = []
             if str(acks) not in ("all", "-1", "None"):
                 conflicts.append(f"acks={acks}")
-            if inflight is not None and inflight > 5:
+            # librdkafka lowers in-flight to 5 itself when idempotence is on, unless you set it
+            lib_auto = self.client == "librdkafka" and "max.in.flight.requests.per.connection" not in c
+            if inflight is not None and inflight > 5 and not lib_auto:
                 conflicts.append(f"max.in.flight.requests.per.connection={int(inflight)}")
             if retries == 0:
                 conflicts.append("retries=0")
             if idem_set and truthy(idem) and conflicts:
                 self.add("error", "idempotence-conflict", "enable.idempotence",
-                         f"idempotence is on but {', '.join(conflicts)}: the Java producer refuses to start (ConfigException)",
+                         f"idempotence is on but {', '.join(conflicts)}: the producer refuses to start with this config",
                          "acks=all, retries>0, max.in.flight.requests.per.connection<=5")
             elif not idem_set and conflicts and self.client == "java":
                 self.add("warn", "idempotence-silently-off", "enable.idempotence",
                          f"{', '.join(conflicts)} turns idempotence off without saying so, so a retry can write a duplicate",
                          "remove the conflicting setting, or set enable.idempotence=false on purpose")
             effective = truthy(idem) and not conflicts
-            if idem_set and not truthy(idem):
+            if not truthy(idem) and (idem_set or self.client == "librdkafka"):
+                why = "" if idem_set else " (librdkafka's default, unlike the Java client)"
                 self.add("warn", "idempotence-off", "enable.idempotence",
-                         "idempotence is off: a retried batch whose ack was lost is written twice",
+                         f"idempotence is off{why}: a retried batch whose ack was lost is written twice",
                          "enable.idempotence=true (needs acks=all)")
             if not effective and (inflight is None or inflight > 1) and (retries is None or retries > 0):
                 self.add("warn", "reorder-on-retry", "max.in.flight.requests.per.connection",
@@ -177,7 +194,7 @@ class Linter:
         dt = num(self.get("delivery.timeout.ms")[0])
         linger = num(self.get("linger.ms")[0])
         rt = num(self.get("request.timeout.ms")[0])
-        if None not in (dt, linger, rt) and dt < linger + rt:
+        if self.client == "java" and None not in (dt, linger, rt) and dt < linger + rt:
             self.add("error", "delivery-timeout", "delivery.timeout.ms",
                      f"delivery.timeout.ms ({int(dt)}) is below linger.ms + request.timeout.ms ({int(linger + rt)}); the Java client rejects it",
                      "delivery.timeout.ms >= linger.ms + request.timeout.ms")
@@ -191,7 +208,13 @@ class Linter:
                      "compression.type=lz4 or zstd, then measure CPU against bytes saved")
         if linger == 0:
             self.add("info", "linger-0", "linger.ms", "linger.ms=0 sends tiny batches under light load",
-                     "keep the 4.x default of 5 ms unless every millisecond counts")
+                     "keep the default of 5 ms unless every millisecond counts")
+        part = str(self.get("partitioner")[0] or "")
+        if self.client == "librdkafka" and "murmur2" not in part:
+            self.add("info", "partitioner-mismatch", "partitioner",
+                     f"partitioner {part}: CRC-32 of the key, while Java producers use murmur2, so the same key lands in a "
+                     "different partition if Java and librdkafka producers write to one topic",
+                     "partitioner=murmur2_random on every librdkafka producer that shares a topic with Java")
 
     # consumer
     def consumer(self):
@@ -224,10 +247,10 @@ class Linter:
                          f"heartbeat.interval.ms ({int(hb)}) is over a third of session.timeout.ms ({int(st)}): "
                          "one late heartbeat can evict the member", "heartbeat.interval.ms <= session.timeout.ms / 3")
             strat = str(self.get("partition.assignment.strategy")[0] or "")
-            if strat and "Cooperative" not in strat:
+            if strat and "cooperative" not in strat.lower():
                 self.add("info", "eager-rebalance", "partition.assignment.strategy",
-                         "only eager assignors: every rebalance stops the whole group",
-                         "CooperativeStickyAssignor, or group.protocol=consumer (GA since Kafka 4.0)")
+                         f"only eager assignors ({strat}): every rebalance stops the whole group",
+                         "cooperative-sticky (librdkafka) or CooperativeStickyAssignor (Java), or group.protocol=consumer")
         mpr, mpi = num(self.get("max.poll.records")[0]), num(self.get("max.poll.interval.ms")[0])
         if self.ms_per_record and mpr and mpi:
             need = mpr * self.ms_per_record
@@ -329,7 +352,7 @@ def cross_check(configs):
     prods = [x for x in configs if x["role"] == "producer"]
     topics = [x for x in configs if x["role"] == "topic"]
     for p in prods:
-        acks = str(p["conf"].get("acks", "all" if p["client"] == "java" else ""))
+        acks = str(p["conf"].get("acks", "all" if p["client"] in ("java", "librdkafka") else ""))
         for t in topics:
             mir = num(t["conf"].get("min.insync.replicas", 1))
             if acks in ("0", "1") and mir and mir >= 2:
@@ -414,8 +437,8 @@ def main(argv=None):
     li = sub.add_parser("lint")
     li.add_argument("files", nargs="+")
     li.add_argument("--role", choices=("auto", "producer", "consumer", "topic"), default="auto")
-    li.add_argument("--client", choices=("java", "other"), default="java",
-                    help="whose defaults to assume for unset keys (other: don't assume)")
+    li.add_argument("--client", choices=("java", "librdkafka", "other"), default="java",
+                    help="whose defaults to assume for unset keys: java, librdkafka (confluent-kafka), or other (don't assume)")
     li.add_argument("--ms-per-record", type=float, help="handler time per record, to check max.poll.interval.ms")
     li.add_argument("--json", action="store_true")
     li.add_argument("--fail-on", choices=("error", "warn"), default="error")
@@ -435,11 +458,17 @@ def main(argv=None):
     sz.add_argument("--json", action="store_true")
     de = sub.add_parser("defaults")
     de.add_argument("--role", choices=("producer", "consumer", "topic"))
+    de.add_argument("--client", choices=("java", "librdkafka"), default="java")
     a = ap.parse_args(argv)
 
     if a.cmd == "defaults":
-        print(f"Java client and broker defaults, from the {SOURCE}. Other clients differ.")
-        for role, d in DEFAULTS.items():
+        if a.client == "librdkafka":
+            print(f"librdkafka client defaults, from {LIB_SOURCE}. Topic settings are broker-side: see --client java.")
+            table = LIBRDKAFKA
+        else:
+            print(f"Java client and broker defaults, from the {SOURCE}. Other clients differ.")
+            table = DEFAULTS
+        for role, d in table.items():
             if a.role and role != a.role:
                 continue
             print(f"\n{role}")
@@ -468,7 +497,7 @@ def main(argv=None):
         errs = sum(f["severity"] == "error" for f in findings)
         warns = sum(f["severity"] == "warn" for f in findings)
         print(", ".join(f"{c['path']} ({c['role']})" for c in configs) + f": {errs} error(s), {warns} warning(s)"
-              + ("" if a.client == "java" else "  [unset keys not assumed: --client other]"))
+              + {"java": "", "librdkafka": "  [librdkafka defaults]", "other": "  [unset keys not assumed: --client other]"}[a.client])
         for f in findings:
             print(f"  [{f['severity']}] {f['where']} {f['rule']}: {f['msg']}\n          fix: {f['fix']}")
     bad = {"error"} if a.fail_on == "error" else {"error", "warn"}
