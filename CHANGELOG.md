@@ -2,6 +2,40 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-06 19:21 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [f72828b → c31e169](https://github.com/mattpocock/skills/compare/f72828b1963140a33111a18bb3c4c64ebac305bc...c31e1691f9d22911b0819d8bf8e4624fdf190a9f)
+- Career Ops: [dab4bd1 → 81f5792](https://github.com/career-ops-hq/career-ops/compare/dab4bd1316106e77b7d53ead51f09d8fa3cb28de...81f57923f13f8ef594bbc00d23900632379adaf4)
+- REA (Reverse Engineer Anything): [f2883cf → 6648851](https://github.com/morluto/rea/compare/f2883cfe50cdb19082df9c72eb3911e457f01697...6648851eccb5f9268671e2f024c6ac0152e14a3d)
+- Graphify: [0d369af → da1245e](https://github.com/Graphify-Labs/graphify/compare/0d369afe6710eb9dd22366fcca1ee28024083235...da1245e367935c31d41d6ec99d9d9b6f6f213134)
+- gstack: [a61f585 → 6fa8681](https://github.com/garrytan/gstack/compare/a61f585da9e3115eb6baff32e679d77871593b81...6fa8681752912b315873123c8b65118c21b16eb7)
+- GSD (Get Shit Done): [db7d5e0 → 9c6834a](https://github.com/open-gsd/gsd-core/compare/db7d5e090e2a006846f2d5d1045e0fef8f066d68...9c6834af9cb0b7653296e169240f72bdb299f334)
+- Archify: [a6bc02e → fb0725d](https://github.com/tt-a1i/archify/compare/a6bc02e150bc12c9394433d16fb063d03a046769...fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f)
+- Diagram Design: [8a6398c → bba73a8](https://github.com/cathrynlavery/diagram-design/compare/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6...bba73a8115d619bf7b48256b1bf81d5351f26463)
+- Impeccable: [fd00b34 → 2c8eadf](https://github.com/pbakaus/impeccable/compare/fd00b34ef636a3b69b82e500b18370664dc9274e...2c8eadfe116fd49e53ac8bc7e0b90495758335e5)
+- UI UX Pro Max: [d13dcbe → 10c9400](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f...10c940056cce709c05df020b40e7113d62b3a30e)
+- PPT Master: [834bbdf → 5f2ce77](https://github.com/hugohe3/ppt-master/compare/834bbdf93b61262ef3d0db1289c3b6e1227a1634...5f2ce775eec40082777c20f5d519ea2b6907fd38)
+- HyperFrames: [f5b57c4 → f00fff5](https://github.com/heygen-com/hyperframes/compare/f5b57c46a5a8514ab4d3a26066c535a6865afd0e...f00fff5892cc5d1300bf408f2ebaa037bd419956)
+- I Have ADHD: [f53642f → cac5dd3](https://github.com/ayghri/i-have-adhd/compare/f53642f735fc59f0b869111816cdb9b2ee958820...cac5dd3efd9edbc241056c5059e0d7cf6da89311)
+- Agent Toolkit for AWS: [b7e175c → 8d41ce9](https://github.com/aws/agent-toolkit-for-aws/compare/b7e175c3bbdf403667bd10f8b9ca350375a9e8f9...8d41ce98ff5075b02001198e834308558c28676c)
+- ccusage: [5eab5b8 → 6ba68ce](https://github.com/ccusage/ccusage/compare/5eab5b844845cf8279719db77ff42387a8361c5c...6ba68ce36a6469ffddd79440373d8e8a61f1d1d6)
+- Grafana MCP server: [3e2ba2f → 834f775](https://github.com/grafana/mcp-grafana/compare/3e2ba2f9f02be38fc22dea5eb478e4723b5b2245...834f77563c10ce1751644c3a94d4c95ffaacd7a9)
+- Ruflo (agent swarms): [c2949a3 → 9a17192](https://github.com/ruvnet/ruflo/compare/c2949a38abfbcd697aceec44a28e2aab90bdbe99...9a17192963adaf58fb1395af917ffb329331c650)
+- rtk (OSS edition): [96c09ae → 15bbde2](https://github.com/rtk-ai/rtk/compare/96c09ae6a5a7aa634de1b239321b738d58c45112...15bbde24ccd73d2c823edafad5037915133fed47)
+- context-mode: [d4da3c7 → e2220d1](https://github.com/mksglu/context-mode/compare/d4da3c7d7b8349c3ccbf08e163e6e280278954f5...e2220d17aadc0d456b5f7d168256bde83047d9dc)
+- CC Switch (desktop): [39f1059 → def5f2a](https://github.com/farion1231/cc-switch/compare/39f1059dd500f8741166e146244af8e33b7dd775...def5f2a05fc67410371060d0b4c61f3fa4894f72)
+- Claude Code (the CLI): [1546571 → ba74865](https://github.com/anthropics/claude-code/compare/15465719b28a46abe60949848124e1455292cdc3...ba74865dbbc07cf86270891e2948e3808f86bd54)
+- Interfaces skills: [672ae44 → 0a657ea](https://github.com/jakubkrehel/skills/compare/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578...0a657eaee0c43cbc6ec32ccb92abe9a946c972a6)
+- EffectCraft: [0702e31 → 1ae208b](https://github.com/storytold/effectcraft/compare/0702e31545ece58f74b74884307e1ea3ba93ce17...1ae208bca9fe37643fdd1391ee4aac00c69fe6c7)
+- FFmpeg: [c4e32a9 → 35b441b](https://github.com/FFmpeg/FFmpeg/compare/c4e32a9e7224c6a9d7e88bb38630a24a7e45da48...35b441bec31ed262bda2a43a10a8e232241c9d24)
+- TDD Guard: [ffb7026 → 3e65d77](https://github.com/nizos/tdd-guard/compare/ffb7026c8f7e335e2914461fce9ec3f897a87125...3e65d779f7fa2f12cc6ac1e7eaaea79ffcf820d9)
+- Claude Code Templates: [d783d51 → f878669](https://github.com/davila7/claude-code-templates/compare/d783d513a3d7d5005b96d55258634e68594d97f5...f878669f683c5d1f75c3efb1eee86384467ce7f0)
+- Penpot: [c69e584 → a290dbc](https://github.com/penpot/penpot/compare/c69e584129e46293f79561cc5190d004e8cfdd36...a290dbcee6d327fbc6f5afd2da01c287df8a6baa)
+- shadcn/ui: [28ec0d7 → e4734c7](https://github.com/shadcn-ui/ui/compare/28ec0d7ad085fac9a03605318684cc8faa29917b...e4734c7c1a09272e5fad0713cee2b35979eedad4)
+
+**Install tests**: 26/28 passed (failed: BMAD Method, Apache DevLake (DORA dashboards))
+
 ## 2026-12-05 19:21 UTC
 
 **Upstream updates**
