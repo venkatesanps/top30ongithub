@@ -60,6 +60,7 @@ def main():
     check(cards(4)["down"] == ("yes", None, "bad") and cards(5)["down"] == ("no", None, "good"), "a yes/no counter with good and bad tones")
     check(cards(7)["landed"] == ("of", [2, 3], "") and cards(8)["landed"] == ("of", [3, 3], "good"), "a fraction goes green when complete")
     check(baked[6]["flow"] == ["l3", "l4"] and [n["tone"] for n in baked[6]["notes"]] == ["bad"], "step 7 bakes its flows and note")
+    check(baked[8]["card"] == ["bad", "warn", "good"] and baked[7]["card"] is None, "the recap scorecard bakes on the last step only")
     check((SK / "examples/replay-duplicates.html").read_text() == page, "the committed example page is current")
 
     for feature, why in (('aria-live="polite"', "step text and counters are announced"),
@@ -73,7 +74,9 @@ def main():
                          ('id="pause"', "a pause button for the flows"), ('id="replay"', "a replay button"),
                          ('id="full"', "a full-screen button"), ('id="theme"', "a light/dark toggle"),
                          ("prefers-color-scheme:dark", "dark mode follows the system"), ('id="nextlabel"', "the Next button names the next step"),
-                         ('id="labels"', "labels draw above blocks"), ("<animateMotion", "messages travel along links")):
+                         ('id="labels"', "labels draw above blocks"), ("<animateMotion", "messages travel along links"),
+                         ('id="scorecard"', "a recap scorecard over the scene"), ('id="scorecard2"', "and in the step panel when sideways"),
+                         ("st.card?", "the transcript includes the scorecard")):
         check(feature in page, why)
     outside = re.sub(r"const SOURCES=\[.*?\];?", "", page)
     outside = re.sub(r'const STATES=.*?\n', "", outside)
@@ -101,6 +104,12 @@ def main():
     check(any("goes above its 'of'" in x for x in e), "a fraction that overflows is an error")
     _, w = broken(lambda s: s["steps"][0]["notes"][0].update({"text": "three brand new orders just arrived here"}))
     check(any("over 6 words" in x for x in w), "a long note is flagged")
+    e, _ = broken(lambda s: s["translations"]["ta"]["steps"][8]["card"]["rows"].pop())
+    check(any("steps[9].card" in x for x in e), "an untranslated scorecard is an error")
+    e, _ = broken(lambda s: s["steps"][8]["card"].update({"rows": s["steps"][8]["card"]["rows"][:1]}))
+    check(any("2 to 6 rows" in x for x in e), "a one-row scorecard is an error")
+    e, _ = broken(lambda s: s["steps"][8]["card"]["rows"][0].update({"tone": "great"}))
+    check(any("card row tone" in x for x in e), "an unknown verdict tone is an error")
     e, _ = broken(lambda s: s["translations"]["ta"]["steps"][0].update({"notes": []}))
     check(any("steps[1].notes" in x for x in e), "untranslated notes are an error")
     e, _ = broken(lambda s: s["steps"][2]["move"].update({"ghost": "wh"}))
@@ -145,7 +154,7 @@ def main():
     check(all(h in teardown for h in ("## Observed", "## Inferred", "## Not seen")), "the teardown separates observed, inferred and not seen")
     check("@DilumSanjaya" in teardown and "well-kept-secrets.vercel.app" in teardown, "the teardown credits and links the reference")
     check("## Observed" in teardown and "screenshots" in teardown, "the teardown records the screenshot evidence")
-    for phrase in ("What Runs on Cryptography", "ECB Penguin", "stones", "Eve can read", "Everything talks"):
+    for phrase in ("What Runs on Cryptography", "ECB Penguin", "stones", "Eve can read", "Everything talks", "four stones", "Brute force"):
         check(phrase.lower() not in teardown.lower() and phrase.lower() not in page.lower(),
               f"the reference's own text stays out ({phrase})")
 

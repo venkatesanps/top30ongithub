@@ -353,7 +353,27 @@
           "text": "numbers match",
           "tone": "good"
         }
-      ]
+      ],
+      "card": {
+        "title": "Scorecard: replay safety",
+        "rows": [
+          {
+            "label": "Plain INSERT",
+            "verdict": "double counts",
+            "tone": "bad"
+          },
+          {
+            "label": "Dedupe on every read",
+            "verdict": "every query pays",
+            "tone": "warn"
+          },
+          {
+            "label": "MERGE on the key",
+            "verdict": "safe",
+            "tone": "good"
+          }
+        ]
+      }
     }
   ],
   "translations": {
@@ -421,7 +441,24 @@
           "caption": "ஆர்டர் 3 வந்து ஒருமுறை மட்டும் சேர்கிறது. மூன்று ஆர்டர்களுக்கு மூன்று வரிசைகள்: load idempotent என்பதால் செயலிழப்பும் மறு வருகையும் தீங்கு செய்யாது.",
           "notes": [
             "எண்கள் பொருந்துகின்றன"
-          ]
+          ],
+          "card": {
+            "title": "மதிப்பெண் அட்டை: மீண்டும் இயக்குவது பாதுகாப்பா",
+            "rows": [
+              {
+                "label": "சாதாரண INSERT",
+                "verdict": "இருமுறை கணக்கு"
+              },
+              {
+                "label": "ஒவ்வொரு வாசிப்பிலும் நகல் நீக்கம்",
+                "verdict": "ஒவ்வொரு query-க்கும் செலவு"
+              },
+              {
+                "label": "key மீது MERGE",
+                "verdict": "பாதுகாப்பானது"
+              }
+            ]
+          }
         }
       ],
       "places": {

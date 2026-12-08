@@ -25,8 +25,8 @@ from pathlib import Path
 STATUSES = ("ok", "warn", "down")
 LINK_STATES = ("open", "locked", "broken")
 SHAPES = ("box", "slab", "cylinder", "server", "tower", "person", "building")
-TONES = ("info", "good", "bad")
-STEP_FIELDS = {"title", "caption", "focus", "source", "add", "move", "remove", "turn", "status", "link", "flow", "notes"}
+TONES = ("info", "good", "warn", "bad")
+STEP_FIELDS = {"title", "caption", "focus", "source", "add", "move", "remove", "turn", "status", "link", "flow", "notes", "card"}
 FACT_NUMBER = re.compile(r"\d[\d,.]*\s*(%|percent|ms\b|seconds?\b|minutes?\b|hours?\b|days?\b|years?\b|[KMGT]B\b|x\b)|\$\s?\d|\b(1[5-9]|20)\d\d\b", re.I)
 VAGUE_START = re.compile(r"^(this|here|as you can see|now we|it)\b", re.I)
 CHROME = {
@@ -336,6 +336,18 @@ def lint(spec):
         for f in st.get("focus", []):
             if f not in places:
                 errors.append(f"step {i}: focus {f!r} isn't a place")
+        card = st.get("card")
+        if card is not None:
+            rows = card.get("rows", []) if isinstance(card, dict) else []
+            if not isinstance(card, dict) or not card.get("title") or not 2 <= len(rows) <= 6:
+                errors.append(f"step {i}: a card needs a title and 2 to 6 rows")
+            for r in rows:
+                if not r.get("label") or not r.get("verdict"):
+                    errors.append(f"step {i}: every card row needs a label and a verdict")
+                elif words(r["label"]) > 5 or words(r["verdict"]) > 3:
+                    warns.append(f"step {i}: card row {r['label']!r} is long; a label of 5 words and a verdict of 3 scan best")
+                if r.get("tone", "info") not in TONES:
+                    errors.append(f"step {i}: card row tone must be one of {', '.join(TONES)}")
         if FACT_NUMBER.search(cap) and not st.get("source"):
             warns.append(f"step {i}: the caption states a measured number (a %, unit, year or price) but has no source")
 
@@ -376,6 +388,10 @@ def lint(spec):
                 miss.append(f"steps[{i + 1}]")
             elif len(ts.get("notes", [])) != len(st.get("notes", [])):
                 miss.append(f"steps[{i + 1}].notes")
+            elif st.get("card") and (not ts.get("card", {}).get("title")
+                                     or len(ts["card"].get("rows", [])) != len(st["card"].get("rows", []))
+                                     or not all(r.get("label") and r.get("verdict") for r in ts["card"]["rows"])):
+                miss.append(f"steps[{i + 1}].card")
         miss += [f"places.{p}" for p in places if p not in tr.get("places", {})]
         miss += [f"kinds.{k}" for k in spec["kinds"] if k not in tr.get("kinds", {})]
         miss += [f"counters.{c['id']}" for c in spec.get("counters", []) if c.get("id") not in tr.get("counters", {})]
@@ -606,8 +622,10 @@ def bake(spec):
             k = stack.get(n["at"], 0)
             stack[n["at"]] = k + 1
             notes.append({"x": round(nx, 1), "y": round(ny - 16 - k * 24, 1), "tone": n.get("tone", "info"), "i": j})
+        card = spec["steps"][i - 1].get("card")
         baked.append({"tokens": pos, "status": s["status"], "links": s["links"], "visible": s["visible"],
-                      "flow": s["flow"], "notes": notes, "focus": s["focus"], "cards": cards})
+                      "flow": s["flow"], "notes": notes, "focus": s["focus"], "cards": cards,
+                      "card": [r.get("tone", "info") for r in card["rows"]] if card else None})
     return baked
 
 
@@ -628,7 +646,9 @@ def bounds(spec):
 def lesson_strings(spec):
     les = spec["lesson"]
     en = {"title": les["title"], "promise": les["promise"],
-          "steps": [{"title": s["title"], "caption": s["caption"], "notes": [n["text"] for n in s.get("notes", [])]} for s in spec["steps"]],
+          "steps": [{"title": s["title"], "caption": s["caption"], "notes": [n["text"] for n in s.get("notes", [])],
+                     "card": ({"title": s["card"]["title"], "rows": [{"label": r["label"], "verdict": r["verdict"]} for r in s["card"]["rows"]]}
+                              if s.get("card") else None)} for s in spec["steps"]],
           "places": {p["id"]: p["label"] for p in spec["places"]},
           "kinds": {k: v["label"] for k, v in spec["kinds"].items()},
           "counters": {c["id"]: c["label"] for c in spec.get("counters", [])},
@@ -638,8 +658,8 @@ def lesson_strings(spec):
     for lang, tr in spec.get("translations", {}).items():
         merged = json.loads(json.dumps(en))
         merged.update({k: v for k, v in tr.items() if k not in ("chrome", "steps")})
-        merged["steps"] = [{"title": t.get("title", ""), "caption": t.get("caption", ""), "notes": t.get("notes", [])}
-                           for t in tr.get("steps", [])]
+        merged["steps"] = [{"title": t.get("title", ""), "caption": t.get("caption", ""), "notes": t.get("notes", []),
+                            "card": t.get("card")} for t in tr.get("steps", [])]
         merged["chrome"] = {**CHROME["en"], **CHROME.get(lang, {}), **tr.get("chrome", {})}
         out[lang] = merged
     return out
@@ -694,11 +714,23 @@ svg.scene{display:block;width:100%;height:auto;max-height:64vh;color:var(--muted
 .pill rect{fill:var(--panel);stroke:var(--ink);stroke-width:1}
 .pill text{font:600 11px ui-sans-serif,system-ui,sans-serif;fill:var(--ink)}
 .note.bad rect{fill:color-mix(in srgb,var(--bad) 14%,var(--panel));stroke:var(--bad)}.note.bad text{fill:var(--bad)}
+.note.warn rect{fill:color-mix(in srgb,var(--warn) 14%,var(--panel));stroke:var(--warn)}.note.warn text{fill:var(--warn)}
 .note.good rect{fill:color-mix(in srgb,var(--good) 14%,var(--panel));stroke:var(--good)}.note.good text{fill:var(--good)}
 .note{animation:pop var(--move) both}@keyframes pop{from{opacity:0}}
 .token{transition:transform var(--move) cubic-bezier(.2,.7,.2,1),opacity calc(var(--move)/2)}
 .token.gone{opacity:0}
 .packet rect{fill:var(--panel);stroke:var(--ink);stroke-width:1}.packet path{stroke:var(--ink);fill:none;stroke-width:.8}
+.stage{position:relative}
+.scorecard{margin:0 10px 10px;border:2px solid var(--ink);border-radius:14px;background:var(--panel);padding:10px 12px;box-shadow:0 4px 0 var(--ink)}
+.scorecard h3{margin:0 0 6px;font:600 13px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.scorecard ul{list-style:none;margin:0;padding:0;display:grid}
+.scorecard li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.verdict{flex:none;font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px;border:1.5px solid var(--line)}
+.verdict.good{color:var(--good);border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))}
+.verdict.warn{color:var(--warn);border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--panel))}
+.verdict.bad{color:var(--bad);border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+@media (min-width:760px){#scorecard{position:absolute;right:14px;top:96px;width:min(380px,42%);margin:0;animation:pop var(--move) both}}
+.scorecard.side{display:none}
 .scenebar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-right:auto}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;transform:rotate(45deg);margin-right:6px;vertical-align:middle}
@@ -732,6 +764,8 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 .counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px}.ctr{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;padding:4px 8px}.ctr b{font-size:16px}
 svg.scene{max-height:calc(100vh - 190px)}.scenebar{position:absolute;right:4px;top:54px;border:0;padding:2px;flex-direction:column;gap:6px}.legend{display:none}.scenebar .icon{width:40px;height:40px}
 .lesson h2{font-size:17px}.lesson p{font-size:14px}.rail a{width:30px;height:30px}
+#scorecard{display:none!important}.scorecard.side{display:block;margin:2px 0 0;padding:6px 10px;box-shadow:0 2px 0 var(--ink)}.scorecard li{padding:3px 0;font-size:13px}.verdict{font-size:12px;padding:1px 8px}
+.scorecard.side[hidden]{display:none}
 .dock{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.dock button{min-height:44px;padding:8px 14px}}
 @media (max-width:480px){.legend{flex-basis:100%}}
 .stage:fullscreen{background:var(--panel);display:grid;align-content:center}
@@ -752,6 +786,7 @@ details{font-size:15px}details ol{padding-left:20px}details li{margin:6px 0}
       <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
       <g id="floor">__FLOOR__</g><g id="links">__LINKS__</g><g id="places">__PLACES__</g><g id="packets"></g><g id="tokens"></g><g id="labels">__LABELS__</g><g id="notes"></g>
     </svg>
+    <div class="scorecard" id="scorecard" hidden></div>
     <div class="scenebar"><div class="legend" id="legend"></div>
       <button class="icon" id="replay"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
       <button class="icon" id="pause"><svg viewBox="0 0 24 24"><path id="pauseicon" d="M9 5v14M15 5v14"/></svg></button>
@@ -764,6 +799,7 @@ details{font-size:15px}details ol{padding-left:20px}details li{margin:6px 0}
     <h2 id="steptitle"></h2>
     <p id="stepcap"></p>
     <div class="src" id="src"></div>
+    <div class="scorecard side" id="scorecard2" hidden></div>
   </section>
   <details><summary id="tlabel"></summary><ol id="transcript"></ol></details>
 </main>
@@ -792,7 +828,8 @@ function text(){
   const used=new Set(STATES.flatMap(s=>Object.values(s.tokens).map(t=>t.kind)));
   $("legend").innerHTML=Object.keys(KINDS).filter(x=>used.has(x)).map(x=>`<span><i data-k="${x}" style="background:${kc(x)}"></i>${esc(S.kinds[x])}</span>`).join("");
   $("legend").setAttribute("aria-label",C.legend);
-  $("transcript").innerHTML=S.steps.map(st=>`<li><b>${esc(st.title)}.</b> ${esc(st.caption)}</li>`).join("");
+  $("transcript").innerHTML=S.steps.map(st=>`<li><b>${esc(st.title)}.</b> ${esc(st.caption)}`+
+    (st.card?` ${esc(st.card.title)}: ${st.card.rows.map(r=>esc(r.label+": "+r.verdict)).join("; ")}.`:"")+`</li>`).join("");
   $("rail").innerHTML=STATES.map((_,i)=>(i?`<i data-i="${i}"></i>`:"")+`<a href="#step-${i+1}" data-i="${i}" aria-label="${esc(fmt(C.step_of,{k:i+1,n:N}))}: ${esc(S.steps[i].title)}">${i+1}</a>`).join("");
   prev=null; show(k,true); setPauseLabel();
 }
@@ -826,6 +863,8 @@ function show(i,instant){
   $("notes").innerHTML=s.notes.map(n=>{const t=S.steps[k].notes[n.i]||"";const w=Math.max(36,6.2*t.length+18);
     return `<g class="pill note ${n.tone}" transform="translate(${n.x},${n.y})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text text-anchor="middle" y="4">${esc(t)}</text></g>`}).join("");
   $("counters").innerHTML=s.cards.map(c=>card(c,S,C)).join("");
+  const tc=S.steps[k].card, html=(s.card&&tc)?`<h3>${esc(tc.title)}</h3><ul>`+tc.rows.map((r,j)=>`<li><span>${esc(r.label)}</span><span class="verdict ${s.card[j]}">${esc(r.verdict)}</span></li>`).join("")+`</ul>`:"";
+  for(const sc of [$("scorecard"),$("scorecard2")]){sc.hidden=!html;sc.innerHTML=html;}
   if(prev&&!instant)s.cards.forEach((c,j)=>{if(JSON.stringify(c)!==JSON.stringify(prev[j]))$("counters").children[j].querySelector("b").classList.add("bump");});
   prev=s.cards;
   const svg=$("scene"); try{svg.setCurrentTime(0); if(paused)svg.pauseAnimations();}catch(e){}
@@ -935,6 +974,8 @@ def cmd_states(a):
             print(f"      flow: {', '.join(s['flow'])}")
         for n in s["notes"]:
             print(f"      note at {n['at']} ({n.get('tone', 'info')}): {n['text']}")
+        if st.get("card"):
+            print(f"      card: {st['card']['title']}: " + "; ".join(f"{r['label']} = {r['verdict']} ({r.get('tone', 'info')})" for r in st["card"]["rows"]))
 
 
 def cmd_build(a):

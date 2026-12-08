@@ -7,7 +7,8 @@ code or art is open source, so this file records the **interaction pattern only*
 lesson titles, art, colours or code from it are used in this skill.
 
 Evidence: the page's public text (title, meta tags, indexed text, the author's post), then ten
-phone screenshots of one lesson, steps 1 to 10, taken by the user in portrait. The page renders
+phone screenshots of one lesson, steps 1 to 10, taken by the user in portrait, and one wide screenshot of
+that lesson's last step. The page renders
 in JavaScript, so no real-browser probe was possible from here.
 
 ## Observed
@@ -49,6 +50,16 @@ in JavaScript, so no real-browser probe was possible from here.
 - A sticky bottom bar: Back, and a wide primary button "Next: <next step's title>". On the last
   step it names the next lesson instead.
 
+**Wide layout, last step**
+
+- The scene card spans the width; the counter cards sit in a row at its top left.
+- **A scorecard** sits over the right side of the scene on the recap step: a heavy-bordered
+  panel with a titled list, each row an icon, a short label and a verdict pill in one of three
+  levels (green, amber, red).
+- The legend spells out every token kind with its icon, along the bottom of the scene card.
+- The pause button shows a play icon, highlighted, when motion is stopped.
+- The last step's wide button carries the next lesson's title, without "Next:".
+
 ## Inferred (likely, not confirmed)
 
 - Each step's state is fixed (Back returns the scene exactly), since counters and badges match
@@ -57,7 +68,7 @@ in JavaScript, so no real-browser probe was possible from here.
 
 ## Not seen
 
-Landscape and desktop layouts, the course menu, search, the dark theme, step body text, timing
+A phone turned sideways, the course menu, search, the dark theme, step body text, timing
 and easing, keyboard handling, deep links, reduced-motion handling, a text alternative, and the
 tech stack.
 
@@ -66,7 +77,8 @@ tech stack.
 Taken (pattern, re-implemented): one scene per lesson that builds up; counter cards with good and
 bad states, "k of n", yes/no and a not-yet dash; links that become locked or broken with badges;
 messages flowing along links within a step; per-step notes with a tone; a numbered step rail; a
-sticky "Next: <title>" bar; replay, pause and full-screen controls; a theme toggle; a
+sticky "Next: <title>" bar that names the next lesson on the last step; a recap scorecard with
+three-level verdicts; replay, pause and full-screen controls; a theme toggle; a
 portrait-phone hint.
 
 Not taken: the illustrations, the typeface, the colours, the chips' styling, any text.
