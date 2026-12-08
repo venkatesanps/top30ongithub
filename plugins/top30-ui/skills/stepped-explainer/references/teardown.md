@@ -68,7 +68,8 @@ in JavaScript, so no real-browser probe was possible from here.
 
 ## Not seen
 
-A phone turned sideways, the course menu, search, the dark theme, step body text, timing
+(To fill these in, step the page with REA on a computer that can open it: see "Studying a
+reference explainer with REA" in SKILL.md.) A phone turned sideways, the course menu, search, the dark theme, step body text, timing
 and easing, keyboard handling, deep links, reduced-motion handling, a text alternative, and the
 tech stack.
 

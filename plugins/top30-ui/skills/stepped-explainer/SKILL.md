@@ -78,6 +78,23 @@ scene has replay, pause and full-screen buttons, the moon button switches light 
 "Read all steps as text" is the transcript. After publishing, verify the live link opens on your phone at `#step-1` and the language
 switch works.
 
+## Studying a reference explainer with REA
+
+To see how someone else's stepped explainer behaves before writing your own, let
+[REA](https://github.com/morluto/rea) (free, MIT, runs on your computer) click through it:
+
+```bash
+R=plugins/top30-ui/skills/stepped-explainer/scripts/rea_steps.py
+python3 $R scenario https://example.com/lesson --steps 10 --viewport 390x844 -o phone.json
+npx -y rea-agents@7.0.0 capture-browser-scenario phone.json --json > phone.out.json
+python3 $R extract phone.out.json phone/
+```
+
+You get `phone/step-01.png` onward and `steps.md` with the text on screen at each step. The Next
+button is found with `button:has-text("Next")`; pass `--next-css` if the page names it otherwise.
+Repeat at `844x390` and `1280x900` for sideways and desktop. Record what you saw in a teardown
+(observed, inferred, not seen), and take the pattern, never the text or art.
+
 ## When it fails
 
 | Failure | Fix |
@@ -88,6 +105,7 @@ switch works.
 | `caption under 6 words` | Write a full sentence that makes sense in the transcript on its own |
 | `translation ta: missing ...` | Add the listed strings; the build refuses partial translations |
 | Labels overlap in the picture | Leave a gap of 2 grid cells between places, or shorten labels |
+| REA's click times out on step 2 | The Next button has another label: find it in `step-01.txt` and pass `--next-css` |
 | A token floats off its block | Give the place a larger `size`, since tokens are laid out on its top face |
 | `flow on link ..., which isn't visible yet` | Give the link and both its places an `appear` no later than that step |
 | A place's label hides behind another block | Move the places apart; labels draw on top, but blocks still hide tokens and notes |
