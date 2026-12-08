@@ -31,17 +31,18 @@ python3 $X new lessons/replay.json
 
 | Field | What it holds |
 |---|---|
-| `lesson` | `title`, `promise`, `minutes`, `level`, `n` and `of` (lesson n of m) |
-| `places` | `id`, `label` (18 characters or fewer), `at` [x, y] grid cell, `size` [w, d, h]; no overlaps |
-| `links` | pairs of place ids, drawn as dashed ground paths |
-| `kinds` | token kinds with a legend `label` and `#rrggbb` `color` |
+| `lesson` | `title`, `promise`, `minutes`, `level`, `n` and `of` (lesson n of m), optional `next` {`title`, `href`} for the last step's button |
+| `places` | `id`, `label` (18 characters or fewer), `at` [x, y] grid cell, `size` [w, d, h], `shape` (box, slab, cylinder, server, tower, person, building), optional `color` and `appear` (the step it first shows, so the scene builds up); no overlaps |
+| `links` | `id`, `a`, `b`, optional `style` (solid or dashed), `appear` and starting `state` (open, locked, broken) |
+| `kinds` | token kinds with a legend `label`, a `color` and an optional `dark` colour |
 | `tokens` | starting tokens: `id`, `kind`, `at` (a place id) |
-| `counters` | `id`, `label`, `count`: `{"kind": ..., "at": ...}` counts tokens, `{"status": "down"}` counts places |
-| `steps` | `title`, `caption`, and changes: `add`, `move` {token: place}, `remove`, `turn` {token: kind}, `status` {place: ok, warn or down}; `focus` dims other places; `source` |
-| `translations` | per language: every title, caption, label, plus `chrome` for the buttons |
+| `counters` | `id`, `label`, `count` (`{"kind", "at"}` counts tokens, `{"status": "down"}` places, `{"link": "locked"}` links), `format` (number, fraction with `of`, yesno), `good` (zero, nonzero, max) for the green or red edge, and `from` (a dash before that step) |
+| `steps` | `title`, `caption`, and changes: `add`, `move` {token: place}, `remove`, `turn` {token: kind}, `status` {place: ok, warn or down}, `link` {link: open, locked or broken}; `flow` (links with messages travelling along them this step), `notes` ([{`at`, `text`, `tone`: info, good or bad}], six words or fewer), `focus` dims other places, `source` |
+| `translations` | per language: every title, caption, note, label and counter, plus `chrome` for the buttons |
 
 [examples/replay-duplicates.json](examples/replay-duplicates.json) is a complete lesson with a
-Tamil translation: a loader crashes, replays events and duplicates rows, then MERGE fixes it.
+Tamil translation: a loader crashes, replays events and duplicates rows, then MERGE fixes it. It uses
+shapes, a person who appears at step 7, a broken link, flows, notes and all three counter formats.
 Confirm every `move`, `turn` and `remove` names a token that exists at that point; step 3 checks it.
 
 ## 3. Lint and check the states
@@ -51,7 +52,8 @@ python3 $X lint lessons/replay.json
 python3 $X states lessons/replay.json
 ```
 
-Expect 0 errors. `states` prints where every token is and every counter's value after each step:
+Expect 0 errors. `states` prints where every token is, every counter's value and tone, the flows and
+the notes after each step:
 verify each line matches what the caption says, because that table is exactly what the page
 will show.
 
@@ -70,7 +72,8 @@ sideways layout keeps the diagram and the step text on one screen. If the
 ## 5. Ship
 
 The page is one file: publish it as an artifact, or drop it in any static host. `?lang=ta`
-opens a translation, `#step-6` opens a step, arrow keys and Home/End move between steps, and
+opens a translation, `#step-6` opens a step, arrow keys and Home/End move between steps, the
+scene has replay, pause and full-screen buttons, the moon button switches light and dark, and
 "Read all steps as text" is the transcript. After publishing, verify the live link opens on your phone at `#step-1` and the language
 switch works.
 
@@ -85,3 +88,5 @@ switch works.
 | `translation ta: missing ...` | Add the listed strings; the build refuses partial translations |
 | Labels overlap in the picture | Leave a gap of 2 grid cells between places, or shorten labels |
 | A token floats off its block | Give the place a larger `size`, since tokens are laid out on its top face |
+| `flow on link ..., which isn't visible yet` | Give the link and both its places an `appear` no later than that step |
+| A place's label hides behind another block | Move the places apart; labels draw on top, but blocks still hide tokens and notes |

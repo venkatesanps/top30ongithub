@@ -3,60 +3,68 @@
 
   explainer.py new LESSON.json             write a starter lesson spec
   explainer.py lint LESSON.json            check structure, one idea per step, copy length, sources,
-                                           legend, counters, translations, colour contrast, overlap
-  explainer.py states LESSON.json          print every step's resolved state and counters
+                                           legend, counters, notes, links, translations, contrast
+  explainer.py states LESSON.json          print every step's resolved scene and counters
   explainer.py build LESSON.json -o OUT.html
-                                           one self-contained page: isometric SVG scene, step panel,
-                                           counters, legend, transcript, keyboard and #step-N links
+                                           one self-contained page: isometric SVG scene that builds
+                                           up step by step, live counter cards, flows along links,
+                                           notes, step rail, sticky Next, transcript, dark mode
 
-Every step's full state is resolved here, at build time, and baked into the page, so Back, a deep
-link to step 7 and the counters all show exactly what `states` prints. No framework, no CDN, no
-network. Standard library only.
+Every step's full state (visible places and links, link states, tokens, flows, notes, counters)
+is resolved here, at build time, and baked into the page, so Back, a deep link to step 7 and the
+counters all show exactly what `states` prints. No framework, no CDN, no network calls.
+Standard library only.
 """
 import argparse
 import html
 import json
-import math
 import re
 import sys
 from pathlib import Path
 
 STATUSES = ("ok", "warn", "down")
-OPS = ("add", "move", "remove", "turn", "status")
+LINK_STATES = ("open", "locked", "broken")
+SHAPES = ("box", "slab", "cylinder", "server", "tower", "person", "building")
+TONES = ("info", "good", "bad")
+STEP_FIELDS = {"title", "caption", "focus", "source", "add", "move", "remove", "turn", "status", "link", "flow", "notes"}
 FACT_NUMBER = re.compile(r"\d[\d,.]*\s*(%|percent|ms\b|seconds?\b|minutes?\b|hours?\b|days?\b|years?\b|[KMGT]B\b|x\b)|\$\s?\d|\b(1[5-9]|20)\d\d\b", re.I)
 VAGUE_START = re.compile(r"^(this|here|as you can see|now we|it)\b", re.I)
 CHROME = {
-    "en": {"lesson_of": "Lesson {n} of {of}", "min": "{m} min", "steps": "{n} steps", "step_of": "Step {k} / {n}",
-           "prev": "Back", "next": "Next", "restart": "Start over", "transcript": "Read all steps as text",
+    "en": {"lesson_of": "Lesson {n} of {of}", "min": "{m} min", "steps": "{n} steps", "step_of": "Step {k} of {n}",
+           "prev": "Back", "next": "Next: {t}", "restart": "Start over", "transcript": "Read all steps as text",
            "rotate": "Turn sideways for a bigger view", "legend": "Key", "counters": "Live counts",
-           "language": "Language", "sources": "Source"},
+           "language": "Language", "sources": "Source", "in_lesson": "In this lesson", "not_yet": "–",
+           "yes": "yes", "no": "no", "of": "{k} of {n}", "replay": "Replay this step", "pause": "Pause motion",
+           "play": "Play motion", "full": "Full screen", "theme": "Switch light and dark"},
 }
-DEFAULT_THEME = {"paper": "#eef1f2", "panel": "#ffffff", "ink": "#1f2a30", "muted": "#5b6870", "line": "#c9d1d5",
-                 "block": "#d9e1e4", "accent": "#0f6e8c", "warn": "#b45309", "down": "#b42318"}
+LIGHT = {"paper": "#eef1f2", "panel": "#ffffff", "ink": "#1f2a30", "muted": "#56636b", "line": "#c9d1d5",
+         "block": "#d9e1e4", "accent": "#0f6e8c", "good": "#2f7d4f", "bad": "#b42318", "warn": "#b45309"}
+DARK = {"paper": "#12181b", "panel": "#1a2226", "ink": "#e7edf0", "muted": "#a3b0b7", "line": "#34434a",
+        "block": "#46555c", "accent": "#5cb8d6", "good": "#6cc08b", "bad": "#f0806f", "warn": "#f0a65a"}
 
 STARTER = {
     "course": "Data in Motion",
     "chapter": {"n": 1, "title": "Pipelines"},
     "lesson": {"n": 1, "of": 3, "title": "A Row's Trip to the Warehouse", "minutes": 6, "level": "Beginner",
-               "promise": "Follow three rows from an app database to a warehouse, and see where duplicates come from."},
-    "kinds": {"row": {"label": "row", "color": "#0f6e8c"}},
-    "places": [{"id": "app", "label": "App database", "at": [0, 0], "size": [2, 2, 2]},
-               {"id": "log", "label": "Event log", "at": [4, 0], "size": [2, 2, 1]},
-               {"id": "wh", "label": "Warehouse", "at": [8, 0], "size": [2, 2, 3]}],
-    "links": [["app", "log"], ["log", "wh"]],
+               "promise": "Follow one row from an app database to a warehouse."},
+    "kinds": {"row": {"label": "row", "color": "#0f6e8c", "dark": "#5cb8d6"}},
+    "places": [{"id": "app", "label": "App database", "at": [0, 0], "size": [2, 2, 2], "shape": "cylinder"},
+               {"id": "log", "label": "Event log", "at": [4, 0], "size": [2, 2, 1], "shape": "slab"},
+               {"id": "wh", "label": "Warehouse", "at": [8, 0], "size": [2, 2, 3], "shape": "building"}],
+    "links": [{"id": "l1", "a": "app", "b": "log"}, {"id": "l2", "a": "log", "b": "wh"}],
     "tokens": [{"id": "r1", "kind": "row", "at": "app"}],
     "counters": [{"id": "landed", "label": "Rows landed", "count": {"at": "wh"}}],
     "steps": [
         {"title": "A row is written", "caption": "An order is saved in the app database as one row.", "focus": ["app"]},
         {"title": "It enters the log", "caption": "Change data capture copies the new row into the event log.",
-         "move": {"r1": "log"}, "focus": ["log"]},
+         "move": {"r1": "log"}, "flow": ["l1"], "focus": ["log"]},
         {"title": "It lands", "caption": "The loader reads the log and writes the row into the warehouse.",
-         "move": {"r1": "wh"}, "focus": ["wh"]},
+         "move": {"r1": "wh"}, "flow": ["l2"], "focus": ["wh"]},
     ],
 }
 
 
-# ---------- spec helpers ----------
+# ---------- helpers ----------
 
 def die(msg, code=2):
     print(msg, file=sys.stderr)
@@ -76,8 +84,6 @@ def words(s):
 
 def hex_rgb(h):
     h = h.lstrip("#")
-    if len(h) == 3:
-        h = "".join(c * 2 for c in h)
     return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
@@ -98,20 +104,34 @@ def shade(h, f):
     return "#" + "".join(f"{max(0, min(255, round(c * 255 * f))):02x}" for c in (r, g, b))
 
 
+def links_of(spec):
+    out = []
+    for i, l in enumerate(spec.get("links", [])):
+        if isinstance(l, list):
+            l = {"id": f"link{i + 1}", "a": l[0] if l else None, "b": l[1] if len(l) > 1 else None}
+        out.append({"style": "solid", "appear": 1, "state": "open", **l})
+    return out
+
+
+def as_list(v):
+    return v if isinstance(v, list) else [v]
+
+
 # ---------- state resolution (the single source of truth) ----------
 
 def resolve(spec):
-    """Return (states, problems). states[i] is the scene after step i+1: tokens, statuses, focus, counts."""
+    """Return (states, problems). states[i] is the scene after step i+1."""
     places = {p["id"]: p for p in spec.get("places", [])}
+    links = {l["id"]: l for l in links_of(spec)}
     kinds = spec.get("kinds", {})
-    tokens = {}
-    problems = []
-    for t in spec.get("tokens", []):
-        tokens[t["id"]] = {"kind": t["kind"], "at": t["at"]}
+    tokens = {t["id"]: {"kind": t["kind"], "at": t["at"]} for t in spec.get("tokens", [])}
     status = {pid: p.get("status", "ok") for pid, p in places.items()}
-    states = []
+    lstate = {lid: l["state"] for lid, l in links.items()}
+    problems, states = [], []
     for i, st in enumerate(spec.get("steps", []), 1):
         where = f"step {i}"
+        visible = {pid for pid, p in places.items() if p.get("appear", 1) <= i}
+        vlinks = {lid for lid, l in links.items() if l["appear"] <= i and l["a"] in visible and l["b"] in visible}
         for t in st.get("add", []):
             if t.get("id") in tokens:
                 problems.append(f"{where}: add {t.get('id')!r} already exists")
@@ -126,8 +146,8 @@ def resolve(spec):
         for tid, k in st.get("turn", {}).items():
             if tid not in tokens:
                 problems.append(f"{where}: turn {tid!r}, which isn't on the scene")
-                continue
-            tokens[tid]["kind"] = k
+            else:
+                tokens[tid]["kind"] = k
         for tid in st.get("remove", []):
             if tokens.pop(tid, None) is None:
                 problems.append(f"{where}: remove {tid!r}, which isn't on the scene")
@@ -138,23 +158,69 @@ def resolve(spec):
                 problems.append(f"{where}: status {s!r} must be one of {', '.join(STATUSES)}")
             else:
                 status[pid] = s
+        for lid, s in st.get("link", {}).items():
+            if lid not in links:
+                problems.append(f"{where}: unknown link {lid!r}")
+            elif s not in LINK_STATES:
+                problems.append(f"{where}: link state {s!r} must be one of {', '.join(LINK_STATES)}")
+            else:
+                lstate[lid] = s
+        for lid in st.get("flow", []):
+            if lid not in links:
+                problems.append(f"{where}: flow on unknown link {lid!r}")
+            elif lid not in vlinks:
+                problems.append(f"{where}: flow on link {lid!r}, which isn't visible yet")
+        for n in st.get("notes", []):
+            if n.get("at") not in places:
+                problems.append(f"{where}: note at unknown place {n.get('at')!r}")
+            elif n["at"] not in visible:
+                problems.append(f"{where}: note at {n['at']!r}, which isn't visible yet")
+            if n.get("tone", "info") not in TONES:
+                problems.append(f"{where}: note tone must be one of {', '.join(TONES)}")
         for tid, t in tokens.items():
             if t["at"] not in places:
                 problems.append(f"{where}: token {tid!r} is at unknown place {t['at']!r}")
+            elif t["at"] not in visible:
+                problems.append(f"{where}: token {tid!r} is at {t['at']!r}, which isn't visible yet")
             if t["kind"] not in kinds:
                 problems.append(f"{where}: token {tid!r} has unknown kind {t['kind']!r}")
         counts = {}
         for c in spec.get("counters", []):
             q = c.get("count", {})
             if "status" in q:
-                counts[c["id"]] = sum(1 for s in status.values() if s == q["status"])
+                n = sum(1 for p, s in status.items() if s == q["status"] and p in visible)
+            elif "link" in q:
+                n = sum(1 for l, s in lstate.items() if s == q["link"] and l in vlinks)
             else:
-                counts[c["id"]] = sum(1 for t in tokens.values()
-                                      if ("kind" not in q or t["kind"] in (q["kind"] if isinstance(q["kind"], list) else [q["kind"]]))
-                                      and ("at" not in q or t["at"] in (q["at"] if isinstance(q["at"], list) else [q["at"]])))
+                n = sum(1 for t in tokens.values()
+                        if ("kind" not in q or t["kind"] in as_list(q["kind"]))
+                        and ("at" not in q or t["at"] in as_list(q["at"])))
+            counts[c["id"]] = n
         states.append({"tokens": {k: dict(v) for k, v in tokens.items()}, "status": dict(status),
+                       "links": {l: lstate[l] for l in sorted(vlinks)}, "visible": sorted(visible),
+                       "flow": list(st.get("flow", [])), "notes": [dict(n) for n in st.get("notes", [])],
                        "focus": list(st.get("focus", [])), "counts": counts})
     return states, problems
+
+
+def counter_view(c, n, step):
+    """What a counter card shows at a step: (text_key, value, tone)."""
+    if step < c.get("from", 1):
+        return "not_yet", None, ""
+    fmt = c.get("format", "number")
+    good = c.get("good")
+    tone = ""
+    if good == "zero":
+        tone = "good" if n == 0 else "bad"
+    elif good == "nonzero":
+        tone = "good" if n > 0 else "bad"
+    elif good == "max":
+        tone = "good" if n >= c.get("of", n) else ""
+    if fmt == "yesno":
+        return ("yes" if n > 0 else "no"), None, tone
+    if fmt == "fraction":
+        return "of", [n, c.get("of", 0)], tone
+    return "number", n, tone
 
 
 # ---------- lint ----------
@@ -174,6 +240,7 @@ def lint(spec):
         warns.append(f"promise is {words(les['promise'])} words; one sentence under 25 says what the reader will see")
     if words(les.get("title")) > 7:
         warns.append("lesson title over 7 words")
+    n = len(spec["steps"])
 
     ids = {}
     for group in ("places", "tokens"):
@@ -183,10 +250,6 @@ def lint(spec):
             if x.get("id") in ids:
                 errors.append(f"duplicate id {x.get('id')!r}")
             ids[x.get("id")] = group
-    for s in spec["steps"]:
-        for t in s.get("add", []):
-            if t.get("id") in ids and ids[t["id"]] == "places":
-                errors.append(f"token id {t['id']!r} clashes with a place")
 
     places = {p["id"]: p for p in spec["places"]}
     cells = {}
@@ -199,33 +262,50 @@ def lint(spec):
             errors.append(f"place {p['id']}: no label")
         elif len(p["label"]) > 18:
             warns.append(f"place {p['id']}: label over 18 characters crowds the isometric view")
+        if p.get("shape", "box") not in SHAPES:
+            errors.append(f"place {p['id']}: shape must be one of {', '.join(SHAPES)}")
+        if not 1 <= p.get("appear", 1) <= n:
+            errors.append(f"place {p['id']}: appear must be a step number from 1 to {n}")
+        if p.get("color") and not re.fullmatch(r"#[0-9a-fA-F]{6}", p["color"]):
+            errors.append(f"place {p['id']}: color must be #rrggbb")
         for x in range(at[0], at[0] + size[0]):
             for y in range(at[1], at[1] + size[1]):
                 if (x, y) in cells:
                     errors.append(f"places {cells[(x, y)]} and {p['id']} overlap at grid cell ({x}, {y})")
                 cells[(x, y)] = p["id"]
-    for link in spec.get("links", []):
-        if len(link) != 2 or any(e not in places for e in link):
-            errors.append(f"link {link} must join two known places")
+    lids = set()
+    for l in links_of(spec):
+        if l.get("id") in lids:
+            errors.append(f"duplicate link id {l.get('id')!r}")
+        lids.add(l.get("id"))
+        if l.get("a") not in places or l.get("b") not in places:
+            errors.append(f"link {l.get('id')}: a and b must be known places")
+        if l["style"] not in ("solid", "dashed"):
+            errors.append(f"link {l.get('id')}: style must be solid or dashed")
+        if l["state"] not in LINK_STATES:
+            errors.append(f"link {l.get('id')}: state must be one of {', '.join(LINK_STATES)}")
 
-    theme = {**DEFAULT_THEME, **spec.get("theme", {})}
+    for theme_name, base in (("light", LIGHT), ("dark", DARK)):
+        theme = {**base, **spec.get("theme", {}).get(theme_name, {})}
+        for k in ("ink", "muted"):
+            if contrast(theme[k], theme["paper"]) < 4.5:
+                warns.append(f"{theme_name} theme {k} is under 4.5:1 against the paper: text won't meet WCAG AA")
+        for k, v in spec["kinds"].items():
+            col = v.get("dark", v.get("color", "")) if theme_name == "dark" else v.get("color", "")
+            if re.fullmatch(r"#[0-9a-fA-F]{6}", col) and contrast(col, theme["panel"]) < 3:
+                warns.append(f"kind {k}: {col} is under 3:1 against the {theme_name} panel; tokens will be hard to see")
     for k, v in spec["kinds"].items():
         if not v.get("label"):
             errors.append(f"kind {k}: no label for the legend")
-        col = v.get("color", "")
-        if not re.fullmatch(r"#[0-9a-fA-F]{6}", col):
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", v.get("color", "")):
             errors.append(f"kind {k}: color must be #rrggbb")
-        elif contrast(col, theme["paper"]) < 3:
-            warns.append(f"kind {k}: {col} is under 3:1 against the paper {theme['paper']}; tokens will be hard to see")
-    for k in ("ink", "muted"):
-        if contrast(theme[k], theme["paper"]) < 4.5:
-            warns.append(f"theme {k} {theme[k]} is under 4.5:1 against the paper: text won't meet WCAG AA")
+        if "dark" in v and not re.fullmatch(r"#[0-9a-fA-F]{6}", v["dark"]):
+            errors.append(f"kind {k}: dark must be #rrggbb")
 
-    n = len(spec["steps"])
     if not 3 <= n <= 12:
         warns.append(f"{n} steps; 3 to 12 keeps one lesson to one idea (split it into two lessons)")
     for i, st in enumerate(spec["steps"], 1):
-        unknown = set(st) - {"title", "caption", "focus", "source", *OPS}
+        unknown = set(st) - STEP_FIELDS
         if unknown:
             errors.append(f"step {i}: unknown field(s) {', '.join(sorted(unknown))}")
         if not st.get("title"):
@@ -240,11 +320,19 @@ def lint(spec):
         if VAGUE_START.match(cap):
             warns.append(f"step {i}: caption starts with {VAGUE_START.match(cap).group(0)!r}; name the thing so the transcript reads alone")
         changes = (len(st.get("add", [])) + len(st.get("move", {})) + len(st.get("remove", []))
-                   + len(st.get("turn", {})) + len(st.get("status", {})))
-        if i > 1 and changes == 0 and not st.get("focus"):
+                   + len(st.get("turn", {})) + len(st.get("status", {})) + len(st.get("link", {})))
+        appearing = sum(1 for p in spec["places"] if p.get("appear", 1) == i and i > 1)
+        if i > 1 and changes == 0 and appearing == 0 and not st.get("flow") and not st.get("notes") and not st.get("focus"):
             warns.append(f"step {i}: nothing on the diagram changes; a step should show something")
         if changes > 6:
             warns.append(f"step {i}: {changes} changes at once; split it so each step shows one idea")
+        if len(st.get("notes", [])) > 3:
+            warns.append(f"step {i}: more than 3 notes compete for attention")
+        for note in st.get("notes", []):
+            if words(note.get("text")) == 0:
+                errors.append(f"step {i}: a note has no text")
+            elif words(note["text"]) > 6:
+                warns.append(f"step {i}: note {note['text']!r} over 6 words; notes are labels, the caption explains")
         for f in st.get("focus", []):
             if f not in places:
                 errors.append(f"step {i}: focus {f!r} isn't a place")
@@ -263,64 +351,165 @@ def lint(spec):
             continue
         q = c["count"]
         for kk in ("kind", "at"):
-            for v in (q.get(kk) if isinstance(q.get(kk), list) else [q.get(kk)]) if kk in q else []:
+            for v in as_list(q[kk]) if kk in q else []:
                 if (kk == "kind" and v not in spec["kinds"]) or (kk == "at" and v not in places):
                     errors.append(f"counter {c['id']}: unknown {kk} {v!r}")
-        vals = {s["counts"].get(c["id"]) for s in states}
-        if len(vals) == 1:
+        if "link" in q and q["link"] not in LINK_STATES:
+            errors.append(f"counter {c['id']}: link must be one of {', '.join(LINK_STATES)}")
+        if c.get("format", "number") not in ("number", "fraction", "yesno"):
+            errors.append(f"counter {c['id']}: format must be number, fraction or yesno")
+        if c.get("format") == "fraction" and not isinstance(c.get("of"), int):
+            errors.append(f"counter {c['id']}: a fraction needs an integer 'of'")
+        if c.get("good") not in (None, "zero", "nonzero", "max"):
+            errors.append(f"counter {c['id']}: good must be zero, nonzero or max")
+        shown = [counter_view(c, s["counts"][c["id"]], i) for i, s in enumerate(states, 1)]
+        if len({json.dumps(v) for v in shown}) == 1:
             warns.append(f"counter {c['id']} never changes; a fixed number is chrome, not a live count")
+        if c.get("format") == "fraction" and any(s["counts"][c["id"]] > c.get("of", 0) for s in states):
+            errors.append(f"counter {c['id']}: the count goes above its 'of'")
 
-    base = {"title", "promise"}
     for lang, tr in spec.get("translations", {}).items():
-        miss = [k for k in base if not tr.get(k)]
-        miss += [f"steps[{i + 1}]" for i in range(n) if i >= len(tr.get("steps", [])) or not all(tr["steps"][i].get(k) for k in ("title", "caption"))]
+        miss = [k for k in ("title", "promise") if not tr.get(k)]
+        for i, st in enumerate(spec["steps"]):
+            ts = tr.get("steps", [])[i] if i < len(tr.get("steps", [])) else {}
+            if not (ts.get("title") and ts.get("caption")):
+                miss.append(f"steps[{i + 1}]")
+            elif len(ts.get("notes", [])) != len(st.get("notes", [])):
+                miss.append(f"steps[{i + 1}].notes")
         miss += [f"places.{p}" for p in places if p not in tr.get("places", {})]
         miss += [f"kinds.{k}" for k in spec["kinds"] if k not in tr.get("kinds", {})]
         miss += [f"counters.{c['id']}" for c in spec.get("counters", []) if c.get("id") not in tr.get("counters", {})]
+        if les.get("next") and not tr.get("next"):
+            miss.append("next")
         if miss:
             errors.append(f"translation {lang}: missing {', '.join(miss[:6])}{' ...' if len(miss) > 6 else ''}")
         if lang not in CHROME and not tr.get("chrome"):
             warns.append(f"translation {lang}: no chrome strings (buttons, labels); English ones will show")
+        elif tr.get("chrome"):
+            gaps = [k for k in CHROME["en"] if k not in tr["chrome"]]
+            if gaps:
+                warns.append(f"translation {lang}: chrome missing {', '.join(gaps[:5])}; English shows there")
     if les.get("minutes") and n and les["minutes"] > n * 2:
         warns.append(f"{les['minutes']} minutes for {n} steps; check the estimate")
     return errors, warns
 
 
-# ---------- build ----------
+# ---------- drawing ----------
 
-def iso(x, y, z, tw=56, th=28, zh=22):
-    return ((x - y) * tw / 2, (x + y) * th / 2 - z * zh)
+TW, TH, ZH = 56, 28, 22
 
 
-def box_svg(p, theme):
-    x, y = p["at"]
-    w, d, h = p.get("size", [2, 2, 1])
-    top = [iso(x, y, h), iso(x + w, y, h), iso(x + w, y + d, h), iso(x, y + d, h)]
-    left = [iso(x, y + d, h), iso(x + w, y + d, h), iso(x + w, y + d, 0), iso(x, y + d, 0)]
-    right = [iso(x + w, y, h), iso(x + w, y + d, h), iso(x + w, y + d, 0), iso(x + w, y, 0)]
-    pts = lambda ps: " ".join(f"{a:.1f},{b:.1f}" for a, b in ps)
-    base = p.get("color", theme["block"])
-    cx, cy = iso(x + w / 2, y + d / 2, h)
-    lx, ly = iso(x + w, y + d, 0)
-    label = html.escape(p["label"])
-    return (f'<g class="place" id="place-{p["id"]}" data-id="{p["id"]}">'
-            f'<polygon class="face top" points="{pts(top)}" fill="{shade(base, 1.06)}"/>'
+def iso(x, y, z):
+    return ((x - y) * TW / 2, (x + y) * TH / 2 - z * ZH)
+
+
+def pts(ps):
+    return " ".join(f"{a:.1f},{b:.1f}" for a, b in ps)
+
+
+def prism(x, y, w, d, z0, z1, base):
+    top = [iso(x, y, z1), iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x, y + d, z1)]
+    left = [iso(x, y + d, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x, y + d, z0)]
+    right = [iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x + w, y, z0)]
+    return (f'<polygon class="face top" points="{pts(top)}" fill="{shade(base, 1.06)}"/>'
             f'<polygon class="face left" points="{pts(left)}" fill="{shade(base, 0.86)}"/>'
-            f'<polygon class="face right" points="{pts(right)}" fill="{shade(base, 0.74)}"/>'
-            f'<g class="mark" transform="translate({cx:.1f},{cy - 4:.1f})"><circle r="9"/><path d="M-4,-4L4,4M4,-4L-4,4"/></g>'
-            f'<text class="plabel" x="{lx:.1f}" y="{ly + 18:.1f}" text-anchor="middle" data-i18n-place="{p["id"]}">{label}</text></g>')
+            f'<polygon class="face right" points="{pts(right)}" fill="{shade(base, 0.72)}"/>')
 
 
-def token_xy(places, at, slot):
-    p = places[at]
+def top_of(p):
+    w, d, h = p.get("size", [2, 2, 1])
+    return {"slab": 0.45, "tower": h * 1.8, "person": 2.2, "building": h}.get(p.get("shape", "box"), h)
+
+
+def shape_svg(p, base):
     x, y = p["at"]
     w, d, h = p.get("size", [2, 2, 1])
-    cols = max(1, min(4, w * 2))
-    sx, sy = slot % cols, slot // cols
-    gx = x + (sx + 0.5) * (w / cols)
-    gy = y + d / 2 - 0.5 + (sy % 2) * 0.9
-    lift = h + 0.35 + (sy // 2) * 0.7
-    return iso(gx, gy, lift)
+    s = p.get("shape", "box")
+    if s == "slab":
+        return prism(x + 0.1, y + 0.1, w - 0.2, d - 0.2, 0, 0.45, base)
+    if s == "server":
+        out = ""
+        units = max(2, round(h * 1.6))
+        dark = shade(base, 0.42) if luminance(base) > 0.2 else base
+        for u in range(units):
+            z0, z1 = u * h / units, (u + 1) * h / units - 0.05
+            out += prism(x + 0.2, y + 0.2, w - 0.4, d - 0.4, z0, z1, dark)
+            a, b = iso(x + 0.45, y + d - 0.2, (z0 + z1) / 2), iso(x + w - 0.7, y + d - 0.2, (z0 + z1) / 2)
+            out += f'<line class="slit" x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>'
+            lx, ly = iso(x + w - 0.4, y + d - 0.2, (z0 + z1) / 2)
+            out += f'<circle class="led" cx="{lx:.1f}" cy="{ly:.1f}" r="1.6"/>'
+        return out
+    if s == "building":
+        body = prism(x + 0.1, y + 0.2, w - 0.2, d - 0.4, 0, h * 0.75, base)
+        ra, rb = iso(x + 0.1, y + d / 2, h), iso(x + w - 0.1, y + d / 2, h)
+        e1, e2 = iso(x + 0.1, y + d - 0.2, h * 0.75), iso(x + w - 0.1, y + d - 0.2, h * 0.75)
+        b2 = iso(x + w - 0.1, y + 0.2, h * 0.75)
+        b1 = iso(x + 0.1, y + 0.2, h * 0.75)
+        roof = (f'<polygon class="face" points="{pts([b1, b2, rb, ra])}" fill="{shade(base, 0.96)}"/>'
+                f'<polygon class="face" points="{pts([ra, rb, e2, e1])}" fill="{shade(base, 0.8)}"/>'
+                f'<polygon class="face" points="{pts([e2, rb, b2])}" fill="{shade(base, 0.68)}"/>')
+        cols = ""
+        nc = max(3, int(w * 2))
+        for k in range(1, nc):
+            fx = x + 0.1 + k * (w - 0.2) / nc
+            a, b = iso(fx, y + d - 0.2, h * 0.68), iso(fx, y + d - 0.2, 0.08)
+            cols += f'<line class="col" x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>'
+        return body + cols + roof
+    if s == "cylinder":
+        cx, cy = iso(x + w / 2, y + d / 2, 0)
+        rx = (w + d) * TW / 4 * 0.62
+        ry = rx / 2
+        ty = cy - h * ZH
+        body = (f'<path class="face left" fill="{shade(base, 0.84)}" d="M{cx - rx:.1f},{ty:.1f}L{cx - rx:.1f},{cy:.1f}'
+                f'A{rx:.1f},{ry:.1f} 0 0 0 {cx + rx:.1f},{cy:.1f}L{cx + rx:.1f},{ty:.1f}Z"/>')
+        bands = "".join(f'<path class="band" d="M{cx - rx:.1f},{ty + k * h * ZH / 3:.1f}A{rx:.1f},{ry:.1f} 0 0 0 {cx + rx:.1f},{ty + k * h * ZH / 3:.1f}"/>'
+                        for k in (1, 2))
+        return body + bands + f'<ellipse class="face top" cx="{cx:.1f}" cy="{ty:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{shade(base, 1.06)}"/>'
+    if s == "tower":
+        pad = prism(x + 0.5, y + 0.5, w - 1, d - 1, 0, 0.2, base)
+        bx, by = iso(x + w / 2, y + d / 2, 0.2)
+        tx, ty = iso(x + w / 2, y + d / 2, h * 1.8)
+        lx, rx_ = bx - 11, bx + 11
+        path = f"M{lx:.1f},{by:.1f}L{tx:.1f},{ty:.1f}L{rx_:.1f},{by:.1f}"
+        for k in range(1, 5):
+            f = k / 5
+            ya = by + (ty - by) * f
+            path += f"M{lx + (tx - lx) * f:.1f},{ya:.1f}L{rx_ + (tx - rx_) * f:.1f},{ya:.1f}"
+        waves = "".join(f'<path class="wave" d="M{tx - r:.1f},{ty - r * 0.6:.1f}A{r},{r} 0 0 0 {tx - r:.1f},{ty + r * 0.6:.1f}'
+                        f'M{tx + r:.1f},{ty - r * 0.6:.1f}A{r},{r} 0 0 1 {tx + r:.1f},{ty + r * 0.6:.1f}"/>' for r in (6, 11))
+        return pad + f'<path class="mast" d="{path}"/>' + waves
+    if s == "person":
+        cx, cy = iso(x + w / 2, y + d / 2, 0)
+        col = p.get("color", "#4a7c8c")
+        return (f'<ellipse cx="{cx:.1f}" cy="{cy + 2:.1f}" rx="15" ry="7.5" fill="{shade(col, 0.6)}"/>'
+                f'<ellipse cx="{cx:.1f}" cy="{cy - 1:.1f}" rx="15" ry="7.5" fill="{shade(col, 0.85)}"/>'
+                f'<rect x="{cx - 7:.1f}" y="{cy - 30:.1f}" width="14" height="26" rx="6" fill="{col}"/>'
+                f'<circle cx="{cx:.1f}" cy="{cy - 38:.1f}" r="7.5" fill="#e9c9a8" stroke="{shade(col, 0.5)}" stroke-width="1"/>')
+    return prism(x, y, w, d, 0, h, base)
+
+
+def pill(cx, cy, text, cls, data=""):
+    wpx = max(36, 6.4 * len(text) + 18)
+    return (f'<g class="pill {cls}" transform="translate({cx:.1f},{cy:.1f})"{data}>'
+            f'<rect x="{-wpx / 2:.1f}" y="-10" width="{wpx:.1f}" height="20" rx="10"/>'
+            f'<text text-anchor="middle" y="4">{html.escape(text)}</text></g>')
+
+
+def place_svg(p):
+    base = p.get("color", "#d9e1e4") if p.get("shape") != "person" else "#d9e1e4"
+    x, y = p["at"]
+    w, d, _ = p.get("size", [2, 2, 1])
+    cx, cy = iso(x + w / 2, y + d / 2, top_of(p))
+    lx, ly = iso(x + w, y + d, 0)
+    mark = f'<g class="mark" transform="translate({cx:.1f},{cy - 6:.1f})"><circle r="9"/><path d="M-4,-4L4,4M4,-4L-4,4"/></g>'
+    return f'<g class="place" data-id="{p["id"]}">{shape_svg(p, base)}{mark}</g>'
+
+
+def label_svg(p):
+    x, y = p["at"]
+    w, d, _ = p.get("size", [2, 2, 1])
+    lx, ly = iso(x + w, y + d, 0)
+    return pill(lx - TW / 4, ly + 16, p["label"], "plabel", f' data-i18n-place="{p["id"]}" data-for="{p["id"]}"')
 
 
 def link_ends(pa, pb):
@@ -342,16 +531,61 @@ def link_ends(pa, pb):
 
     (ax, ay), (bx, by) = centre(pa), centre(pb)
     dx, dy = bx - ax, by - ay
-    t1 = exit_t(pa, ax, ay, dx, dy) + 0.06
-    t2 = 1 - exit_t(pb, bx, by, -dx, -dy) - 0.06
+    t1 = exit_t(pa, ax, ay, dx, dy) + 0.08
+    t2 = 1 - exit_t(pb, bx, by, -dx, -dy) - 0.12
     return (ax + t1 * dx, ay + t1 * dy), (ax + t2 * dx, ay + t2 * dy)
+
+
+def link_svg(l, pmap):
+    (ax, ay), (bx, by) = link_ends(pmap[l["a"]], pmap[l["b"]])
+    x1, y1 = iso(ax, ay, 0)
+    x2, y2 = iso(bx, by, 0)
+    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+    return (f'<g class="link {l["style"]}" data-id="{l["id"]}">'
+            f'<path id="lp-{l["id"]}" d="M{x1:.1f},{y1:.1f}L{x2:.1f},{y2:.1f}" marker-end="url(#arrow)"/>'
+            f'<g class="badge" transform="translate({mx:.1f},{my - 12:.1f})"><circle r="8"/>'
+            f'<path class="lock" d="M-3.5,-0.5h7v5h-7zM-2,-0.5v-2a2,2 0 0 1 4,0v2"/>'
+            f'<path class="cross" d="M-3,-3L3,3M3,-3L-3,3"/></g></g>')
+
+
+def floor_svg(spec):
+    xs, ys = [], []
+    for p in spec["places"]:
+        w, d, _ = p.get("size", [2, 2, 1])
+        xs += [p["at"][0], p["at"][0] + w]
+        ys += [p["at"][1], p["at"][1] + d]
+    x0, x1, y0, y1 = min(xs) - 2, max(xs) + 2, min(ys) - 2, max(ys) + 2
+    lines = []
+    for gx in range(x0, x1 + 1):
+        a, b = iso(gx, y0, 0), iso(gx, y1, 0)
+        lines.append(f"M{a[0]:.1f},{a[1]:.1f}L{b[0]:.1f},{b[1]:.1f}")
+    for gy in range(y0, y1 + 1):
+        a, b = iso(x0, gy, 0), iso(x1, gy, 0)
+        lines.append(f"M{a[0]:.1f},{a[1]:.1f}L{b[0]:.1f},{b[1]:.1f}")
+    return f'<path class="floor" d="{"".join(lines)}"/>'
+
+
+def token_xy(places, at, slot):
+    p = places[at]
+    x, y = p["at"]
+    w, d, h = p.get("size", [2, 2, 1])
+    if p.get("shape") == "person":
+        return iso(x + w - 0.1 + (slot % 3) * 0.55, y + d / 2 + 0.5, 0.45 + (slot // 3) * 0.6)
+    top = {"slab": 0.45, "tower": 0.2, "building": h + 0.05}.get(p.get("shape", "box"), h)
+    cols = max(1, min(4, w * 2))
+    sx, sy = slot % cols, slot // cols
+    gx = x + (sx + 0.5) * (w / cols)
+    gy = y + d / 2 - 0.5 + (sy % 2) * 0.9
+    if p.get("shape") == "building":
+        gy = y + d / 2
+    return iso(gx, gy, top + 0.35 + (sy // 2) * 0.7)
 
 
 def bake(spec):
     states, _ = resolve(spec)
     places = {p["id"]: p for p in spec["places"]}
     baked = []
-    for s in states:
+    for i, s in enumerate(states, 1):
         slots, pos = {}, {}
         for tid in sorted(s["tokens"], key=lambda t: (s["tokens"][t]["at"], t)):
             t = s["tokens"][tid]
@@ -359,7 +593,21 @@ def bake(spec):
             slots[t["at"]] = k + 1
             x, y = token_xy(places, t["at"], k)
             pos[tid] = {"x": round(x, 1), "y": round(y, 1), "kind": t["kind"], "at": t["at"]}
-        baked.append({"tokens": pos, "status": s["status"], "focus": s["focus"], "counts": s["counts"]})
+        cards = []
+        for c in spec.get("counters", []):
+            key, val, tone = counter_view(c, s["counts"][c["id"]], i)
+            cards.append({"id": c["id"], "key": key, "val": val, "tone": tone})
+        notes, stack = [], {}
+        for j, n in enumerate(s["notes"]):
+            p = places[n["at"]]
+            x, y = p["at"]
+            w, d, _ = p.get("size", [2, 2, 1])
+            nx, ny = iso(x + w / 2, y + d / 2, top_of(p) + (0.3 if p.get("shape") == "person" else 0.9))
+            k = stack.get(n["at"], 0)
+            stack[n["at"]] = k + 1
+            notes.append({"x": round(nx, 1), "y": round(ny - 16 - k * 24, 1), "tone": n.get("tone", "info"), "i": j})
+        baked.append({"tokens": pos, "status": s["status"], "links": s["links"], "visible": s["visible"],
+                      "flow": s["flow"], "notes": notes, "focus": s["focus"], "cards": cards})
     return baked
 
 
@@ -367,32 +615,37 @@ def bounds(spec):
     xs, ys = [], []
     for p in spec["places"]:
         x, y = p["at"]
-        w, d, h = p.get("size", [2, 2, 1])
-        for gx, gy, gz in ((x, y, h + 1.4), (x + w, y, 0), (x, y + d, 0), (x + w, y + d, 0), (x + w, y + d, h + 1.4)):
+        w, d, _ = p.get("size", [2, 2, 1])
+        hh = top_of(p)
+        for gx, gy, gz in ((x, y, hh + 1.3), (x + w, y, 0), (x, y + d, 0), (x + w, y + d, 0), (x + w, y + d, hh + 1.3)):
             a, b = iso(gx, gy, gz)
             xs.append(a)
             ys.append(b)
-    pad = 28
-    return min(xs) - pad, min(ys) - pad, max(xs) - min(xs) + 2 * pad, max(ys) - min(ys) + 2 * pad + 24
+    pad = 36
+    return min(xs) - pad - 24, min(ys) - pad, max(xs) - min(xs) + 2 * pad + 48, max(ys) - min(ys) + 2 * pad + 30
 
 
 def lesson_strings(spec):
-    out = {"en": {"title": spec["lesson"]["title"], "promise": spec["lesson"]["promise"],
-                  "steps": [{"title": s["title"], "caption": s["caption"]} for s in spec["steps"]],
-                  "places": {p["id"]: p["label"] for p in spec["places"]},
-                  "kinds": {k: v["label"] for k, v in spec["kinds"].items()},
-                  "counters": {c["id"]: c["label"] for c in spec.get("counters", [])},
-                  "chapter": spec.get("chapter", {}).get("title", ""), "course": spec.get("course", ""),
-                  "level": spec["lesson"].get("level", ""), "chrome": CHROME["en"]}}
+    les = spec["lesson"]
+    en = {"title": les["title"], "promise": les["promise"],
+          "steps": [{"title": s["title"], "caption": s["caption"], "notes": [n["text"] for n in s.get("notes", [])]} for s in spec["steps"]],
+          "places": {p["id"]: p["label"] for p in spec["places"]},
+          "kinds": {k: v["label"] for k, v in spec["kinds"].items()},
+          "counters": {c["id"]: c["label"] for c in spec.get("counters", [])},
+          "chapter": spec.get("chapter", {}).get("title", ""), "course": spec.get("course", ""),
+          "level": les.get("level", ""), "next": (les.get("next") or {}).get("title", ""), "chrome": CHROME["en"]}
+    out = {"en": en}
     for lang, tr in spec.get("translations", {}).items():
-        merged = json.loads(json.dumps(out["en"]))
-        merged.update({k: v for k, v in tr.items() if k != "chrome"})
+        merged = json.loads(json.dumps(en))
+        merged.update({k: v for k, v in tr.items() if k not in ("chrome", "steps")})
+        merged["steps"] = [{"title": t.get("title", ""), "caption": t.get("caption", ""), "notes": t.get("notes", [])}
+                           for t in tr.get("steps", [])]
         merged["chrome"] = {**CHROME["en"], **CHROME.get(lang, {}), **tr.get("chrome", {})}
         out[lang] = merged
     return out
 
 
-PAGE = """<!DOCTYPE html>
+PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -400,160 +653,217 @@ PAGE = """<!DOCTYPE html>
 <title>__TITLE__</title>
 <meta name="description" content="__PROMISE__">
 <style>
-:root{--paper:__paper__;--panel:__panel__;--ink:__ink__;--muted:__muted__;--line:__line__;--accent:__accent__;--warn:__warn__;--down:__down__;--move:600ms}
-@media (prefers-reduced-motion: reduce){:root{--move:0ms}}
-*{box-sizing:border-box}
+:root{__LIGHT__;--move:600ms;color-scheme:light}
+:root[data-theme=dark]{__DARK__;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){__DARK__;color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){:root{--move:0ms}}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:14px}
-.eyebrow{font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 110px;display:grid;gap:12px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .crumb+.crumb::before{content:"/";margin-right:10px;opacity:.5}
-.eyebrow select{font:inherit;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin-left:auto}
-h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0;letter-spacing:-.01em}
+.top .tools{margin-left:auto;display:flex;gap:6px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .meta{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--panel)}
-.promise{margin:0;max-width:60ch;color:var(--muted)}
-.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px}
-.counter{display:flex;gap:6px;align-items:baseline}
-.counter b{font:600 18px/1 ui-monospace,SFMono-Regular,Menlo,monospace;min-width:1.6ch;text-align:right}
-.counter b.bump{color:var(--accent)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;transform:rotate(45deg);margin-right:6px;vertical-align:middle}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-svg{display:block;width:100%;height:auto;max-height:62vh}
-.link{stroke:var(--line);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;fill:none}
-.place{transition:opacity var(--move) ease}
-.place .face{stroke:rgba(0,0,0,.18);stroke-width:1;transition:fill var(--move)}
-.place.dim{opacity:.38}
-.place .mark{display:none}
-.place.down .mark{display:block}.place.down .mark circle{fill:var(--down)}.place.down .mark path{stroke:#fff;stroke-width:2}
-.place.warn .face.top{fill:color-mix(in srgb,var(--warn) 30%,white)}
-.place.down .face{filter:grayscale(1) brightness(.92)}
-.plabel{font:600 12px ui-sans-serif,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--panel)}
+.promise{margin:0;max-width:62ch;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;padding:10px}
+@media (max-width:480px){.ctr b{font-size:18px}.ctr{padding:6px 8px}#course{display:none}#course+.crumb::before{content:none}}
+.ctr{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:7px 10px;display:grid;gap:2px}
+.ctr span{font-size:12px;color:var(--muted);line-height:1.25}
+.ctr b{font:600 22px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;display:inline-block;justify-self:start}
+.ctr.good{border-left-color:var(--good)}.ctr.bad{border-left-color:var(--bad)}.ctr.bad b{color:var(--bad)}
+.ctr b.bump{animation:bump var(--move)}@keyframes bump{50%{transform:scale(1.2)}}
+svg.scene{display:block;width:100%;height:auto;max-height:64vh;color:var(--muted)}
+.floor{stroke:var(--line);stroke-width:.6;opacity:.6;fill:none}
+.link>path{stroke:var(--muted);stroke-width:1.6;fill:none}
+.link.dashed>path{stroke-dasharray:4 4}
+.link .badge{display:none}.link.locked .badge,.link.broken .badge{display:block}
+.link.locked .badge circle{fill:var(--panel);stroke:var(--good);stroke-width:1.5}.link.locked .lock{stroke:var(--good);fill:none;stroke-width:1.4}.link.locked .cross{display:none}
+.link.broken .badge circle{fill:var(--panel);stroke:var(--bad);stroke-width:1.5}.link.broken .cross{stroke:var(--bad);stroke-width:1.6}.link.broken .lock{display:none}
+.link.broken>path{stroke:var(--bad)}
+.link,.place,.plabel{transition:opacity var(--move) ease}
+.link.hidden,.place.hidden,.plabel.hidden{opacity:0}.plabel.dim{opacity:.55}
+.place .face{stroke:rgba(0,0,0,.22);stroke-width:.8}
+.place .slit{stroke:#8fa3ad;stroke-width:1}.place .led{fill:#6cc08b}.place .col{stroke:rgba(0,0,0,.28);stroke-width:1.2}
+.place .band{stroke:rgba(0,0,0,.18);fill:none}.place .mast{stroke:var(--ink);stroke-width:1.3;fill:none}.place .wave{stroke:var(--accent);stroke-width:1.4;fill:none}
+.place.dim{opacity:.4}.place.hidden.dim,.plabel.hidden.dim{opacity:0}
+.place .mark{display:none}.place.down .mark{display:block}.place.down .mark circle{fill:var(--bad)}.place.down .mark path{stroke:#fff;stroke-width:2}
+.place.down .face{filter:grayscale(1) brightness(.9)}
+.pill rect{fill:var(--panel);stroke:var(--ink);stroke-width:1}
+.pill text{font:600 11px ui-sans-serif,system-ui,sans-serif;fill:var(--ink)}
+.note.bad rect{fill:color-mix(in srgb,var(--bad) 14%,var(--panel));stroke:var(--bad)}.note.bad text{fill:var(--bad)}
+.note.good rect{fill:color-mix(in srgb,var(--good) 14%,var(--panel));stroke:var(--good)}.note.good text{fill:var(--good)}
+.note{animation:pop var(--move) both}@keyframes pop{from{opacity:0}}
 .token{transition:transform var(--move) cubic-bezier(.2,.7,.2,1),opacity calc(var(--move)/2)}
 .token.gone{opacity:0}
-.panel{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stepno{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
-.panel h2{font-size:20px;margin:0}
-.panel p{margin:0;max-width:65ch}
-.src{font-size:12px;color:var(--muted)}
-.src a{color:var(--accent)}
-.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-button{font:600 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.packet rect{fill:var(--panel);stroke:var(--ink);stroke-width:1}.packet path{stroke:var(--ink);fill:none;stroke-width:.8}
+.scenebar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-right:auto}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;transform:rotate(45deg);margin-right:6px;vertical-align:middle}
+.icon{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lesson{padding:12px 14px;display:grid;gap:10px}
+.lhead{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.lhead b{color:var(--ink)}
+.rail{display:flex;align-items:center;overflow-x:auto;padding:4px 2px 7px}
+.rail a{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px ui-monospace,monospace;color:var(--ink);text-decoration:none;background:var(--panel)}
+.rail a.done{background:color-mix(in srgb,var(--good) 20%,var(--panel));border-color:var(--good)}
+.rail a[aria-current=step]{border:2.5px solid var(--ink);background:color-mix(in srgb,var(--good) 38%,var(--panel));box-shadow:0 3px 0 var(--ink)}
+.rail i{flex:1 0 8px;height:2px;background:var(--line)}.rail i.done{background:var(--good)}
+.lesson h2{font-size:20px;margin:0}.lesson p{margin:0;max-width:65ch}
+.src{font-size:12px;color:var(--muted)}.src a{color:var(--accent)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.dock>div{max-width:1080px;margin:0 auto;display:flex;gap:10px}
+.dock button{font:600 16px system-ui,sans-serif;border-radius:12px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);padding:10px 16px;min-height:48px;cursor:pointer}
+.dock #next{flex:1;display:flex;justify-content:space-between;gap:10px;text-align:left;background:color-mix(in srgb,var(--good) 28%,var(--panel));box-shadow:0 3px 0 var(--ink)}
+.dock #next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,.dots a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.dots a{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
-.dots a[aria-current="step"]{background:var(--accent)}
-.rotate{display:none;font-size:13px;color:var(--muted);text-align:center}
+button:focus-visible,.rail a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:44px}
+.rotate{display:none;font-size:13px;color:var(--muted);text-align:center;margin:0}
 @media (orientation:portrait) and (max-width:600px){.rotate{display:block}}
 @media (orientation:landscape) and (max-height:520px){
-.wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding-top:10px;gap:8px 14px;max-width:none}
-.wrap>*{grid-column:1/-1}h1{font-size:22px}.meta,.promise{display:none}
-.stage{grid-column:1;grid-row:3/span 3}.bar{grid-column:2;grid-row:3}.legend{grid-column:2;grid-row:4}
-.panel{grid-column:2;grid-row:5;align-self:start}svg{max-height:80vh}.panel h2{font-size:17px}.panel p{font-size:15px}}
+.wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 12px;max-width:none;padding:8px 16px 76px}
+.wrap>*{grid-column:1/-1}.meta,.promise,.crumb{display:none}h1{font-size:19px;grid-column:1;grid-row:1}
+.top{grid-column:2;grid-row:1;justify-content:flex-end}
+.stage{grid-column:1;grid-row:2/span 2;position:relative}.lesson{grid-column:2;grid-row:2;align-self:start;padding:10px 12px;gap:6px}
+.counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px}.ctr{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;padding:4px 8px}.ctr b{font-size:16px}
+svg.scene{max-height:calc(100vh - 190px)}.scenebar{position:absolute;right:4px;top:54px;border:0;padding:2px;flex-direction:column;gap:6px}.legend{display:none}.scenebar .icon{width:40px;height:40px}
+.lesson h2{font-size:17px}.lesson p{font-size:14px}.rail a{width:30px;height:30px}
+.dock{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.dock button{min-height:44px;padding:8px 14px}}
+@media (max-width:480px){.legend{flex-basis:100%}}
+.stage:fullscreen{background:var(--panel);display:grid;align-content:center}
 details{font-size:15px}details ol{padding-left:20px}details li{margin:6px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div class="eyebrow"><span class="crumb" id="course"></span><span class="crumb" id="chapter"></span><span class="crumb" id="lessonof"></span>__LANG__</div>
+  <div class="top"><span class="crumb" id="course"></span><span class="crumb" id="chapter"></span><span class="crumb" id="lessonof"></span>
+    <span class="tools">__LANG__<button class="icon" id="theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span></div>
   <h1 id="title"></h1>
   <div class="meta"><span class="chip" id="minutes"></span><span class="chip" id="level"></span><span class="chip" id="nsteps"></span></div>
   <p class="promise" id="promise"></p>
-  <div class="bar"><span class="sr" id="counters-label"></span><div class="bar" id="counters" aria-live="polite" aria-labelledby="counters-label"></div></div>
-  <div class="legend" id="legend" aria-label="Key"></div>
-  <div class="stage">
-    <svg id="scene" viewBox="__VIEWBOX__" role="img" aria-labelledby="steptitle stepcap">
-      <g id="links">__LINKS__</g><g id="places">__PLACES__</g><g id="tokens"></g>
+  <section class="card stage" id="stage">
+    <div class="counts" id="counters" aria-live="polite"></div>
+    <svg class="scene" id="scene" viewBox="__VIEWBOX__" role="img" aria-labelledby="steptitle stepcap">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+      <g id="floor">__FLOOR__</g><g id="links">__LINKS__</g><g id="places">__PLACES__</g><g id="packets"></g><g id="tokens"></g><g id="labels">__LABELS__</g><g id="notes"></g>
     </svg>
-  </div>
+    <div class="scenebar"><div class="legend" id="legend"></div>
+      <button class="icon" id="replay"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button class="icon" id="pause"><svg viewBox="0 0 24 24"><path id="pauseicon" d="M9 5v14M15 5v14"/></svg></button>
+      <button class="icon" id="full"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+  </section>
   <p class="rotate" id="rotate"></p>
-  <section class="panel" aria-live="polite">
-    <div class="stepno" id="stepno"></div>
+  <section class="card lesson" aria-live="polite">
+    <div class="lhead"><b id="inlesson"></b><span id="stepno"></span></div>
+    <nav class="rail" id="rail" aria-label="Steps"></nav>
     <h2 id="steptitle"></h2>
     <p id="stepcap"></p>
     <div class="src" id="src"></div>
-    <div class="nav">
-      <button id="prev"></button><button id="next" class="primary"></button>
-      <nav class="dots" id="dots" aria-label="Steps"></nav>
-    </div>
   </section>
   <details><summary id="tlabel"></summary><ol id="transcript"></ol></details>
 </main>
+<div class="dock"><div><button id="prev"></button><button id="next"><span id="nextlabel"></span><span aria-hidden="true">&rarr;</span></button></div></div>
 <script>
-const STATES=__STATES__, STR=__STRINGS__, KINDS=__KINDS__, COUNTERS=__COUNTERS__, SOURCES=__SOURCES__, N=STATES.length;
-const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
-let lang=(new URLSearchParams(location.search).get("lang"))||"en"; if(!STR[lang])lang="en";
-let k=0, prevCounts=null;
-const fmt=(s,o)=>s.replace(/\\{(\\w+)\\}/g,(_,x)=>o[x]);
+{
+const STATES=__STATES__, STR=__STRINGS__, KINDS=__KINDS__, SOURCES=__SOURCES__, NEXT=__NEXT__, N=STATES.length;
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg", root=document.documentElement;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang=new URLSearchParams(location.search).get("lang")||"en"; if(!STR[lang])lang="en";
+let k=0, prev=null, paused=false;
+const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{const t=localStorage.getItem("explainer-theme");if(t)root.dataset.theme=t;}catch(e){}
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const kc=x=>KINDS[x][isDark()?1:0];
+function shade(h,f){const n=parseInt(h.slice(1),16);return"#"+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(Math.min(255,v*f)).toString(16).padStart(2,"0")).join("")}
 function text(){
-  const S=STR[lang], C=S.chrome; document.documentElement.lang=lang;
-  $("course").textContent=S.course; $("chapter").textContent=S.chapter;
-  $("lessonof").textContent=fmt(C.lesson_of,__LESSONOF__);
+  const S=STR[lang], C=S.chrome; root.lang=lang;
+  $("course").textContent=S.course; $("chapter").textContent=S.chapter; $("lessonof").textContent=fmt(C.lesson_of,__LESSONOF__);
   $("title").textContent=S.title; document.title=S.title; $("promise").textContent=S.promise;
   $("minutes").textContent=fmt(C.min,{m:__MINUTES__}); $("level").textContent=S.level; $("nsteps").textContent=fmt(C.steps,{n:N});
-  $("prev").textContent=C.prev; $("rotate").textContent=C.rotate; $("tlabel").textContent=C.transcript;
-  $("counters-label").textContent=C.counters; $("legend").setAttribute("aria-label",C.legend);
-  document.querySelectorAll("[data-i18n-place]").forEach(e=>e.textContent=S.places[e.dataset.i18nPlace]);
+  $("prev").textContent=C.prev; $("rotate").textContent=C.rotate; $("tlabel").textContent=C.transcript; $("inlesson").textContent=C.in_lesson;
+  for(const [id,key] of [["replay","replay"],["full","full"],["theme","theme"]]){$(id).setAttribute("aria-label",C[key]);$(id).title=C[key];}
+  document.querySelectorAll("[data-i18n-place]").forEach(g=>{const t=g.querySelector("text"),r=g.querySelector("rect"),s=S.places[g.dataset.i18nPlace];t.textContent=s;const w=Math.max(36,6.4*s.length+18);r.setAttribute("x",-w/2);r.setAttribute("width",w);});
   const used=new Set(STATES.flatMap(s=>Object.values(s.tokens).map(t=>t.kind)));
-  $("legend").innerHTML=""; for(const kd of Object.keys(KINDS)) if(used.has(kd)){const s=document.createElement("span");s.innerHTML=`<i style="background:${KINDS[kd]}"></i>`;s.append(S.kinds[kd]);$("legend").append(s);}
-  $("transcript").innerHTML=""; S.steps.forEach(st=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=st.title+". ";li.append(b,st.caption);$("transcript").append(li);});
-  $("dots").innerHTML=""; for(let i=0;i<N;i++){const a=document.createElement("a");a.href="#step-"+(i+1);a.setAttribute("aria-label",fmt(C.step_of,{k:i+1,n:N}));$("dots").append(a);}
-  show(k,true);
+  $("legend").innerHTML=Object.keys(KINDS).filter(x=>used.has(x)).map(x=>`<span><i data-k="${x}" style="background:${kc(x)}"></i>${esc(S.kinds[x])}</span>`).join("");
+  $("legend").setAttribute("aria-label",C.legend);
+  $("transcript").innerHTML=S.steps.map(st=>`<li><b>${esc(st.title)}.</b> ${esc(st.caption)}</li>`).join("");
+  $("rail").innerHTML=STATES.map((_,i)=>(i?`<i data-i="${i}"></i>`:"")+`<a href="#step-${i+1}" data-i="${i}" aria-label="${esc(fmt(C.step_of,{k:i+1,n:N}))}: ${esc(S.steps[i].title)}">${i+1}</a>`).join("");
+  prev=null; show(k,true); setPauseLabel();
 }
+function card(c,S,C){const v=c.key==="number"?c.val:c.key==="of"?fmt(C.of,{k:c.val[0],n:c.val[1]}):c.key==="not_yet"?C.not_yet:C[c.key];
+  return `<div class="ctr ${c.tone}"><span>${esc(S.counters[c.id])}</span><b>${esc(v)}</b></div>`}
 function show(i,instant){
   k=Math.max(0,Math.min(N-1,i)); const s=STATES[k], S=STR[lang], C=S.chrome;
   $("stepno").textContent=fmt(C.step_of,{k:k+1,n:N}); $("steptitle").textContent=S.steps[k].title; $("stepcap").textContent=S.steps[k].caption;
-  $("src").innerHTML=""; if(SOURCES[k]){const a=document.createElement("a");a.href=SOURCES[k];a.textContent=SOURCES[k].replace(/^https?:\\/\\//,"").slice(0,60);a.rel="noopener";$("src").append(C.sources+": ",a);}
-  $("prev").disabled=k===0; $("next").textContent=k===N-1?C.restart:C.next;
-  [...$("dots").children].forEach((a,j)=>{if(j===k)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current");});
-  document.querySelectorAll(".place").forEach(g=>{const id=g.dataset.id;g.classList.toggle("dim",s.focus.length>0&&!s.focus.includes(id));g.classList.remove("ok","warn","down");g.classList.add(s.status[id]);});
+  $("src").innerHTML=SOURCES[k]?`${esc(C.sources)}: <a href="${esc(SOURCES[k])}" rel="noopener">${esc(SOURCES[k].replace(/^https?:\/\//,"").slice(0,60))}</a>`:"";
+  $("prev").disabled=k===0;
+  $("nextlabel").textContent=k<N-1?fmt(C.next,{t:S.steps[k+1].title}):(S.next||C.restart);
+  document.querySelectorAll("#rail a").forEach(a=>{const j=+a.dataset.i;a.classList.toggle("done",j<k);if(j===k)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current");});
+  document.querySelectorAll("#rail i").forEach(x=>x.classList.toggle("done",+x.dataset.i<=k));
+  const cur=document.querySelector("#rail a[aria-current]"),rail=$("rail"); if(cur)rail.scrollLeft=cur.offsetLeft-rail.clientWidth/2;
+  document.querySelectorAll(".place,.plabel").forEach(g=>{const id=g.dataset.id||g.dataset.for;g.classList.toggle("hidden",!s.visible.includes(id));
+    g.classList.toggle("dim",s.focus.length>0&&!s.focus.includes(id));g.classList.remove("ok","warn","down");g.classList.add(s.status[id]);});
+  document.querySelectorAll(".link").forEach(g=>{const st=s.links[g.dataset.id];g.classList.toggle("hidden",!st);g.classList.remove("open","locked","broken");if(st)g.classList.add(st);});
   const layer=$("tokens"), seen=new Set();
   for(const [id,t] of Object.entries(s.tokens)){
     let g=layer.querySelector(`[data-id="${id}"]`);
     if(!g){g=document.createElementNS(NS,"g");g.setAttribute("class","token gone");g.dataset.id=id;
-      const p=document.createElementNS(NS,"polygon");p.setAttribute("points","0,-9 10,-4 0,1 -10,-4");g.append(p);
-      const q=document.createElementNS(NS,"polygon");q.setAttribute("points","-10,-4 0,1 0,9 -10,4");g.append(q);
-      const r=document.createElementNS(NS,"polygon");r.setAttribute("points","10,-4 0,1 0,9 10,4");g.append(r);
-      g.style.transform=`translate(${t.x}px,${t.y}px)`;layer.append(g);requestAnimationFrame(()=>g.classList.remove("gone"));}
-    const c=KINDS[t.kind]; const ps=g.querySelectorAll("polygon"); ps[0].setAttribute("fill",c);ps[1].setAttribute("fill",shade(c,.8));ps[2].setAttribute("fill",shade(c,.65));
-    g.style.transform=`translate(${t.x}px,${t.y}px)`; seen.add(id);
-  }
+      g.innerHTML='<polygon points="0,-9 10,-4 0,1 -10,-4"/><polygon points="-10,-4 0,1 0,9 -10,4"/><polygon points="10,-4 0,1 0,9 10,4"/>';
+      g.style.transform=`translate(${t.x}px,${t.y}px)`;layer.append(g);requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.remove("gone")));}
+    const c=kc(t.kind),ps=g.querySelectorAll("polygon");ps[0].setAttribute("fill",c);ps[1].setAttribute("fill",shade(c,.8));ps[2].setAttribute("fill",shade(c,.62));
+    g.style.transform=`translate(${t.x}px,${t.y}px)`;seen.add(id);}
   layer.querySelectorAll(".token").forEach(g=>{if(!seen.has(g.dataset.id)){g.classList.add("gone");setTimeout(()=>{if(!STATES[k].tokens[g.dataset.id])g.remove();},700);}});
-  [...layer.children].sort((a,b)=>tokY(a)-tokY(b)).forEach(g=>layer.append(g));
-  $("counters").innerHTML=""; COUNTERS.forEach(c=>{const d=document.createElement("span");d.className="counter";const b=document.createElement("b");b.textContent=s.counts[c];
-    if(prevCounts&&prevCounts[c]!==s.counts[c]&&!instant)b.className="bump";d.append(b,S.counters[c]);$("counters").append(d);});
-  prevCounts=s.counts;
-  if(location.hash!=="#step-"+(k+1))history.replaceState(null,"","#step-"+(k+1)+location.search.replace(/^\\?/,"?"));
+  [...layer.children].sort((a,b)=>(s.tokens[a.dataset.id]?.y||0)-(s.tokens[b.dataset.id]?.y||0)).forEach(g=>layer.append(g));
+  $("packets").innerHTML=s.flow.map(lid=>[0,1].map(h=>`<g class="packet"><rect x="-6" y="-4.5" width="12" height="9" rx="1.5"/><path d="M-6,-4.5L0,0.5L6,-4.5"/>`+
+    (reduce?`<animateMotion dur="0.01s" fill="freeze" keyPoints="0.5;0.5" keyTimes="0;1" calcMode="linear"><mpath href="#lp-${lid}"/></animateMotion>`
+           :`<animateMotion dur="2.4s" begin="${h*1.2}s" repeatCount="indefinite"><mpath href="#lp-${lid}"/></animateMotion>`)+`</g>`).join("")).join("");
+  $("notes").innerHTML=s.notes.map(n=>{const t=S.steps[k].notes[n.i]||"";const w=Math.max(36,6.2*t.length+18);
+    return `<g class="pill note ${n.tone}" transform="translate(${n.x},${n.y})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text text-anchor="middle" y="4">${esc(t)}</text></g>`}).join("");
+  $("counters").innerHTML=s.cards.map(c=>card(c,S,C)).join("");
+  if(prev&&!instant)s.cards.forEach((c,j)=>{if(JSON.stringify(c)!==JSON.stringify(prev[j]))$("counters").children[j].querySelector("b").classList.add("bump");});
+  prev=s.cards;
+  const svg=$("scene"); try{svg.setCurrentTime(0); if(paused)svg.pauseAnimations();}catch(e){}
+  const h="#step-"+(k+1); if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);
 }
-function tokY(g){return STATES[k].tokens[g.dataset.id]?STATES[k].tokens[g.dataset.id].y:0}
-function shade(h,f){const n=parseInt(h.slice(1),16);const c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(Math.min(255,v*f)));return"#"+c.map(v=>v.toString(16).padStart(2,"0")).join("")}
-$("prev").onclick=()=>show(k-1); $("next").onclick=()=>show(k===N-1?0:k+1);
-$("dots").addEventListener("click",e=>{if(e.target.tagName==="A"){e.preventDefault();show([...$("dots").children].indexOf(e.target));}});
+function setPauseLabel(){const C=STR[lang].chrome;$("pause").setAttribute("aria-label",paused?C.play:C.pause);$("pause").title=paused?C.play:C.pause;}
+$("prev").onclick=()=>show(k-1); $("next").onclick=()=>{if(k<N-1)show(k+1);else if(NEXT)location.href=NEXT;else show(0);};
+$("rail").addEventListener("click",e=>{const a=e.target.closest("a");if(a){e.preventDefault();show(+a.dataset.i);}});
+$("replay").onclick=()=>show(k,true);
+$("pause").onclick=()=>{paused=!paused;const svg=$("scene");try{paused?svg.pauseAnimations():svg.unpauseAnimations();}catch(e){}
+  $("pauseicon").setAttribute("d",paused?"M7 4l13 8-13 8z":"M9 5v14M15 5v14");setPauseLabel();};
+if(!document.fullscreenEnabled)$("full").hidden=true;
+$("full").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen();}catch(e){}};
+$("theme").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("explainer-theme",root.dataset.theme);}catch(e){}
+  document.querySelectorAll("#legend i").forEach(i=>i.style.background=kc(i.dataset.k));show(k,true);};
 document.addEventListener("keydown",e=>{if(e.target.closest("select,input,textarea"))return;
-  if(e.key==="ArrowRight"||e.key===" "&&!e.target.closest("button")){e.preventDefault();show(k+1)} else if(e.key==="ArrowLeft"){e.preventDefault();show(k-1)}
-  else if(e.key==="Home")show(0); else if(e.key==="End")show(N-1);});
-window.addEventListener("hashchange",()=>{const m=location.hash.match(/step-(\\d+)/);if(m)show(+m[1]-1);});
+  if(e.key==="ArrowRight"){e.preventDefault();show(k+1)}else if(e.key==="ArrowLeft"){e.preventDefault();show(k-1)}
+  else if(e.key==="Home")show(0);else if(e.key==="End")show(N-1);});
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/step-(\d+)/);if(m)show(+m[1]-1);});
 const lsel=$("langsel"); if(lsel){lsel.value=lang;lsel.onchange=()=>{lang=lsel.value;const u=new URL(location);u.searchParams.set("lang",lang);history.replaceState(null,"",u);text();};}
-const m0=location.hash.match(/step-(\\d+)/); k=m0?Math.max(0,Math.min(N-1,+m0[1]-1)):0; text();
+const m0=location.hash.match(/step-(\d+)/); k=m0?Math.max(0,Math.min(N-1,+m0[1]-1)):0; text();
+}
 </script>
 </body>
 </html>
 """
 
 
+def css_vars(t):
+    return ";".join(f"--{k}:{v}" for k, v in t.items())
+
+
 def build(spec):
-    theme = {**DEFAULT_THEME, **spec.get("theme", {})}
-    places = sorted(spec["places"], key=lambda p: (p["at"][0] + p["at"][1], p["at"][0]))
+    light = {**LIGHT, **spec.get("theme", {}).get("light", {})}
+    dark = {**DARK, **spec.get("theme", {}).get("dark", {})}
     pmap = {p["id"]: p for p in spec["places"]}
-    links = []
-    for a, b in spec.get("links", []):
-        (ax, ay), (bx_, by_) = link_ends(pmap[a], pmap[b])
-        x1, y1 = iso(ax, ay, 0)
-        x2, y2 = iso(bx_, by_, 0)
-        links.append(f'<path class="link" d="M{x1:.1f},{y1:.1f}L{x2:.1f},{y2:.1f}"/>')
+    order = sorted(spec["places"], key=lambda p: (p["at"][0] + p["at"][1], p["at"][0]))
     bx, by, bw, bh = bounds(spec)
     langs = lesson_strings(spec)
     lang_ui = ""
@@ -563,19 +873,20 @@ def build(spec):
     les = spec["lesson"]
     rep = {
         "__TITLE__": html.escape(les["title"]), "__PROMISE__": html.escape(les["promise"]),
-        "__VIEWBOX__": f"{bx:.0f} {by:.0f} {bw:.0f} {bh:.0f}", "__LINKS__": "".join(links),
-        "__PLACES__": "".join(box_svg(p, theme) for p in places), "__LANG__": lang_ui,
+        "__LIGHT__": css_vars(light), "__DARK__": css_vars(dark),
+        "__VIEWBOX__": f"{bx:.0f} {by:.0f} {bw:.0f} {bh:.0f}", "__FLOOR__": floor_svg(spec),
+        "__LINKS__": "".join(link_svg(l, pmap) for l in links_of(spec)),
+        "__PLACES__": "".join(place_svg(p) for p in order), "__LANG__": lang_ui,
+        "__LABELS__": "".join(label_svg(p) for p in order),
         "__STATES__": json.dumps(bake(spec), separators=(",", ":")),
         "__STRINGS__": json.dumps(langs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-        "__KINDS__": json.dumps({k: v["color"] for k, v in spec["kinds"].items()}),
-        "__COUNTERS__": json.dumps([c["id"] for c in spec.get("counters", [])]),
+        "__KINDS__": json.dumps({k: [v["color"], v.get("dark", v["color"])] for k, v in spec["kinds"].items()}),
         "__SOURCES__": json.dumps([s.get("source") for s in spec["steps"]]),
+        "__NEXT__": json.dumps((les.get("next") or {}).get("href")),
         "__LESSONOF__": json.dumps({"n": les.get("n", 1), "of": les.get("of", 1)}),
         "__MINUTES__": json.dumps(les["minutes"]),
     }
     out = PAGE
-    for k, v in theme.items():
-        out = out.replace(f"__{k}__", v)
     for k, v in rep.items():
         out = out.replace(k, v)
     return out
@@ -607,14 +918,23 @@ def cmd_states(a):
     if problems:
         die("\n".join(problems))
     for i, (st, s) in enumerate(zip(spec["steps"], states), 1):
-        counts = ", ".join(f"{c['label']} {s['counts'][c['id']]}" for c in spec.get("counters", []))
+        shown = []
+        for c in spec.get("counters", []):
+            key, val, tone = counter_view(c, s["counts"][c["id"]], i)
+            v = val if key == "number" else f"{val[0]} of {val[1]}" if key == "of" else "-" if key == "not_yet" else key
+            shown.append(f"{c['label']} {v}" + (f" ({tone})" if tone else ""))
+        flags = [f"{p} {v}" for p, v in s["status"].items() if v != "ok" and p in s["visible"]]
+        flags += [f"{l} {v}" for l, v in s["links"].items() if v != "open"]
+        print(f"{i:2}. {st['title']}  [{', '.join(shown)}]" + (f"  ({', '.join(flags)})" if flags else ""))
         where = {}
         for tid, t in sorted(s["tokens"].items()):
             where.setdefault(t["at"], []).append(f"{tid}:{t['kind']}")
-        flags = ", ".join(f"{p} {v}" for p, v in s["status"].items() if v != "ok")
-        print(f"{i:2}. {st['title']}  [{counts}]" + (f"  ({flags})" if flags else ""))
         for pid, toks in where.items():
             print(f"      {pid}: {' '.join(toks)}")
+        if s["flow"]:
+            print(f"      flow: {', '.join(s['flow'])}")
+        for n in s["notes"]:
+            print(f"      note at {n['at']} ({n.get('tone', 'info')}): {n['text']}")
 
 
 def cmd_build(a):

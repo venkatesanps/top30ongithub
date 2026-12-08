@@ -15,11 +15,13 @@
   "kinds": {
     "row": {
       "label": "order row",
-      "color": "#0f6e8c"
+      "color": "#0f6e8c",
+      "dark": "#5cb8d6"
     },
     "dup": {
       "label": "replayed copy",
-      "color": "#c2410c"
+      "color": "#c2410c",
+      "dark": "#f08a5d"
     }
   },
   "places": [
@@ -34,7 +36,8 @@
         2,
         2,
         2
-      ]
+      ],
+      "shape": "cylinder"
     },
     {
       "id": "log",
@@ -47,7 +50,8 @@
         2,
         2,
         1
-      ]
+      ],
+      "shape": "slab"
     },
     {
       "id": "loader",
@@ -59,8 +63,9 @@
       "size": [
         2,
         2,
-        1
-      ]
+        2
+      ],
+      "shape": "server"
     },
     {
       "id": "wh",
@@ -73,22 +78,49 @@
         3,
         2,
         3
-      ]
+      ],
+      "shape": "building"
+    },
+    {
+      "id": "analyst",
+      "label": "Finance analyst",
+      "at": [
+        10,
+        7
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "shape": "person",
+      "color": "#7c5cbf",
+      "appear": 7
     }
   ],
   "links": [
-    [
-      "app",
-      "log"
-    ],
-    [
-      "log",
-      "loader"
-    ],
-    [
-      "loader",
-      "wh"
-    ]
+    {
+      "id": "l1",
+      "a": "app",
+      "b": "log"
+    },
+    {
+      "id": "l2",
+      "a": "log",
+      "b": "loader"
+    },
+    {
+      "id": "l3",
+      "a": "loader",
+      "b": "wh"
+    },
+    {
+      "id": "l4",
+      "a": "wh",
+      "b": "analyst",
+      "style": "dashed",
+      "appear": 7
+    }
   ],
   "tokens": [
     {
@@ -110,10 +142,14 @@
   "counters": [
     {
       "id": "landed",
-      "label": "rows in the warehouse",
+      "label": "orders landed",
       "count": {
+        "kind": "row",
         "at": "wh"
-      }
+      },
+      "format": "fraction",
+      "of": 3,
+      "good": "max"
     },
     {
       "id": "dups",
@@ -121,14 +157,18 @@
       "count": {
         "kind": "dup",
         "at": "wh"
-      }
+      },
+      "good": "zero",
+      "from": 4
     },
     {
       "id": "down",
-      "label": "services down",
+      "label": "loader down",
       "count": {
         "status": "down"
-      }
+      },
+      "format": "yesno",
+      "good": "zero"
     }
   ],
   "steps": [
@@ -137,6 +177,12 @@
       "caption": "Three orders are saved in the app database, one row each.",
       "focus": [
         "app"
+      ],
+      "notes": [
+        {
+          "at": "app",
+          "text": "3 new orders"
+        }
       ]
     },
     {
@@ -147,6 +193,9 @@
         "r2": "log",
         "r3": "log"
       },
+      "flow": [
+        "l1"
+      ],
       "focus": [
         "log"
       ]
@@ -158,8 +207,17 @@
         "r1": "loader",
         "r2": "loader"
       },
+      "flow": [
+        "l2"
+      ],
       "focus": [
         "loader"
+      ],
+      "notes": [
+        {
+          "at": "loader",
+          "text": "offset: 0"
+        }
       ]
     },
     {
@@ -169,6 +227,9 @@
         "r1": "wh",
         "r2": "wh"
       },
+      "flow": [
+        "l3"
+      ],
       "focus": [
         "wh"
       ]
@@ -179,8 +240,18 @@
       "status": {
         "loader": "down"
       },
+      "link": {
+        "l3": "broken"
+      },
       "focus": [
         "loader"
+      ],
+      "notes": [
+        {
+          "at": "loader",
+          "text": "offset not saved",
+          "tone": "bad"
+        }
       ]
     },
     {
@@ -188,6 +259,9 @@
       "caption": "On restart the loader resumes from the last recorded offset, so the events for orders 1 and 2 arrive again. That is at-least-once delivery.",
       "status": {
         "loader": "ok"
+      },
+      "link": {
+        "l3": "open"
       },
       "add": [
         {
@@ -201,8 +275,18 @@
           "at": "loader"
         }
       ],
+      "flow": [
+        "l2"
+      ],
       "focus": [
         "loader"
+      ],
+      "notes": [
+        {
+          "at": "loader",
+          "text": "reads 1 and 2 again",
+          "tone": "bad"
+        }
       ],
       "source": "https://kafka.apache.org/documentation/#semantics"
     },
@@ -213,8 +297,20 @@
         "d1": "wh",
         "d2": "wh"
       },
+      "flow": [
+        "l3",
+        "l4"
+      ],
       "focus": [
-        "wh"
+        "wh",
+        "analyst"
+      ],
+      "notes": [
+        {
+          "at": "analyst",
+          "text": "revenue doubled",
+          "tone": "bad"
+        }
       ]
     },
     {
@@ -227,6 +323,13 @@
       "focus": [
         "wh"
       ],
+      "notes": [
+        {
+          "at": "wh",
+          "text": "MERGE ON order_id",
+          "tone": "good"
+        }
+      ],
       "source": "https://docs.snowflake.com/en/sql-reference/sql/merge"
     },
     {
@@ -235,8 +338,21 @@
       "move": {
         "r3": "wh"
       },
+      "flow": [
+        "l2",
+        "l3",
+        "l4"
+      ],
       "focus": [
-        "wh"
+        "wh",
+        "analyst"
+      ],
+      "notes": [
+        {
+          "at": "analyst",
+          "text": "numbers match",
+          "tone": "good"
+        }
       ]
     }
   ],
@@ -250,55 +366,79 @@
       "steps": [
         {
           "title": "மூன்று ஆர்டர்கள்",
-          "caption": "மூன்று ஆர்டர்கள் app தரவுத்தளத்தில் சேமிக்கப்படுகின்றன, ஒவ்வொன்றும் ஒரு வரிசை."
+          "caption": "மூன்று ஆர்டர்கள் app தரவுத்தளத்தில் சேமிக்கப்படுகின்றன, ஒவ்வொன்றும் ஒரு வரிசை.",
+          "notes": [
+            "3 புதிய ஆர்டர்கள்"
+          ]
         },
         {
           "title": "நிகழ்வுப் பதிவுக்குள்",
-          "caption": "Change data capture தரவுத்தளத்தின் சொந்த மாற்றப் பதிவைப் படித்து, ஒவ்வொரு புதிய வரிசையையும் ஒரு நிகழ்வாக வெளியிடுகிறது."
+          "caption": "Change data capture தரவுத்தளத்தின் சொந்த மாற்றப் பதிவைப் படித்து, ஒவ்வொரு புதிய வரிசையையும் ஒரு நிகழ்வாக வெளியிடுகிறது.",
+          "notes": []
         },
         {
           "title": "ஒரு தொகுப்பு படிக்கப்படுகிறது",
-          "caption": "Loader, ஆர்டர் 1 மற்றும் 2-க்கான நிகழ்வுகளை ஒரே தொகுப்பாகப் படிக்கிறது."
+          "caption": "Loader, ஆர்டர் 1 மற்றும் 2-க்கான நிகழ்வுகளை ஒரே தொகுப்பாகப் படிக்கிறது.",
+          "notes": [
+            "offset: 0"
+          ]
         },
         {
           "title": "வரிசைகள் சேர்கின்றன",
-          "caption": "Loader இரண்டு வரிசைகளையும் warehouse அட்டவணையில் சேர்க்கிறது."
+          "caption": "Loader இரண்டு வரிசைகளையும் warehouse அட்டவணையில் சேர்க்கிறது.",
+          "notes": []
         },
         {
           "title": "ஒரு செயலிழப்பு",
-          "caption": "வரிசைகளை எழுதிய பின், ஆனால் எவ்வளவு தூரம் படித்தது என்ற குறிப்பான offset-ஐப் பதிவு செய்வதற்கு முன், loader செயலிழக்கிறது."
+          "caption": "வரிசைகளை எழுதிய பின், ஆனால் எவ்வளவு தூரம் படித்தது என்ற குறிப்பான offset-ஐப் பதிவு செய்வதற்கு முன், loader செயலிழக்கிறது.",
+          "notes": [
+            "offset சேமிக்கப்படவில்லை"
+          ]
         },
         {
           "title": "மீண்டும் வருகை",
-          "caption": "மீண்டும் தொடங்கும்போது loader கடைசியாகப் பதிவு செய்த offset-இலிருந்து தொடர்கிறது; அதனால் ஆர்டர் 1, 2 நிகழ்வுகள் மீண்டும் வருகின்றன. இதுவே at-least-once delivery."
+          "caption": "மீண்டும் தொடங்கும்போது loader கடைசியாகப் பதிவு செய்த offset-இலிருந்து தொடர்கிறது; அதனால் ஆர்டர் 1, 2 நிகழ்வுகள் மீண்டும் வருகின்றன. இதுவே at-least-once delivery.",
+          "notes": [
+            "1, 2 மீண்டும் படிக்கிறது"
+          ]
         },
         {
           "title": "இருமுறை கணக்கு",
-          "caption": "சாதாரண INSERT மீண்டும் வந்த வரிசைகளைச் சேர்க்கிறது. அட்டவணையில் இப்போது இரண்டு ஆர்டர்களுக்கு நான்கு வரிசைகள்; வருவாய் இருமுறை கணக்கிடப்படுகிறது."
+          "caption": "சாதாரண INSERT மீண்டும் வந்த வரிசைகளைச் சேர்க்கிறது. அட்டவணையில் இப்போது இரண்டு ஆர்டர்களுக்கு நான்கு வரிசைகள்; வருவாய் இருமுறை கணக்கிடப்படுகிறது.",
+          "notes": [
+            "வருவாய் இரட்டிப்பு"
+          ]
         },
         {
           "title": "பதிலாக MERGE",
-          "caption": "அதே மறு வருகையை order_id மீது MERGE கொண்டு செய்தால், ஏற்கனவே உள்ள வரிசை புதுப்பிக்கப்படும்; நகல் சேராது."
+          "caption": "அதே மறு வருகையை order_id மீது MERGE கொண்டு செய்தால், ஏற்கனவே உள்ள வரிசை புதுப்பிக்கப்படும்; நகல் சேராது.",
+          "notes": [
+            "MERGE ON order_id"
+          ]
         },
         {
           "title": "மீண்டும் இயக்கலாம்",
-          "caption": "ஆர்டர் 3 வந்து ஒருமுறை மட்டும் சேர்கிறது. மூன்று ஆர்டர்களுக்கு மூன்று வரிசைகள்: load idempotent என்பதால் செயலிழப்பும் மறு வருகையும் தீங்கு செய்யாது."
+          "caption": "ஆர்டர் 3 வந்து ஒருமுறை மட்டும் சேர்கிறது. மூன்று ஆர்டர்களுக்கு மூன்று வரிசைகள்: load idempotent என்பதால் செயலிழப்பும் மறு வருகையும் தீங்கு செய்யாது.",
+          "notes": [
+            "எண்கள் பொருந்துகின்றன"
+          ]
         }
       ],
       "places": {
         "app": "App தரவுத்தளம்",
         "log": "நிகழ்வுப் பதிவு",
         "loader": "Loader",
-        "wh": "Warehouse"
+        "wh": "Warehouse",
+        "analyst": "நிதி ஆய்வாளர்"
       },
       "kinds": {
         "row": "ஆர்டர் வரிசை",
         "dup": "மீண்டும் வந்த நகல்"
       },
       "counters": {
-        "landed": "warehouse வரிசைகள்",
+        "landed": "சேர்ந்த ஆர்டர்கள்",
         "dups": "நகல்கள்",
-        "down": "நின்ற சேவைகள்"
+        "down": "loader நின்றதா"
       },
       "chrome": {
         "lesson_of": "பாடம் {n} / {of}",
@@ -306,14 +446,24 @@
         "steps": "{n} படிகள்",
         "step_of": "படி {k} / {n}",
         "prev": "பின்",
-        "next": "அடுத்து",
+        "next": "அடுத்து: {t}",
         "restart": "மீண்டும் தொடங்கு",
         "transcript": "எல்லாப் படிகளையும் உரையாகப் படிக்க",
         "rotate": "பெரிய காட்சிக்குப் பக்கவாட்டில் திருப்புங்கள்",
         "legend": "குறியீடு",
         "counters": "நேரடி எண்ணிக்கை",
         "language": "மொழி",
-        "sources": "ஆதாரம்"
+        "sources": "ஆதாரம்",
+        "in_lesson": "இந்தப் பாடத்தில்",
+        "not_yet": "–",
+        "yes": "ஆம்",
+        "no": "இல்லை",
+        "of": "{k} / {n}",
+        "replay": "இந்தப் படியை மீண்டும் இயக்கு",
+        "pause": "அசைவை நிறுத்து",
+        "play": "அசைவைத் தொடங்கு",
+        "full": "முழுத் திரை",
+        "theme": "ஒளி / இருள் மாற்று"
       }
     }
   }

@@ -6,45 +6,73 @@ to RSA, elliptic curves, Bitcoin, quantum computers and post-quantum TLS. Nothin
 code or art is open source, so this file records the **interaction pattern only**: no copy,
 lesson titles, art, colours or code from it are used in this skill.
 
-The page renders everything in JavaScript. This teardown was made from its public text (page
-title, meta tags, the text a search engine indexed and the author's post), **not** from a
-rendered page, so it is labelled by what was seen.
+Evidence: the page's public text (title, meta tags, indexed text, the author's post), then ten
+phone screenshots of one lesson, steps 1 to 10, taken by the user in portrait. The page renders
+in JavaScript, so no real-browser probe was possible from here.
 
-## Observed (in the page's own text)
+## Observed
 
-- **Course, chapter, lesson.** A header like "01. Chapter name / Lesson 1 of 4", then the
-  lesson title, then three facts: minutes, level, number of steps.
-- **One promise line** under the title: what you'll see, in one or two short sentences.
-- **Live counters** above the diagram, each a short label and a value that starts as a dash and
-  fills in as you step.
-- **A legend** of the moving things on the diagram (messages, keys, coins, signals).
-- **A step rail**: "Step 1 / 10" plus a short step title.
-- **"Turn sideways for a bigger view"**: a phone-portrait hint.
-- **A course list** of every lesson, grouped by chapter.
-- **Isometric diagrams** (the share image is described as an isometric diagram), and a warm
-  paper theme colour in the meta tags.
-- Every lesson is "an animated diagram you step through".
+**Page frame (portrait phone)**
+
+- A top bar: menu button, logo, site name, search, and a light/dark theme toggle.
+- The lesson title large, then three pill chips with icons, each its own soft colour: minutes,
+  level, step count. Then a one-to-two sentence promise in muted text.
+- A monospaced type throughout, with chunky outlined buttons that have a hard offset shadow.
+- A warm paper background.
+
+**The scene card**
+
+- Counter cards across the top of the card, each an icon, an upper-case label and a value. Values
+  are numbers, yes/no, or "k of n", and show a dash before they apply. A coloured bar on the
+  card's left edge, and coloured value text, mark the state: green when good, red when bad.
+- An isometric scene on a faint grid floor. Objects are detailed illustrations on the grid
+  (people on round bases, a mast with signal arcs, server racks, a columned building, vehicles
+  of data such as satellites), each with a small pill label underneath that has an icon.
+- **The scene builds up.** Step 1 shows a few objects; step 2 fills in the rest of the scene;
+  later steps add characters (an eavesdropper, an attacker, a bot) and new objects.
+- Arrows link the objects: solid for wired paths, dashed for wireless or eavesdropping paths.
+- **Motion within a step:** small message icons travel along the links continuously.
+- **Link badges:** once a link is protected, a small padlock badge sits on it; when protection
+  fails, the badges turn red and crossed.
+- **Notes:** short pill notes appear beside a character or object for that step only, red for
+  a bad outcome and green for a good one, a few words each.
+- A row of foundation blocks under the scene, each labelled; in a failure step some turn pink
+  and cracked, with tags above them.
+- Below the scene: a legend (icons for each message state) and three icon buttons: replay,
+  pause, full screen.
+
+**Step navigation**
+
+- An "in this lesson" panel: numbered circles joined by a line, past steps filled and joined in
+  green, the current one ringed with an offset shadow and its short title underneath, and
+  "Step k of n" at the right.
+- A sticky bottom bar: Back, and a wide primary button "Next: <next step's title>". On the last
+  step it names the next lesson instead.
 
 ## Inferred (likely, not confirmed)
 
-- One persistent scene per lesson: steps change the scene instead of replacing it, which is
-  what makes counters meaningful.
-- Counters are derived from the scene's state (they read as "how many X right now").
-- Steps advance by button; the animation happens between steps rather than on scroll.
+- Each step's state is fixed (Back returns the scene exactly), since counters and badges match
+  the step on every screenshot.
+- The step's explanatory text sits below the rail, under the sticky bar, off the first screen.
 
 ## Not seen
 
-Layout at each breakpoint, typography, the full palette, motion timing and easing, keyboard
-support, deep links to a step, reduced-motion handling, a text alternative, the tech stack.
-Screenshots or a screen recording are the next rung of evidence; a real-browser probe
-(`site-study`'s `design_probe.js`) is the best.
+Landscape and desktop layouts, the course menu, search, the dark theme, step body text, timing
+and easing, keyboard handling, deep links, reduced-motion handling, a text alternative, and the
+tech stack.
 
-## What this skill takes from it
+## What this skill takes from it, and what it guarantees on top
 
-The pattern, not the look: one scene per lesson, steps that change it, counters computed from
-it, a legend of what moves, lesson metadata up front, a portrait-phone hint. What the skill's
-lint and build **guarantee** on top (none of these is a claim about the original, which wasn't
-observed doing or lacking them): every step's state resolved at build time, so Back, deep links
-(`#step-N`) and counters always agree; keyboard and visible focus; reduced motion; a transcript
-of every step as text; a source link per step that states a measured fact; translations
-checked for completeness; and a compact layout when the phone is turned sideways.
+Taken (pattern, re-implemented): one scene per lesson that builds up; counter cards with good and
+bad states, "k of n", yes/no and a not-yet dash; links that become locked or broken with badges;
+messages flowing along links within a step; per-step notes with a tone; a numbered step rail; a
+sticky "Next: <title>" bar; replay, pause and full-screen controls; a theme toggle; a
+portrait-phone hint.
+
+Not taken: the illustrations, the typeface, the colours, the chips' styling, any text.
+
+Guaranteed by the lint and build (claims about this skill only, not about the original): every
+step's state resolved at build time so Back, `#step-N` links and counters agree; a check that
+counters change, notes are short and placed on visible objects, and flows run on visible links;
+keyboard (arrows, Home, End) and visible focus; reduced motion stops the flows; a transcript of
+every step; translations checked for completeness, buttons included; a compact sideways layout.

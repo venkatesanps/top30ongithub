@@ -43,15 +43,23 @@ def main():
     states, problems = explainer.resolve(spec)
     seq = lambda cid: [s["counts"][cid] for s in states]
     check(not problems and len(states) == 9, "the example resolves to nine states")
-    check(seq("landed") == [0, 0, 0, 2, 2, 2, 4, 2, 3], f"rows in the warehouse per step {seq('landed')}")
+    check(seq("landed") == [0, 0, 0, 2, 2, 2, 2, 2, 3], f"orders landed per step {seq('landed')}")
     check(seq("dups") == [0, 0, 0, 0, 0, 0, 2, 0, 0], f"duplicates per step {seq('dups')}")
-    check(seq("down") == [0, 0, 0, 0, 1, 0, 0, 0, 0], f"services down per step {seq('down')}")
+    check(seq("down") == [0, 0, 0, 0, 1, 0, 0, 0, 0], f"loader down per step {seq('down')}")
+    check("analyst" not in states[5]["visible"] and "analyst" in states[6]["visible"], "the analyst appears at step 7")
+    check(states[4]["links"]["l3"] == "broken" and states[5]["links"]["l3"] == "open", "the loader link breaks at the crash and recovers")
+    check("l4" not in states[5]["links"] and states[6]["links"]["l4"] == "open", "a link appears with its places")
 
     page = explainer.build(spec)
     m = re.search(r"const STATES=(\[.*?\]), STR=", page)
     baked = json.loads(m.group(1)) if m else []
     check(baked == explainer.bake(spec), "the page bakes exactly the resolved states")
-    check([b["counts"]["landed"] for b in baked] == seq("landed"), "baked counters match the lint's view")
+    cards = lambda i: {c["id"]: (c["key"], c["val"], c["tone"]) for c in baked[i]["cards"]}
+    check(cards(0)["dups"] == ("not_yet", None, "") and cards(3)["dups"] == ("number", 0, "good"), "duplicates show a dash until step 4")
+    check(cards(6)["dups"] == ("number", 2, "bad"), "two duplicates turn the card red")
+    check(cards(4)["down"] == ("yes", None, "bad") and cards(5)["down"] == ("no", None, "good"), "a yes/no counter with good and bad tones")
+    check(cards(7)["landed"] == ("of", [2, 3], "") and cards(8)["landed"] == ("of", [3, 3], "good"), "a fraction goes green when complete")
+    check(baked[6]["flow"] == ["l3", "l4"] and [n["tone"] for n in baked[6]["notes"]] == ["bad"], "step 7 bakes its flows and note")
     check((SK / "examples/replay-duplicates.html").read_text() == page, "the committed example page is current")
 
     for feature, why in (('aria-live="polite"', "step text and counters are announced"),
@@ -61,7 +69,11 @@ def main():
                          ('id="transcript"', "a transcript of every step"), ('id="langsel"', "a language switch"),
                          ("orientation:portrait", "a phone-portrait hint"),
                          ("orientation:landscape) and (max-height:520px)", "a compact sideways layout"),
-                         ("min-height:44px", "buttons are at least 44px tall"), (":focus-visible", "visible focus")):
+                         ("min-height:44px", "buttons are at least 44px tall"), (":focus-visible", "visible focus"),
+                         ('id="pause"', "a pause button for the flows"), ('id="replay"', "a replay button"),
+                         ('id="full"', "a full-screen button"), ('id="theme"', "a light/dark toggle"),
+                         ("prefers-color-scheme:dark", "dark mode follows the system"), ('id="nextlabel"', "the Next button names the next step"),
+                         ('id="labels"', "labels draw above blocks"), ("<animateMotion", "messages travel along links")):
         check(feature in page, why)
     outside = re.sub(r"const SOURCES=\[.*?\];?", "", page)
     outside = re.sub(r'const STATES=.*?\n', "", outside)
@@ -69,7 +81,8 @@ def main():
           "the page loads nothing from the network")
     ta = re.search(r"STR=(\{.*?\}), KINDS=", page)
     strs = json.loads(ta.group(1)) if ta else {}
-    check(set(strs) == {"en", "ta"} and strs["ta"]["chrome"]["next"] == "அடுத்து", "the Tamil translation and its buttons are baked in")
+    check(set(strs) == {"en", "ta"} and strs["ta"]["chrome"]["next"] == "அடுத்து: {t}" and strs["ta"]["steps"][6]["notes"] == ["வருவாய் இரட்டிப்பு"],
+          "the Tamil translation, its notes and its buttons are baked in")
 
     def broken(mutate):
         s = json.loads(json.dumps(spec))
@@ -78,6 +91,18 @@ def main():
 
     e, _ = broken(lambda s: s["places"].append({"id": "x", "label": "X", "at": [1, 1], "size": [1, 1, 1]}))
     check(any("overlap" in x for x in e), "overlapping places are an error")
+    e, _ = broken(lambda s: s["steps"][3].update({"flow": ["l4"]}))
+    check(any("flow on link 'l4', which isn't visible yet" in x for x in e), "a flow on a link that hasn't appeared is an error")
+    e, _ = broken(lambda s: s["steps"][0]["notes"].append({"at": "analyst", "text": "hello there"}))
+    check(any("note at 'analyst', which isn't visible yet" in x for x in e), "a note on a place that hasn't appeared is an error")
+    e, _ = broken(lambda s: s["steps"][2]["move"].update({"r3": "analyst"}))
+    check(any("which isn't visible yet" in x and "r3" in x for x in e), "a token can't sit on a place that hasn't appeared")
+    e, _ = broken(lambda s: s["counters"][0].update({"of": 1}))
+    check(any("goes above its 'of'" in x for x in e), "a fraction that overflows is an error")
+    _, w = broken(lambda s: s["steps"][0]["notes"][0].update({"text": "three brand new orders just arrived here"}))
+    check(any("over 6 words" in x for x in w), "a long note is flagged")
+    e, _ = broken(lambda s: s["translations"]["ta"]["steps"][0].update({"notes": []}))
+    check(any("steps[1].notes" in x for x in e), "untranslated notes are an error")
     e, _ = broken(lambda s: s["steps"][2]["move"].update({"ghost": "wh"}))
     check(any("ghost" in x and "isn't on the scene" in x for x in e), "moving a missing token is an error")
     e, _ = broken(lambda s: s["translations"]["ta"]["steps"].pop())
@@ -95,8 +120,10 @@ def main():
     check(any("measured number" in x for x in w), "a measured number without a source is flagged")
     _, w = broken(lambda s: s["steps"][3].update({"caption": "This is where the loader inserts both rows."}))
     check(any("starts with 'This'" in x for x in w), "a caption that leans on the picture is flagged")
-    _, w = broken(lambda s: s["kinds"]["row"].update({"color": "#dfe6e8"}))
-    check(any("under 3:1" in x for x in w), "a token colour that vanishes on the paper is flagged")
+    _, w = broken(lambda s: s["kinds"]["row"].update({"color": "#eef3f5"}))
+    check(any("under 3:1 against the light panel" in x for x in w), "a token colour that vanishes on the light panel is flagged")
+    _, w = broken(lambda s: s["kinds"]["row"].pop("dark"))
+    check(any("under 3:1 against the dark panel" in x for x in w), "a token colour without a dark variant is checked against dark")
 
     with tempfile.TemporaryDirectory() as td:
         t = Path(td)
@@ -110,13 +137,15 @@ def main():
         r = run("build", t / "bad.json", "-o", t / "bad.html")
         check(r.returncode == 2 and not (t / "bad.html").exists(), "build refuses a spec with lint errors")
         r = run("states", EX)
-        check(" 7. Counted twice  [rows in the warehouse 4, duplicates 2, services down 0]" in r.stdout,
-              "states prints each step's counters")
+        check(" 7. Counted twice  [orders landed 2 of 3, duplicates 2 (bad), loader down no (good)]" in r.stdout
+              and "note at analyst (bad): revenue doubled" in r.stdout and "flow: l3, l4" in r.stdout,
+              "states prints each step's counters, flows and notes")
 
     teardown = (SK / "references/teardown.md").read_text()
     check(all(h in teardown for h in ("## Observed", "## Inferred", "## Not seen")), "the teardown separates observed, inferred and not seen")
     check("@DilumSanjaya" in teardown and "well-kept-secrets.vercel.app" in teardown, "the teardown credits and links the reference")
-    for phrase in ("What Runs on Cryptography", "ECB Penguin", "stones", "Eve can read"):
+    check("## Observed" in teardown and "screenshots" in teardown, "the teardown records the screenshot evidence")
+    for phrase in ("What Runs on Cryptography", "ECB Penguin", "stones", "Eve can read", "Everything talks"):
         check(phrase.lower() not in teardown.lower() and phrase.lower() not in page.lower(),
               f"the reference's own text stays out ({phrase})")
 
