@@ -1,0 +1,320 @@
+{
+  "course": "Data in Motion",
+  "chapter": {
+    "n": 2,
+    "title": "Delivery"
+  },
+  "lesson": {
+    "n": 1,
+    "of": 3,
+    "title": "Why a Retry Makes Duplicates",
+    "minutes": 5,
+    "level": "Beginner",
+    "promise": "Watch a loader crash and replay events, then see how MERGE keeps one row per order."
+  },
+  "kinds": {
+    "row": {
+      "label": "order row",
+      "color": "#0f6e8c"
+    },
+    "dup": {
+      "label": "replayed copy",
+      "color": "#c2410c"
+    }
+  },
+  "places": [
+    {
+      "id": "app",
+      "label": "App database",
+      "at": [
+        0,
+        0
+      ],
+      "size": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "log",
+      "label": "Event log",
+      "at": [
+        4,
+        0
+      ],
+      "size": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "loader",
+      "label": "Loader",
+      "at": [
+        8,
+        0
+      ],
+      "size": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "wh",
+      "label": "Warehouse",
+      "at": [
+        12,
+        0
+      ],
+      "size": [
+        3,
+        2,
+        3
+      ]
+    }
+  ],
+  "links": [
+    [
+      "app",
+      "log"
+    ],
+    [
+      "log",
+      "loader"
+    ],
+    [
+      "loader",
+      "wh"
+    ]
+  ],
+  "tokens": [
+    {
+      "id": "r1",
+      "kind": "row",
+      "at": "app"
+    },
+    {
+      "id": "r2",
+      "kind": "row",
+      "at": "app"
+    },
+    {
+      "id": "r3",
+      "kind": "row",
+      "at": "app"
+    }
+  ],
+  "counters": [
+    {
+      "id": "landed",
+      "label": "rows in the warehouse",
+      "count": {
+        "at": "wh"
+      }
+    },
+    {
+      "id": "dups",
+      "label": "duplicates",
+      "count": {
+        "kind": "dup",
+        "at": "wh"
+      }
+    },
+    {
+      "id": "down",
+      "label": "services down",
+      "count": {
+        "status": "down"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "title": "Three orders",
+      "caption": "Three orders are saved in the app database, one row each.",
+      "focus": [
+        "app"
+      ]
+    },
+    {
+      "title": "Into the event log",
+      "caption": "Change data capture reads the database's own change log and publishes each new row as an event.",
+      "move": {
+        "r1": "log",
+        "r2": "log",
+        "r3": "log"
+      },
+      "focus": [
+        "log"
+      ]
+    },
+    {
+      "title": "A batch is read",
+      "caption": "The loader reads the events for orders 1 and 2 as one batch.",
+      "move": {
+        "r1": "loader",
+        "r2": "loader"
+      },
+      "focus": [
+        "loader"
+      ]
+    },
+    {
+      "title": "Rows land",
+      "caption": "The loader inserts both rows into the warehouse table.",
+      "move": {
+        "r1": "wh",
+        "r2": "wh"
+      },
+      "focus": [
+        "wh"
+      ]
+    },
+    {
+      "title": "A crash",
+      "caption": "The loader crashes after writing the rows but before recording its offset, the bookmark of how far it has read.",
+      "status": {
+        "loader": "down"
+      },
+      "focus": [
+        "loader"
+      ]
+    },
+    {
+      "title": "Replay",
+      "caption": "On restart the loader resumes from the last recorded offset, so the events for orders 1 and 2 arrive again. That is at-least-once delivery.",
+      "status": {
+        "loader": "ok"
+      },
+      "add": [
+        {
+          "id": "d1",
+          "kind": "dup",
+          "at": "loader"
+        },
+        {
+          "id": "d2",
+          "kind": "dup",
+          "at": "loader"
+        }
+      ],
+      "focus": [
+        "loader"
+      ],
+      "source": "https://kafka.apache.org/documentation/#semantics"
+    },
+    {
+      "title": "Counted twice",
+      "caption": "A plain INSERT appends the replayed rows. The table now holds four rows for two orders, and revenue counts them twice.",
+      "move": {
+        "d1": "wh",
+        "d2": "wh"
+      },
+      "focus": [
+        "wh"
+      ]
+    },
+    {
+      "title": "MERGE instead",
+      "caption": "Run the same replay with MERGE on order_id: a row that already exists is updated instead of added, so no copies remain.",
+      "remove": [
+        "d1",
+        "d2"
+      ],
+      "focus": [
+        "wh"
+      ],
+      "source": "https://docs.snowflake.com/en/sql-reference/sql/merge"
+    },
+    {
+      "title": "Safe to replay",
+      "caption": "Order 3 arrives and lands once. Three rows for three orders: the load is idempotent, so a crash and a replay do no harm.",
+      "move": {
+        "r3": "wh"
+      },
+      "focus": [
+        "wh"
+      ]
+    }
+  ],
+  "translations": {
+    "ta": {
+      "course": "இயங்கும் தரவு",
+      "chapter": "தரவு அனுப்புதல்",
+      "level": "தொடக்கநிலை",
+      "title": "மறுமுயற்சி ஏன் நகல்களை உருவாக்குகிறது",
+      "promise": "ஒரு loader செயலிழந்து நிகழ்வுகளை மீண்டும் படிப்பதைப் பாருங்கள்; பிறகு MERGE எப்படி ஒவ்வொரு ஆர்டருக்கும் ஒரே வரிசையை வைக்கிறது என்று பாருங்கள்.",
+      "steps": [
+        {
+          "title": "மூன்று ஆர்டர்கள்",
+          "caption": "மூன்று ஆர்டர்கள் app தரவுத்தளத்தில் சேமிக்கப்படுகின்றன, ஒவ்வொன்றும் ஒரு வரிசை."
+        },
+        {
+          "title": "நிகழ்வுப் பதிவுக்குள்",
+          "caption": "Change data capture தரவுத்தளத்தின் சொந்த மாற்றப் பதிவைப் படித்து, ஒவ்வொரு புதிய வரிசையையும் ஒரு நிகழ்வாக வெளியிடுகிறது."
+        },
+        {
+          "title": "ஒரு தொகுப்பு படிக்கப்படுகிறது",
+          "caption": "Loader, ஆர்டர் 1 மற்றும் 2-க்கான நிகழ்வுகளை ஒரே தொகுப்பாகப் படிக்கிறது."
+        },
+        {
+          "title": "வரிசைகள் சேர்கின்றன",
+          "caption": "Loader இரண்டு வரிசைகளையும் warehouse அட்டவணையில் சேர்க்கிறது."
+        },
+        {
+          "title": "ஒரு செயலிழப்பு",
+          "caption": "வரிசைகளை எழுதிய பின், ஆனால் எவ்வளவு தூரம் படித்தது என்ற குறிப்பான offset-ஐப் பதிவு செய்வதற்கு முன், loader செயலிழக்கிறது."
+        },
+        {
+          "title": "மீண்டும் வருகை",
+          "caption": "மீண்டும் தொடங்கும்போது loader கடைசியாகப் பதிவு செய்த offset-இலிருந்து தொடர்கிறது; அதனால் ஆர்டர் 1, 2 நிகழ்வுகள் மீண்டும் வருகின்றன. இதுவே at-least-once delivery."
+        },
+        {
+          "title": "இருமுறை கணக்கு",
+          "caption": "சாதாரண INSERT மீண்டும் வந்த வரிசைகளைச் சேர்க்கிறது. அட்டவணையில் இப்போது இரண்டு ஆர்டர்களுக்கு நான்கு வரிசைகள்; வருவாய் இருமுறை கணக்கிடப்படுகிறது."
+        },
+        {
+          "title": "பதிலாக MERGE",
+          "caption": "அதே மறு வருகையை order_id மீது MERGE கொண்டு செய்தால், ஏற்கனவே உள்ள வரிசை புதுப்பிக்கப்படும்; நகல் சேராது."
+        },
+        {
+          "title": "மீண்டும் இயக்கலாம்",
+          "caption": "ஆர்டர் 3 வந்து ஒருமுறை மட்டும் சேர்கிறது. மூன்று ஆர்டர்களுக்கு மூன்று வரிசைகள்: load idempotent என்பதால் செயலிழப்பும் மறு வருகையும் தீங்கு செய்யாது."
+        }
+      ],
+      "places": {
+        "app": "App தரவுத்தளம்",
+        "log": "நிகழ்வுப் பதிவு",
+        "loader": "Loader",
+        "wh": "Warehouse"
+      },
+      "kinds": {
+        "row": "ஆர்டர் வரிசை",
+        "dup": "மீண்டும் வந்த நகல்"
+      },
+      "counters": {
+        "landed": "warehouse வரிசைகள்",
+        "dups": "நகல்கள்",
+        "down": "நின்ற சேவைகள்"
+      },
+      "chrome": {
+        "lesson_of": "பாடம் {n} / {of}",
+        "min": "{m} நிமிடம்",
+        "steps": "{n} படிகள்",
+        "step_of": "படி {k} / {n}",
+        "prev": "பின்",
+        "next": "அடுத்து",
+        "restart": "மீண்டும் தொடங்கு",
+        "transcript": "எல்லாப் படிகளையும் உரையாகப் படிக்க",
+        "rotate": "பெரிய காட்சிக்குப் பக்கவாட்டில் திருப்புங்கள்",
+        "legend": "குறியீடு",
+        "counters": "நேரடி எண்ணிக்கை",
+        "language": "மொழி",
+        "sources": "ஆதாரம்"
+      }
+    }
+  }
+}
