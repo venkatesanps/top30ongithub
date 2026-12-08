@@ -2,6 +2,63 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-08 22:31 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [b2fb441 → 9169c92](https://github.com/mattpocock/skills/compare/b2fb44151ea2afdfc7a15b5928eff495285e2dc4...9169c92c5e536f285f006f878095963b4afc675e)
+- Career Ops: [7fb2845 → f98f544](https://github.com/career-ops-hq/career-ops/compare/7fb2845ac0a9f779fbaff1d4806f546ede8d92d2...f98f544f46711d41180df2ebcebb74cfb568fd6c)
+- REA (Reverse Engineer Anything): [0740b0b → 498df06](https://github.com/morluto/rea/compare/0740b0b982250dc2aa51866cbfcd6a89bc7871c6...498df06acbc49764babeb179133d7a4bad52a30a)
+- Understand Anything: [b232f35 → 772c02e](https://github.com/Egonex-AI/Understand-Anything/compare/b232f356446295e4eaa05b9b285e08ce5cd5e8a0...772c02e7e29f686adeb863a6424ad34d119bc8bc)
+- Headroom: [f9a0d3a → 42d681b](https://github.com/headroomlabs-ai/headroom/compare/f9a0d3a551ae07e7f30832e39bef54924e73f0ea...42d681b673ed6c753db9f730c12b1ff437192b66)
+- Claude-Mem: [8b956e0 → 0714da9](https://github.com/thedotmack/claude-mem/compare/8b956e036d86bb39b2febfb4bfe8d7381f10376b...0714da95abbb43b5158215275f6e5583562152e8)
+- gstack: [1463be9 → 2457eab](https://github.com/garrytan/gstack/compare/1463be9bdaca5e9c7f9123bf0901f97de93819a5...2457eab6ce7e12ff68c0083543e0454d0859cb32)
+- Caveman: [c1b12c1 → c5fea1e](https://github.com/JuliusBrussee/caveman/compare/c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4...c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97)
+- GSD (Get Shit Done): [0fa6cf0 → c50452d](https://github.com/open-gsd/gsd-core/compare/0fa6cf0d3c00691f1cd2a6124e99e5f56a30aa90...c50452d777376fcfc56d42d69ca63d40681310b0)
+- Archify: [686cfe3 → 6aeebd3](https://github.com/tt-a1i/archify/compare/686cfe363487bfa7814840eba0a1f44f06b2c4c5...6aeebd3978c23270b33016d14f48c72a313a2f04)
+- Diagram Design: [1bb5245 → 008ef50](https://github.com/cathrynlavery/diagram-design/compare/1bb5245b95b6c61cc66e616e13005cb8ded7ad36...008ef50e3bedcb71f3579a7e91c731d2ca7a61b7)
+- Impeccable: [953ce39 → ba0e130](https://github.com/pbakaus/impeccable/compare/953ce393b6b6b7357ca076eb7fa04931b90ec655...ba0e130838563317b4cc0488e64f1d883f80f415)
+- UI UX Pro Max: [ad81b31 → 21d0145](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/ad81b313fe9708039bde40a286605540bab736e9...21d014575319fbfe42a16a2f087c28683fdbca25)
+- OpenMontage: [ba0f204 → 4b5c6d9](https://github.com/OpenMontageInc/OpenMontage/compare/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745...4b5c6d96a37d0e271737e51ba7e1ec4627eb5957)
+- HyperFrames: [7601485 → 089f91b](https://github.com/heygen-com/hyperframes/compare/76014856b9ffd466f5daf7b3c40a652eddf29df2...089f91bf8a7c71b620690b2c440a775e22b445d1)
+- I Have ADHD: [cac5dd3 → a4335cf](https://github.com/ayghri/i-have-adhd/compare/cac5dd3efd9edbc241056c5059e0d7cf6da89311...a4335cffce3664fbbd2731f6f7f376972641a3d8)
+- dbt MCP server: [866775a → 5c76b44](https://github.com/dbt-labs/dbt-mcp/compare/866775ab3bbacf17f8fd0b50476a893fce5410cf...5c76b44eed3da7693e3d0fbb15cac6ecbdecbc17)
+- Elementary (data observability): [7fd966a → ae12fbe](https://github.com/elementary-data/elementary/compare/7fd966a9c2c0b56df10b22ae354c7ac0db79e6e3...ae12fbe458f7f483dbd1953e7e4877364532c31b)
+- Agent Toolkit for AWS: [35e09f9 → b886bdc](https://github.com/aws/agent-toolkit-for-aws/compare/35e09f960d4b17c61ceee7f4326794b80a62bf4a...b886bdc8f886b7e547120ec854cb472d27d0cb13)
+- AWS MCP servers (data & ops): [a5fc07c → 73a2390](https://github.com/awslabs/mcp/compare/a5fc07cc30b5f3b9680ac793b96636f12a967f15...73a2390ebe59b08e1c0750dae2dca59a689d17a5)
+- SQLGlot: [4098f37 → dcbcd06](https://github.com/tobymao/sqlglot/compare/4098f37b92146495e6b1aff0dafa059c6d40ac85...dcbcd067c8ff0e67add94e9e594ea2d63a043ba0)
+- SQLFluff: [917bbe3 → 63288a7](https://github.com/sqlfluff/sqlfluff/compare/917bbe38d417487db79ce97cb7c742230a2721a5...63288a75528836946f0bfa10d00e77f375a8d7a4)
+- Anthropic knowledge-work plugins: [93a4bd1 → 63c9aff](https://github.com/anthropics/knowledge-work-plugins/compare/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6...63c9affbc570a609b78064833805d5abbe33b7f8)
+- Apache DevLake (DORA dashboards): [825a151 → c6bc53e](https://github.com/apache/devlake/compare/825a15143b4c1c3f55042deda2273b5d0b59088d...c6bc53ea0963adc4b4ad04691c28097883ba2900)
+- ccusage: [49ee554 → 9514138](https://github.com/ccusage/ccusage/compare/49ee55430c0c66654951cdbe2b39fe7cdbbee3a4...951413888d4be744b6aeb1db8338eabc617de18d)
+- Grafana OTel LGTM (all-in-one): [f07cd5b → 3f3740f](https://github.com/grafana/docker-otel-lgtm/compare/f07cd5b730150c81b44779e12fa5b5231feb496a...3f3740f9a2ba878903ff4fd41a747b0cbdbf1549)
+- Grafana MCP server: [00c90a5 → 553d7b3](https://github.com/grafana/mcp-grafana/compare/00c90a5c0d9847d545a280c0ef67474d6f01d26c...553d7b3e4e24c3fc43d0042d05fb396912ff2f99)
+- Ruflo (agent swarms): [097b09a → 5d50375](https://github.com/ruvnet/ruflo/compare/097b09ae850a71b8fda938f49469e35b9c1f8d91...5d50375c5d9266dab0ca8b3f59e2675e18c3eecd)
+- wshobson agents (plugin packs): [e66c24f → 31c8c6b](https://github.com/wshobson/agents/compare/e66c24f24d475dff3d34cc3042038b4003ced44e...31c8c6b062bfdd68486c5af0792d050ea0157213)
+- planning-with-files: [99bab1f → 98892be](https://github.com/OthmanAdi/planning-with-files/compare/99bab1f368bfcf790f680d4a224814e9768dec9d...98892be34823a1c7c83d8cd0e85cea062a6bcbed)
+- context-mode: [e5aa011 → e59f2f8](https://github.com/mksglu/context-mode/compare/e5aa011beeee30e86ec393fcb75f80c0aa72e578...e59f2f8a3fb055c737930f71fb663dd5b737bfb8)
+- CC Switch (desktop): [b0950d3 → 4dc4bdc](https://github.com/farion1231/cc-switch/compare/b0950d3d7aec1bdc25b23ec89fb401349e533609...4dc4bdc636a186b5ff8287674cea2f28a78162ae)
+- Claude Code (the CLI): [a871457 → 336c0d3](https://github.com/anthropics/claude-code/compare/a87145758369a27161875c49ae76b2d2d0aeaae4...336c0d37e88fcd77e846340cb8bd67ab2c50405f)
+- Interfaces skills: [1029583 → 185cb53](https://github.com/jakubkrehel/skills/compare/102958398bc713f27ac352d84c0d3efce0544e95...185cb53a3035d48212cb9b553770400c89e249f3)
+- huashu-art-motion: [b60c7e9 → a6fccc8](https://github.com/alchaincyf/huashu-art-motion/compare/b60c7e99e76c49b6745b110ab1d1b53bc9032c7c...a6fccc853406f7e5ba844010098817ec31164ffd)
+- EffectCraft: [661bb73 → 925e6ef](https://github.com/storytold/effectcraft/compare/661bb73e74921de2e194295e6326c29a74e66487...925e6ef8849597a4e4901fa2ccd49ba5173101bc)
+- Openverse: [c31ca68 → f91d693](https://github.com/WordPress/openverse/compare/c31ca68a4183e660a1699a73299e19c8a5fdb712...f91d693d5bbe80c8dee51dec3cf93b93d13e3c51)
+- librosa: [89bcdda → ea995db](https://github.com/librosa/librosa/compare/89bcdda0b8b11b6bd9579e3d2a960c261986babd...ea995db614ab956dd5b5502c5db1f2b86caf0fd7)
+- FFmpeg: [e2fd0aa → e2c3105](https://github.com/FFmpeg/FFmpeg/compare/e2fd0aa0af777ea2ba64bcc2d574c890213d45fb...e2c3105c9854fce965a62252998ff1a1e7799daf)
+- Spec Kit: [902ee5f → 80556f5](https://github.com/github/spec-kit/compare/902ee5facce8791560e8e5a5eafbe9dee37cd2ea...80556f5d4e9c12ae1d0ea99118ce8d28495245b3)
+- Claude Code Templates: [b0fc9e2 → 4784ced](https://github.com/davila7/claude-code-templates/compare/b0fc9e2358eda206570a01f4e016e0ead277233e...4784cedb187af4b81530262e4eef49761afa390e)
+- Penpot: [d31e951 → 96a39f8](https://github.com/penpot/penpot/compare/d31e951739e2a1d084dc4202d260a7a904584ea5...96a39f8fd81d71a829f18ea2b24eb5af08e6651a)
+- Storybook: [b1b71a0 → 9fe3ce5](https://github.com/storybookjs/storybook/compare/b1b71a08c836366278a52fdb8344d3f0d80a8b01...9fe3ce579e0e4e271280919f5dee924a42054beb)
+- axe-core: [f0d05bb → 95892fa](https://github.com/dequelabs/axe-core/compare/f0d05bbbe1d59b3377d08f7a59addbbb42ce4cda...95892fab99156635b4ba824210feb952a7630f1a)
+- Playwright: [092036c → b6c3c70](https://github.com/microsoft/playwright/compare/092036cf0c6d9b9d5c4edd65dc32a2665dad9dfc...b6c3c70363f6f3a4f57123430c72014768c00027)
+
+**Notes**
+- HyperFrames: npm:hyperframes 0.10.21 → 0.10.25
+- SQLGlot: pypi:sqlglot 30.38.0 → 30.39.0
+- Spec Kit: pypi:specify-cli 1.4.8 → 1.4.9
+- Interfaces skills: per-session tokens ~650 → ~695
+
+**Install tests**: 42/44 passed (failed: BMAD Method, Apache DevLake (DORA dashboards))
+
 ## 2026-12-08 00:38 UTC
 
 **Upstream updates**
