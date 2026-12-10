@@ -2,6 +2,77 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-10 01:38 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [9169c92 → 1fffdf0](https://github.com/mattpocock/skills/compare/9169c92c5e536f285f006f878095963b4afc675e...1fffdf0c54d934d4cde43044cdf7477ec5284dfd)
+- Ponytail: [ebd8654 → 386199a](https://github.com/DietrichGebert/ponytail/compare/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10...386199a97450e45314772049c268b9a7f1312380)
+- REA (Reverse Engineer Anything): [498df06 → ae0d892](https://github.com/morluto/rea/compare/498df06acbc49764babeb179133d7a4bad52a30a...ae0d8922db7e70a50845bf9b3aa19470f3383eaf)
+- Graphify: [b2d70c5 → 10e7522](https://github.com/Graphify-Labs/graphify/compare/b2d70c5cfb1c125f26d323da933844a23802487d...10e7522ede1b4ddd1421bdc6c710988dfe9bc35a)
+- Headroom: [42d681b → af9f752](https://github.com/headroomlabs-ai/headroom/compare/42d681b673ed6c753db9f730c12b1ff437192b66...af9f752c802aa9f249aa5be89e10f3f6bccb5623)
+- Claude-Mem: [0714da9 → 19472b6](https://github.com/thedotmack/claude-mem/compare/0714da95abbb43b5158215275f6e5583562152e8...19472b6abfe79a308849ae102cc9cfa4d8c25eb5)
+- gstack: [2457eab → e29d8e4](https://github.com/garrytan/gstack/compare/2457eab6ce7e12ff68c0083543e0454d0859cb32...e29d8e457d9c2267f433fef2b63363c408e0bd4f)
+- GSD (Get Shit Done): [c50452d → ad165b7](https://github.com/open-gsd/gsd-core/compare/c50452d777376fcfc56d42d69ca63d40681310b0...ad165b7271a9f0ef1b0eda50429e966bc99c658d)
+- Archify: [6aeebd3 → df88ce1](https://github.com/tt-a1i/archify/compare/6aeebd3978c23270b33016d14f48c72a313a2f04...df88ce1c368cf9058cd8ab94a609195545ce4414)
+- Diagram Design: [008ef50 → 5d91766](https://github.com/cathrynlavery/diagram-design/compare/008ef50e3bedcb71f3579a7e91c731d2ca7a61b7...5d917668820305347b8a86b6baaad97fd82321a2)
+- Impeccable: [ba0e130 → 6b31da1](https://github.com/pbakaus/impeccable/compare/ba0e130838563317b4cc0488e64f1d883f80f415...6b31da1dc1b88259f599e00dd33099cf17b0dda2)
+- UI UX Pro Max: [21d0145 → 7a2be25](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/21d014575319fbfe42a16a2f087c28683fdbca25...7a2be2524d438f1b9518172cdefcafde63d8ef9a)
+- PPT Master: [f2f03da → 6358a54](https://github.com/hugohe3/ppt-master/compare/f2f03da8f81bea8eec6ab680809fcf106cb20041...6358a54055d9b8f1d5ad97e2a7f8d8ebbd8a099e)
+- Marketing Skills: [b985a4d → e3c5fbb](https://github.com/coreyhaines31/marketingskills/compare/b985a4d730746020a35e0cc5b40b41ce09b296d4...e3c5fbbd53ff1d45fd9e868025a78f23064383e3)
+- OpenMontage: [4b5c6d9 → d56b9ab](https://github.com/OpenMontageInc/OpenMontage/compare/4b5c6d96a37d0e271737e51ba7e1ec4627eb5957...d56b9ab8d55af571f53b13f74257dd8e2929bc74)
+- HyperFrames: [089f91b → 8b0a9a5](https://github.com/heygen-com/hyperframes/compare/089f91bf8a7c71b620690b2c440a775e22b445d1...8b0a9a53d6ed84c240d391484fd96a5c7ef3c44b)
+- I Have ADHD: [a4335cf → e32d020](https://github.com/ayghri/i-have-adhd/compare/a4335cffce3664fbbd2731f6f7f376972641a3d8...e32d02007cdb317887b52327ea66da0cc9c7a319)
+- dbt MCP server: [5c76b44 → fba6802](https://github.com/dbt-labs/dbt-mcp/compare/5c76b44eed3da7693e3d0fbb15cac6ecbdecbc17...fba680249913fb493934c0fc7402b9a9dd21adbb)
+- Great Expectations: [e08d1a8 → a593341](https://github.com/fivetran/great_expectations/compare/e08d1a800c8b759c84b820e420f5699392c53a98...a59334170ab671daf0c092e57b781634b3ec646b)
+- Agent Toolkit for AWS: [b886bdc → ed2bc69](https://github.com/aws/agent-toolkit-for-aws/compare/b886bdc8f886b7e547120ec854cb472d27d0cb13...ed2bc69c8e50b6383723eda2d9195a983e1d32e3)
+- AWS MCP servers (data & ops): [73a2390 → bfca6bc](https://github.com/awslabs/mcp/compare/73a2390ebe59b08e1c0750dae2dca59a689d17a5...bfca6bc36d12cb710b5bf68f86ed9bd7bfdff659)
+- Oracle SQLcl MCP server: [7335fac → a93202b](https://github.com/oracle/mcp/compare/7335fac5b33f0117c6e1e5fdbb00bf5d048cce58...a93202b3fa52298b7f5e50d89add4676e93b8ed9)
+- SQLGlot: [dcbcd06 → dae69ec](https://github.com/tobymao/sqlglot/compare/dcbcd067c8ff0e67add94e9e594ea2d63a043ba0...dae69ec17e687d62b2c811152435e2beca01769e)
+- SQLFluff: [63288a7 → 4b4325f](https://github.com/sqlfluff/sqlfluff/compare/63288a75528836946f0bfa10d00e77f375a8d7a4...4b4325fdcbca118e3fee50368b24484534b4066a)
+- Anthropic knowledge-work plugins: [63c9aff → ac1fedc](https://github.com/anthropics/knowledge-work-plugins/compare/63c9affbc570a609b78064833805d5abbe33b7f8...ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25)
+- Jira & Confluence MCP (Data Center): [29518e3 → fdcec2e](https://github.com/sooperset/mcp-atlassian/compare/29518e3a438c1f92ad71bd78e7f02bdd0d3ee06c...fdcec2e0ef46613ab7a4116a59278321592746a1)
+- ccusage: [9514138 → 862b4ba](https://github.com/ccusage/ccusage/compare/951413888d4be744b6aeb1db8338eabc617de18d...862b4ba960e23f65a7c425dfc10b0ee49b547f00)
+- Grafana OTel LGTM (all-in-one): [3f3740f → 5facf54](https://github.com/grafana/docker-otel-lgtm/compare/3f3740f9a2ba878903ff4fd41a747b0cbdbf1549...5facf54bd810cb9cd6576de1442af439fad2ed65)
+- Grafana MCP server: [553d7b3 → c617858](https://github.com/grafana/mcp-grafana/compare/553d7b3e4e24c3fc43d0042d05fb396912ff2f99...c617858e5bd1c46ca6cd30c99c62ce212cf3425c)
+- HolmesGPT (AI SRE agent): [10da23c → e698d4d](https://github.com/HolmesGPT/holmesgpt/compare/10da23c60dc97e67495dedc07485624baf1e8a9e...e698d4df1680101ac3c917d21a92db05330745d0)
+- Ruflo (agent swarms): [5d50375 → 17c7065](https://github.com/ruvnet/ruflo/compare/5d50375c5d9266dab0ca8b3f59e2675e18c3eecd...17c706572581380f4af7adf263511792881715e8)
+- planning-with-files: [98892be → e400c9c](https://github.com/OthmanAdi/planning-with-files/compare/98892be34823a1c7c83d8cd0e85cea062a6bcbed...e400c9c974a2c955d3b50ec00e3b5025ecd670ec)
+- rtk (OSS edition): [15bbde2 → 0b2392d](https://github.com/rtk-ai/rtk/compare/15bbde24ccd73d2c823edafad5037915133fed47...0b2392dace1dfe6dd3e6250b10ed16bea91af568)
+- context-mode: [e59f2f8 → 143b33c](https://github.com/mksglu/context-mode/compare/e59f2f8a3fb055c737930f71fb663dd5b737bfb8...143b33c6246b1e2bc02766c5b774159471c64b53)
+- video-shotcraft: [4f563b9 → 24243ef](https://github.com/Vincentwei1021/video-shotcraft/compare/4f563b92a0faa6d401ed67249c369609cc304c60...24243efc76d8b73f5d21345f3bd077eb68ad7777)
+- CC Switch (desktop): [4dc4bdc → c2825a3](https://github.com/farion1231/cc-switch/compare/4dc4bdc636a186b5ff8287674cea2f28a78162ae...c2825a3cba3fc8521dfd5e45bb50772805345022)
+- Claude quickstarts: [4a4224b → e8af19b](https://github.com/anthropics/claude-quickstarts/compare/4a4224bdf0e9cfb3332167b69c90457403813625...e8af19b80b483eb805b54e1559a3498a32006535)
+- Claude Agent SDK (Python): [57b4e4b → 8411d8e](https://github.com/anthropics/claude-agent-sdk-python/compare/57b4e4bec917aa2f040e0c4d904b121759abe55e...8411d8eae17fd9531805be343123692d11f23b56)
+- Claude Code (the CLI): [336c0d3 → 4b1d6d2](https://github.com/anthropics/claude-code/compare/336c0d37e88fcd77e846340cb8bd67ab2c50405f...4b1d6d2175039c9271f45084c4c2c1a853ecde3e)
+- n8n skills: [ecdeca6 → f370a6c](https://github.com/czlonkowski/n8n-skills/compare/ecdeca6f760b56bb1b11c0a7c961f11b69cb87d5...f370a6c7085e52ed9749c53820ff495584ecfbf2)
+- Interfaces skills: [185cb53 → db4bc36](https://github.com/jakubkrehel/skills/compare/185cb53a3035d48212cb9b553770400c89e249f3...db4bc36c5ad3689c880b638a9d97aefee2ce25d4)
+- 15 Motion Design Styles: [3d7fcf7 → 16afcb7](https://github.com/Vincentwei1021/mg-styles-15/compare/3d7fcf76ecfb6aabd5f7f8d07f7a6f9324278f1e...16afcb761f071b735852cdbb7de1231239123766)
+- EffectCraft: [925e6ef → b3add52](https://github.com/storytold/effectcraft/compare/925e6ef8849597a4e4901fa2ccd49ba5173101bc...b3add525a64c683d2df6b9e358dec4796faf09cf)
+- librosa: [ea995db → 192fd4c](https://github.com/librosa/librosa/compare/ea995db614ab956dd5b5502c5db1f2b86caf0fd7...192fd4c8ae34f6de8369c6789bcdb0eac7badbe2)
+- FFmpeg: [e2c3105 → a08586a](https://github.com/FFmpeg/FFmpeg/compare/e2c3105c9854fce965a62252998ff1a1e7799daf...a08586ab61540afbf523538f6896af8969a22483)
+- Spec Kit: [80556f5 → 27e1641](https://github.com/github/spec-kit/compare/80556f5d4e9c12ae1d0ea99118ce8d28495245b3...27e16416ee39fe55ab38310044b47a137490c47b)
+- Playwright MCP: [24f972d → 954f81a](https://github.com/microsoft/playwright-mcp/compare/24f972d84083d56f87e95e41cf7dfa617b76f8a0...954f81afe2c4cf9caa5da46a65a307831d7554fa)
+- Claude Code Templates: [4784ced → 46bf9cb](https://github.com/davila7/claude-code-templates/compare/4784cedb187af4b81530262e4eef49761afa390e...46bf9cb23f31c637c9082d71733de22516e29d6c)
+- Penpot: [96a39f8 → 10f3fae](https://github.com/penpot/penpot/compare/96a39f8fd81d71a829f18ea2b24eb5af08e6651a...10f3fae719b241f4cec1a1685fabad682db34851)
+- Storybook: [9fe3ce5 → f0c1ec5](https://github.com/storybookjs/storybook/compare/9fe3ce579e0e4e271280919f5dee924a42054beb...f0c1ec594cd63ab51e2d4605c27a8ef4487c3260)
+- axe-core: [95892fa → d505a96](https://github.com/dequelabs/axe-core/compare/95892fab99156635b4ba824210feb952a7630f1a...d505a9635bf560e1fe9548483323ec2c072d2247)
+- Playwright: [b6c3c70 → 39cdb48](https://github.com/microsoft/playwright/compare/b6c3c70363f6f3a4f57123430c72014768c00027...39cdb480a5aa7f4a76010a9f88f4bab9a9e3e144)
+
+**Notes**
+- REA (Reverse Engineer Anything): npm:rea-agents 7.0.0 → 7.1.0
+- Graphify: pypi:graphifyy 0.9.128 → 0.9.129
+- Headroom: pypi:headroom-ai 0.45.0 → 0.46.0
+- Impeccable: npm:impeccable 4.13.2 → 4.13.6
+- HyperFrames: npm:hyperframes 0.10.25 → 0.10.29
+- AWS MCP servers (data & ops): pypi:awslabs.billing-cost-management-mcp-server 0.0.48 → 0.0.49
+- Jira & Confluence MCP (Data Center): pypi:mcp-atlassian 0.24.8 → 0.24.10
+- ccusage: npm:ccusage 20.1.2 → 20.1.3
+- Grafana MCP server: pypi:mcp-grafana 2.2.0 → 2.7.0
+- Spec Kit: pypi:specify-cli 1.4.9 → 1.5.0
+- n8n skills: per-session tokens ~2,817 → ~2,823
+
+**Install tests**: 50/52 passed (failed: BMAD Method, Apache DevLake (DORA dashboards))
+
 ## 2026-12-08 22:31 UTC
 
 **Upstream updates**
