@@ -13,7 +13,7 @@
   "path": "skills/engineering/code-review",
   "bytes": 4164,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -21,7 +21,7 @@
   "path": "skills/engineering/diagnosing-bugs",
   "bytes": 5979,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -29,7 +29,7 @@
   "path": "skills/engineering/domain-modeling",
   "bytes": 5700,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -37,7 +37,7 @@
   "path": "skills/productivity/grill-me",
   "bytes": 1233,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -45,7 +45,7 @@
   "path": "skills/engineering/grill-with-docs",
   "bytes": 1331,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -53,7 +53,7 @@
   "path": "skills/productivity/grilling",
   "bytes": 2003,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -61,7 +61,7 @@
   "path": "skills/productivity/handoff",
   "bytes": 1724,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -69,7 +69,7 @@
   "path": "skills/engineering/implement",
   "bytes": 1494,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -77,15 +77,15 @@
   "path": "skills/engineering/retro",
   "bytes": 3107,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
   "skill": "tdd",
   "path": "skills/engineering/tdd",
-  "bytes": 4745,
+  "bytes": 4858,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -93,7 +93,7 @@
   "path": "skills/productivity/teach",
   "bytes": 8626,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -101,7 +101,7 @@
   "path": "skills/engineering/to-spec",
   "bytes": 2509,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -109,7 +109,7 @@
   "path": "skills/engineering/to-tickets",
   "bytes": 3660,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -117,7 +117,7 @@
   "path": "skills/productivity/wait-what",
   "bytes": 1407,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "02-mattpocock",
@@ -125,7 +125,7 @@
   "path": "skills/engineering/wayfinder",
   "bytes": 6123,
   "license": "MIT",
-  "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+  "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
  },
  {
   "folder": "04-agent-skills",
@@ -203,17 +203,17 @@
   "folder": "05-superpowers",
   "skill": "brainstorming",
   "path": "skills/brainstorming",
-  "bytes": 31394,
+  "bytes": 33263,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "05-superpowers",
   "skill": "executing-plans",
   "path": "skills/executing-plans",
-  "bytes": 9671,
+  "bytes": 10528,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "05-superpowers",
@@ -221,23 +221,23 @@
   "path": "skills/receiving-code-review",
   "bytes": 3642,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "05-superpowers",
   "skill": "requesting-code-review",
   "path": "skills/requesting-code-review",
-  "bytes": 5432,
+  "bytes": 5200,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "05-superpowers",
   "skill": "systematic-debugging",
   "path": "skills/systematic-debugging",
-  "bytes": 13521,
+  "bytes": 13598,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "05-superpowers",
@@ -245,7 +245,7 @@
   "path": "skills/test-driven-development",
   "bytes": 8810,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "05-superpowers",
@@ -253,15 +253,15 @@
   "path": "skills/verification-before-completion",
   "bytes": 2666,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "05-superpowers",
   "skill": "writing-plans",
   "path": "skills/writing-plans",
-  "bytes": 5271,
+  "bytes": 5251,
   "license": "MIT",
-  "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
  },
  {
   "folder": "06-ponytail",
@@ -269,15 +269,15 @@
   "path": "skills/ponytail",
   "bytes": 2604,
   "license": "MIT",
-  "commit": "14f133a35df6c6e629faaec19135c0aa79d05665"
+  "commit": "ebd1742556064e4e87d94a8060ab19626d48bef8"
  },
  {
   "folder": "06-ponytail",
   "skill": "ponytail-review",
   "path": "skills/ponytail-review",
-  "bytes": 3402,
+  "bytes": 3474,
   "license": "MIT",
-  "commit": "14f133a35df6c6e629faaec19135c0aa79d05665"
+  "commit": "ebd1742556064e4e87d94a8060ab19626d48bef8"
  },
  {
   "folder": "17-caveman",
@@ -301,15 +301,15 @@
   "path": "archify",
   "bytes": 5101149,
   "license": "Apache-2.0",
-  "commit": "528adc47b50aae0bc4bf04fe1e6c1c3c465b6e45"
+  "commit": "98ca311b23c457f831cc03a2f95b7a80de6934ba"
  },
  {
   "folder": "21-diagram-design",
   "skill": "diagram-design",
   "path": "skills/diagram-design",
-  "bytes": 1598272,
+  "bytes": 1611908,
   "license": "MIT",
-  "commit": "00d7c9184b119eb91205d659e19917bd97c5720e"
+  "commit": "65ed6104138fe07f21a5dd044241b81fa58d91a3"
  },
  {
   "folder": "22-impeccable",
@@ -317,7 +317,7 @@
   "path": "plugin/skills/impeccable",
   "bytes": 859793,
   "license": "Apache-2.0",
-  "commit": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382"
+  "commit": "b1f13fb119aae2a19c84545bc2f57d71c6cd2a20"
  },
  {
   "folder": "23-ui-ux-pro-max",
@@ -325,7 +325,7 @@
   "path": ".claude/skills/ui-ux-pro-max",
   "bytes": 613748,
   "license": "MIT",
-  "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a"
+  "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075"
  },
  {
   "folder": "25-marketing",
@@ -333,7 +333,7 @@
   "path": "skills/ab-testing",
   "bytes": 13258,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -341,7 +341,7 @@
   "path": "skills/ad-creative",
   "bytes": 92467,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -349,7 +349,7 @@
   "path": "skills/ads",
   "bytes": 82908,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -357,7 +357,7 @@
   "path": "skills/ai-seo",
   "bytes": 91138,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -365,7 +365,7 @@
   "path": "skills/analytics",
   "bytes": 17857,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -373,7 +373,7 @@
   "path": "skills/aso",
   "bytes": 22025,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -381,7 +381,7 @@
   "path": "skills/attribution",
   "bytes": 33517,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -389,7 +389,7 @@
   "path": "skills/churn-prevention",
   "bytes": 19045,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -397,7 +397,7 @@
   "path": "skills/co-marketing",
   "bytes": 9672,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -405,7 +405,7 @@
   "path": "skills/cold-email",
   "bytes": 47739,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -413,7 +413,7 @@
   "path": "skills/community-marketing",
   "bytes": 7364,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -421,7 +421,7 @@
   "path": "skills/competitor-profiling",
   "bytes": 14052,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -429,7 +429,7 @@
   "path": "skills/competitors",
   "bytes": 11126,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -437,7 +437,7 @@
   "path": "skills/content-strategy",
   "bytes": 15665,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -445,7 +445,7 @@
   "path": "skills/conversion-tracking",
   "bytes": 244388,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -453,7 +453,7 @@
   "path": "skills/copy-editing",
   "bytes": 16496,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -461,7 +461,7 @@
   "path": "skills/copywriting",
   "bytes": 27510,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -469,7 +469,7 @@
   "path": "skills/cro",
   "bytes": 16625,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -477,7 +477,7 @@
   "path": "skills/customer-research",
   "bytes": 18994,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -485,7 +485,7 @@
   "path": "skills/directory-submissions",
   "bytes": 41363,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -493,7 +493,7 @@
   "path": "skills/emails",
   "bytes": 18452,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -501,7 +501,7 @@
   "path": "skills/events",
   "bytes": 20505,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -509,7 +509,7 @@
   "path": "skills/free-tools",
   "bytes": 8306,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -517,7 +517,7 @@
   "path": "skills/image",
   "bytes": 12701,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -525,7 +525,7 @@
   "path": "skills/influencer-marketing",
   "bytes": 23948,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -533,7 +533,7 @@
   "path": "skills/launch",
   "bytes": 14334,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -541,7 +541,7 @@
   "path": "skills/lead-magnets",
   "bytes": 19114,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -549,7 +549,7 @@
   "path": "skills/link-building",
   "bytes": 16303,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -557,7 +557,7 @@
   "path": "skills/marketing-council",
   "bytes": 34453,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -565,7 +565,7 @@
   "path": "skills/marketing-ideas",
   "bytes": 12543,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -573,7 +573,7 @@
   "path": "skills/marketing-loops",
   "bytes": 45750,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -581,7 +581,7 @@
   "path": "skills/marketing-plan",
   "bytes": 109653,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -589,7 +589,7 @@
   "path": "skills/marketing-psychology",
   "bytes": 9419,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -597,7 +597,7 @@
   "path": "skills/offers",
   "bytes": 35197,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -605,7 +605,7 @@
   "path": "skills/onboarding",
   "bytes": 13495,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -613,7 +613,7 @@
   "path": "skills/paywalls",
   "bytes": 8935,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -621,7 +621,7 @@
   "path": "skills/popups",
   "bytes": 5904,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -629,7 +629,7 @@
   "path": "skills/pricing",
   "bytes": 18158,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -637,7 +637,7 @@
   "path": "skills/product-marketing",
   "bytes": 11418,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -645,7 +645,7 @@
   "path": "skills/programmatic-seo",
   "bytes": 10304,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -653,7 +653,7 @@
   "path": "skills/prospecting",
   "bytes": 60094,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -661,7 +661,7 @@
   "path": "skills/public-relations",
   "bytes": 40385,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -669,7 +669,7 @@
   "path": "skills/referrals",
   "bytes": 26011,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -677,7 +677,7 @@
   "path": "skills/reverse-engineer-marketing",
   "bytes": 188295,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -685,7 +685,7 @@
   "path": "skills/revops",
   "bytes": 30212,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -693,7 +693,7 @@
   "path": "skills/sales-enablement",
   "bytes": 30330,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -701,7 +701,7 @@
   "path": "skills/schema",
   "bytes": 6936,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -709,7 +709,7 @@
   "path": "skills/seo-audit",
   "bytes": 33337,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -717,7 +717,7 @@
   "path": "skills/signup",
   "bytes": 5614,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -725,7 +725,7 @@
   "path": "skills/site-architecture",
   "bytes": 18597,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -733,7 +733,7 @@
   "path": "skills/sms",
   "bytes": 26007,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -741,7 +741,7 @@
   "path": "skills/social",
   "bytes": 52060,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "25-marketing",
@@ -749,7 +749,7 @@
   "path": "skills/video",
   "bytes": 25138,
   "license": "MIT",
-  "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb"
+  "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"
  },
  {
   "folder": "28-humanizer",
@@ -957,7 +957,7 @@
   "path": "skills/hf-mem",
   "bytes": 5181,
   "license": "Apache-2.0",
-  "commit": "6da9c9fd73dc7845dc809caafba3afd7c9282afb"
+  "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7"
  },
  {
   "folder": "74-huggingface",
@@ -965,7 +965,7 @@
   "path": "skills/huggingface-gradio",
   "bytes": 17440,
   "license": "Apache-2.0",
-  "commit": "6da9c9fd73dc7845dc809caafba3afd7c9282afb"
+  "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7"
  },
  {
   "folder": "74-huggingface",
@@ -973,7 +973,7 @@
   "path": "skills/huggingface-papers",
   "bytes": 7268,
   "license": "Apache-2.0",
-  "commit": "6da9c9fd73dc7845dc809caafba3afd7c9282afb"
+  "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7"
  },
  {
   "folder": "75-n8n",
