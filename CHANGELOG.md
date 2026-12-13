@@ -2,6 +2,58 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-13 02:58 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [26fa27a → 8497ce4](https://github.com/mattpocock/skills/compare/26fa27ad68141638ee4bc87a99b37dbca79a13da...8497ce434abe59d36dc159ef47d46b4f84912c4f)
+- Ponytail: [ebd1742 → 542ac6b](https://github.com/DietrichGebert/ponytail/compare/ebd1742556064e4e87d94a8060ab19626d48bef8...542ac6b59d2a178360218b27d3a4cd438fcea19e)
+- Career Ops: [3f8970a → 80c2f2f](https://github.com/career-ops-hq/career-ops/compare/3f8970ac1b7c2abf40572a1469d86fc28a64eecb...80c2f2ff1a46959e80f828491ffbd2e31e30c800)
+- REA (Reverse Engineer Anything): [33786eb → 4acbc17](https://github.com/morluto/rea/compare/33786eb74e425441e5e14628cc9372e8021e1a0f...4acbc17e9058441e635265adefe10b968f2d8fe8)
+- Graphify: [10e7522 → 464e551](https://github.com/Graphify-Labs/graphify/compare/10e7522ede1b4ddd1421bdc6c710988dfe9bc35a...464e551a0dea57f821965c5b2085ab0aa99dfc53)
+- Understand Anything: [772c02e → 0d4ee57](https://github.com/Egonex-AI/Understand-Anything/compare/772c02e7e29f686adeb863a6424ad34d119bc8bc...0d4ee57b5a517e674684ed7a14e027924878b1c2)
+- Agent Reach: [8d9ecc1 → 3bf3f00](https://github.com/Panniantong/Agent-Reach/compare/8d9ecc1f5521fe7d223cde782aaa4005695e2671...3bf3f00078d32d023b3ee150906e7cd006312e8a)
+- Headroom: [2557fee → 9071b7e](https://github.com/headroomlabs-ai/headroom/compare/2557fee94988c48e4ef0629599841373e63f2e53...9071b7e147f4c0cb5789e0a611c7c04a0d37c76f)
+- BMAD Method: [5b9138e → 466d382](https://github.com/bmad-code-org/BMAD-METHOD/compare/5b9138e610fb5f9d16e302b4be3f5f031f440864...466d3822ba28eeff215d08a52500b2aa4df06cf3)
+- Claude-Mem: [bf7a07d → 0f8e8e3](https://github.com/thedotmack/claude-mem/compare/bf7a07ddbd38d2de7eb9844bb12d33e60540ee21...0f8e8e3d101710e1e22c074cfb6e3a735a22b50d)
+- gstack: [e0a65c4 → 526e27f](https://github.com/garrytan/gstack/compare/e0a65c4fbc806f1d6a4b44790c52ca7b8d7b6dac...526e27fbb46f55f4970826f44c03ac6ac882f265)
+- GSD (Get Shit Done): [3f3ee1b → 2154f58](https://github.com/open-gsd/gsd-core/compare/3f3ee1b975b0b93de90370edf59e268539a772e1...2154f58acdb300944ebf9c318fda9a137ef94b09)
+- Archify: [98ca311 → e49d268](https://github.com/tt-a1i/archify/compare/98ca311b23c457f831cc03a2f95b7a80de6934ba...e49d268e89f10970039b2e14975a2da39720fa73)
+- Diagram Design: [65ed610 → bf8074d](https://github.com/cathrynlavery/diagram-design/compare/65ed6104138fe07f21a5dd044241b81fa58d91a3...bf8074d0449c4a1a959053a9362a2de6feb064c2)
+- Impeccable: [b1f13fb → d5d8b75](https://github.com/pbakaus/impeccable/compare/b1f13fb119aae2a19c84545bc2f57d71c6cd2a20...d5d8b7526ed8818e8715ae446ed60dc3d949c900)
+- UI UX Pro Max: [24355cf → a1f412b](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/24355cfcc5296872bd9ebda9fe523f8b92230075...a1f412b4217817b7a6425351b3e8611aa1c4489e)
+- PPT Master: [f266a32 → 0bb7e2c](https://github.com/hugohe3/ppt-master/compare/f266a32917550b9adbeff692883c3068f8732c4a...0bb7e2ca8849a483126c0900da855df4a62e9517)
+- HyperFrames: [4bad3c6 → 110ebb3](https://github.com/heygen-com/hyperframes/compare/4bad3c687bc90052fc2b092a8257f14a85585d83...110ebb31d7c24e99514f12a6c721b48fbcfebbcb)
+- Agent Toolkit for AWS: [1d88ac4 → 3d26129](https://github.com/aws/agent-toolkit-for-aws/compare/1d88ac4e73ecfa8a248f2b37becd0a1c40aa6c0d...3d2612997c6e4d2741f9d9c01f26d24590cbd8aa)
+- AWS MCP servers (data & ops): [a786d21 → db0dfd8](https://github.com/awslabs/mcp/compare/a786d21c065894be87041ee9570e35a90a083704...db0dfd8453bfa9135cf2c6e25395d384bab30d17)
+- SQLFluff: [fafa533 → 12770a1](https://github.com/sqlfluff/sqlfluff/compare/fafa533307ba622a291ebc271640e4b365457423...12770a1d60a343a05284608e4cbc4acbaae85e1c)
+- Apache DevLake (DORA dashboards): [bfbc823 → 3db911f](https://github.com/apache/devlake/compare/bfbc82313923bd2d7f5bec91f974f2424a8df34d...3db911f0bc2490feb6477cb78eedf7c4df6d0852)
+- ccusage: [f940238 → bd2230e](https://github.com/ccusage/ccusage/compare/f9402389927dbf6d57e4b4cff2c282b5b2100ed6...bd2230efc4d79786e0d2fc3beb60d9638d4b0211)
+- wshobson agents (plugin packs): [5f9deaa → 36715e2](https://github.com/wshobson/agents/compare/5f9deaac0f4162d47171d2ba67981ef7ddac9252...36715e2bc3094d584612ec4cf91d290bfb526ac8)
+- planning-with-files: [db30fd9 → 0873f1d](https://github.com/OthmanAdi/planning-with-files/compare/db30fd965914997d9db483afe5e8b938a5356ca6...0873f1d4c7d64894ecf8cccf1e62b37af69a689d)
+- context-mode: [714a05e → 32e8e36](https://github.com/mksglu/context-mode/compare/714a05e5e48a8fc6c13c787ecfe908f9f4a0bbd8...32e8e36b2e3e3384262e65ee8710a162f15da0bf)
+- video-shotcraft: [24243ef → 904cc60](https://github.com/Vincentwei1021/video-shotcraft/compare/24243efc76d8b73f5d21345f3bd077eb68ad7777...904cc60a5948149c203b9368ac9e162433e880f4)
+- CC Switch (desktop): [1f287a6 → 8f0a0e4](https://github.com/farion1231/cc-switch/compare/1f287a6693cf11a11c7ac14159c7f319d20b1076...8f0a0e4d067040fb55416babf117e2ee35e5d48c)
+- Claude Code (the CLI): [ec74d79 → 9d2b908](https://github.com/anthropics/claude-code/compare/ec74d79ab9a5dac3a50308dcb56ba69edcea78f1...9d2b90807dacc0062c58c8c88370d97e1bcf16c0)
+- Interfaces skills: [db4bc36 → f8457b0](https://github.com/jakubkrehel/skills/compare/db4bc36c5ad3689c880b638a9d97aefee2ce25d4...f8457b0f6c786ae1342d20ecd85ef8e332d652a2)
+- Busabase: [4e2c51c → cc6745e](https://github.com/busabase/busabase/compare/4e2c51c64a25065e7de070e3958f9ee195cc1d11...cc6745e5f76314a4c56af6411bafc4d599cd1042)
+- EffectCraft: [c365cc9 → f57b7a2](https://github.com/storytold/effectcraft/compare/c365cc90aa69966e73eee78e0e95263078dd5b40...f57b7a20a1de82cc5533a3659912494ef4b96747)
+- FFmpeg: [4339ec8 → e31778a](https://github.com/FFmpeg/FFmpeg/compare/4339ec8c6903c1cff56d019c8ac0b4946ca400bd...e31778ac9ca14d76061f2bc23517a3e0824094e3)
+- Claude Code Templates: [358f57a → 4c8e67b](https://github.com/davila7/claude-code-templates/compare/358f57a886173611e4b32bcfb15f27328f20ec76...4c8e67ba9964f46ee441dbea1c77a0b17b611567)
+- Storybook: [952a3a5 → bc7d455](https://github.com/storybookjs/storybook/compare/952a3a588d1c77f3a619d114d5745d38d35b57ce...bc7d455d2121a96594db31a73c950554725c711e)
+- AI Website Cloner Template: [14085f8 → d0aa509](https://github.com/JCodesMore/ai-website-cloner-template/compare/14085f8ba2a15b5e7f509c78dfc4017dbbfced6d...d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c)
+
+**Notes**
+- GSD (Get Shit Done): npm:@opengsd/gsd-core 1.24.0 → 1.25.0
+- Impeccable: npm:impeccable 4.13.10 → 4.13.11
+- HyperFrames: npm:hyperframes 0.10.36 → 0.10.40
+- Busabase: npm:busabase 1.7.0 → 1.8.0
+- Busabase: npm:busabase-cli 1.7.0 → 1.8.0
+- Claude Code Templates: npm:claude-code-templates 1.33.1 → 1.34.0
+- Claude-Mem: per-session tokens ~2,153 → ~2,211
+- planning-with-files: per-session tokens ~736 → ~667
+
+**Install tests**: 32/34 passed (failed: BMAD Method, Apache DevLake (DORA dashboards))
+
 ## 2026-12-12 04:19 UTC
 
 **Upstream updates**
