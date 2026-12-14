@@ -2,6 +2,55 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-14 02:41 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [8497ce4 → dc4eb4d](https://github.com/mattpocock/skills/compare/8497ce434abe59d36dc159ef47d46b4f84912c4f...dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf)
+- Ponytail: [542ac6b → 5cc6136](https://github.com/DietrichGebert/ponytail/compare/542ac6b59d2a178360218b27d3a4cd438fcea19e...5cc61361772831d090f2f4c37129580d3be692ff)
+- Career Ops: [80c2f2f → 24693d4](https://github.com/career-ops-hq/career-ops/compare/80c2f2ff1a46959e80f828491ffbd2e31e30c800...24693d41cbaa8259a845e8464fd514a1188ba864)
+- REA (Reverse Engineer Anything): [4acbc17 → 99e4b73](https://github.com/morluto/rea/compare/4acbc17e9058441e635265adefe10b968f2d8fe8...99e4b73c72a1b4b22a681fa6eb2d8640f609feba)
+- Graphify: [464e551 → 27692dd](https://github.com/Graphify-Labs/graphify/compare/464e551a0dea57f821965c5b2085ab0aa99dfc53...27692ddcecec0e183315329e8f418a7c1ff62244)
+- Last 30 Days: [3c8e96b → 2f6d243](https://github.com/mvanhorn/last30days-skill/compare/3c8e96b510eff2d42de2b87468ea3210670a10b9...2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7)
+- Headroom: [9071b7e → 5bb695a](https://github.com/headroomlabs-ai/headroom/compare/9071b7e147f4c0cb5789e0a611c7c04a0d37c76f...5bb695a68a4775f595914b26ad1a0971eb2939d6)
+- Claude-Mem: [0f8e8e3 → eef5913](https://github.com/thedotmack/claude-mem/compare/0f8e8e3d101710e1e22c074cfb6e3a735a22b50d...eef59132bbe0665bed1629763e57292bd2bed9b3)
+- gstack: [526e27f → 48c50b7](https://github.com/garrytan/gstack/compare/526e27fbb46f55f4970826f44c03ac6ac882f265...48c50b7acc02a3e524ba11b6b1266d9809290f34)
+- GSD (Get Shit Done): [2154f58 → f39554d](https://github.com/open-gsd/gsd-core/compare/2154f58acdb300944ebf9c318fda9a137ef94b09...f39554d356b04823d6f754248f26ed5648cab21d)
+- Archify: [e49d268 → 3383334](https://github.com/tt-a1i/archify/compare/e49d268e89f10970039b2e14975a2da39720fa73...3383334ae2d443457af080e4f611e94c26cf12a6)
+- Diagram Design: [bf8074d → 049fc8b](https://github.com/cathrynlavery/diagram-design/compare/bf8074d0449c4a1a959053a9362a2de6feb064c2...049fc8b58d4063bf6727c540805edfcf9fe1ad44)
+- Impeccable: [d5d8b75 → e009f2e](https://github.com/pbakaus/impeccable/compare/d5d8b7526ed8818e8715ae446ed60dc3d949c900...e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4)
+- UI UX Pro Max: [a1f412b → dc79809](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/a1f412b4217817b7a6425351b3e8611aa1c4489e...dc798091282c826f85948d65968ac75492e62b9d)
+- Humanizer: [a32f244 → a7d8ee0](https://github.com/blader/humanizer/compare/a32f24407364c74c812b43c15926d638bee1e072...a7d8ee075f06e624024beac0d4485b179a5e16ab)
+- HyperFrames: [110ebb3 → 94498f8](https://github.com/heygen-com/hyperframes/compare/110ebb31d7c24e99514f12a6c721b48fbcfebbcb...94498f8862f3257147c7ab473db31dc2dbcdc871)
+- SQLGlot: [cc413fa → d93d425](https://github.com/tobymao/sqlglot/compare/cc413fa52165e5915b8e0e4000d3d090e0657abf...d93d425605da1e638caf77efd2ec88787659467e)
+- SQLFluff: [12770a1 → ffd1d57](https://github.com/sqlfluff/sqlfluff/compare/12770a1d60a343a05284608e4cbc4acbaae85e1c...ffd1d574189e7a9dec326354f3653dd97917ddfd)
+- Jira & Confluence MCP (Data Center): [fdcec2e → e6a11a5](https://github.com/sooperset/mcp-atlassian/compare/fdcec2e0ef46613ab7a4116a59278321592746a1...e6a11a5ef4545895d3faced186ab15404ba8b349)
+- Apache DevLake (DORA dashboards): [3db911f → b1e1f90](https://github.com/apache/devlake/compare/3db911f0bc2490feb6477cb78eedf7c4df6d0852...b1e1f90f6b1b3629948977e5b8678ef39ffa262e)
+- ccusage: [bd2230e → 9de64a0](https://github.com/ccusage/ccusage/compare/bd2230efc4d79786e0d2fc3beb60d9638d4b0211...9de64a03c3f44c0b606a7d91ace51636413e9b35)
+- Keep (alert hub & AIOps): [30be488 → 4cb4c86](https://github.com/keephq/keep/compare/30be48873920c3fda012f8415ee218cb982efab7...4cb4c86cc581127860fda363090daf71cdec313a)
+- Uptime Kuma (status pages): [345293f → 428b508](https://github.com/louislam/uptime-kuma/compare/345293f809d2baa6dfb7f9368fa40b4327c69d94...428b5080dc39d20b55eb9655aad92dbc93969740)
+- Ruflo (agent swarms): [c509778 → 9b258d1](https://github.com/ruvnet/ruflo/compare/c509778f9c44eae601d848232682de4aa850a4b1...9b258d14f0db577c7d5c34ab041c0451877111dd)
+- planning-with-files: [0873f1d → e19a7a1](https://github.com/OthmanAdi/planning-with-files/compare/0873f1d4c7d64894ecf8cccf1e62b37af69a689d...e19a7a10a201e7affea7ff00c1a6bfb21a2444e5)
+- rtk (OSS edition): [771733e → b524733](https://github.com/rtk-ai/rtk/compare/771733e79b5c1b654554a9344cabd14c75f32db1...b52473392ef188b86386c35cbb19ea15d17125b9)
+- context-mode: [32e8e36 → f9dbfa1](https://github.com/mksglu/context-mode/compare/32e8e36b2e3e3384262e65ee8710a162f15da0bf...f9dbfa1430fac336c2435644bc531ac283476d59)
+- video-shotcraft: [904cc60 → a05b9b1](https://github.com/Vincentwei1021/video-shotcraft/compare/904cc60a5948149c203b9368ac9e162433e880f4...a05b9b1bd88404db8608b97ee55fb20e5b506db2)
+- CC Switch (desktop): [8f0a0e4 → f89bd58](https://github.com/farion1231/cc-switch/compare/8f0a0e4d067040fb55416babf117e2ee35e5d48c...f89bd58e65d6d42c701d3aba29a3ffb59cd4ac61)
+- Claude Code (the CLI): [9d2b908 → 2c55fe5](https://github.com/anthropics/claude-code/compare/9d2b90807dacc0062c58c8c88370d97e1bcf16c0...2c55fe5e315d38e9e8c85c6858621949471dbddf)
+- EffectCraft: [f57b7a2 → 2fed98c](https://github.com/storytold/effectcraft/compare/f57b7a20a1de82cc5533a3659912494ef4b96747...2fed98c30dcfdd2f89a0891a60c9f2655403adf9)
+- FFmpeg: [e31778a → 46e2524](https://github.com/FFmpeg/FFmpeg/compare/e31778ac9ca14d76061f2bc23517a3e0824094e3...46e252448690d1b497dbf80b11c8230e2c20a63f)
+- Claude Code Templates: [4c8e67b → 933e677](https://github.com/davila7/claude-code-templates/compare/4c8e67ba9964f46ee441dbea1c77a0b17b611567...933e6773f2ce01dd819c339fc3803e1479cf37ce)
+- Penpot: [31c139b → 2b9ec9e](https://github.com/penpot/penpot/compare/31c139b49f349699cb838968c8504f0f6813a360...2b9ec9ec35cf3b70ca415b17064cf082b4e7ce9b)
+
+**Notes**
+- Graphify: pypi:graphifyy 0.9.129 → 0.9.130
+- Impeccable: npm:impeccable 4.13.11 → 4.13.14
+- HyperFrames: npm:hyperframes 0.10.40 → 0.10.42
+- Claude Code Templates: npm:claude-code-templates 1.34.0 → 1.34.2
+- BoardUI: npm:boardui 0.5.12 → 0.5.13
+- Humanizer: per-session tokens ~79 → ~159
+- ⚠ Manim (Community): install test failed
+
+**Install tests**: 108/111 passed (failed: BMAD Method, Apache DevLake (DORA dashboards), Manim (Community))
+
 ## 2026-12-13 02:58 UTC
 
 **Upstream updates**
