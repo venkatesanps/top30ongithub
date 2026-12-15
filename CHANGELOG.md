@@ -2,6 +2,77 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-15 08:47 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [dc4eb4d → 665a2d0](https://github.com/mattpocock/skills/compare/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf...665a2d04a818b88e57e5f535f958794134857c25)
+- ECC (Everything Claude Code): [4adeee6 → c4c6251](https://github.com/affaan-m/ECC/compare/4adeee6732a12d1540f49a4d50a38ce8c97f9a53...c4c62511b968f32cba284b51437eff9eb7d5935f)
+- Ponytail: [5cc6136 → c018488](https://github.com/DietrichGebert/ponytail/compare/5cc61361772831d090f2f4c37129580d3be692ff...c01848810e995f356b91dfcf5d1d24fa8c5dda67)
+- Career Ops: [24693d4 → 51f0708](https://github.com/career-ops-hq/career-ops/compare/24693d41cbaa8259a845e8464fd514a1188ba864...51f070815866c31d53b59750bc60e1df2cb54af3)
+- REA (Reverse Engineer Anything): [99e4b73 → c40ebb5](https://github.com/morluto/rea/compare/99e4b73c72a1b4b22a681fa6eb2d8640f609feba...c40ebb5785fe28941905ac9d14d6b84482a15c78)
+- Last 30 Days: [2f6d243 → 0c80c3e](https://github.com/mvanhorn/last30days-skill/compare/2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7...0c80c3efce761fa423a3b559e2a38c5e6955f327)
+- Headroom: [5bb695a → 9f2d989](https://github.com/headroomlabs-ai/headroom/compare/5bb695a68a4775f595914b26ad1a0971eb2939d6...9f2d989a6aa2ce21cd22f664a359f434a381cae9)
+- Claude-Mem: [eef5913 → 75e3993](https://github.com/thedotmack/claude-mem/compare/eef59132bbe0665bed1629763e57292bd2bed9b3...75e39933b510eae08c4c5bac3a0b9927fd01007b)
+- gstack: [48c50b7 → c2a5f2a](https://github.com/garrytan/gstack/compare/48c50b7acc02a3e524ba11b6b1266d9809290f34...c2a5f2ad63c39aa79cffdbd7cf749d244db57a16)
+- GSD (Get Shit Done): [f39554d → 8e2a088](https://github.com/open-gsd/gsd-core/compare/f39554d356b04823d6f754248f26ed5648cab21d...8e2a088ff935c41d957534640c67f9c4bc9bc185)
+- Diagram Design: [049fc8b → 6496251](https://github.com/cathrynlavery/diagram-design/compare/049fc8b58d4063bf6727c540805edfcf9fe1ad44...649625125295c9befca4151a6c06838d2f735fd4)
+- Impeccable: [e009f2e → 41a6f56](https://github.com/pbakaus/impeccable/compare/e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4...41a6f566f600a2519f80bb26ae4c17b4ce04693e)
+- UI UX Pro Max: [dc79809 → 8b1c526](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/dc798091282c826f85948d65968ac75492e62b9d...8b1c52645dde6310ec1e2635b26ee59cd54a28c1)
+- PPT Master: [0bb7e2c → ed319aa](https://github.com/hugohe3/ppt-master/compare/0bb7e2ca8849a483126c0900da855df4a62e9517...ed319aafd559e41cf7980ef70ab84ec24f68c059)
+- Marketing Skills: [64d38bd → 913b902](https://github.com/coreyhaines31/marketingskills/compare/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1...913b9028f33948979784d5fe012f604d42eb9b7c)
+- OpenMontage: [816c0f8 → f8caaff](https://github.com/OpenMontageInc/OpenMontage/compare/816c0f8aa4ab23ca1b0363282592a6441a1efd28...f8caaff1a75e4ebd231748890d311dd7bed89e41)
+- HyperFrames: [94498f8 → b07954d](https://github.com/heygen-com/hyperframes/compare/94498f8862f3257147c7ab473db31dc2dbcdc871...b07954d2dac349ef13dd17a6084c40c128396a3d)
+- Elementary (data observability): [ae12fbe → 2499f61](https://github.com/elementary-data/elementary/compare/ae12fbe458f7f483dbd1953e7e4877364532c31b...2499f61eac92d87baf24111672610ec1213f1b1e)
+- Agent Toolkit for AWS: [3d26129 → 417c8c2](https://github.com/aws/agent-toolkit-for-aws/compare/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa...417c8c2819a906255211f65317a225418c7c700f)
+- SQLGlot: [d93d425 → 913052e](https://github.com/tobymao/sqlglot/compare/d93d425605da1e638caf77efd2ec88787659467e...913052e57fff56c66d23f3b6c7b6aedaa2aa0eeb)
+- SQLFluff: [ffd1d57 → 392f30c](https://github.com/sqlfluff/sqlfluff/compare/ffd1d574189e7a9dec326354f3653dd97917ddfd...392f30c204f93adc66491ab4a88c50b1e4301599)
+- Anthropic knowledge-work plugins: [ac1fedc → f25a35d](https://github.com/anthropics/knowledge-work-plugins/compare/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25...f25a35d97b8f776bae5361a19172c4d23b7694d6)
+- ccusage: [9de64a0 → 61271ec](https://github.com/ccusage/ccusage/compare/9de64a03c3f44c0b606a7d91ace51636413e9b35...61271ec678b31137d112d03581962e820a2017fb)
+- Grafana OTel LGTM (all-in-one): [0153a24 → 93d175c](https://github.com/grafana/docker-otel-lgtm/compare/0153a24b0af74fe8c52ebc6fdc5bd43c1a6f3d70...93d175c359d616e9f62ce090fa330f275c3664ef)
+- Grafana MCP server: [54551ff → 0e803f6](https://github.com/grafana/mcp-grafana/compare/54551ff9723f5aa851e632aeb8080c66f631e7e5...0e803f6bc2948536adbe2303e5cc1b6d6c0630ff)
+- Keep (alert hub & AIOps): [4cb4c86 → 7cc8dfe](https://github.com/keephq/keep/compare/4cb4c86cc581127860fda363090daf71cdec313a...7cc8dfe49af40c7f2ac58a597bf41768d7845881)
+- Uptime Kuma (status pages): [428b508 → 43ee942](https://github.com/louislam/uptime-kuma/compare/428b5080dc39d20b55eb9655aad92dbc93969740...43ee942d84296e34a64399821987b7abe77d9356)
+- Dynatrace for AI (plugin + MCP): [7b281cf → 5363372](https://github.com/Dynatrace/dynatrace-for-ai/compare/7b281cfd442f43f9225cc8a58bdfacc561873d0a...53633726d88b8b51f3292a779f9b88005671f4eb)
+- Ruflo (agent swarms): [9b258d1 → 9c032d2](https://github.com/ruvnet/ruflo/compare/9b258d14f0db577c7d5c34ab041c0451877111dd...9c032d260830b225d9c75e995d664b1a8cdfe625)
+- wshobson agents (plugin packs): [36715e2 → ec7a90c](https://github.com/wshobson/agents/compare/36715e2bc3094d584612ec4cf91d290bfb526ac8...ec7a90c03fcb6a453bf79e14de611b23d04c1c53)
+- rtk (OSS edition): [b524733 → 1be9130](https://github.com/rtk-ai/rtk/compare/b52473392ef188b86386c35cbb19ea15d17125b9...1be91307ff5a0fccce157c96609f60cc02793e3e)
+- context-mode: [f9dbfa1 → 5d3c185](https://github.com/mksglu/context-mode/compare/f9dbfa1430fac336c2435644bc531ac283476d59...5d3c185aafc3ea4a914553091b36f2c83e32ad86)
+- video-shotcraft: [a05b9b1 → 16e66b0](https://github.com/Vincentwei1021/video-shotcraft/compare/a05b9b1bd88404db8608b97ee55fb20e5b506db2...16e66b021d9d33096c06a45afcfe5615e581dc72)
+- CC Switch (desktop): [f89bd58 → 397b719](https://github.com/farion1231/cc-switch/compare/f89bd58e65d6d42c701d3aba29a3ffb59cd4ac61...397b719c0566a0f0b5176b0b1fc2ce5cd9f0a2d3)
+- Claude Agent SDK (Python): [fbab8c5 → a627e7d](https://github.com/anthropics/claude-agent-sdk-python/compare/fbab8c5abe4a66b2059db7210ac15158f542d6b6...a627e7dbe692a7a6fbd033c2dcc302d7ef3cedd4)
+- Claude Code (the CLI): [2c55fe5 → ab1432d](https://github.com/anthropics/claude-code/compare/2c55fe5e315d38e9e8c85c6858621949471dbddf...ab1432d9f1eebfe7b9c805e96bd787d6292f1306)
+- Claude Code Action (GitHub): [6c2372b → 5b27949](https://github.com/anthropics/claude-code-action/compare/6c2372b6b0c497d390968f618bb5ca3ae83420f3...5b27949b83c90bc9bbe0aacd3d0c41499309e5c7)
+- Obsidian Skills: [9c9560a → 43d0e1f](https://github.com/obsidianmd/obsidian-skills/compare/9c9560a870fd490b0e1a847f2c8401a50e2d931d...43d0e1faa2c671b07264cfd5e2406d6f5745eba5)
+- Busabase: [cc6745e → 8f2b4ba](https://github.com/busabase/busabase/compare/cc6745e5f76314a4c56af6411bafc4d599cd1042...8f2b4ba1271119d2a6d61b1654820ce42f3d2fbc)
+- 15 Motion Design Styles: [16afcb7 → d3b1e16](https://github.com/Vincentwei1021/mg-styles-15/compare/16afcb761f071b735852cdbb7de1231239123766...d3b1e16f0a450c3d265ff8d583aabbeff8cc3908)
+- EffectCraft: [2fed98c → 212e73e](https://github.com/storytold/effectcraft/compare/2fed98c30dcfdd2f89a0891a60c9f2655403adf9...212e73e0a0aff8df2c73f5de23f1d97cadbda49d)
+- Openverse: [be28078 → 3bfeb01](https://github.com/WordPress/openverse/compare/be2807891209c9daed0e6f6cda423e3061ceba21...3bfeb014b8f86294226c2b51b673919ad463aa82)
+- librosa: [684ed31 → 052e15f](https://github.com/librosa/librosa/compare/684ed31e256f7584154687fbb03f40cd1ae7a996...052e15f59e858bc32effb31323284a73314eb0c3)
+- Remotion Skills: [95b307d → 5aa7ec5](https://github.com/remotion-dev/skills/compare/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd...5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a)
+- FFmpeg: [46e2524 → 28c10b3](https://github.com/FFmpeg/FFmpeg/compare/46e252448690d1b497dbf80b11c8230e2c20a63f...28c10b376faf66b214fffc8c3d0ca6745db58580)
+- Spec Kit: [425e9b1 → 88a1d6c](https://github.com/github/spec-kit/compare/425e9b14305d3e19547f36b9371c849c96fe6a74...88a1d6ca2c67abb2b0069bd3e77b1d869582a76d)
+- Serena: [1d7a441 → 15c49a3](https://github.com/oraios/serena/compare/1d7a441269972ab66590696bb29aaa02b4066e9d...15c49a362957deeb31adacabe482ec1e32b1667c)
+- Playwright MCP: [0b105c5 → 6d2551e](https://github.com/microsoft/playwright-mcp/compare/0b105c561e9838fb4532d98804ac7da85c4bf345...6d2551e5868811e31f022f841de0edd282483dd2)
+- Claude Code Templates: [933e677 → 2216e28](https://github.com/davila7/claude-code-templates/compare/933e6773f2ce01dd819c339fc3803e1479cf37ce...2216e28dca9a528864182c138c47919a780d161e)
+- Penpot: [2b9ec9e → f1ec38b](https://github.com/penpot/penpot/compare/2b9ec9ec35cf3b70ca415b17064cf082b4e7ce9b...f1ec38bc2a66f79cc9a47812e42c8cceaa95fb76)
+- Storybook: [bc7d455 → d366992](https://github.com/storybookjs/storybook/compare/bc7d455d2121a96594db31a73c950554725c711e...d366992e94c789bf564faf7daee692283e7e0a6e)
+- axe-core: [6890d81 → 96d3e6f](https://github.com/dequelabs/axe-core/compare/6890d81f92f698fd384f967827ac65a9413af196...96d3e6fc9368bb243ca9db3ca7dafe15dd11c375)
+- Playwright: [dcbcc87 → 126d29c](https://github.com/microsoft/playwright/compare/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a...126d29c8ea93cd0771269d326f54238ba9858e87)
+
+**Notes**
+- Impeccable: npm:impeccable 4.13.14 → 4.13.16
+- HyperFrames: npm:hyperframes 0.10.42 → 0.10.45
+- Claude Agent SDK (Python): pypi:claude-agent-sdk 0.2.193 → 0.2.194
+- Claude Code (the CLI): npm:@anthropic-ai/claude-code 2.1.346 → 2.1.347
+- Busabase: npm:busabase 1.8.0 → 1.10.0
+- Busabase: npm:busabase-cli 1.8.0 → 1.10.0
+- librosa: pypi:librosa 1.0.1 → 1.1.0
+- Claude Code Templates: npm:claude-code-templates 1.34.2 → 1.34.3
+- Claude-Mem: per-session tokens ~2,211 → ~2,330
+- Dynatrace for AI (plugin + MCP): per-session tokens ~6,650 → ~7,006
+
+**Install tests**: 51/54 passed (failed: BMAD Method, Apache DevLake (DORA dashboards), Manim (Community))
+
 ## 2026-12-14 02:41 UTC
 
 **Upstream updates**
