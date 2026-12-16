@@ -6,7 +6,7 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | Folder | Project | License | Commit |
 |---|---|---|---|
 | 01-karpathy | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | MIT | [2c60614193](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) |
-| 02-mattpocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | [4cf254eb8a](https://github.com/mattpocock/skills/tree/4cf254eb8ad1036500595515332f8b3030c25cce) |
+| 02-mattpocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | [0cf239c83c](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3) |
 | 04-agent-skills | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | [57d90c8b28](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488) |
 | 05-superpowers | [obra/superpowers](https://github.com/obra/superpowers) | MIT | [522986dabe](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) |
 | 06-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | [c01848810e](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) |
@@ -14,8 +14,8 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | 19-taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | [952435f63a](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0) |
 | 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [694919b8b4](https://github.com/tt-a1i/archify/tree/694919b8b402137380e97b4f65f0f9ae244cf622) |
 | 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [f2013f5efd](https://github.com/cathrynlavery/diagram-design/tree/f2013f5efdaedc65706aaf4fecedce7687c1223e) |
-| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [637e3adaa1](https://github.com/pbakaus/impeccable/tree/637e3adaa1adc72a38bbb80c82e1f200f239ceec) |
-| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [220148514e](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/220148514edcea428b28176f25f9b5e47c702db2) |
+| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [133a1e5187](https://github.com/pbakaus/impeccable/tree/133a1e51879c2342c2438c13da56762f072ad1c7) |
+| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [9488abeb7a](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/9488abeb7a5cb1c24b645e9bb1bc7a6c5cc59ac1) |
 | 25-marketing | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | [913b9028f3](https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c) |
 | 28-humanizer | [blader/humanizer](https://github.com/blader/humanizer) | MIT | [a7d8ee075f](https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab) |
 | 30-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | [658a9d0ff5](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997) |

@@ -13,7 +13,7 @@
   "path": "skills/engineering/code-review",
   "bytes": 4150,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -21,7 +21,7 @@
   "path": "skills/engineering/diagnosing-bugs",
   "bytes": 5979,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -29,7 +29,7 @@
   "path": "skills/engineering/domain-modeling",
   "bytes": 5700,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -37,7 +37,7 @@
   "path": "skills/productivity/grill-me",
   "bytes": 1233,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -45,7 +45,7 @@
   "path": "skills/engineering/grill-with-docs",
   "bytes": 1331,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -53,7 +53,7 @@
   "path": "skills/productivity/grilling",
   "bytes": 2003,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -61,7 +61,7 @@
   "path": "skills/productivity/handoff",
   "bytes": 1724,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -69,7 +69,7 @@
   "path": "skills/engineering/implement",
   "bytes": 1507,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -77,7 +77,7 @@
   "path": "skills/engineering/retro",
   "bytes": 3107,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -85,7 +85,7 @@
   "path": "skills/engineering/tdd",
   "bytes": 4858,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -93,7 +93,7 @@
   "path": "skills/productivity/teach",
   "bytes": 8648,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -101,7 +101,7 @@
   "path": "skills/engineering/to-spec",
   "bytes": 2509,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -109,7 +109,7 @@
   "path": "skills/engineering/to-tickets",
   "bytes": 3660,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -117,7 +117,7 @@
   "path": "skills/productivity/wait-what",
   "bytes": 1407,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "02-mattpocock",
@@ -125,7 +125,7 @@
   "path": "skills/engineering/wayfinder",
   "bytes": 6132,
   "license": "MIT",
-  "commit": "4cf254eb8ad1036500595515332f8b3030c25cce"
+  "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
  },
  {
   "folder": "04-agent-skills",
@@ -317,15 +317,15 @@
   "path": "plugin/skills/impeccable",
   "bytes": 860982,
   "license": "Apache-2.0",
-  "commit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec"
+  "commit": "133a1e51879c2342c2438c13da56762f072ad1c7"
  },
  {
   "folder": "23-ui-ux-pro-max",
   "skill": "ui-ux-pro-max",
   "path": ".claude/skills/ui-ux-pro-max",
-  "bytes": 614176,
+  "bytes": 615590,
   "license": "MIT",
-  "commit": "220148514edcea428b28176f25f9b5e47c702db2"
+  "commit": "9488abeb7a5cb1c24b645e9bb1bc7a6c5cc59ac1"
  },
  {
   "folder": "25-marketing",
