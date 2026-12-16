@@ -36,7 +36,7 @@
 	shallow = true
 [submodule "sources/10-understand-anything"]
 	path = sources/10-understand-anything
-	url = https://github.com/Egonex-AI/Understand-Anything.git
+	url = https://github.com/KnowifyLab/Understand-Anything.git
 	shallow = true
 [submodule "sources/11-last30days-skill"]
 	path = sources/11-last30days-skill
