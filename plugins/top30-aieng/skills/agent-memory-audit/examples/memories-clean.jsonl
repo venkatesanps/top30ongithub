@@ -1,0 +1,3 @@
+{"id": "c1", "scope": "user", "user_id": "u2", "subject": "user.home_city", "content": "Lives in Austin", "source_type": "user_explicit", "source_ref": "chat:2026-12-01", "created_at": "2026-12-01", "confidence": 0.9, "importance": 0.6}
+{"id": "c2", "scope": "user", "user_id": "u2", "subject": "user.diet", "content": "Vegetarian", "source_type": "user_explicit", "source_ref": "settings form", "created_at": "2026-11-01", "confidence": 0.95, "importance": 0.8}
+{"id": "c3", "scope": "app", "content": "Support hours are 8am-6pm Central", "source_type": "bootstrapped", "source_ref": "kb/support.md", "created_at": "2026-10-01", "expires_at": "2027-10-01", "confidence": 1.0}

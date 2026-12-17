@@ -1,0 +1,5 @@
+{"qid": "q1", "question": "How long is the refund window?", "relevant": ["refunds#0"]}
+{"qid": "q2", "question": "Do you ship to Canada?", "relevant": ["shipping#1"]}
+{"qid": "q3", "question": "How do I close my account?", "relevant": {"accounts#2": 2, "accounts#3": 1}}
+{"qid": "q4", "question": "What is the chargeback fee?", "relevant": ["fees#0"]}
+{"qid": "q5", "question": "Can I change my delivery address?", "relevant": ["shipping#2"]}

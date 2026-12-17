@@ -1,0 +1,5 @@
+{"qid": "q1", "retrieved": ["refunds#0", "refunds#1", "fees#0"]}
+{"qid": "q2", "retrieved": ["shipping#0", "shipping#1", "accounts#0"]}
+{"qid": "q3", "retrieved": ["accounts#3", "accounts#0", "accounts#2"]}
+{"qid": "q4", "retrieved": ["refunds#1", "shipping#0", "accounts#0"]}
+{"qid": "q5", "retrieved": ["shipping#0", "shipping#3", "shipping#2"]}

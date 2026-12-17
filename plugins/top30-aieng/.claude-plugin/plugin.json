@@ -1,0 +1,11 @@
+{
+  "name": "top30-aieng",
+  "version": "0.1.0",
+  "description": "AI engineering from the books, as checks you can run: llm-judge (judge rubric lint, calibration against human labels with kappa, precision/recall and AUROC, position, length and run-to-run bias tests) with a judge-auditor agent; rag-eval (gold-set check, hit/recall/precision/MRR/nDCG, chunk health, ungrounded-answer signals, judge cases, retrieval-vs-generation 2x2); context-audit (prompt-cache breakers, edited history, tool churn, unstable JSON, stale tool output, token budget by component) with a context-reviewer agent; agent-memory-audit (provenance, duplicates, conflicts, expiry, personal data, memory poisoning, blended retrieval ranking, consolidation dry run); finetune-planner (prompt/RAG/fine-tune ladder, GPU memory for inference, full, LoRA and QLoRA, training-set lint); ml-data-check (train/test leakage and PSI drift on CSVs) with an ml-design-reviewer agent; and mcp-server-lint (static review of Python and TypeScript MCP servers) with an mcp-server-reviewer agent. Standard-library scripts; nothing calls a model or leaves the machine.",
+  "author": {
+    "name": "venkatesanps"
+  },
+  "repository": "https://github.com/venkatesanps/top30ongithub",
+  "keywords": ["evals", "llm-as-a-judge", "rag", "retrieval", "context-engineering", "prompt-caching", "kv-cache",
+               "memory", "fine-tuning", "lora", "qlora", "data-leakage", "drift", "psi", "mcp", "security"]
+}

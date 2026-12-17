@@ -1,0 +1,5 @@
+{"qid": "q1", "question": "How long is the refund window?", "answer": "You can get a refund within 30 days of purchase.", "contexts": ["Refunds are available within 30 days of purchase. Contact support with your order number."]}
+{"qid": "q2", "question": "Do you ship to Canada?", "answer": "Yes, delivery to Canada takes 5-7 business days.", "contexts": ["We ship to the United States and Canada. Delivery takes 5-7 business days."]}
+{"qid": "q3", "question": "How do I close my account?", "answer": "Open Settings, choose Account, then Close account.", "contexts": ["To close your account open Settings, choose Account and select Close account."]}
+{"qid": "q4", "question": "What is the chargeback fee?", "answer": "The chargeback fee is $25 plus a 3% processing charge.", "contexts": ["after the window closes we may offer store credit at our discretion and"]}
+{"qid": "q5", "question": "Can I change my delivery address?", "answer": "I don't know.", "contexts": ["We ship to the United States and Canada. Delivery takes 5-7 business days."]}
