@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills built in the top30ongithub kit",
-    "version": "0.31.0"
+    "version": "0.32.0"
   },
   "plugins": [
     {
@@ -84,6 +84,13 @@
       "description": "ChatGPT-style learning commands: /mindmap (SVG, HTML, Mermaid, OPML), /sketchnotes (hand-drawn SVG), /flashcards (Anki, printable, spaced-repetition study page) and /educationalcomics (SVG pages plus image prompts), each with a linter, explainer-figures (one-idea SVG figures with sourced numbers and a layout linter), socratic-tutor (Jane Street's question-led tutor), plus study-pack builder and reviewer and figure-maker agents.",
       "version": "0.3.0",
       "category": "education"
+    },
+    {
+      "name": "top30-aieng",
+      "source": "./plugins/top30-aieng",
+      "description": "AI engineering checks from Chip Huyen's AI Engineering and Designing ML Systems, Anthropic's and Manus's context-engineering posts, Google's Sessions & Memory paper, the LLM-as-a-judge and MCP guides: judge calibration and bias tests, RAG retrieval metrics and failure split, context and prompt-cache audit, agent memory lint, fine-tuning memory and data planner, ML leakage and drift checks, and an MCP server linter, with four read-only reviewer agents.",
+      "version": "0.1.0",
+      "category": "development"
     }
   ]
 }

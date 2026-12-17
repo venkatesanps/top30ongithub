@@ -1,0 +1,1 @@
+{"messages": [{"role": "system", "content": "Classify the merchant support ticket. Answer with one label."}, {"role": "user", "content": "Ticket 5: my settlement for batch 1005 is late"}, {"role": "assistant", "content": "settlement_delay"}]}
