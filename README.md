@@ -45,7 +45,8 @@ guide, and upload-ready skill zips for the Claude app:
 [Snowflake's AI products, checked](playbooks/snowflake-ai-stack.md) (CoCo, Cortex Agents, CoWork: access and cost defaults first),
 [an AI-engineering reading list, turned into checks](playbooks/ai-engineering-library.md) (12 books and guides mapped to the `top30-aieng` plugin), and a
 [harness engineering reading path](playbooks/harness-engineering.md), and
-[long-running sessions, fact-checked](playbooks/long-running-sessions.md) (auto mode, deny rules, sandbox, Stop hook, CI: the setup that replaces you in the loop). Read
+[long-running sessions, fact-checked](playbooks/long-running-sessions.md) (auto mode, deny rules, sandbox, Stop hook, CI: the setup that replaces you in the loop), and
+[Anthropic's engineering posts on agents, fact-checked](playbooks/anthropic-engineering-reading-list.md) (20 articles, four corrected claims, a reading order). Read
 [Before you try this at work](playbooks/before-you-try-at-work.md) first.
 
 **Field guide:** https://venkatesanps.github.io/top30ongithub/ (refreshed daily); the newest guides first on the [home page](https://venkatesanps.github.io/top30ongithub/home/) ([source](guide/home/))

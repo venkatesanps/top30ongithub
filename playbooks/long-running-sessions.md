@@ -77,12 +77,14 @@ draft to `~/.claude/settings.json` and doesn't run in cloud sessions.
 
 ## This repo, audited with its own tool (2026-12-18)
 
-`longrun.py audit .` on top30ongithub: review (REVIEW.md with a nit cap) and auto mode are fine.
-Gaps: no CLAUDE.md, no deny rules, no Stop hook, no `scripts/check.sh` (CI runs its steps
-inline in `ci.yml`), no CODEOWNERS. The sensible order for this repo: a `scripts/check.sh` that
-wraps the existing CI steps, CODEOWNERS over `.github/`, `.claude/`, `scripts/` and `REVIEW.md`,
-then branch rules. The deny rules and Stop hook matter most if cloud sessions start working here
-unattended.
+`longrun.py audit .` on top30ongithub first found: no CLAUDE.md, no deny rules, no Stop hook, no
+`scripts/check.sh` (CI ran its steps inline in `ci.yml`), no CODEOWNERS. Review (REVIEW.md with
+a nit cap) and auto mode were fine. Since then, `scripts/check.sh` runs every check and finds
+the tests itself, CI calls it, and `.github/CODEOWNERS` covers the files that decide what
+passes. Still open, on purpose: deny rules and a Stop hook (only needed once cloud sessions
+work here unattended), and branch rules. With one owner, requiring a code-owner review would
+block your own PRs, and branch protection would also stop the nightly refresh job, which
+pushes straight to `main`.
 
 ## For a data team
 
