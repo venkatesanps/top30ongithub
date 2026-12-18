@@ -1,7 +1,7 @@
 name: CI
 
-# Checks every human push and pull request: catalog is valid, generated files match it,
-# scripts parse, zips are well-formed.
+# Checks every human push and pull request with scripts/check.sh: catalog is valid, generated
+# files match it, scripts parse, zips are well-formed, skills lint clean, every test passes.
 on:
   push:
     branches: [main]
@@ -13,7 +13,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -21,99 +21,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate catalog, pins and zips
-        run: python3 scripts/kit.py validate
-
-      - name: Generated files match catalog.json
-        run: |
-          python3 scripts/kit.py render
-          if ! git diff --exit-code -- install.sh verify.sh guide/index.html README.md THIRD_PARTY_NOTICES.md; then
-            echo "::error::Generated files are stale. Run: python3 scripts/kit.py render, then commit."
-            exit 1
-          fi
-
-      - name: Scripts parse and run
-        run: |
-          bash -n install.sh && bash -n verify.sh
-          shellcheck -S error install.sh verify.sh
-          ./install.sh --list > /dev/null
-          ./install.sh --status > /dev/null
-          ./install.sh --dry-run row 1 row 5 > /dev/null
-          python3 -m py_compile scripts/kit.py
-
-      - name: Workflow templates
-        run: |
-          cmp examples/sql-review-agent/checks.py templates/claude-code-action/sql_checks.py
-          pip install --quiet actionlint-py
-          mkdir -p /tmp/al/.github/workflows && cp templates/claude-code-action/*.yml /tmp/al/.github/workflows/
-          cd /tmp/al && git init -q && actionlint
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Skill and example tests
-        run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
-          pip install --quiet sqlglot claude-agent-sdk anthropic librosa
-          python3 tests/sql_agent/test_sql_agent.py
-          python3 tests/caching/test_cache_demo.py
-          python3 tests/datadog/test_dd_collect.py
-          python3 tests/ab/test_ab.py
-          python3 tests/ora2sf/test_ora2sf.py
-          python3 tests/sf_cost/test_sf_cost.py
-          python3 tests/sf_query_advisor/test_sf_query_advisor.py
-          python3 tests/snowflake_de_guide/test_guide.py
-          python3 tests/observability_guide/test_guide.py
-          python3 tests/first_agent/test_first_agent.py
-          python3 tests/de_setup/test_de_setup.py
-          python3 tests/learn_kit/test_learn_kit.py
-          python3 tests/explainer_figures/test_figkit.py
-          python3 tests/cheatsheet_poster/test_poster.py
-          python3 tests/think_through/test_think.py
-          python3 tests/instincts/test_instincts.py
-          python3 tests/papercut/test_papercut.py
-          python3 tests/skill_lint/test_skill_lint.py
-          python3 scripts/skill_lint.py plugins/ --baseline scripts/skill_lint_baseline.json
-          python3 tests/prompt_clinic/test_prompt.py
-          python3 tests/sf_de_team/test_de_team.py
-          python3 tests/skill_trial/test_trial.py
-          python3 tests/graph_check/test_graph_check.py
-          python3 tests/agent_loop/test_agent_loop.py
-          python3 tests/registry_kit/test_registry_kit.py
-          python3 tests/motion_forensics/test_motion_report.py
-          python3 tests/site_study/test_site_study.py
-          python3 tests/motion_budget/test_motion_budget.py
-          python3 tests/motion_perf/test_motion_perf.py
-          python3 tests/design_md/test_design_drift.py
-          python3 tests/sunburst_3d/test_sunburst.py
-          python3 tests/artifact_app/test_appkit.py
-          python3 tests/goal_tools/test_goal_tools.py
-          python3 tests/harness_kit/test_harness_kit.py
-          python3 tests/first_team/test_first_team.py
-          python3 tests/private_gate/test_private.py
-          python3 tests/nl_sql/test_nl_sql.py
-          python3 tests/nl_sql_merchant/test_merchant.py
-          python3 tests/data_engineering_cards/test_cards.py
-          python3 tests/code_reviewer/test_code_reviewer.py
-          python3 tests/kafka_check/test_kafka_kit.py
-          python3 tests/kafka_guide/test_guide.py
-          python3 tests/claude_code_features/test_guide.py
-          python3 tests/ai_9_concepts/test_page.py
-          python3 tests/agent_starter_pack/test_guide.py
-          python3 tests/databases_guide/test_guide.py
-          python3 tests/socratic_tutor/test_vendored.py
-          python3 tests/skill_evals/test_skill_evals.py
-          python3 tests/brief_memory/test_memory_kit.py
-          python3 tests/stepped_explainer/test_explainer.py
-          python3 tests/stepped_explainer/test_rea_steps.py
-          python3 tests/wensity_kit/test_wensity_kit.py
-          python3 tests/sparring/test_decisions.py
-          python3 tests/motion_kit/test_motion_kit.py
-          python3 tests/duet/test_cos_kit.py
-          python3 tests/session_doctor/test_session_doctor.py
-          python3 tests/pattern_kit/test_pattern_kit.py
-          python3 tests/setup_audit/test_setup_audit.py
-          python3 tests/aieng_kit/test_aieng.py
-          python3 tests/long_session/test_longrun.py
-          python3 -m py_compile scripts/ab.py
+      # The same script a person or a Claude Code Stop hook runs: catalog, generated files,
+      # scripts, shellcheck, workflow templates, skill lint, then every tests/*/test_*.py.
+      - name: All checks (scripts/check.sh)
+        run: bash scripts/check.sh
