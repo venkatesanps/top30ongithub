@@ -1,0 +1,169 @@
+{
+ "number": 2,
+ "title": [
+  "LLM Judges",
+  "Guardrails"
+ ],
+ "subtitle": "Grade outputs with a model you have tested, and block bad ones before users see them.",
+ "icon": "scale",
+ "icon2": "shield",
+ "rows": [
+  [
+   {
+    "title": "Judge vs guardrail",
+    "kind": "boxes",
+    "span": 1.1,
+    "boxes": [
+     {
+      "icon": "scale",
+      "text": "A judge scores outputs offline, so you can compare versions."
+     },
+     {
+      "icon": "shield",
+      "text": "A guardrail runs on every request and can block or rewrite."
+     },
+     {
+      "icon": "bulb",
+      "tone": "good",
+      "text": "Same rubric, two jobs: measure, then protect."
+     }
+    ]
+   },
+   {
+    "title": "Agreement",
+    "kind": "formula",
+    "formula": "kappa = (p_o - p_e) / (1 - p_e)",
+    "notes": [
+     "p_o: share of items where judge and human agree",
+     "p_e: agreement expected by chance",
+     "Cohen's kappa; 1 is perfect, 0 is chance"
+    ]
+   }
+  ],
+  [
+   {
+    "title": "Build a judge you can trust",
+    "kind": "flow",
+    "loop": "Re-check agreement when the judge model or rubric changes",
+    "steps": [
+     {
+      "title": "1. Rubric",
+      "icon": "doc",
+      "text": "One criterion per question, pass or fail"
+     },
+     {
+      "title": "2. Label",
+      "icon": "people",
+      "text": "Humans grade 30-100 real outputs"
+     },
+     {
+      "title": "3. Prompt",
+      "icon": "chat",
+      "text": "Judge sees rubric, input and output"
+     },
+     {
+      "title": "4. Agree?",
+      "icon": "scale",
+      "text": "Compare judge with human labels"
+     },
+     {
+      "title": "5. Use",
+      "icon": "rocket",
+      "text": "Only after agreement is high"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "title": "Judge biases",
+    "kind": "table",
+    "span": 1.25,
+    "columns": [
+     "Bias",
+     "What happens",
+     "Counter"
+    ],
+    "rows": [
+     [
+      "Position",
+      "Prefers the first of two answers",
+      "Swap order, average both runs"
+     ],
+     [
+      "Length",
+      "Prefers longer answers",
+      "Rubric rewards meeting the need, not length"
+     ],
+     [
+      "Self-preference",
+      "Rates its own model's style higher",
+      "Judge from another model family"
+     ],
+     [
+      "Vague scale",
+      "1-10 scores drift between runs",
+      "Binary pass/fail per criterion"
+     ]
+    ]
+   },
+   {
+    "title": "Rubric questions",
+    "kind": "compare",
+    "bad": {
+     "label": "Vague",
+     "text": "Rate the helpfulness of this answer from 1 to 10."
+    },
+    "good": {
+     "label": "Checkable",
+     "text": "Does every number in the answer appear in the source? Answer yes or no, then quote the line."
+    }
+   }
+  ],
+  [
+   {
+    "title": "Where guardrails sit",
+    "kind": "flow",
+    "steps": [
+     {
+      "title": "Input",
+      "icon": "user",
+      "text": "Injection, PII, off-topic"
+     },
+     {
+      "title": "Context",
+      "icon": "db",
+      "text": "Only allowed documents"
+     },
+     {
+      "title": "Output",
+      "icon": "check",
+      "text": "Schema, policy, citations"
+     },
+     {
+      "title": "Action",
+      "icon": "tools",
+      "text": "Allowlist, human approval"
+     }
+    ],
+    "span": 1.5
+   },
+   {
+    "title": "Key takeaways",
+    "kind": "checks",
+    "items": [
+     "Measure the judge before trusting it",
+     "Pass/fail per criterion beats one big score",
+     "Guard inputs, outputs and tool calls",
+     "Log every block, review samples weekly"
+    ]
+   }
+  ]
+ ],
+ "footer": "top30ongithub - top30-aieng field notes",
+ "sources": [
+  "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023): position, verbosity and self-enhancement bias",
+  "Cohen, A Coefficient of Agreement for Nominal Scales (1960)",
+  "30-100 labels: the calibration size top30-aieng llm-judge asks for, not a statistical rule"
+ ]
+}

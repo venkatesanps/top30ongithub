@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1445" viewBox="0 0 1200 1445" role="img" aria-label="3. Tokens + Cost">
+<title>3. Tokens + Cost</title>
+<rect width="1200" height="1445" fill="#ffffff"/>
+<text x="343.4" y="84.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="54" font-weight="bold" textLength="513.2" lengthAdjust="spacingAndGlyphs"><tspan fill="#1e2a4a">3. </tspan><tspan fill="#1d4ed8">TOKENS</tspan><tspan fill="#1e2a4a"> + </tspan><tspan fill="#7c3aed">COST</tspan></text>
+<path d="M353.4,98.0 Q366.4,93.0 379.4,98.0 Q392.4,103.0 405.4,98.0 Q418.4,93.0 431.4,98.0 Q444.4,103.0 457.4,98.0 Q470.4,93.0 483.4,98.0 Q496.4,103.0 509.4,98.0 Q522.4,93.0 535.4,98.0 Q548.4,103.0 561.4,98.0 Q574.4,93.0 587.4,98.0 Q600.4,103.0 613.4,98.0 Q626.4,93.0 639.4,98.0 Q652.4,103.0 665.4,98.0 Q678.4,93.0 691.4,98.0 Q704.4,103.0 717.4,98.0 Q730.4,93.0 743.4,98.0 Q756.4,103.0 769.4,98.0 Q782.4,93.0 795.4,98.0 Q808.4,103.0 821.4,98.0 Q834.0,93.0 846.6,98.0" fill="none" stroke="#e0435c" stroke-width="3.4" stroke-linecap="round"/>
+<g transform="translate(52.0,34.0) scale(2.9167)" fill="none" stroke="#1d4ed8" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7v8H4zM13 8h7v8h-7zM7 11h1M16 11h1"/></g>
+<g transform="translate(1030.0,34.0) scale(2.9167)" fill="none" stroke="#e0a800" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M6 10v4M18 10v4"/></g>
+<circle cx="1154" cy="52" r="24" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.6"/><text x="1154.0" y="59.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1d4ed8" text-anchor="middle">3</text>
+<rect x="174.0" y="118.0" width="852.0" height="68.0" rx="14" fill="#fdf6c9" stroke="none" stroke-width="2"/>
+<text x="600.0" y="146.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#1e2a4a" text-anchor="middle">What a model reads and writes is counted in tokens, and that count is your bill and your</text>
+<text x="600.0" y="171.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#1e2a4a" text-anchor="middle">latency.</text>
+<rect x="28.0" y="208.0" width="615.3" height="346.0" rx="16" fill="#f7fafe" stroke="#9db9f6" stroke-width="2"/>
+<circle cx="58" cy="238" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="245.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">1</text>
+<rect x="80.0" y="221.0" width="260.0" height="36.0" rx="10" fill="#e0e9fc" stroke="none" stroke-width="2"/>
+<text x="90.0" y="247.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">What is a token?</text>
+<circle cx="53.0" cy="279.0" r="4.5" fill="#2563eb"/>
+<text x="70.0" y="285.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">The unit a model reads: a word, part of a word, digits or</text>
+<text x="70.0" y="310.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">punctuation.</text>
+<circle cx="53.0" cy="335.0" r="4.5" fill="#2563eb"/>
+<text x="70.0" y="341.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Each model family has its own tokenizer, so the same text gives</text>
+<text x="70.0" y="366.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">different counts.</text>
+<circle cx="53.0" cy="391.0" r="4.5" fill="#2563eb"/>
+<text x="70.0" y="397.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Code, numbers and non-English text often take more tokens per</text>
+<text x="70.0" y="422.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">word.</text>
+<rect x="46.0" y="442.0" width="579.3" height="94.0" rx="12" fill="#fffbe6" stroke="#e0b100" stroke-width="2" stroke-dasharray="7 5"/>
+<g transform="translate(60.0,458.0) scale(1.6667)" fill="none" stroke="#d69e00" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></g>
+<text x="116.0" y="472.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#2563eb" text-anchor="start">Key idea:</text>
+<text x="116.0" y="496.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">Count tokens with the model's own tokenizer or API, not by</text>
+<text x="116.0" y="519.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">guessing from words.</text>
+<rect x="659.3" y="208.0" width="512.7" height="346.0" rx="16" fill="#fef7fa" stroke="#ef9ec2" stroke-width="2"/>
+<circle cx="689.2727272727271" cy="238" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="689.3" y="245.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">2</text>
+<rect x="711.3" y="221.0" width="256.8" height="36.0" rx="10" fill="#fae1ec" stroke="none" stroke-width="2"/>
+<text x="721.3" y="247.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Where tokens go</text>
+<rect x="677.3" y="269.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(679.3,271.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="707.3" y="285.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">System prompt and tools, on every call</text>
+<rect x="677.3" y="300.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(679.3,302.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="707.3" y="316.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Conversation history</text>
+<rect x="677.3" y="331.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(679.3,333.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="707.3" y="347.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Retrieved documents</text>
+<rect x="677.3" y="362.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(679.3,364.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="707.3" y="378.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">The answer itself (usually priced higher)</text>
+<rect x="28.0" y="570.0" width="1144.0" height="211.0" rx="16" fill="#f7fbfb" stroke="#92cfc9" stroke-width="2"/>
+<circle cx="58" cy="600" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="607.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">3</text>
+<rect x="80.0" y="583.0" width="360.0" height="36.0" rx="10" fill="#ddf0ee" stroke="none" stroke-width="2"/>
+<text x="90.0" y="609.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">One request, end to end</text>
+<rect x="46.0" y="628.0" width="200.8" height="135.0" rx="10" fill="#eef3fd" stroke="#87a9f4" stroke-width="2"/>
+<text x="146.4" y="650.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">Prompt</text>
+<g transform="translate(127.4,663.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 11h6M9 15h6M9 19h4"/></g>
+<text x="146.4" y="721.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">System + history +</text>
+<text x="146.4" y="740.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">context</text>
+<path d="M250.8,695.5 L268.8,695.5 M260.7,699.4 L268.8,695.5 L260.7,691.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="272.8" y="628.0" width="200.8" height="135.0" rx="10" fill="#fceef4" stroke="#eb88b4" stroke-width="2"/>
+<text x="373.2" y="650.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#db2777" text-anchor="middle">Tokenize</text>
+<g transform="translate(354.2,663.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7v8H4zM13 8h7v8h-7zM7 11h1M16 11h1"/></g>
+<text x="373.2" y="721.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Text becomes token IDs</text>
+<path d="M477.6,695.5 L495.6,695.5 M487.5,699.4 L495.6,695.5 L487.5,691.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="499.6" y="628.0" width="200.8" height="135.0" rx="10" fill="#ecf6f5" stroke="#7ac4be" stroke-width="2"/>
+<text x="600.0" y="650.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#0d9488" text-anchor="middle">Prefill</text>
+<g transform="translate(581.0,663.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></g>
+<text x="600.0" y="721.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Reads all input at once</text>
+<path d="M704.4,695.5 L722.4,695.5 M714.3,699.4 L722.4,695.5 L714.3,691.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="726.4" y="628.0" width="200.8" height="135.0" rx="10" fill="#fdf2ec" stroke="#f3a379" stroke-width="2"/>
+<text x="826.8" y="650.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#ea580c" text-anchor="middle">Decode</text>
+<g transform="translate(807.8,663.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></g>
+<text x="826.8" y="721.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Writes one token at a</text>
+<text x="826.8" y="740.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">time</text>
+<path d="M931.2,695.5 L949.2,695.5 M941.1,699.4 L949.2,695.5 L941.1,691.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="953.2" y="628.0" width="200.8" height="135.0" rx="10" fill="#f5effe" stroke="#b793f5" stroke-width="2"/>
+<text x="1053.6" y="650.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#7c3aed" text-anchor="middle">Bill</text>
+<g transform="translate(1034.6,663.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M6 10v4M18 10v4"/></g>
+<text x="1053.6" y="721.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Input + output tokens</text>
+<rect x="28.0" y="797.0" width="590.9" height="288.0" rx="16" fill="#fef9f6" stroke="#f6b492" stroke-width="2"/>
+<circle cx="58" cy="827" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="834.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">4</text>
+<rect x="80.0" y="810.0" width="267.2" height="36.0" rx="10" fill="#fce8dd" stroke="none" stroke-width="2"/>
+<text x="90.0" y="836.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Cost per request</text>
+<rect x="46.0" y="855.0" width="554.9" height="92.0" rx="12" fill="#fef3ee" stroke="#ea580c" stroke-width="2"/>
+<text x="323.4" y="893.0" font-family="Georgia,'Times New Roman',serif" font-size="24" font-weight="normal" fill="#1e2a4a" text-anchor="middle">cost = in_tokens x in_price + out_tokens x</text>
+<text x="323.4" y="925.0" font-family="Georgia,'Times New Roman',serif" font-size="24" font-weight="normal" fill="#1e2a4a" text-anchor="middle">out_price</text>
+<circle cx="53.0" cy="971.0" r="4" fill="#ea580c"/>
+<text x="70.0" y="976.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">Prices are per million tokens and differ by model; read your</text>
+<text x="70.0" y="998.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">provider's price page</text>
+<circle cx="53.0" cy="1019.0" r="4" fill="#ea580c"/>
+<text x="70.0" y="1024.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">Cached input is billed at a lower rate where caching is supported</text>
+<circle cx="53.0" cy="1045.0" r="4" fill="#ea580c"/>
+<text x="70.0" y="1050.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">Multiply by requests per day for a budget</text>
+<rect x="634.9" y="797.0" width="537.1" height="288.0" rx="16" fill="#faf8fe" stroke="#c4a6f7" stroke-width="2"/>
+<circle cx="664.8571428571429" cy="827" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="664.9" y="834.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">5</text>
+<rect x="686.9" y="810.0" width="356.8" height="36.0" rx="10" fill="#ede3fc" stroke="none" stroke-width="2"/>
+<text x="696.9" y="836.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Levers that cut tokens</text>
+<rect x="652.9" y="855.0" width="501.1" height="212.0" rx="8" fill="#ffffff" stroke="#c4a6f7" stroke-width="1.5"/>
+<path d="M660.9,855.0 H1146.0 Q1154.0,855.0 1154.0,863.0 V886.0 H652.9 V863.0 Q652.9,855.0 660.9,855.0z" fill="#ede3fc"/>
+<text x="731.1" y="875.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Lever</text>
+<text x="906.1" y="875.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Saves</text>
+<text x="1078.5" y="875.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Cost of it</text>
+<line x1="652.9" y1="886.0" x2="1154.0" y2="886.0" stroke="#d8c4fa" stroke-width="1"/>
+<text x="660.9" y="905.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">Prompt caching</text>
+<line x1="809.4" y1="886.0" x2="809.4" y2="936.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="817.4" y="905.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Repeated system prompt</text>
+<text x="817.4" y="924.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">and docs</text>
+<line x1="1002.9" y1="886.0" x2="1002.9" y2="936.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="1010.9" y="905.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Prompt must keep</text>
+<text x="1010.9" y="924.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">a stable prefix</text>
+<line x1="652.9" y1="936.0" x2="1154.0" y2="936.0" stroke="#d8c4fa" stroke-width="1"/>
+<text x="660.9" y="955.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">Fewer, better</text>
+<text x="660.9" y="974.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">chunks</text>
+<line x1="809.4" y1="936.0" x2="809.4" y2="986.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="817.4" y="955.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Retrieved context</text>
+<line x1="1002.9" y1="936.0" x2="1002.9" y2="986.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="1010.9" y="955.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Needs a reranker</text>
+<text x="1010.9" y="974.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">or eval</text>
+<line x1="652.9" y1="986.0" x2="1154.0" y2="986.0" stroke="#d8c4fa" stroke-width="1"/>
+<text x="660.9" y="1005.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">Summarize history</text>
+<line x1="809.4" y1="986.0" x2="809.4" y2="1017.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="817.4" y="1005.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Long conversations</text>
+<line x1="1002.9" y1="986.0" x2="1002.9" y2="1017.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="1010.9" y="1005.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Can drop details</text>
+<line x1="652.9" y1="1017.0" x2="1154.0" y2="1017.0" stroke="#d8c4fa" stroke-width="1"/>
+<text x="660.9" y="1036.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">Smaller model for</text>
+<text x="660.9" y="1055.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">easy steps</text>
+<line x1="809.4" y1="1017.0" x2="809.4" y2="1067.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="817.4" y="1036.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Price per token</text>
+<line x1="1002.9" y1="1017.0" x2="1002.9" y2="1067.0" stroke="#e5d8fb" stroke-width="1"/>
+<text x="1010.9" y="1036.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Needs routing and</text>
+<text x="1010.9" y="1055.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">tests</text>
+<rect x="28.0" y="1101.0" width="564.0" height="194.0" rx="16" fill="#f7fcf9" stroke="#96d6ae" stroke-width="2"/>
+<circle cx="58" cy="1131" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="1138.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">6</text>
+<rect x="80.0" y="1114.0" width="278.4" height="36.0" rx="10" fill="#def2e6" stroke="none" stroke-width="2"/>
+<text x="90.0" y="1140.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Common surprises</text>
+<rect x="46.0" y="1162.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(48.0,1164.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="76.0" y="1178.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Tool definitions resent on every call</text>
+<rect x="46.0" y="1193.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(48.0,1195.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="76.0" y="1209.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Each retry resends the whole prompt</text>
+<rect x="46.0" y="1224.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(48.0,1226.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="76.0" y="1240.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Long answers: output tokens cost more each</text>
+<rect x="46.0" y="1255.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(48.0,1257.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="76.0" y="1271.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Agents loop and re-read the same files</text>
+<rect x="608.0" y="1101.0" width="564.0" height="194.0" rx="16" fill="#fdfbf6" stroke="#e7ca8e" stroke-width="2"/>
+<circle cx="638.0" cy="1131" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="638.0" y="1138.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">7</text>
+<rect x="660.0" y="1114.0" width="231.2" height="36.0" rx="10" fill="#f8efdc" stroke="none" stroke-width="2"/>
+<text x="670.0" y="1140.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Key takeaways</text>
+<rect x="626.0" y="1162.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(628.0,1164.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="656.0" y="1178.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Log input and output tokens per request</text>
+<rect x="626.0" y="1193.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(628.0,1195.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="656.0" y="1209.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Put stable text first so it can be cached</text>
+<rect x="626.0" y="1224.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(628.0,1226.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="656.0" y="1240.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Budget by requests x tokens, then check the logs</text>
+<rect x="626.0" y="1255.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(628.0,1257.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="656.0" y="1271.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Cap output length where the task allows</text>
+<rect x="371.1" y="1315.0" width="457.7" height="44.0" rx="22" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="600.0" y="1344.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="bold" fill="#1d3a9e" text-anchor="middle">top30ongithub - top30-aieng field notes</text>
+<text x="28.0" y="1385.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#4b5675" text-anchor="start">Sources: Sennrich et al., Neural Machine Translation of Rare Words with Subword Units (2016): BPE subword tokens; Provider price and prompt-caching pages: output tokens are priced</text>
+<text x="28.0" y="1402.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#4b5675" text-anchor="start">above input tokens on major APIs as of the as_of date</text>
+<text x="1172.0" y="1417.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#4b5675" text-anchor="end">Accurate as of 2026-12</text>
+</svg>

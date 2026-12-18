@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="974" viewBox="0 0 1200 974" role="img" aria-label="AI Engineering Field Notes">
+<title>AI Engineering Field Notes</title>
+<rect width="1200" height="974" fill="#ffffff"/>
+<text x="600.0" y="166.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="92" font-weight="bold" fill="#7c3aed" text-anchor="middle">AI ENGINEERING</text>
+<text x="600.0" y="262.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="92" font-weight="bold" fill="#1d4ed8" text-anchor="middle">FIELD NOTES</text>
+<path d="M300.0,286.0 Q313.0,281.0 326.0,286.0 Q339.0,291.0 352.0,286.0 Q365.0,281.0 378.0,286.0 Q391.0,291.0 404.0,286.0 Q417.0,281.0 430.0,286.0 Q443.0,291.0 456.0,286.0 Q469.0,281.0 482.0,286.0 Q495.0,291.0 508.0,286.0 Q521.0,281.0 534.0,286.0 Q547.0,291.0 560.0,286.0 Q573.0,281.0 586.0,286.0 Q599.0,291.0 612.0,286.0 Q625.0,281.0 638.0,286.0 Q651.0,291.0 664.0,286.0 Q677.0,281.0 690.0,286.0 Q703.0,291.0 716.0,286.0 Q729.0,281.0 742.0,286.0 Q755.0,291.0 768.0,286.0 Q781.0,281.0 794.0,286.0 Q807.0,291.0 820.0,286.0 Q833.0,281.0 846.0,286.0 Q859.0,291.0 872.0,286.0 Q885.0,281.0 898.0,286.0 Q899.0,291.0 900.0,286.0" fill="none" stroke="#7c3aed" stroke-width="3.4" stroke-linecap="round"/>
+<text x="600.0" y="352.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="40" font-weight="bold" fill="#1e2a4a" text-anchor="middle">RETRIEVAL TO RELEASE</text>
+<g transform="translate(520.0,386.0) scale(6.6667)" fill="none" stroke="#1d4ed8" stroke-width="1.30" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></g>
+<g transform="translate(184.0,576.0) scale(2.1667)" fill="none" stroke="#2563eb" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></g>
+<text x="210.0" y="660.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Concepts in panels</text>
+<g transform="translate(444.0,576.0) scale(2.1667)" fill="none" stroke="#db2777" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g>
+<text x="470.0" y="660.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Commands you can run</text>
+<line x1="340.0" y1="576.0" x2="340.0" y2="686.0" stroke="#4b5675" stroke-width="1.5"/>
+<g transform="translate(704.0,576.0) scale(2.1667)" fill="none" stroke="#0d9488" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="730.0" y="660.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Checklists</text>
+<line x1="600.0" y1="576.0" x2="600.0" y2="686.0" stroke="#4b5675" stroke-width="1.5"/>
+<g transform="translate(964.0,576.0) scale(2.1667)" fill="none" stroke="#ea580c" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-6M11 20V9M16 20v-9M21 20V5"/></g>
+<text x="990.0" y="660.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Metrics with formulas</text>
+<line x1="860.0" y1="576.0" x2="860.0" y2="686.0" stroke="#4b5675" stroke-width="1.5"/>
+<text x="68.0" y="756.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="32" font-weight="bold" fill="#1e2a4a" text-anchor="start">Contents</text>
+<circle cx="86.0" cy="794" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="86.0" y="801.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">1</text>
+<text x="114.0" y="801.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="start">RAG + Evaluation</text>
+<circle cx="86.0" cy="838" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="86.0" y="845.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">2</text>
+<text x="114.0" y="845.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="start">LLM Judges + Guardrails</text>
+<circle cx="638.0" cy="794" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="638.0" y="801.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">3</text>
+<text x="666.0" y="801.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="start">Tokens + Cost</text>
+<rect x="371.1" y="894.0" width="457.7" height="44.0" rx="22" fill="#fdf6c9" stroke="#3b5bdb" stroke-width="2"/>
+<text x="600.0" y="923.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="bold" fill="#1d3a9e" text-anchor="middle">top30ongithub - top30-aieng field notes</text>
+</svg>

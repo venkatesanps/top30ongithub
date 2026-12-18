@@ -1,0 +1,5 @@
+{"name": "AI Engineering Field Notes", "tagline": "Retrieval to release",
+ "icon": "layers",
+ "features": [{"icon": "book", "label": "Concepts in panels"}, {"icon": "code", "label": "Commands you can run"},
+              {"icon": "check", "label": "Checklists"}, {"icon": "chart", "label": "Metrics with formulas"}],
+ "footer": "top30ongithub - top30-aieng field notes"}

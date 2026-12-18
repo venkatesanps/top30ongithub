@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills built in the top30ongithub kit",
-    "version": "0.32.0"
+    "version": "0.33.0"
   },
   "plugins": [
     {
@@ -81,8 +81,8 @@
     {
       "name": "top30-learn",
       "source": "./plugins/top30-learn",
-      "description": "ChatGPT-style learning commands: /mindmap (SVG, HTML, Mermaid, OPML), /sketchnotes (hand-drawn SVG), /flashcards (Anki, printable, spaced-repetition study page) and /educationalcomics (SVG pages plus image prompts), each with a linter, explainer-figures (one-idea SVG figures with sourced numbers and a layout linter), socratic-tutor (Jane Street's question-led tutor), plus study-pack builder and reviewer and figure-maker agents.",
-      "version": "0.3.0",
+      "description": "ChatGPT-style learning commands: /mindmap (SVG, HTML, Mermaid, OPML), /sketchnotes (hand-drawn SVG), /flashcards (Anki, printable, spaced-repetition study page) and /educationalcomics (SVG pages plus image prompts), each with a linter, explainer-figures (one-idea SVG figures with sourced numbers and a layout linter), socratic-tutor (Jane Street's question-led tutor), cheatsheet-poster (numbered cheat-sheet posters and series with a series linter and optional REA visual diff), plus study-pack builder and reviewer, figure-maker and cheatsheet-reviewer agents.",
+      "version": "0.4.0",
       "category": "education"
     },
     {

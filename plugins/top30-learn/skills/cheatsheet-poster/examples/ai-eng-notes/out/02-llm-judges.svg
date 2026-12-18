@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1478" viewBox="0 0 1200 1478" role="img" aria-label="2. LLM Judges + Guardrails">
+<title>2. LLM Judges + Guardrails</title>
+<rect width="1200" height="1478" fill="#ffffff"/>
+<text x="198.2" y="80.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="50" font-weight="bold" textLength="803.6" lengthAdjust="spacingAndGlyphs"><tspan fill="#1e2a4a">2. </tspan><tspan fill="#1d4ed8">LLM JUDGES</tspan><tspan fill="#1e2a4a"> + </tspan><tspan fill="#7c3aed">GUARDRAILS</tspan></text>
+<path d="M208.2,94.0 Q221.2,89.0 234.2,94.0 Q247.2,99.0 260.2,94.0 Q273.2,89.0 286.2,94.0 Q299.2,99.0 312.2,94.0 Q325.2,89.0 338.2,94.0 Q351.2,99.0 364.2,94.0 Q377.2,89.0 390.2,94.0 Q403.2,99.0 416.2,94.0 Q429.2,89.0 442.2,94.0 Q455.2,99.0 468.2,94.0 Q481.2,89.0 494.2,94.0 Q507.2,99.0 520.2,94.0 Q533.2,89.0 546.2,94.0 Q559.2,99.0 572.2,94.0 Q585.2,89.0 598.2,94.0 Q611.2,99.0 624.2,94.0 Q637.2,89.0 650.2,94.0 Q663.2,99.0 676.2,94.0 Q689.2,89.0 702.2,94.0 Q715.2,99.0 728.2,94.0 Q741.2,89.0 754.2,94.0 Q767.2,99.0 780.2,94.0 Q793.2,89.0 806.2,94.0 Q819.2,99.0 832.2,94.0 Q845.2,89.0 858.2,94.0 Q871.2,99.0 884.2,94.0 Q897.2,89.0 910.2,94.0 Q923.2,99.0 936.2,94.0 Q949.2,89.0 962.2,94.0 Q975.2,99.0 988.2,94.0 Q990.0,89.0 991.8,94.0" fill="none" stroke="#e0435c" stroke-width="3.4" stroke-linecap="round"/>
+<g transform="translate(52.0,34.0) scale(2.9167)" fill="none" stroke="#1d4ed8" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M4 7l-2 6a3 3 0 0 0 6 0zM20 7l-2 6a3 3 0 0 0 6 0z"/></g>
+<g transform="translate(1030.0,34.0) scale(2.9167)" fill="none" stroke="#e0a800" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></g>
+<circle cx="1154" cy="52" r="24" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.6"/><text x="1154.0" y="59.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1d4ed8" text-anchor="middle">2</text>
+<rect x="177.0" y="114.0" width="846.0" height="43.0" rx="21.5" fill="#fdf6c9" stroke="none" stroke-width="2"/>
+<text x="600.0" y="142.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#1e2a4a" text-anchor="middle">Grade outputs with a model you have tested, and block bad ones before users see them.</text>
+<rect x="28.0" y="179.0" width="590.9" height="340.0" rx="16" fill="#f7fafe" stroke="#9db9f6" stroke-width="2"/>
+<circle cx="58" cy="209" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="216.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">1</text>
+<rect x="80.0" y="192.0" width="286.4" height="36.0" rx="10" fill="#e0e9fc" stroke="none" stroke-width="2"/>
+<text x="90.0" y="218.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Judge vs guardrail</text>
+<rect x="46.0" y="237.0" width="554.9" height="80.0" rx="12" fill="#ecf8f1" stroke="#73c892" stroke-width="2"/>
+<g transform="translate(62.0,258.0) scale(1.5833)" fill="none" stroke="#16a34a" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M4 7l-2 6a3 3 0 0 0 6 0zM20 7l-2 6a3 3 0 0 0 6 0z"/></g>
+<text x="347.4" y="270.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="middle">A judge scores outputs offline, so you can</text>
+<text x="347.4" y="297.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="middle">compare versions.</text>
+<rect x="46.0" y="329.0" width="554.9" height="80.0" rx="12" fill="#eef3fd" stroke="#7ca1f3" stroke-width="2"/>
+<g transform="translate(62.0,350.0) scale(1.5833)" fill="none" stroke="#2563eb" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></g>
+<text x="347.4" y="362.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="middle">A guardrail runs on every request and can</text>
+<text x="347.4" y="389.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="middle">block or rewrite.</text>
+<rect x="46.0" y="421.0" width="554.9" height="80.0" rx="12" fill="#ecf8f1" stroke="#73c892" stroke-width="2"/>
+<g transform="translate(62.0,442.0) scale(1.5833)" fill="none" stroke="#16a34a" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></g>
+<text x="347.4" y="454.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="middle">Same rubric, two jobs: measure, then</text>
+<text x="347.4" y="481.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e2a4a" text-anchor="middle">protect.</text>
+<rect x="634.9" y="179.0" width="537.1" height="340.0" rx="16" fill="#fef7fa" stroke="#ef9ec2" stroke-width="2"/>
+<circle cx="664.8571428571429" cy="209" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="664.9" y="216.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">2</text>
+<rect x="686.9" y="192.0" width="173.6" height="36.0" rx="10" fill="#fae1ec" stroke="none" stroke-width="2"/>
+<text x="696.9" y="218.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Agreement</text>
+<rect x="652.9" y="237.0" width="501.1" height="60.0" rx="12" fill="#fcf0f5" stroke="#db2777" stroke-width="2"/>
+<text x="903.4" y="275.0" font-family="Georgia,'Times New Roman',serif" font-size="24" font-weight="normal" fill="#1e2a4a" text-anchor="middle">kappa = (p_o - p_e) / (1 - p_e)</text>
+<circle cx="659.9" cy="321.0" r="4" fill="#db2777"/>
+<text x="676.9" y="326.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">p_o: share of items where judge and human agree</text>
+<circle cx="659.9" cy="347.0" r="4" fill="#db2777"/>
+<text x="676.9" y="352.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">p_e: agreement expected by chance</text>
+<circle cx="659.9" cy="373.0" r="4" fill="#db2777"/>
+<text x="676.9" y="378.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">Cohen's kappa; 1 is perfect, 0 is chance</text>
+<rect x="28.0" y="535.0" width="1144.0" height="257.0" rx="16" fill="#f7fbfb" stroke="#92cfc9" stroke-width="2"/>
+<circle cx="58" cy="565" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="572.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">3</text>
+<rect x="80.0" y="548.0" width="411.2" height="36.0" rx="10" fill="#ddf0ee" stroke="none" stroke-width="2"/>
+<text x="90.0" y="574.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Build a judge you can trust</text>
+<rect x="46.0" y="593.0" width="200.8" height="135.0" rx="10" fill="#eef3fd" stroke="#87a9f4" stroke-width="2"/>
+<text x="146.4" y="615.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">1. Rubric</text>
+<g transform="translate(127.4,628.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 11h6M9 15h6M9 19h4"/></g>
+<text x="146.4" y="686.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">One criterion per</text>
+<text x="146.4" y="705.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">question, pass or fail</text>
+<path d="M250.8,660.5 L268.8,660.5 M260.7,664.4 L268.8,660.5 L260.7,656.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="272.8" y="593.0" width="200.8" height="135.0" rx="10" fill="#fceef4" stroke="#eb88b4" stroke-width="2"/>
+<text x="373.2" y="615.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#db2777" text-anchor="middle">2. Label</text>
+<g transform="translate(354.2,628.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 7a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M2 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M14 20c.5-2.5 1.8-4 4-4s3.5 1.5 4 4"/></g>
+<text x="373.2" y="686.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Humans grade 30-100 real</text>
+<text x="373.2" y="705.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">outputs</text>
+<path d="M477.6,660.5 L495.6,660.5 M487.5,664.4 L495.6,660.5 L487.5,656.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="499.6" y="593.0" width="200.8" height="135.0" rx="10" fill="#ecf6f5" stroke="#7ac4be" stroke-width="2"/>
+<text x="600.0" y="615.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#0d9488" text-anchor="middle">3. Prompt</text>
+<g transform="translate(581.0,628.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z M8 9h8M8 12h5"/></g>
+<text x="600.0" y="686.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Judge sees rubric, input</text>
+<text x="600.0" y="705.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">and output</text>
+<path d="M704.4,660.5 L722.4,660.5 M714.3,664.4 L722.4,660.5 L714.3,656.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="726.4" y="593.0" width="200.8" height="135.0" rx="10" fill="#fdf2ec" stroke="#f3a379" stroke-width="2"/>
+<text x="826.8" y="615.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#ea580c" text-anchor="middle">4. Agree?</text>
+<g transform="translate(807.8,628.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M4 7l-2 6a3 3 0 0 0 6 0zM20 7l-2 6a3 3 0 0 0 6 0z"/></g>
+<text x="826.8" y="686.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Compare judge with human</text>
+<text x="826.8" y="705.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">labels</text>
+<path d="M931.2,660.5 L949.2,660.5 M941.1,664.4 L949.2,660.5 L941.1,656.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="953.2" y="593.0" width="200.8" height="135.0" rx="10" fill="#f5effe" stroke="#b793f5" stroke-width="2"/>
+<text x="1053.6" y="615.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#7c3aed" text-anchor="middle">5. Use</text>
+<g transform="translate(1034.6,628.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 3 5 8 3 13H9C7 10 8 5 12 2zM9 15l-3 3 1 3 3-2M15 15l3 3-1 3-3-2M12 8a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3"/></g>
+<text x="1053.6" y="686.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Only after agreement is</text>
+<text x="1053.6" y="705.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">high</text>
+<path d="M1053.6,728.0 V754.0 H146.4 V734.0" fill="none" stroke="#1e2a4a" stroke-width="2"/>
+<path d="M146.4,748.0 L146.4,732.0 M150.3,740.1 L146.4,732.0 L142.5,740.1" fill="none" stroke="#1e2a4a" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="354.9" y="739.0" width="490.1" height="30.0" rx="15" fill="#f2ebfd" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="600.0" y="759.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="middle">Re-check agreement when the judge model or rubric changes</text>
+<rect x="28.0" y="808.0" width="626.7" height="307.0" rx="16" fill="#fef9f6" stroke="#f6b492" stroke-width="2"/>
+<circle cx="58" cy="838" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="845.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">4</text>
+<rect x="80.0" y="821.0" width="203.2" height="36.0" rx="10" fill="#fce8dd" stroke="none" stroke-width="2"/>
+<text x="90.0" y="847.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Judge biases</text>
+<rect x="46.0" y="866.0" width="590.7" height="231.0" rx="8" fill="#ffffff" stroke="#f6b492" stroke-width="1.5"/>
+<path d="M54.0,866.0 H628.7 Q636.7,866.0 636.7,874.0 V897.0 H46.0 V874.0 Q46.0,866.0 54.0,866.0z" fill="#fce8dd"/>
+<text x="145.9" y="886.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Bias</text>
+<text x="337.3" y="886.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">What happens</text>
+<text x="532.8" y="886.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Counter</text>
+<line x1="46.0" y1="897.0" x2="636.7" y2="897.0" stroke="#f9cdb6" stroke-width="1"/>
+<text x="54.0" y="916.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">Position</text>
+<line x1="245.8" y1="897.0" x2="245.8" y2="947.0" stroke="#fbdece" stroke-width="1"/>
+<text x="253.8" y="916.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Prefers the first of</text>
+<text x="253.8" y="935.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">two answers</text>
+<line x1="428.8" y1="897.0" x2="428.8" y2="947.0" stroke="#fbdece" stroke-width="1"/>
+<text x="436.8" y="916.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Swap order, average both</text>
+<text x="436.8" y="935.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">runs</text>
+<line x1="46.0" y1="947.0" x2="636.7" y2="947.0" stroke="#f9cdb6" stroke-width="1"/>
+<text x="54.0" y="966.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">Length</text>
+<line x1="245.8" y1="947.0" x2="245.8" y2="997.0" stroke="#fbdece" stroke-width="1"/>
+<text x="253.8" y="966.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Prefers longer answers</text>
+<line x1="428.8" y1="947.0" x2="428.8" y2="997.0" stroke="#fbdece" stroke-width="1"/>
+<text x="436.8" y="966.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Rubric rewards meeting</text>
+<text x="436.8" y="985.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">the need, not length</text>
+<line x1="46.0" y1="997.0" x2="636.7" y2="997.0" stroke="#f9cdb6" stroke-width="1"/>
+<text x="54.0" y="1016.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">Self-preference</text>
+<line x1="245.8" y1="997.0" x2="245.8" y2="1047.0" stroke="#fbdece" stroke-width="1"/>
+<text x="253.8" y="1016.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Rates its own model's</text>
+<text x="253.8" y="1035.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">style higher</text>
+<line x1="428.8" y1="997.0" x2="428.8" y2="1047.0" stroke="#fbdece" stroke-width="1"/>
+<text x="436.8" y="1016.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Judge from another model</text>
+<text x="436.8" y="1035.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">family</text>
+<line x1="46.0" y1="1047.0" x2="636.7" y2="1047.0" stroke="#f9cdb6" stroke-width="1"/>
+<text x="54.0" y="1066.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">Vague scale</text>
+<line x1="245.8" y1="1047.0" x2="245.8" y2="1097.0" stroke="#fbdece" stroke-width="1"/>
+<text x="253.8" y="1066.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">1-10 scores drift</text>
+<text x="253.8" y="1085.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">between runs</text>
+<line x1="428.8" y1="1047.0" x2="428.8" y2="1097.0" stroke="#fbdece" stroke-width="1"/>
+<text x="436.8" y="1066.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Binary pass/fail per</text>
+<text x="436.8" y="1085.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">criterion</text>
+<rect x="670.7" y="808.0" width="501.3" height="307.0" rx="16" fill="#faf8fe" stroke="#c4a6f7" stroke-width="2"/>
+<circle cx="700.6666666666666" cy="838" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="700.7" y="845.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">5</text>
+<rect x="722.7" y="821.0" width="260.8" height="36.0" rx="10" fill="#ede3fc" stroke="none" stroke-width="2"/>
+<text x="732.7" y="847.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Rubric questions</text>
+<rect x="688.7" y="866.0" width="225.7" height="177.0" rx="12" fill="#fdf2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<g transform="translate(700.7,878.0) scale(0.9167)" fill="none" stroke="#dc2626" stroke-width="3.00" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="730.7" y="896.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#dc2626" text-anchor="start">Vague</text>
+<text x="702.7" y="928.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">Rate the helpfulness of</text>
+<text x="702.7" y="951.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">this answer from 1 to</text>
+<text x="702.7" y="974.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">10.</text>
+<rect x="928.3" y="866.0" width="225.7" height="177.0" rx="12" fill="#f1f9f4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+<g transform="translate(940.3,878.0) scale(0.9167)" fill="none" stroke="#16a34a" stroke-width="3.00" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="970.3" y="896.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#16a34a" text-anchor="start">Checkable</text>
+<text x="942.3" y="928.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">Does every number in</text>
+<text x="942.3" y="951.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">the answer appear in</text>
+<text x="942.3" y="974.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">the source? Answer yes</text>
+<text x="942.3" y="997.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">or no, then quote the</text>
+<text x="942.3" y="1020.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">line.</text>
+<rect x="28.0" y="1131.0" width="676.8" height="211.0" rx="16" fill="#f7fcf9" stroke="#96d6ae" stroke-width="2"/>
+<circle cx="58" cy="1161" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="1168.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">6</text>
+<rect x="80.0" y="1144.0" width="317.6" height="36.0" rx="10" fill="#def2e6" stroke="none" stroke-width="2"/>
+<text x="90.0" y="1170.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Where guardrails sit</text>
+<rect x="46.0" y="1189.0" width="140.7" height="135.0" rx="10" fill="#eef3fd" stroke="#87a9f4" stroke-width="2"/>
+<text x="116.3" y="1211.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">Input</text>
+<g transform="translate(97.3,1224.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c1-4 4-6 8-6s7 2 8 6"/></g>
+<text x="116.3" y="1282.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Injection, PII,</text>
+<text x="116.3" y="1301.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">off-topic</text>
+<path d="M190.7,1256.5 L208.7,1256.5 M200.6,1260.4 L208.7,1256.5 L200.6,1252.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="212.7" y="1189.0" width="140.7" height="135.0" rx="10" fill="#fceef4" stroke="#eb88b4" stroke-width="2"/>
+<text x="283.0" y="1211.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#db2777" text-anchor="middle">Context</text>
+<g transform="translate(264.0,1224.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="283.0" y="1282.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Only allowed</text>
+<text x="283.0" y="1301.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">documents</text>
+<path d="M357.4,1256.5 L375.4,1256.5 M367.3,1260.4 L375.4,1256.5 L367.3,1252.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="379.4" y="1189.0" width="140.7" height="135.0" rx="10" fill="#ecf6f5" stroke="#7ac4be" stroke-width="2"/>
+<text x="449.8" y="1211.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#0d9488" text-anchor="middle">Output</text>
+<g transform="translate(430.8,1224.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="449.8" y="1282.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Schema, policy,</text>
+<text x="449.8" y="1301.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">citations</text>
+<path d="M524.1,1256.5 L542.1,1256.5 M534.0,1260.4 L542.1,1256.5 L534.0,1252.6" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="546.1" y="1189.0" width="140.7" height="135.0" rx="10" fill="#fdf2ec" stroke="#f3a379" stroke-width="2"/>
+<text x="616.4" y="1211.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#ea580c" text-anchor="middle">Action</text>
+<g transform="translate(597.4,1224.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9zM4 4l5 5M4 4l2-1 1 2"/></g>
+<text x="616.4" y="1282.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Allowlist, human</text>
+<text x="616.4" y="1301.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">approval</text>
+<rect x="720.8" y="1131.0" width="451.2" height="211.0" rx="16" fill="#fdfbf6" stroke="#e7ca8e" stroke-width="2"/>
+<circle cx="750.8" cy="1161" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="750.8" y="1168.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">7</text>
+<rect x="772.8" y="1144.0" width="231.2" height="36.0" rx="10" fill="#f8efdc" stroke="none" stroke-width="2"/>
+<text x="782.8" y="1170.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Key takeaways</text>
+<rect x="738.8" y="1192.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(740.8,1194.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="768.8" y="1208.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Measure the judge before trusting it</text>
+<rect x="738.8" y="1223.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(740.8,1225.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="768.8" y="1239.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Pass/fail per criterion beats one big score</text>
+<rect x="738.8" y="1254.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(740.8,1256.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="768.8" y="1270.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Guard inputs, outputs and tool calls</text>
+<rect x="738.8" y="1285.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(740.8,1287.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="768.8" y="1301.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Log every block, review samples weekly</text>
+<rect x="371.1" y="1362.0" width="457.7" height="44.0" rx="22" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="600.0" y="1391.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="bold" fill="#1d3a9e" text-anchor="middle">top30ongithub - top30-aieng field notes</text>
+<text x="28.0" y="1432.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#4b5675" text-anchor="start">Sources: Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023): position, verbosity and self-enhancement bias; Cohen, A Coefficient of Agreement for Nominal</text>
+<text x="28.0" y="1449.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#4b5675" text-anchor="start">Scales (1960); 30-100 labels: the calibration size top30-aieng llm-judge asks for, not a statistical rule</text>
+</svg>
