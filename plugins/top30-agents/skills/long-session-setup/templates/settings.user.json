@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": ["Read(~/.ssh/**)", "Read(~/.aws/**)", "Read(~/.config/gcloud/**)", "Read(~/.snowflake/**)"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "credentials": {
+      "envVars": [{ "name": "GITHUB_TOKEN", "mode": "deny" }, { "name": "[EVERY_TOKEN_YOU_EXPORT]", "mode": "deny" }]
+    }
+  },
+  "autoMode": {
+    "environment": ["$defaults", "Source control: [your GitHub org] and every repo under it"],
+    "allow": ["$defaults"],
+    "soft_deny": ["$defaults", "Deploying to production needs an explicit request naming the target"],
+    "hard_deny": ["$defaults", "Never send repository contents to third-party services"]
+  }
+}

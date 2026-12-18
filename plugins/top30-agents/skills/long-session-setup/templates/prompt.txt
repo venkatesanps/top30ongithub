@@ -1,0 +1,10 @@
+[What has to happen, why, and what is out of scope.]
+
+You're done when scripts/check.sh passes, including the tests in [folder]. Those tests check
+the result; solve the real problem, not only the cases they cover.
+
+I won't be watching, so make the small decisions yourself and commit as you go. If you can't
+reach something you need, or a test looks wrong, push what you have and say what is blocking you.
+
+Open a PR with how you tested it (and the output), the decisions you made, the risk, and how to
+revert it. Don't merge.
