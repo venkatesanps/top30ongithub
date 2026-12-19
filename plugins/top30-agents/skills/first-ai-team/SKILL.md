@@ -1,6 +1,6 @@
 ---
 name: first-ai-team
-description: Design a person's first small team of AI agents - pick one real use case, define 3 to 5 agents with contracts and short prompts, map the handoffs as a checked graph, choose a lean tool stack, set a QA plan and approval gates, and lay out a 7-day launch. Use when the user wants to build an AI team or multi-agent workflow from scratch, asks which agents they need, or shares a "build my AI team" prompt.
+description: Design a person's first small team of AI agents - pick one real use case, define 3 to 5 agents with contracts and short prompts, map the handoffs as a checked graph, choose a lean tool stack, set a QA plan and approval gates, lay out a 7-day launch - then scaffold it as a working Claude Code project (agents, hooks, skills, playbooks, memory, run.sh) and test its hooks. Use when the user wants to build an AI team or multi-agent workflow from scratch, asks which agents they need, shares a "build my AI team" prompt or an agent-team/ folder layout.
 ---
 
 # First AI team
@@ -83,3 +83,39 @@ item with the person approving the last step; day 7 review the numbers, cut what
 
 End the blueprint with **START HERE FIRST**: the single action for today, small enough to
 finish in under an hour.
+
+## 8. Scaffold it as a Claude Code project
+
+Turn the blueprint into files Claude Code loads: team rules, deny rules and four hooks, five
+agents, three skills, playbooks with a `checks.sh` that defines "done", a memory file the
+session-start hook loads, and `run.sh`.
+
+```bash
+K="python3 ${CLAUDE_PLUGIN_ROOT}/skills/first-ai-team/scripts/team_kit.py"
+$K init agent-team            # list what it will create
+$K init agent-team --write    # create it; never overwrites
+$K check agent-team           # settings, hooks, agents, skills, playbooks, memory, run.sh
+$K hook-test agent-team       # runs each hook with the JSON Claude Code sends
+```
+
+Rename or drop agents to match step 3 (keep a reviewer without Edit or Write), fill the `[...]`
+in README, memory and playbooks, and put the step-6 checks into `playbooks/checks.sh`. Check:
+`check` reports no errors and `hook-test` shows every line ok: the session-start hook prints
+memory, pre-tool-use blocks `rm -rf /`, a force push, `curl | bash` and publishing with exit 2,
+post-tool-use flags a broken JSON file, and stop sends Claude back (exit 2) until checks pass,
+then gives up after three tries. Start it with `./run.sh` or `./run.sh content "topic"`.
+
+Three things the usual "agent-team folder" pictures get wrong, which the scaffold handles:
+`memory/MEMORY.md` loads only because the session-start hook prints it; a PostToolUse hook
+can't undo an edit, it can only tell Claude what broke; and a hook blocks only with exit 2.
+
+## When it fails
+
+| Symptom | Fix |
+|---|---|
+| `check`: reviewer can edit | Give the reviewer `tools: Read, Grep, Glob, Bash`; it reports, the builder fixes |
+| `hook-test`: a pre-tool-use line fails | The pattern in `.claude/hooks/pre-tool-use.sh` doesn't match your command form; add it, and a deny rule too |
+| Stop loops for a long time | The retry cap is 3 per project; a check that can't pass needs fixing in `playbooks/checks.sh` |
+| Agents never get used | Their descriptions don't say when to use them; Claude delegates by description |
+| Memory isn't remembered | The session-start hook isn't wired (check `.claude/settings.json`) or MEMORY.md is over 200 lines |
+| `./run.sh` headless asks for approvals | Pass a permission mode: `run.sh` uses `--permission-mode auto`; on plans without auto mode use `acceptEdits` and deny rules |

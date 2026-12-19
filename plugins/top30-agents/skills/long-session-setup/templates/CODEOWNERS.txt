@@ -1,0 +1,12 @@
+# Everything that decides whether a change passes, plus the risky paths.
+# Only enforced when the branch rules require a code-owner review.
+/.github/            @[your-org]/[your-team]
+/.claude/            @[your-org]/[your-team]
+/scripts/check.sh    @[your-org]/[your-team]
+/tests/acceptance/   @[your-org]/[your-team]
+/REVIEW.md           @[your-org]/[your-team]
+# Dependency and build config, e.g.:
+# /package.json      @[your-org]/[your-team]
+# /pyproject.toml    @[your-org]/[your-team]
+# Risky paths (auth, payments, prod infra, migrations):
+# /src/auth/         @[your-org]/[your-team]

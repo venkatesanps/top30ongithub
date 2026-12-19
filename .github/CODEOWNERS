@@ -1,0 +1,9 @@
+# Files that decide whether a change passes, and what users install from this repo.
+# Enforced only when the branch rules require a code-owner review (see playbooks/long-running-sessions.md).
+/.github/            @venkatesanps
+/.claude/            @venkatesanps
+/.claude-plugin/     @venkatesanps
+/scripts/            @venkatesanps
+/tests/              @venkatesanps
+/catalog.json        @venkatesanps
+/REVIEW.md           @venkatesanps
