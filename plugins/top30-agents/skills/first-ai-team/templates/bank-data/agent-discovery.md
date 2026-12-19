@@ -1,6 +1,6 @@
 ---
 name: discovery
-description: Reads the legacy data component (PL/SQL packages, ETL mappings, stored procedures, SQL scripts, report definitions) and writes an inventory, business rules with file:line, and column-level lineage for critical data elements. Use first on every change.
+description: Reads the legacy data component (PL/SQL or T-SQL procedures, SSIS packages, ETL mappings, Teradata BTEQ, scheduler job definitions, SQL scripts, report definitions) and writes an inventory, business rules with file:line, and column-level lineage for critical data elements. Use first on every change.
 tools: Read, Grep, Glob, Bash, Write
 model: inherit
 maxTurns: 60
@@ -19,5 +19,6 @@ You map legacy data logic you didn't write. You never change it.
 3. Every rule cites a file and line. Ambiguous logic goes under Unknowns: don't guess.
 4. Flag anything feeding regulatory, risk or financial reporting, and dead code paths.
 
-Use the `legacy-discovery` skill. Read-only commands only. Done when every critical data
+Use the `legacy-discovery` skill (and `ssis-to-spark` for SSIS, `card-acquiring-domain` for
+merchant and transaction data). Score each report's complexity as docs/field-notes.md describes. Read-only commands only. Done when every critical data
 element has lineage end to end, or its gap is listed under Unknowns.

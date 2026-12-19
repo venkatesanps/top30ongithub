@@ -6,7 +6,7 @@ day to day. Two profiles:
 | Profile | For | What you get |
 |---|---|---|
 | `starter` | one person, one use case (content, product, growth) | 5 agents, 4 hooks, 3 skills, 3 playbooks, memory, `run.sh` |
-| `bank-data` | a data engineering and insights team in a bank or other regulated firm, modernizing pipelines, marts and reports | 9 agents, a control policy, fail-closed hooks with a hash-chained audit trail, kill switch, change-ID gate, segregation of duties, data scanning, evidence packs with maker-checker approvals, a pull-request gate, CODEOWNERS, a managed-settings example |
+| `bank-data` | a data engineering and insights team in a bank or other regulated firm, modernizing pipelines, streaming, marts and reports | 9 agents, 10 skills, 7 playbooks, field notes, a control policy, fail-closed hooks with a hash-chained audit trail, kill switch, change-ID gate, segregation of duties, data scanning, evidence packs with maker-checker approvals, a pull-request gate, CODEOWNERS, a managed-settings example |
 
 Most of this guide is about `bank-data`; the starter needs only sections 1, 2 and 4.
 
@@ -62,10 +62,19 @@ $K init . --profile bank-data \
    --target-stack "Snowflake + dbt + Airflow, Tableau" \
    --legacy-path ../legacy-card-risk           # dry run: lists what it will create
 $K init . --profile bank-data --initiative "Card risk mart to Snowflake" --write
+# or start from a preset stack and domain:
+$K init . --profile bank-data --stack gcp-spark --domain card-acquiring --initiative "Merchant data platform" --write
 $K check .                                     # expect: 0 errors
 $K hook-test .                                 # expect: every line ok
 git add -A && git commit -m "AI team scaffold" # then push and protect main
 ```
+
+**Presets.** `--stack gcp-spark` fills team.json for SQL Server/SSIS, Teradata and Autosys moving
+to BigQuery, BigLake/Iceberg, Dataplex, Pub/Sub, Spark (Java), Kafka and dbt, with Power BI;
+`--stack aws-snowflake` for Oracle PL/SQL, Informatica and Actuate moving to Snowflake on AWS, with
+Tableau. Both add `checks_examples` to copy into `checks`. `--domain card-acquiring` presets the
+critical data elements for merchant services data (hierarchy ids, amounts and currencies, the three
+date bases, fees, chargeback reason codes, tokens instead of card numbers).
 
 In an **existing repo**, run the same `init` at its root. It never overwrites a file: existing
 ones print `keep`, and for an existing `.gitignore` it prints the lines to add. If the repo
@@ -83,8 +92,11 @@ run.sh                       the only way to start a session: ./run.sh --change 
 .claude/agents/              discovery, planner, test-engineer, data-engineer, insights-analyst,
                              reconciler, reviewer, risk-reviewer, documenter
 .claude/skills/              legacy-discovery, parity-testing, data-reconciliation, report-parity,
-                             evidence-pack, change-record
-playbooks/                   assess, migrate-pipeline, migrate-report, reconcile, release-readiness
+                             ssis-to-spark, streaming-parity, warehouse-performance-cost,
+                             card-acquiring-domain, evidence-pack, change-record
+playbooks/                   assess, migrate-pipeline, migrate-ssis, build-streaming, migrate-report,
+                             reconcile, release-readiness
+docs/field-notes.md          lessons from earlier migrations; agents read it before planning
 controls/                    policy.json, checks.sh (stop gate), verify.py, data-handling.md,
                              ai-use-record.md, managed-settings.example.json
 changes/TEMPLATE/            plan, approvals, change record
@@ -129,6 +141,8 @@ branch, and while the kill switch is on.
 ./run.sh --change CHG0012345 assess "card risk mart"                        # headless playbook
 ./run.sh --change CHG0012345 migrate-pipeline "card txn daily load"
 ./run.sh --change CHG0012346 migrate-report "monthly delinquency report"
+./run.sh --change CHG0012347 migrate-ssis "LoadMerchantDaily.dtsx"
+./run.sh --change CHG0012348 build-streaming "authorization events to BigQuery"
 ./run.sh --dry-run --change CHG0012345 migrate-pipeline "x"                 # show the command only
 ```
 
@@ -162,7 +176,7 @@ each line to your log platform (for example `logger -t ai-team`).
 
 | Control | Enforced by | Limit |
 |---|---|---|
-| No production targets, GRANT/DROP, unloads, bucket copies, job triggers, publishing, deploys | `blocked_commands` + deny rules, checked before every command | Pattern-based: an unusual spelling can slip past. The warehouse role is the real boundary |
+| No production targets (warehouse, BigQuery, Kafka, Teradata), GRANT/DROP, unloads and exports, bucket copies, cluster submits, Kafka topic/offset changes, scheduler and CI/CD triggers, SSIS runs, publishing, deploys | `blocked_commands` + deny rules, checked before every command | Pattern-based: an unusual spelling can slip past. The warehouse role is the real boundary |
 | Egress allowlist | URLs in commands, WebFetch, MCP tools; web search off | A program the agent runs can still open connections. Pair with the sandbox network allowlist in managed settings |
 | Data scanning | prompts, written files, tool output | Finds card numbers (Luhn), national IDs, IBANs and common secrets; not names, addresses or encoded data |
 | Segregation of duties | agents' `tools:` lists (reviewers can't edit); per-agent write paths in the policy | Path rules apply when Claude Code reports `agent_type` for subagent tool calls. Check the `agent` field in your audit records; if it's empty, the `tools:` lists are what holds |
@@ -214,6 +228,15 @@ decides what applies; treat this mapping as a starting point for your risk partn
 | CI: "changed after the evidence was built" | Rebuild with `python3 controls/verify.py evidence <ID>` and commit |
 | Audit `agent` field always empty | Your Claude Code version doesn't report subagents to hooks; per-agent write paths aren't enforced, the `tools:` lists still are |
 | Hooks don't run in a cloud session | Cloud threads in a Claude project don't apply a repository's `.claude/settings.json` hooks. Use this team in a local terminal, or deliver the controls as server-managed settings |
+
+## Field notes
+
+`docs/field-notes.md` carries lessons from 20+ years of data engineering in card acquiring and
+merchant services: rewrite rather than translate when leaving Oracle, why status tables built on
+row-level locks stall in a cloud warehouse, idempotent date-partitioned refiners at around half a
+billion transactions a day, scoring legacy reports before migrating them, sharing lineage with
+product owners who have no tool access, domain-based SLOs, and using AI tools in a restricted
+environment. The agents read it before planning; add your team's lessons at the bottom.
 
 ## Related kit pieces
 

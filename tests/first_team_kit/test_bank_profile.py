@@ -33,15 +33,20 @@ def main():
     code, out = run(K, "init", team, "--profile", "bank-data")
     check(code == 0 and not team.exists() and "create  controls/policy.json" in out, "bank init dry run writes nothing")
     code, out = run(K, "init", team, "--profile", "bank-data", "--write", "--initiative", "Card risk mart",
-                    "--target-stack", "Snowflake + dbt")
+                    "--target-stack", "Snowflake + dbt", "--stack", "gcp-spark", "--domain", "card-acquiring")
     want = [".claude/CLAUDE.md", ".claude/settings.json", ".claude/hooks/guard.sh", ".claude/hooks/guard.py",
             ".claude/hooks/scan.py", ".claude/agents/data-engineer.md", ".claude/agents/insights-analyst.md",
-            ".claude/agents/risk-reviewer.md", ".claude/skills/report-parity/SKILL.md", "controls/policy.json",
+            ".claude/agents/risk-reviewer.md", ".claude/skills/report-parity/SKILL.md",
+            ".claude/skills/ssis-to-spark/SKILL.md", ".claude/skills/streaming-parity/SKILL.md",
+            ".claude/skills/warehouse-performance-cost/SKILL.md", ".claude/skills/card-acquiring-domain/SKILL.md",
+            "playbooks/migrate-ssis.md", "playbooks/build-streaming.md", "docs/field-notes.md", "controls/policy.json",
             "controls/checks.sh", "controls/verify.py", "playbooks/migrate-report.md", "changes/TEMPLATE/plan.md",
             ".github/CODEOWNERS", ".github/workflows/ai-controls.yml", ".gitignore", "team.json", "run.sh"]
     check(all((team / w).is_file() for w in want), f"bank init creates the layout: {[w for w in want if not (team / w).is_file()]}")
     tj = json.loads((team / "team.json").read_text())
     check(tj["initiative"] == "Card risk mart" and tj["target"]["stack"] == "Snowflake + dbt", "init fills team.json")
+    check(tj["insights"]["bi_tool"] == "Power BI" and tj["checks_examples"] and "terminal_id" in tj["critical_data_elements"]
+          and "SSIS" in tj["legacy"]["stack"], "--stack and --domain presets fill team.json (explicit stacks win)")
     check(os.access(team / ".claude/hooks/guard.sh", os.X_OK), "hook scripts are executable")
 
     code, out = run(K, "check", team, "--json")

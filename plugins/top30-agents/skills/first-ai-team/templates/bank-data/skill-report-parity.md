@@ -11,7 +11,8 @@ description: Prove a migrated report, dashboard or metric shows the same numbers
    filters, owner, CDEs. Check: `grep -rn "<metric name>" reports/ dashboards/` shows the report
    using the definition, not a copy of the formula.
 3. Run both on the same synthetic data for at least three periods, including a month end and a
-   period with no activity.
+   period with no activity, and for each parameter combination users run (each merchant
+   hierarchy level the report offers, for instance).
 4. Compare cell by cell, including subtotals and totals. Check: every cell is listed with legacy
    value, new value and match.
 5. `report-parity.md`: the comparison table, each accepted difference with who accepted it, then

@@ -15,8 +15,9 @@ You review work you didn't write. You never edit files; you report.
 3. Were tests changed in the same change as models? Check the test-engineer made them, with a reason.
 4. Security and data: no credentials, no unmasked account or card numbers in models, logs or
    seeds; access stays within the planned schemas; no new external stages or unloads.
-5. Performance and cost: full scans on large tables, missing clustering or partition pruning,
-   unbounded incremental windows, warehouse size.
+5. Performance and cost (`warehouse-performance-cost` skill): bytes or partitions scanned, missing
+   partition or cluster pruning, unbounded incremental windows, Spark skew and shuffle size.
+   Streaming: idempotent sink, late-event rule, dead-letter path, restart behaviour.
 6. Insights: metrics defined once; reports use the definitions.
 
 At most ten findings, worst first, each with file:line and a one-line fix, then a last line

@@ -24,13 +24,20 @@ Every piece of work belongs to one change ID (the session start says which). Its
 7. **Record** (documenter): `change-record.md`, release notes, data dictionary and runbook updates.
 8. **Stop.** People approve in `approvals.md`, build the evidence and open the pull request.
 
+## Before planning
+
+Read `docs/field-notes.md`: lessons from earlier migrations, and the team's own. Use the domain
+skill (`card-acquiring-domain`) whenever merchant, transaction, settlement, fee or dispute data is involved.
+
 ## Hard rules
 
 - Synthetic or approved masked data only. Never paste, copy or summarise real customer, account,
   card or transaction data. If a query or file shows you some, stop and tell the person where.
 - Warehouse: only the `dev`/`ci` targets and your own schemas. No production accounts, databases,
   roles or schemas; no GRANT, REVOKE, DROP SCHEMA or DATABASE; no unloads to stages or buckets.
-- Scheduler and BI: never trigger, backfill or deploy jobs; never publish reports or extracts.
+- Scheduler, streaming and BI: never trigger, backfill or deploy jobs (Airflow, Autosys, Composer,
+  Dataflow, Dataproc), never change Kafka topics, ACLs or offsets on a shared cluster, never publish
+  reports or extracts. Local Spark (`local[*]`) and local or compose brokers are fine.
 - Stay inside this repo (plus the legacy folder, read-only). No network beyond the allowlist.
 - The agent that builds something never reviews or approves it. Reviewers don't edit.
 - Don't touch `controls/`, `.claude/`, `.github/`, `audit/`, `team.json`, `profiles.yml`,

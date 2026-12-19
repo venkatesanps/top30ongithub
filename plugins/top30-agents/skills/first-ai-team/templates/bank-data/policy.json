@@ -12,6 +12,58 @@
   ],
   "blocked_commands": [
     {
+      "pattern": "\\bbq\\s+(rm|cp|extract|load|mk\\s+--transfer_config|update\\s+--(set_iam|source))\\b",
+      "reason": "removing, copying, exporting or loading BigQuery data outside the build; the pipeline does that"
+    },
+    {
+      "pattern": "\\bbq\\b.*(--project_id|--project)[= ]*\\S*(prod|prd|live)|\\bbq\\b[^|;]*\\b(prod|prd|live)[-_a-z0-9]*[:.]",
+      "reason": "using a production BigQuery project or dataset"
+    },
+    {
+      "pattern": "(?i)\\bexport\\s+data\\s+options\\b|\\bload\\s+data\\s+(overwrite\\s+)?into\\b.*\\bfrom\\s+files\\b",
+      "reason": "moving data in or out of the warehouse with EXPORT/LOAD DATA"
+    },
+    {
+      "pattern": "\\bgcloud\\s+(storage\\s+(cp|mv|rm|rsync)|dataproc\\s+(jobs\\s+submit|clusters\\s+(create|delete|update))|dataflow\\s+(jobs\\s+run|flex-template\\s+run|jobs\\s+cancel)|dataplex\\s+\\S+\\s+(create|delete|update)|pubsub\\s+(topics\\s+(publish|delete)|subscriptions\\s+(delete|seek))|composer\\s+environments\\s+run|projects\\s+(add|remove)-iam-policy-binding)\\b",
+      "reason": "running, changing or moving data on a cloud data service; deployments go through CI/CD"
+    },
+    {
+      "pattern": "\\bspark-submit\\b.*(--master|--deploy-mode|--conf\\s+spark\\.\\S*=)\\S*\\s*\\S*(prod|prd|live|yarn-cluster)",
+      "reason": "submitting a Spark job to a shared or production cluster; run Spark locally (local[*]) on synthetic data"
+    },
+    {
+      "pattern": "^(?!.*(--bootstrap-server|--broker-list|-b)[= ]*(localhost|127\\.0\\.0\\.1|kafka:9092|broker:9092)\\b).*\\bkafka-(topics|configs|acls|consumer-groups|reassign-partitions|delete-records|leader-election|storage)(\\.sh)?\\b.*(--create|--delete|--alter|--add|--remove|--reset-offsets|--execute|format)",
+      "reason": "changing Kafka topics, ACLs, configs or consumer offsets (localhost and the compose broker are allowed)"
+    },
+    {
+      "pattern": "^(?!.*(--bootstrap-server|--broker-list|-b)[= ]*(localhost|127\\.0\\.0\\.1|kafka:9092|broker:9092)\\b).*\\bkafka-(console-producer|avro-console-producer|producer-perf-test)(\\.sh)?\\b|\\bkcat\\b.*\\s-P\\b|\\bkafkacat\\b.*\\s-P\\b",
+      "reason": "producing to a Kafka cluster; use the embedded or containerised broker in tests (localhost and the compose broker are allowed)"
+    },
+    {
+      "pattern": "(--bootstrap-server|-b)[= ]*\\S*(prod|prd|live)",
+      "reason": "connecting to a production Kafka cluster"
+    },
+    {
+      "pattern": "\\bsendevent\\b|(^|[;&|(]\\s*)(jil|autorep\\s+-J\\s+\\S+\\s+-d)\\b",
+      "reason": "changing or forcing scheduler (Autosys) jobs; job definitions go through the release process"
+    },
+    {
+      "pattern": "\\b(dtexec|dtutil)\\b|\\bisserverexec\\b|\\bcatalog\\.start_execution\\b",
+      "reason": "running or deploying SSIS packages; read the .dtsx files instead"
+    },
+    {
+      "pattern": "\\b(bteq|tpt|tbuild|fastload|mload|fexp)\\b.*(prod|prd|live|\\.logon)",
+      "reason": "connecting to a production Teradata system"
+    },
+    {
+      "pattern": "\\b(tkn\\s+(pipeline|task)\\s+start|jenkins-cli\\b.*\\bbuild\\b|glab\\s+(ci\\s+run|pipeline\\s+run)|curl\\b.*/job/\\S+/build)\\b",
+      "reason": "triggering a CI/CD pipeline; a person or the merge does that"
+    },
+    {
+      "pattern": "\\b(mongoexport|mongodump|mongorestore|mongoimport|bcp\\s+\\S+\\s+(out|queryout|in))\\b",
+      "reason": "bulk export or import of database data"
+    },
+    {
       "pattern": "\\bdbt\\b.*(--target|-t)[= ]*\\S*(prod|prd|live)",
       "reason": "running dbt against a production target; agents use the dev or ci target"
     },
@@ -165,7 +217,12 @@
     "**/*.hyper",
     "**/*.tde",
     "**/*.pbix",
-    "extracts/**"
+    "extracts/**",
+    "**/*service-account*.json",
+    "**/application_default_credentials.json",
+    "**/client.properties",
+    "**/*.keytab",
+    "**/jaas.conf"
   ],
   "extra_read_roots": [],
   "restricted_write": [
@@ -204,6 +261,7 @@
       "seeds/synthetic/**",
       "models/**/*_tests.yml",
       "contracts/**",
+      "fixtures/events/**",
       "changes/*/parity-report.md"
     ],
     "data-engineer": [
@@ -216,6 +274,12 @@
       "sql/**",
       "src/**",
       "migrations/**",
+      "spark/**",
+      "streaming/**",
+      "api/**",
+      "schemas/**",
+      "jobs/**",
+      "dataflow/**",
       "changes/*/notes/**"
     ],
     "insights-analyst": [
@@ -224,7 +288,8 @@
       "reports/**",
       "dashboards/**",
       "changes/*/report-parity.md",
-      "changes/*/notes/**"
+      "changes/*/notes/**",
+      "rollups/**"
     ],
     "reconciler": [
       "recon/**",

@@ -116,17 +116,20 @@ mappings and legacy reports moving to a cloud warehouse, dbt and a BI tool), use
 profile instead of steps 1-8's starter. It's the same idea with controls a risk partner can inspect.
 
 ```bash
-$K init data-team --profile bank-data --initiative "Card risk mart" \
-   --legacy-stack "Oracle PL/SQL + ETL mappings" --target-stack "Snowflake + dbt" --write
+$K init data-team --profile bank-data --stack gcp-spark --domain card-acquiring \
+   --initiative "Merchant data platform" --write     # or --stack aws-snowflake
 $K check data-team            # policy, segregation of duties, hooks, CI, CODEOWNERS
-$K hook-test data-team        # 76 decisions: prod, data movement, secrets, SoD, kill switch, fail-closed, audit
+$K hook-test data-team        # 88 decisions: prod, data movement, secrets, SoD, kill switch, fail-closed, audit
 cd data-team && ./run.sh --change CHG0012345 --new-branch migrate-pipeline "card txn daily load"
 $K evidence data-team CHG0012345     # after people sign approvals.md
 $K audit-verify data-team            # independent check of the hash chains
 ```
 
 What it adds: nine agents (discovery with column lineage, planner, test-engineer, data-engineer,
-insights-analyst, reconciler, reviewer, risk-reviewer, documenter); `controls/policy.json` for
+insights-analyst, reconciler, reviewer, risk-reviewer, documenter); ten skills including SSIS to
+Spark, streaming parity (Kafka, Pub/Sub), warehouse cost (BigQuery, Snowflake) and card-acquiring
+domain checks; playbooks for pipelines, SSIS, streaming and reports; field notes from 20+ years of
+card-acquiring data engineering; `controls/policy.json` for
 blocked commands (production targets, GRANT/DROP, unloads, bucket copies, job triggers, report
 publishing, deploys), egress and MCP allowlists, protected files and per-agent write paths; one
 fail-closed hook program that enforces it and writes a hash-chained audit record per decision; a

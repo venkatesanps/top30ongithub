@@ -10,7 +10,12 @@ description: Inventory a legacy data component (PL/SQL packages, ETL mappings, s
 2. Follow the logic, by stack:
    PL/SQL `grep -niE "procedure|function|cursor|insert into|update |merge into|delete from|execute immediate" file`;
    ETL mapping XML `grep -oE 'TRANSFORMATION [^>]*NAME="[^"]*"|SOURCE NAME="[^"]*"|TARGET NAME="[^"]*"' file`;
-   report definitions: the data source queries, computed fields and filters.
+   SSIS `.dtsx` `grep -oE 'DTS:ObjectName="[^"]*"|componentClassID="[^"]*"' pkg.dtsx`;
+   T-SQL `grep -niE "create proc|merge |insert into|update |cursor" file`;
+   Teradata BTEQ `grep -niE "\.import|\.export|insert into|update |merge into" file`;
+   scheduler JIL `grep -nE "insert_job|condition|command|box_name" file.jil` for dependencies;
+   report definitions (Actuate `.BAS`, others): data source queries, computed fields, filters and
+   the parameters that switch sections on and off.
    Check: every object in the inventory has upstream and downstream filled in.
 3. Lineage: for each critical data element in team.json, source column → each transformation
    (file:line) → target column → report field. Check: no hop without a reference; dynamic SQL
@@ -18,7 +23,9 @@ description: Inventory a legacy data component (PL/SQL packages, ETL mappings, s
 4. Rules: one numbered sentence each with `file:line`. Watch for implicit rules: NVL/COALESCE
    defaults, TRUNC on dates, ROUND vs TRUNC on amounts, ORDER BY that later steps rely on,
    DISTINCT hiding duplicates, outer joins that drop rows through a WHERE clause.
-5. Unknowns: runtime parameters, lookup tables maintained by hand, tribal knowledge.
+5. Reports: score each one (parameters, sections, data sources, logic, performance, 1-5 each;
+   5-25 total, green/yellow/red) so the planner can order the work.
+6. Unknowns: runtime parameters, lookup tables maintained by hand, tribal knowledge.
 
 ## When it fails
 
