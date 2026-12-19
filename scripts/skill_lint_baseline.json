@@ -8,7 +8,6 @@
  "plugins/top30-agents/skills/agent-pattern-picker::step-verifies": 2,
  "plugins/top30-agents/skills/agent-setup-audit::error-recovery": 1,
  "plugins/top30-agents/skills/agent-setup-audit::step-verifies": 3,
- "plugins/top30-agents/skills/first-ai-team::error-recovery": 1,
  "plugins/top30-agents/skills/first-ai-team::step-command": 4,
  "plugins/top30-agents/skills/first-ai-team::step-verifies": 1,
  "plugins/top30-agents/skills/goal-writer::error-recovery": 1,
