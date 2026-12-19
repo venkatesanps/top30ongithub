@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Edit(./controls/**)",
+      "Edit(./.claude/**)",
+      "Edit(./audit/**)",
+      "WebSearch",
+      "Bash(sudo *)",
+      "Bash(ssh *)",
+      "Bash(git push --force*)",
+      "Bash(gh pr merge*)",
+      "Bash(terraform apply*)",
+      "Bash(kubectl apply*)"
+    ]
+  },
+  "allowManagedPermissionRulesOnly": true,
+  "availableModels": ["[approved model alias, e.g. sonnet]"],
+  "enforceAvailableModels": true,
+  "allowedMcpServers": [],
+  "allowManagedMcpServersOnly": true,
+  "strictKnownMarketplaces": [
+    { "source": "github", "repo": "[your-org/approved-plugins]" }
+  ],
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": ["github.com", "pypi.org", "files.pythonhosted.org", "registry.npmjs.org"],
+      "allowManagedDomainsOnly": true
+    }
+  },
+  "cleanupPeriodDays": 30,
+  "companyAnnouncements": ["AI agents: synthetic data only, no production access. Controls: [link to your policy]."]
+}

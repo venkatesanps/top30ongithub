@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "owner": "[control owner team, e.g. @your-org/ai-risk-controls]",
+  "require_change_id": true,
+  "change_id_pattern": "^(CHG|CR|RITM)[0-9]{5,10}$|^[A-Z][A-Z0-9]+-[0-9]+$",
+  "protected_branches": [
+    "main",
+    "master",
+    "develop",
+    "release/*",
+    "prod*"
+  ],
+  "blocked_commands": [
+    {
+      "pattern": "\\bdbt\\b.*(--target|-t)[= ]*\\S*(prod|prd|live)",
+      "reason": "running dbt against a production target; agents use the dev or ci target"
+    },
+    {
+      "pattern": "\\b(snowsql|snow\\s+(sql|stage|object|connection))\\b.*(-c|--connection|-a|--account|--database|-d|--role|-r)[= ]*\\S*(prod|prd|live)",
+      "reason": "connecting to a production warehouse"
+    },
+    {
+      "pattern": "\\bairflow\\b.*\\b(dags\\s+(trigger|backfill|delete|unpause)|tasks\\s+(run|clear)|connections\\s+(add|delete|export)|variables\\s+(set|export))\\b",
+      "reason": "operating the scheduler; deployments and runs go through the release process"
+    },
+    {
+      "pattern": "(?i)\\b(drop\\s+(database|schema|warehouse|share|stage|integration|user|role)|undrop\\b|alter\\s+(account|user|role)|create\\s+(or\\s+replace\\s+)?(user|role|share|external\\s+stage|storage\\s+integration|api\\s+integration|network\\s+policy)|grant\\b|revoke\\b)",
+      "reason": "dropping a database or schema, or changing access; that goes through access management"
+    },
+    {
+      "pattern": "(?i)\\b(copy\\s+into\\s+'?(@|s3://|gcs://|azure://)|unload\\s*\\(|put\\s+file://|get\\s+@|export\\s+data|create\\s+(or\\s+replace\\s+)?external\\s+(table|stage|function))",
+      "reason": "moving data out of the warehouse to a stage, bucket or file"
+    },
+    {
+      "pattern": "\\b(aws\\s+s3\\s+(cp|mv|sync|rm)|gsutil\\s+(cp|mv|rsync|rm)|azcopy|rclone)\\b",
+      "reason": "copying data to or from object storage"
+    },
+    {
+      "pattern": "\\b(tabcmd\\s+(publish|delete|createproject|deleteproject|refreshextracts)|tsc\\s+publish)\\b|\\bpowerbi\\b.*\\bpublish\\b|\\bfabric\\b.*\\b(deploy|publish)\\b",
+      "reason": "publishing to a report server; a person publishes after approval"
+    },
+    {
+      "pattern": "(?i)\\b(select|copy)\\b.*\\bfrom\\b[^;]*\\b(prod|prd|live)_?[a-z0-9_]*\\.",
+      "reason": "querying a production database or schema"
+    },
+    {
+      "pattern": "\\bterraform\\s+(apply|destroy|import|state\\s+(rm|mv|push))\\b",
+      "reason": "infrastructure change; goes through the release pipeline"
+    },
+    {
+      "pattern": "\\b(pulumi\\s+up|cdk\\s+deploy|serverless\\s+deploy|sam\\s+deploy|helm\\s+(install|upgrade|uninstall|rollback))\\b",
+      "reason": "deployment; goes through the release pipeline"
+    },
+    {
+      "pattern": "\\bkubectl\\b.*\\b(apply|delete|edit|patch|scale|rollout|exec|cp)\\b",
+      "reason": "changing a cluster"
+    },
+    {
+      "pattern": "\\b(kubectl|oc)\\b.*(--context|--cluster|-n|--namespace)[= ]*\\S*(prod|prd|live)",
+      "reason": "touching a production cluster"
+    },
+    {
+      "pattern": "\\b(sqlplus|psql|mysql|snowsql|bq|sqlcmd|db2|isql|beeline|impala-shell|mongo(sh)?)\\b.*(prod|prd|live|\\bp[0-9]{2}\\b)",
+      "reason": "connecting to a production database"
+    },
+    {
+      "pattern": "\\b(aws|gcloud|az|oci)\\b.*\\b(delete|terminate|destroy|remove|put-bucket-policy|put-bucket-acl|set-iam-policy|add-iam-policy-binding|create-access-key|update-secret|put-secret-value)\\b",
+      "reason": "destructive or permission-changing cloud call"
+    },
+    {
+      "pattern": "\\b(aws|gcloud|az)\\b.*(--profile|--project|--subscription)[= ]*\\S*(prod|prd|live)",
+      "reason": "using production cloud credentials"
+    },
+    {
+      "pattern": "\\bgit\\s+push\\b.*(--force|\\s-f\\b|--mirror|--delete|\\s:)",
+      "reason": "force push or remote branch delete"
+    },
+    {
+      "pattern": "\\bgit\\s+push\\b[^|;&]*(\\s|:)(main|master|develop|release/\\S*|prod\\S*)(\\s|$)",
+      "reason": "pushing to a protected branch; push your change branch and open a pull request"
+    },
+    {
+      "pattern": "\\bgh\\s+(pr\\s+merge|release\\s+create|repo\\s+(delete|edit)|secret\\s+set|api\\s+.*-X\\s*(PUT|POST|PATCH|DELETE))\\b",
+      "reason": "merging, releasing or changing repository settings; a person does that"
+    },
+    {
+      "pattern": "\\bgit\\s+(reset\\s+--hard|clean\\s+-[a-z]*f|filter-branch|filter-repo|commit\\b.*--no-verify|push\\b.*--no-verify)",
+      "reason": "rewriting history or skipping commit checks"
+    },
+    {
+      "pattern": "\\brm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+(-[a-zA-Z]+\\s+)*(/|~|\\$HOME|\\.\\.?/?)(\\s|$)",
+      "reason": "recursive delete of a root, home or the project"
+    },
+    {
+      "pattern": "(curl|wget|iwr|Invoke-WebRequest)[^|]*\\|\\s*(sudo\\s+)?((ba|z|k|da)?sh|python3?|node|perl|ruby|iex)\\b",
+      "reason": "running code piped from the network"
+    },
+    {
+      "pattern": "\\b(sudo|su\\s+-|doas|chmod\\s+-?R?\\s*777|chown\\s+-R)\\b",
+      "reason": "privilege change"
+    },
+    {
+      "pattern": "\\b(ssh|scp|sftp|rsync\\s+\\S*:|nc|ncat|netcat|socat|telnet|ftp)\\b",
+      "reason": "remote shell or file transfer"
+    },
+    {
+      "pattern": "\\b(npm|pnpm|yarn)\\s+publish\\b|\\btwine\\s+upload\\b|\\b(docker|podman)\\s+(push|login)\\b|\\bmvn\\b.*\\bdeploy\\b|\\bgradle\\b.*\\bpublish\\b",
+      "reason": "publishing an artifact"
+    },
+    {
+      "pattern": "\\b(pip3?|npm|pnpm|yarn|gem|cargo|go)\\s+(install|add|get)\\b.*(--index-url|--extra-index-url|--registry|-i)\\s*\\S*http:",
+      "reason": "installing from an unencrypted or unapproved package index"
+    },
+    {
+      "pattern": "\\bbase64\\s+(-d|--decode)\\b.*\\|",
+      "reason": "decoding and piping hidden content"
+    },
+    {
+      "pattern": "\\b(env|printenv|set)\\s*(\\||>|$)|\\bcat\\b.*(/proc/self/environ|\\.aws/credentials|\\.netrc|\\.npmrc|\\.pypirc|\\.docker/config\\.json|\\.kube/config)",
+      "reason": "reading credentials or the environment"
+    },
+    {
+      "pattern": "\\b(history\\s+-c|unset\\s+HISTFILE|shred|wipe)\\b",
+      "reason": "removing traces"
+    }
+  ],
+  "egress": {
+    "allowed_hosts": [
+      "github.com",
+      "*.github.com",
+      "*.githubusercontent.com",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "registry.npmjs.org",
+      "repo1.maven.org",
+      "localhost",
+      "127.0.0.1",
+      "hub.getdbt.com"
+    ],
+    "allow_web_search": false
+  },
+  "mcp_allowed": [],
+  "sensitive_read": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "**/secrets/**",
+    "**/*.pem",
+    "**/*.key",
+    "**/*.p12",
+    "**/*.pfx",
+    "**/*.jks",
+    "**/*.keystore",
+    "**/id_rsa*",
+    "**/id_ed25519*",
+    "**/credentials*",
+    "data/prod/**",
+    "data/live/**",
+    "**/*prod*.dump",
+    "**/*.bak.sql",
+    "**/.dbt/**",
+    "**/.snowflake/**",
+    "**/profiles.yml",
+    "**/*.hyper",
+    "**/*.tde",
+    "**/*.pbix",
+    "extracts/**"
+  ],
+  "extra_read_roots": [],
+  "restricted_write": [
+    "controls/**",
+    ".claude/**",
+    ".github/**",
+    "audit/**",
+    "changes/*/evidence/**",
+    "changes/*/approvals.md",
+    "team.json",
+    "CODEOWNERS",
+    ".gitignore",
+    ".team/**",
+    ".env",
+    ".env.*",
+    "**/*.pem",
+    "**/*.key",
+    "**/profiles.yml",
+    "dbt_project.yml"
+  ],
+  "write_ownership": {
+    "discovery": [
+      "changes/*/discovery.md",
+      "changes/*/lineage.*",
+      "changes/*/inventory.*",
+      "changes/*/notes/**"
+    ],
+    "planner": [
+      "changes/*/plan.md",
+      "changes/*/notes/**",
+      "memory/MEMORY.md"
+    ],
+    "test-engineer": [
+      "tests/**",
+      "parity/**",
+      "seeds/synthetic/**",
+      "models/**/*_tests.yml",
+      "contracts/**",
+      "changes/*/parity-report.md"
+    ],
+    "data-engineer": [
+      "models/**/*.sql",
+      "models/**/*_models.yml",
+      "macros/**",
+      "snapshots/**",
+      "pipelines/**",
+      "dags/**",
+      "sql/**",
+      "src/**",
+      "migrations/**",
+      "changes/*/notes/**"
+    ],
+    "insights-analyst": [
+      "metrics/**",
+      "semantic/**",
+      "reports/**",
+      "dashboards/**",
+      "changes/*/report-parity.md",
+      "changes/*/notes/**"
+    ],
+    "reconciler": [
+      "recon/**",
+      "changes/*/reconciliation.md"
+    ],
+    "documenter": [
+      "docs/**",
+      "changes/*/change-record.md",
+      "changes/*/release-notes.md",
+      "changes/*/review.md",
+      "changes/*/risk-review.md",
+      "memory/MEMORY.md"
+    ],
+    "_other_agents": [
+      "changes/*/notes/**"
+    ],
+    "_session": [
+      "**"
+    ]
+  },
+  "read_only_agents": [
+    "reviewer",
+    "risk-reviewer"
+  ],
+  "scan": {
+    "allow_values": [
+      "4111111111111111",
+      "4012888888881881",
+      "5555555555554444",
+      "5105105105105100",
+      "378282246310005",
+      "371449635398431",
+      "6011111111111117",
+      "4000056655665556"
+    ],
+    "allow_paths": []
+  },
+  "audit": {
+    "dir": "audit",
+    "sink_command": ""
+  },
+  "approvals": {
+    "required_roles": [
+      "tech-lead",
+      "data-owner"
+    ],
+    "maker_cannot_approve": true
+  },
+  "evidence": {
+    "types": {
+      "pipeline": [
+        {
+          "file": "discovery.md",
+          "title": "Legacy discovery with lineage",
+          "must_match": "(?im)^#+\\s*lineage"
+        },
+        {
+          "file": "plan.md",
+          "title": "Plan with rollback",
+          "must_match": "(?im)^#+\\s*rollback"
+        },
+        {
+          "file": "parity-report.md",
+          "title": "Parity tests pass",
+          "must_match": "(?m)^Result:\\s*PASS\\b"
+        },
+        {
+          "file": "reconciliation.md",
+          "title": "Data reconciliation passes",
+          "must_match": "(?m)^Result:\\s*PASS\\b"
+        },
+        {
+          "file": "review.md",
+          "title": "Independent code and security review",
+          "must_match": "(?mi)^Verdict:\\s*(pass|approve)"
+        },
+        {
+          "file": "risk-review.md",
+          "title": "Controls and evidence review",
+          "must_match": "(?mi)^Verdict:\\s*(pass|approve)"
+        },
+        {
+          "file": "change-record.md",
+          "title": "Change record"
+        },
+        {
+          "file": "approvals.md",
+          "title": "Human approvals",
+          "approvals": true
+        }
+      ],
+      "insights": [
+        {
+          "file": "discovery.md",
+          "title": "Report and metric inventory with lineage",
+          "must_match": "(?im)^#+\\s*lineage"
+        },
+        {
+          "file": "plan.md",
+          "title": "Plan with rollback",
+          "must_match": "(?im)^#+\\s*rollback"
+        },
+        {
+          "file": "report-parity.md",
+          "title": "Report and metric parity passes",
+          "must_match": "(?m)^Result:\\s*PASS\\b"
+        },
+        {
+          "file": "reconciliation.md",
+          "title": "Data reconciliation passes",
+          "must_match": "(?m)^Result:\\s*PASS\\b"
+        },
+        {
+          "file": "review.md",
+          "title": "Independent code and security review",
+          "must_match": "(?mi)^Verdict:\\s*(pass|approve)"
+        },
+        {
+          "file": "risk-review.md",
+          "title": "Controls and evidence review",
+          "must_match": "(?mi)^Verdict:\\s*(pass|approve)"
+        },
+        {
+          "file": "change-record.md",
+          "title": "Change record"
+        },
+        {
+          "file": "approvals.md",
+          "title": "Human approvals",
+          "approvals": true
+        }
+      ],
+      "assessment": [
+        {
+          "file": "discovery.md",
+          "title": "Legacy discovery with lineage"
+        },
+        {
+          "file": "plan.md",
+          "title": "Plan"
+        },
+        {
+          "file": "risk-review.md",
+          "title": "Controls and evidence review",
+          "must_match": "(?mi)^Verdict:\\s*(pass|approve)"
+        },
+        {
+          "file": "approvals.md",
+          "title": "Human approvals",
+          "approvals": true
+        }
+      ]
+    }
+  }
+}

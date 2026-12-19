@@ -1,0 +1,7 @@
+# AI team local state: run logs and the current change ID
+.team/
+# Raw audit trails stay local (or go to your log sink); the evidence pack keeps a copy per change
+audit/
+.claude/settings.local.json
+.env
+.env.*

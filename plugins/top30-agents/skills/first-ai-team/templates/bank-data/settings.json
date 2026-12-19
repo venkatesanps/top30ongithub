@@ -1,0 +1,191 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./data/prod/**)",
+      "Edit(./controls/**)",
+      "Edit(./.claude/**)",
+      "Edit(./.github/**)",
+      "Edit(./audit/**)",
+      "Edit(./team.json)",
+      "Edit(./changes/*/approvals.md)",
+      "Edit(./changes/*/evidence/**)",
+      "WebSearch",
+      "Bash(sudo *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(gh pr merge*)",
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(kubectl apply*)",
+      "Bash(kubectl delete*)",
+      "Bash(helm upgrade*)",
+      "Bash(npm publish*)",
+      "Bash(docker push*)",
+      "Read(./**/profiles.yml)",
+      "Read(./**/.dbt/**)",
+      "Read(./extracts/**)",
+      "Edit(./**/profiles.yml)",
+      "Bash(dbt * --target prod*)",
+      "Bash(dbt * -t prod*)",
+      "Bash(airflow dags trigger*)",
+      "Bash(tabcmd publish*)",
+      "Bash(aws s3 cp*)",
+      "Bash(aws s3 sync*)"
+    ],
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(bash controls/checks.sh*)",
+      "Bash(python3 controls/verify.py *)",
+      "Bash(dbt build * --target ci*)",
+      "Bash(dbt test * --target ci*)",
+      "Bash(dbt compile*)",
+      "Bash(dbt ls*)",
+      "Bash(pytest *)",
+      "Bash(sqlfluff lint*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "session-start"
+            ]
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "user-prompt-submit"
+            ]
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "pre-tool-use"
+            ]
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "post-tool-use"
+            ]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "stop"
+            ],
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "audit"
+            ]
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "audit"
+            ]
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "audit"
+            ]
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh",
+              "audit"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

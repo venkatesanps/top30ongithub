@@ -1,0 +1,26 @@
+name: AI controls
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Control files parse
+        run: |
+          python3 -m json.tool controls/policy.json >/dev/null
+          python3 -m json.tool .claude/settings.json >/dev/null
+          for f in .claude/hooks/guard.sh controls/checks.sh run.sh; do bash -n "$f"; done
+          python3 -m py_compile .claude/hooks/guard.py .claude/hooks/scan.py controls/verify.py
+      - name: Evidence, audit chains and data scan
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 controls/verify.py ci --base "origin/${{ github.base_ref }}"

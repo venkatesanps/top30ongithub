@@ -1,0 +1,8 @@
+# Control files change only with the control owners' review. Replace the team handles.
+# Turn on "Require review from Code Owners" in the branch protection for this to bind.
+/controls/                    @your-org/ai-risk-controls
+/.claude/                     @your-org/ai-risk-controls
+/.github/                     @your-org/ai-risk-controls
+/team.json                    @your-org/ai-risk-controls @your-org/modernization-leads
+/changes/*/approvals.md       @your-org/modernization-leads
+
