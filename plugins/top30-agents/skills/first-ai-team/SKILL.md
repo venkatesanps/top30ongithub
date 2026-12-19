@@ -1,6 +1,6 @@
 ---
 name: first-ai-team
-description: Design a person's first small team of AI agents - pick one real use case, define 3 to 5 agents with contracts and short prompts, map the handoffs as a checked graph, choose a lean tool stack, set a QA plan and approval gates, lay out a 7-day launch - then scaffold it as a working Claude Code project (agents, hooks, skills, playbooks, memory, run.sh) and test its hooks. Use when the user wants to build an AI team or multi-agent workflow from scratch, asks which agents they need, shares a "build my AI team" prompt or an agent-team/ folder layout.
+description: Design a person's first small team of AI agents - one real use case, 3 to 5 agents with contracts, a checked handoff graph, QA and approval gates, a 7-day launch - and scaffold it as a working Claude Code project with tested hooks. Also scaffolds an enterprise data engineering and insights team for a bank (bank-data profile - nine agents for pipeline and report modernization, kill switch, segregation of duties, data scanning, hash-chained audit, evidence packs, CI gate). Use when the user wants to build an AI team or multi-agent workflow, asks which agents they need, shares an agent-team/ folder layout, or wants AI agents under bank-grade controls for data, ETL, warehouse or report migration.
 ---
 
 # First AI team
@@ -109,6 +109,41 @@ Three things the usual "agent-team folder" pictures get wrong, which the scaffol
 `memory/MEMORY.md` loads only because the session-start hook prints it; a PostToolUse hook
 can't undo an edit, it can only tell Claude what broke; and a hook blocks only with exit 2.
 
+## 9. Enterprise: a data engineering and insights team for a bank
+
+For a regulated firm modernizing pipelines, marts and reports (for example PL/SQL or ETL tool
+mappings and legacy reports moving to a cloud warehouse, dbt and a BI tool), use the `bank-data`
+profile instead of steps 1-8's starter. It's the same idea with controls a risk partner can inspect.
+
+```bash
+$K init data-team --profile bank-data --stack gcp-spark --domain card-acquiring \
+   --initiative "Merchant data platform" --write     # or --stack aws-snowflake
+$K check data-team            # policy, segregation of duties, hooks, CI, CODEOWNERS
+$K hook-test data-team        # 88 decisions: prod, data movement, secrets, SoD, kill switch, fail-closed, audit
+cd data-team && ./run.sh --change CHG0012345 --new-branch migrate-pipeline "card txn daily load"
+$K evidence data-team CHG0012345     # after people sign approvals.md
+$K audit-verify data-team            # independent check of the hash chains
+```
+
+What it adds: nine agents (discovery with column lineage, planner, test-engineer, data-engineer,
+insights-analyst, reconciler, reviewer, risk-reviewer, documenter); ten skills including SSIS to
+Spark, streaming parity (Kafka, Pub/Sub), warehouse cost (BigQuery, Snowflake) and card-acquiring
+domain checks; playbooks for pipelines, SSIS, streaming and reports; field notes from 20+ years of
+card-acquiring data engineering; `controls/policy.json` for
+blocked commands (production targets, GRANT/DROP, unloads, bucket copies, job triggers, report
+publishing, deploys), egress and MCP allowlists, protected files and per-agent write paths; one
+fail-closed hook program that enforces it and writes a hash-chained audit record per decision; a
+change-ID gate; a data scanner (Luhn-checked card numbers, national IDs, IBANs, secrets) on
+prompts, written files and tool output; a stop gate; evidence packs with maker-checker approvals;
+a pull-request workflow; CODEOWNERS; and a managed-settings example for administrators.
+
+Check: `check` reports no errors and `hook-test` ends with every line ok. Then fill team.json
+(`checks`, `critical_data_elements`), replace the CODEOWNERS handles, and follow
+`playbooks/first-ai-team-guide.md` in the top30 repo for rollout. Say plainly what it doesn't do:
+it isn't a security boundary against someone who can edit the hooks, path-level segregation of
+duties needs Claude Code to report `agent_type` for subagent tool calls (the audit `agent` field
+shows whether it does), and the warehouse role is the real data boundary.
+
 ## When it fails
 
 | Symptom | Fix |
@@ -119,3 +154,7 @@ can't undo an edit, it can only tell Claude what broke; and a hook blocks only w
 | Agents never get used | Their descriptions don't say when to use them; Claude delegates by description |
 | Memory isn't remembered | The session-start hook isn't wired (check `.claude/settings.json`) or MEMORY.md is over 200 lines |
 | `./run.sh` headless asks for approvals | Pass a permission mode: `run.sh` uses `--permission-mode auto`; on plans without auto mode use `acceptEdits` and deny rules |
+| `hook-test` (bank-data) fails a block | A pattern in `controls/policy.json` doesn't match your command form; add one, rerun hook-test |
+| Every tool call is blocked | Kill switch (`controls/STOP`), no change ID (start with `./run.sh --change`), or a broken policy (fails closed): the stderr says which |
+| Audit `agent` field is always empty | Your Claude Code version doesn't report subagents to hooks; rely on the agents' `tools:` lists and keep `_session` at `["**"]` |
+| Evidence INCOMPLETE | Its Missing list names each gap; approvals come from people who didn't run the sessions |

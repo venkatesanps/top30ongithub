@@ -1,0 +1,34 @@
+{
+  "profile": "bank-data",
+  "initiative": "[initiative name, e.g. Card risk data mart to Snowflake]",
+  "owner": "[accountable data engineering lead]",
+  "data_owner": "[business data owner for the domain]",
+  "legacy": {
+    "stack": "[e.g. Oracle PL/SQL packages + Informatica mappings + Actuate reports]",
+    "path": "",
+    "notes": "Read-only reference. Agents read it; nothing writes to it."
+  },
+  "target": {
+    "stack": "[e.g. Snowflake + dbt + Airflow on AWS, Tableau for insights]",
+    "warehouse_target": "ci",
+    "source_paths": ["models/", "macros/", "pipelines/", "sql/"]
+  },
+  "insights": {
+    "bi_tool": "[e.g. Tableau, Power BI]",
+    "metric_definitions": "metrics/",
+    "reports_in_scope": []
+  },
+  "critical_data_elements": [],
+  "data": {
+    "classification": "synthetic-only",
+    "notes": "Synthetic or approved masked data only, in the repo, the dev/ci warehouse and prompts. See controls/data-handling.md."
+  },
+  "model": "",
+  "headless": {
+    "permission_mode": "acceptEdits",
+    "max_turns": 60,
+    "max_budget_usd": 25
+  },
+  "checks": [],
+  "check_timeout_seconds": 900
+}
