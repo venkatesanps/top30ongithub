@@ -547,7 +547,7 @@ description to every chat.
 ## Status
 
 <!-- status:start -->
-_Checked 2026-12-19: 115 repos, 109 of 111 install-tested items passing, 3 needing attention. Token costs measured with 2.1.353 (Claude Code) on 2026-12-19._
+_Checked 2026-12-19: 116 repos, 110 of 112 install-tested items passing, 3 needing attention. Token costs measured with 2.1.353 (Claude Code) on 2026-12-19._
 
 **Top 30 from the post**
 
@@ -580,9 +580,10 @@ _Checked 2026-12-19: 115 repos, 109 of 111 install-tested items passing, 3 needi
 | 25 | Marketing Skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 67.2k | 2026-12-17 | pass (2026-12-18) | ~5,083 | OK |
 | 26 | Skills by Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | 209.8k | 2026-12-17 | pass (2026-12-14) | ~759 + ~939 | OK |
 | 27 | OpenMontage | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 89.7k | 2026-12-18 | pass (2026-12-19) | per project | OK |
-| 28 | Humanizer | [blader/humanizer](https://github.com/blader/humanizer) | 82.4k | 2026-12-13 | pass (2026-12-14) | ~159 | OK |
+| 28 | Humanizer | [blader/humanizer](https://github.com/blader/humanizer) | 82.4k | 2026-12-13 | pass (2026-12-19) | ~159 | OK |
 | 29 | HyperFrames | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 110.5k | 2026-12-19 | pass (2026-12-19) | ~688 | OK |
 | 30 | I Have ADHD | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | 67.1k | 2026-12-10 | pass (2026-12-14) | ~67 | OK |
+| 116 | Instagram Agent Skill pack | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 13k | 2026-09-13 | pass (2026-12-19) | ~143 (est.) | OK |
 
 **Data & ops toolkit**
 
@@ -694,7 +695,7 @@ _Checked 2026-12-19: 115 repos, 109 of 111 install-tested items passing, 3 needi
 | 102 | Spec Kit | [github/spec-kit](https://github.com/github/spec-kit) | 156.3k | 2026-12-17 | pass (2026-12-18) | n/a | OK |
 | 103 | TDD Guard | [nizos/tdd-guard](https://github.com/nizos/tdd-guard) | 2.4k | 2026-12-06 | pass (2026-12-14) | ~55 | OK |
 | 104 | Serena | [oraios/serena](https://github.com/oraios/serena) | 32.4k | 2026-12-14 | pass (2026-12-15) | n/a | OK |
-| 105 | Playwright MCP | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | 41.2k | 2026-12-17 | pass (2026-12-18) | n/a | OK |
+| 105 | Playwright MCP | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | 41.2k | 2026-12-17 | pass (2026-12-19) | n/a | OK |
 | 106 | Claude Squad | [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | 9k | 2026-11-13 | pass (2026-12-14) | n/a | OK |
 | 107 | ccstatusline | [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | 13.8k | 2026-12-07 | pass (2026-12-14) | n/a | OK |
 | 108 | Claude Code Templates | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | 35.1k | 2026-12-19 | pass (2026-12-19) | n/a | OK |

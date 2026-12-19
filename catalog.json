@@ -1242,7 +1242,7 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-14",
+    "date": "2026-12-19",
     "result": "pass"
    },
    "upstream": {
@@ -4369,7 +4369,7 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "result": "pass"
    },
    "upstream": {
@@ -4839,6 +4839,47 @@
     "date": "2026-12-14",
     "result": "pass"
    }
+  },
+  {
+   "n": 116,
+   "row": 5,
+   "name": "Instagram Agent Skill pack",
+   "repo": "Jakeschincariol/instagram-agent-skill",
+   "what": "13 skills for an Instagram account: reels (scored hooks, timed beat sheet), captions linted for feed truncation, carousels, stories, profile score, weekly plan, comments, replies, DMs, repurposing, audits and a humanizer. Reads one voice file; never logs in, scrapes or posts.",
+   "needs": [
+    "claude"
+   ],
+   "install": [
+    "claude plugin marketplace add Jakeschincariol/instagram-agent-skill",
+    "claude plugin install instagram-agent@instagram-agent-skill"
+   ],
+   "alt": "Fill your voice once: mkdir -p ~/.claude/instagram && curl -fsSL https://raw.githubusercontent.com/Jakeschincariol/instagram-agent-skill/main/templates/voice.md -o ~/.claude/instagram/voice.md",
+   "verify": "claude plugin list | grep -q instagram-agent@instagram-agent-skill",
+   "use": "Use ig-caption to write a caption for <idea>; /ig-reel for a scored hook and beat sheet; /ig-human before posting.",
+   "always_on": "~143 (est.)",
+   "tested": "Code reviewed 2026-12-19 (stdlib Python only, no network, no hooks or MCP)",
+   "note": "ig-viral reads accounts through your own logged-in browser while you watch; keep it off work machines.",
+   "source": "sources/116-instagram-agent-skill",
+   "zip": {
+    "folder": "116-instagram-agent-skill",
+    "base": "skills",
+    "skills": "*"
+   },
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-12-19",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+    "license": "MIT",
+    "stars": 13000,
+    "pushed": "2026-09-13",
+    "default_branch": "main",
+    "pinned": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+   },
+   "collection": "top30"
   }
  ],
  "schema": 2,

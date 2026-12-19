@@ -280,6 +280,110 @@
   "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
  },
  {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-audit",
+  "path": "skills/ig-audit",
+  "bytes": 3055,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-caption",
+  "path": "skills/ig-caption",
+  "bytes": 6858,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-carousel",
+  "path": "skills/ig-carousel",
+  "bytes": 2909,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-comment",
+  "path": "skills/ig-comment",
+  "bytes": 3012,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-dm",
+  "path": "skills/ig-dm",
+  "bytes": 2998,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-human",
+  "path": "skills/ig-human",
+  "bytes": 15359,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-plan",
+  "path": "skills/ig-plan",
+  "bytes": 2820,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-profile",
+  "path": "skills/ig-profile",
+  "bytes": 4342,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-reel",
+  "path": "skills/ig-reel",
+  "bytes": 19389,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-reply",
+  "path": "skills/ig-reply",
+  "bytes": 2799,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-repurpose",
+  "path": "skills/ig-repurpose",
+  "bytes": 2561,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-story",
+  "path": "skills/ig-story",
+  "bytes": 3004,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
+  "folder": "116-instagram-agent-skill",
+  "skill": "ig-viral",
+  "path": "skills/ig-viral",
+  "bytes": 7432,
+  "license": "MIT",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+ },
+ {
   "folder": "17-caveman",
   "skill": "caveman",
   "path": "skills/caveman",

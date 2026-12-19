@@ -458,3 +458,7 @@
 	path = sources/115-ai-website-cloner-template
 	url = https://github.com/JCodesMore/ai-website-cloner-template.git
 	shallow = true
+[submodule "sources/116-instagram-agent-skill"]
+	path = sources/116-instagram-agent-skill
+	url = https://github.com/Jakeschincariol/instagram-agent-skill
+	shallow = true
