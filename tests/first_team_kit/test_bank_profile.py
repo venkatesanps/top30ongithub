@@ -74,7 +74,8 @@ def main():
     check(code == 1, "broken bank team exits 1")
 
     # evidence flow in a git repo, on a change branch
-    env = {k: v for k, v in os.environ.items() if k not in ("TEAM_CHANGE_ID",)}
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("TEAM_CHANGE_ID", "PR_TITLE") and not k.startswith("GITHUB_")}
     env.update(HOME=str(tmp), GIT_CONFIG_NOSYSTEM="1", CLAUDE_PROJECT_DIR=str(team), TMPDIR=str(tmp))
     git = lambda *x: subprocess.run(["git", *x], cwd=team, capture_output=True, text=True, env=env)
     git("init", "-q", "-b", "main")
