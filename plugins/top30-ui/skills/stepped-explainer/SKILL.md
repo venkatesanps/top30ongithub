@@ -1,6 +1,6 @@
 ---
 name: stepped-explainer
-description: Build step-through animated explainer lessons - one isometric diagram per lesson that changes with each step, live counters computed from the scene, a legend of what moves, lesson metadata (chapter, minutes, level, steps), a transcript, translations and a sideways-phone layout - from a JSON lesson spec, as one self-contained HTML page with no framework. Lints for one idea per step, captions that read alone, sources for measured numbers, counters that actually change, legend coverage, contrast and translation gaps; every step's state is resolved at build time so Back, #step-N links and counters always agree. Use when asked for an interactive explainer, a course of animated diagrams, "something like Well-Kept Secrets", or to teach a system by stepping through it.
+description: Build step-through animated explainer lessons - one illustrated isometric diagram per lesson (14 shapes such as laptop, phone, cloud, vault and server, 118 Lucide icons on faces and labels, named colours, a paper theme) that changes with each step, live counters computed from the scene, legend, transcript, translations and a sideways-phone layout - from a JSON spec, as one self-contained HTML page. Lints for one idea per step, captions that read alone, sources for measured numbers, counters that change and contrast; step states are resolved at build time so Back, #step-N links and counters agree. Screenshots every step at three sizes with collision checks (shoot.mjs) and films a lesson to MP4/GIF (film.mjs). Use when asked for an interactive explainer, animated diagrams, "something like Well-Kept Secrets", an explainer video, or to teach a system by stepping through it.
 ---
 
 # Stepped explainer
@@ -32,7 +32,8 @@ python3 $X new lessons/replay.json
 | Field | What it holds |
 |---|---|
 | `lesson` | `title`, `promise`, `minutes`, `level`, `n` and `of` (lesson n of m), optional `next` {`title`, `href`} for the last step's button, optional `goals` (2-6 of {`text`, `step`}: a "You'll learn" list that ticks off as the reader reaches each step) |
-| `places` | `id`, `label` (18 characters or fewer), `at` [x, y] grid cell, `size` [w, d, h], `shape` (box, slab, cylinder, server, tower, person, building), optional `color` and `appear` (the step it first shows, so the scene builds up); no overlaps |
+| `places` | `id`, `label` (18 characters or fewer), `at` [x, y] grid cell, `size` [w, d, h], `shape` (box, slab, cylinder, server, tower, person, building, laptop, phone, cloud, vault, queue, bucket, gateway), optional `icon` (a Lucide name: `explainer.py icons lock` searches them; drawn on the label pill and on the object's face), `color` (`#rrggbb` or slate, blue, teal, green, amber, orange, rose, violet, sand, ink), `decal` (left, top, flat or none, to move or drop the face icon) and `appear` (the step it first shows, so the scene builds up); no overlaps |
+| `theme` | optional: `"paper"` (warm editorial) or `"mist"` (the default), or `{"preset", "light": {...}, "dark": {...}}` to override colours |
 | `links` | `id`, `a`, `b`, optional `style` (solid or dashed), `appear` and starting `state` (open, locked, broken) |
 | `kinds` | token kinds with a legend `label`, a `color` and an optional `dark` colour |
 | `tokens` | starting tokens: `id`, `kind`, `at` (a place id) |
@@ -41,6 +42,9 @@ python3 $X new lessons/replay.json
 | step extras | `short` (1-3 word label shown on the current step chip), `kind` (concept, how, depth, example, problem, tradeoff, recap: a tag on the step panel), `more` (a second paragraph), `zoom` (1-3: the camera eases in on the `focus` places), `blocks` (up to 2 of: `{"type": "callout", "tone": "tip"/"insight"/"warning", "text"}`, `{"type": "number", "value", "text", "source"}`, `{"type": "strip", "label", "items": [{"text", "kind"}], "axis": "left|right"}`, `{"type": "code", "lines"}`). Captions, `more` and callouts accept `**bold**`, `*italic*` and `` `code` `` |
 | `translations` | per language: every title, caption, note, card, label and counter, plus `chrome` for the buttons |
 
+[examples/card-tokenization.json](examples/card-tokenization.json) shows the illustrated look: a
+phone, a merchant app, a payment gateway, a token vault, an issuer and an eavesdropper whose link
+breaks once the trip is encrypted, on the paper theme, with three counters and a recap scorecard.
 [examples/replay-duplicates.json](examples/replay-duplicates.json) is a complete lesson with a
 Tamil translation: a loader crashes, replays events and duplicates rows, then MERGE fixes it. It uses
 shapes, a person who appears at step 7, a broken link, flows, notes, all three counter formats and a
@@ -67,13 +71,30 @@ will show.
 
 ```bash
 python3 $X build lessons/replay.json -o replay.html
+S=plugins/top30-ui/skills/stepped-explainer/scripts
+node $S/shoot.mjs replay.html --out shots/        # every step at 390x844, 844x390, 1280x900
 ```
 
-Open the page at phone portrait, phone landscape and desktop, and step through it. Check that
-labels don't collide, tokens sit on the right block, the focused place stands out, and the
-sideways layout keeps the diagram and the step text on one screen. If the
-`artifact-emulator` skill or Playwright is available, screenshot `replay.html#step-N` at
-390x844 and 844x390 and look at the images rather than trusting string checks.
+`shoot.mjs` (Playwright and a Chromium: `npm i -D playwright && npx playwright install chromium`,
+or it finds a local Chrome) fails on label or note pills that overlap, pills clipped by the scene
+edge (out-of-focus labels on a zoomed step are allowed), a page that scrolls sideways and console
+errors, and writes `contact-<size>.png` with every step on one image. Check: it ends with `0
+errors`. Then look at the contact sheets yourself: tokens on the right block, the focused place
+standing out, the sideways layout keeping diagram and text on one screen. Most collisions are
+fixed by moving places apart on the grid. Without Playwright, open `replay.html#step-N` with the
+`artifact-emulator` skill.
+
+## 4b. Film it (optional)
+
+```bash
+node $S/film.mjs replay.html --format 9:16 --gif     # or 1:1, 16:9; --per-step 3.5 seconds base
+```
+
+Plays the lesson with its motion in a clean frame (title, counters, scene, step title and caption,
+no buttons) and writes an H.264 MP4 at 1080x1920, 1080x1080 or 1920x1080, plus a GIF with `--gif`.
+Each step stays up for the base time plus about a quarter second per caption word. Needs ffmpeg.
+Check: pull a frame per step (`ffmpeg -ss 5 -i replay-9x16.mp4 -frames:v 1 f.png`) and look. For
+music and platform loudness use top30-motion's `free-sound` and `ship-video`.
 
 ## 5. Ship
 
@@ -106,6 +127,10 @@ Repeat at `844x390` and `1280x900` for sideways and desktop. Record what you saw
 |---|---|
 | `move 'r1', which isn't on the scene` | It was removed or never added; check the earlier steps with `states` |
 | `places ... overlap at grid cell` | Move one place's `at`, or shrink its `size` |
+| `shoot.mjs`: "X" and "Y" overlap | Move one of the two places at least 2 grid cells away (notes sit above their place) |
+| `shoot.mjs`: No Chromium found | `npx playwright install chromium`, or `--chrome /path/to/chrome` |
+| `unknown icon` | `explainer.py icons WORD` lists close names; Lucide renamed some icons (e.g. triangle-exclamation-point) |
+| The video has a blank start or ends early | Raise `--per-step`; long captions get more time automatically |
 | `counter ... never changes` | Make it count something the steps change, or drop it |
 | `caption under 6 words` | Write a full sentence that makes sense in the transcript on its own |
 | `translation ta: missing ...` | Add the listed strings; the build refuses partial translations |

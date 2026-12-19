@@ -5,6 +5,7 @@
   explainer.py lint LESSON.json            check structure, one idea per step, copy length, sources,
                                            legend, counters, notes, links, translations, contrast
   explainer.py states LESSON.json          print every step's resolved scene and counters
+  explainer.py icons [WORD]                list the icons a place can carry (and colours, shapes, themes)
   explainer.py build LESSON.json -o OUT.html
                                            one self-contained page: isometric SVG scene that builds
                                            up step by step, live counter cards, flows along links,
@@ -24,7 +25,17 @@ from pathlib import Path
 
 STATUSES = ("ok", "warn", "down")
 LINK_STATES = ("open", "locked", "broken")
-SHAPES = ("box", "slab", "cylinder", "server", "tower", "person", "building")
+SHAPES = ("box", "slab", "cylinder", "server", "tower", "person", "building", "laptop", "phone", "cloud", "vault", "queue",
+          "bucket", "gateway")
+# Named colours for places (light theme); dark mode darkens them. A place may also give #rrggbb.
+PALETTE = {"slate": "#cfd8dc", "blue": "#a9c9ec", "teal": "#97d3c9", "green": "#b1dba6", "amber": "#f3d38f",
+           "orange": "#f4b88f", "rose": "#f1b1bd", "violet": "#cbbcec", "sand": "#e8d7b9", "ink": "#5b6a72"}
+ICON_FILE = Path(__file__).resolve().parent / "icons.json"   # Lucide icons (ISC), see LUCIDE-LICENSE.txt
+ICONS = json.loads(ICON_FILE.read_text()) if ICON_FILE.exists() else {}
+# Which face carries a place's icon decal: left (front-left side), top, flat (upright, unskewed) or none.
+DECAL_FACE = {"box": "left", "building": "left", "server": "top", "slab": "top", "cylinder": "flat", "laptop": "screen",
+              "phone": "screen", "cloud": "flat", "bucket": "flat", "gateway": "flat", "queue": "none", "vault": "none",
+              "tower": "none", "person": "none"}
 TONES = ("info", "good", "warn", "bad")
 STEP_FIELDS = {"title", "caption", "focus", "source", "add", "move", "remove", "turn", "status", "link", "flow", "notes", "card",
                "short", "kind", "more", "blocks", "zoom"}
@@ -48,6 +59,28 @@ LIGHT = {"paper": "#eef1f2", "panel": "#ffffff", "ink": "#1f2a30", "muted": "#56
          "block": "#d9e1e4", "accent": "#0f6e8c", "good": "#2f7d4f", "bad": "#b42318", "warn": "#b45309"}
 DARK = {"paper": "#12181b", "panel": "#1a2226", "ink": "#e7edf0", "muted": "#a3b0b7", "line": "#34434a",
         "block": "#46555c", "accent": "#5cb8d6", "good": "#6cc08b", "bad": "#f0806f", "warn": "#f0a65a"}
+# Theme presets: "theme": "paper" (warm editorial), "mist" (the default) or {"preset": ..., "light": {...}, "dark": {...}}.
+PRESETS = {
+    "mist": (LIGHT, DARK),
+    "paper": ({"paper": "#f6f0e6", "panel": "#fffdf8", "ink": "#2b2520", "muted": "#6a5f55", "line": "#dccfbe",
+               "block": "#e8dccb", "accent": "#b4532a", "good": "#2f7d4f", "bad": "#b42318", "warn": "#a35a0c"},
+              {"paper": "#1b1714", "panel": "#24201c", "ink": "#f1e9de", "muted": "#bcae9f", "line": "#3d352e",
+               "block": "#5a4f45", "accent": "#e8875a", "good": "#6cc08b", "bad": "#f0806f", "warn": "#f0a65a"}),
+}
+
+
+def themes(spec):
+    """(light, dark) colour dicts for a spec: preset, then overrides."""
+    th = spec.get("theme") or {}
+    if isinstance(th, str):
+        th = {"preset": th}
+    light, dark = PRESETS.get(th.get("preset", "mist"), PRESETS["mist"])
+    return {**light, **th.get("light", {})}, {**dark, **th.get("dark", {})}
+
+
+def place_color(p):
+    c = p.get("color", "#d9e1e4")
+    return PALETTE.get(c, c)
 
 STARTER = {
     "course": "Data in Motion",
@@ -273,8 +306,12 @@ def lint(spec):
             errors.append(f"place {p['id']}: shape must be one of {', '.join(SHAPES)}")
         if not 1 <= p.get("appear", 1) <= n:
             errors.append(f"place {p['id']}: appear must be a step number from 1 to {n}")
-        if p.get("color") and not re.fullmatch(r"#[0-9a-fA-F]{6}", p["color"]):
-            errors.append(f"place {p['id']}: color must be #rrggbb")
+        if p.get("color") and not re.fullmatch(r"#[0-9a-fA-F]{6}", p["color"]) and p["color"] not in PALETTE:
+            errors.append(f"place {p['id']}: color must be #rrggbb or one of {', '.join(PALETTE)}")
+        if p.get("icon") and p["icon"] not in ICONS:
+            close = [k for k in ICONS if p["icon"].split("-")[0] in k][:6]
+            errors.append(f"place {p['id']}: unknown icon {p['icon']!r}" + (f"; try {', '.join(close)}" if close else
+                                                                             "; run `explainer.py icons` for the list"))
         for x in range(at[0], at[0] + size[0]):
             for y in range(at[1], at[1] + size[1]):
                 if (x, y) in cells:
@@ -292,8 +329,10 @@ def lint(spec):
         if l["state"] not in LINK_STATES:
             errors.append(f"link {l.get('id')}: state must be one of {', '.join(LINK_STATES)}")
 
-    for theme_name, base in (("light", LIGHT), ("dark", DARK)):
-        theme = {**base, **spec.get("theme", {}).get(theme_name, {})}
+    th = spec.get("theme")
+    if isinstance(th, str) and th not in PRESETS or isinstance(th, dict) and th.get("preset", "mist") not in PRESETS:
+        errors.append(f"theme must be one of {', '.join(PRESETS)} or an object with preset, light and dark")
+    for theme_name, theme in zip(("light", "dark"), themes(spec)):
         for k in ("ink", "muted"):
             if contrast(theme[k], theme["paper"]) < 4.5:
                 warns.append(f"{theme_name} theme {k} is under 4.5:1 against the paper: text won't meet WCAG AA")
@@ -525,7 +564,8 @@ def prism(x, y, w, d, z0, z1, base):
 
 def top_of(p):
     w, d, h = p.get("size", [2, 2, 1])
-    return {"slab": 0.45, "tower": h * 1.8, "person": 2.2, "building": h}.get(p.get("shape", "box"), h)
+    return {"slab": 0.45, "tower": h * 1.8, "person": 2.2, "building": h, "queue": 0.8,
+            "gateway": h + 0.4}.get(p.get("shape", "box"), h)
 
 
 def shape_svg(p, base):
@@ -587,36 +627,139 @@ def shape_svg(p, base):
         return pad + f'<path class="mast" d="{path}"/>' + waves
     if s == "person":
         cx, cy = iso(x + w / 2, y + d / 2, 0)
-        col = p.get("color", "#4a7c8c")
+        col = place_color(p) if p.get("color") else "#4a7c8c"
         return (f'<ellipse cx="{cx:.1f}" cy="{cy + 2:.1f}" rx="15" ry="7.5" fill="{shade(col, 0.6)}"/>'
                 f'<ellipse cx="{cx:.1f}" cy="{cy - 1:.1f}" rx="15" ry="7.5" fill="{shade(col, 0.85)}"/>'
                 f'<rect x="{cx - 7:.1f}" y="{cy - 30:.1f}" width="14" height="26" rx="6" fill="{col}"/>'
                 f'<circle cx="{cx:.1f}" cy="{cy - 38:.1f}" r="7.5" fill="#e9c9a8" stroke="{shade(col, 0.5)}" stroke-width="1"/>')
+    if s == "laptop":
+        sh = max(1.0, min(h, 1.8))
+        base_ = prism(x + 0.15, y + 0.45, w - 0.3, d - 0.6, 0, 0.12, shade(base, 0.92))
+        keys = "".join(f'<line class="key" x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>'
+                       for k in (0.35, 0.55, 0.75)
+                       for a, b in [(iso(x + 0.4, y + 0.45 + k * (d - 0.6), 0.13), iso(x + w - 0.4, y + 0.45 + k * (d - 0.6), 0.13))])
+        lid = prism(x + 0.15, y + 0.3, w - 0.3, 0.12, 0.12, 0.12 + sh, shade(base, 0.8))
+        sy_ = y + 0.42
+        scr = [iso(x + 0.3, sy_, 0.12 + sh - 0.12), iso(x + w - 0.3, sy_, 0.12 + sh - 0.12), iso(x + w - 0.3, sy_, 0.27), iso(x + 0.3, sy_, 0.27)]
+        return base_ + keys + lid + f'<polygon class="screen" points="{pts(scr)}"/>'
+    if s == "phone":
+        px, py, pw, pd = x + w / 2 - 0.35, y + d / 2 - 0.15, 0.7, 0.3
+        body = prism(px, py, pw, pd, 0, h, "#3a464d")
+        fy = py + pd
+        scr = [iso(px + 0.08, fy, h - 0.12), iso(px + pw - 0.08, fy, h - 0.12), iso(px + pw - 0.08, fy, 0.15), iso(px + 0.08, fy, 0.15)]
+        return body + f'<polygon class="screen" points="{pts(scr)}"/>'
+    if s == "cloud":
+        cx, cy = iso(x + w / 2, y + d / 2, h * 0.55)
+        gx, gy = iso(x + w / 2, y + d / 2, 0)
+        r = (w + d) * 6.2
+        blobs = [(-0.95, 0.18, 0.72), (0, -0.32, 1.0), (0.98, 0.15, 0.7), (0.4, 0.32, 0.75), (-0.4, 0.34, 0.75)]
+        back = "".join(f'<circle cx="{cx + a * r:.1f}" cy="{cy + b * r + 5:.1f}" r="{c * r:.1f}"/>' for a, b, c in blobs)
+        front = "".join(f'<circle cx="{cx + a * r:.1f}" cy="{cy + b * r:.1f}" r="{c * r:.1f}"/>' for a, b, c in blobs)
+        return (f'<ellipse class="shadow" cx="{gx:.1f}" cy="{gy:.1f}" rx="{r * 1.4:.1f}" ry="{r * 0.55:.1f}"/>'
+                f'<g class="face left" fill="{shade(base, 0.8)}">{back}</g><g class="face top" fill="{shade(base, 1.06)}">{front}</g>')
+    if s == "vault":
+        return prism(x, y, w, d, 0, h, base) + face_group(p, "left", min(w, h) * 0.78, VAULT_DOOR, "door")
+    if s == "queue":
+        out = prism(x, y + 0.25, w, d - 0.5, 0, 0.3, shade(base, 0.9))
+        n_ = max(3, int(w * 2))
+        step = (w - 0.3) / n_
+        for k in range(n_):
+            out += prism(x + 0.15 + k * step, y + 0.45, step * 0.72, d - 0.9, 0.3, 0.75, base if k % 2 else shade(base, 1.08))
+        return out
+    if s == "bucket":
+        cx, cy = iso(x + w / 2, y + d / 2, 0)
+        rt = (w + d) * TW / 4 * 0.64
+        rb = rt * 0.72
+        ty = cy - h * ZH
+        body = (f'<path class="face left" fill="{shade(base, 0.82)}" d="M{cx - rt:.1f},{ty:.1f}L{cx - rb:.1f},{cy:.1f}'
+                f'A{rb:.1f},{rb / 2:.1f} 0 0 0 {cx + rb:.1f},{cy:.1f}L{cx + rt:.1f},{ty:.1f}Z"/>')
+        rim = (f'<ellipse class="face top" cx="{cx:.1f}" cy="{ty:.1f}" rx="{rt:.1f}" ry="{rt / 2:.1f}" fill="{shade(base, 1.05)}"/>'
+               f'<ellipse class="inner" cx="{cx:.1f}" cy="{ty + 1:.1f}" rx="{rt * 0.84:.1f}" ry="{rt * 0.4:.1f}" fill="{shade(base, 0.7)}"/>')
+        return body + rim
+    if s == "gateway":
+        pw_ = min(0.55, w * 0.25)
+        return (prism(x + 0.1, y + 0.2, pw_, d - 0.4, 0, h, shade(base, 0.95))
+                + prism(x + w - 0.1 - pw_, y + 0.2, pw_, d - 0.4, 0, h, shade(base, 0.95))
+                + prism(x + 0.05, y + 0.15, w - 0.1, d - 0.3, h, h + 0.4, base))
     return prism(x, y, w, d, 0, h, base)
 
 
-def pill(cx, cy, text, cls, data=""):
-    wpx = max(36, 6.4 * len(text) + 18)
-    return (f'<g class="pill {cls}" transform="translate({cx:.1f},{cy:.1f})"{data}>'
-            f'<rect x="{-wpx / 2:.1f}" y="-10" width="{wpx:.1f}" height="20" rx="10"/>'
-            f'<text text-anchor="middle" y="4">{html.escape(text)}</text></g>')
+VAULT_DOOR = ('<circle cx="12" cy="12" r="9.5" class="ring"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" class="hub"/>'
+              '<path d="M12 5.5v4.9M12 13.6v4.9M5.5 12h4.9M13.6 12h4.9"/>')
+
+
+def face_group(p, face, k, inner, cls="decal"):
+    """`inner` (24x24 icon space) mapped onto a face of the place's box, k grid units across."""
+    x, y = p["at"]
+    w, d, h = p.get("size", [2, 2, 1])
+    s = k / 24
+    shape = p.get("shape", "box")
+    hh = {"slab": 0.45, "building": h * 0.75}.get(shape, h)
+    if face == "left":
+        cz = hh / 2
+        ex, ey = iso(x + w / 2 - k / 2, y + d, cz + k / 2)
+        m = (28 * s, 14 * s, 0, ZH * s, ex, ey)
+    elif face == "screen":
+        if shape == "laptop":
+            sh = max(1.0, min(h, 1.8))
+            cz, fy = 0.2 + sh / 2, y + 0.42
+        else:
+            cz, fy = h / 2, y + d / 2 + 0.15
+        ex, ey = iso(x + w / 2 - k / 2, fy, cz + k / 2)
+        m = (28 * s, 14 * s, 0, ZH * s, ex, ey)
+    elif face == "top":
+        ex, ey = iso(x + w / 2 - k / 2, y + d / 2 - k / 2, top_of(p) + 0.01)
+        m = (28 * s, 14 * s, -28 * s, 14 * s, ex, ey)
+    else:  # flat: upright, unskewed, centred on the body
+        z = {"cloud": h * 0.5, "gateway": h + 0.2, "bucket": h * 0.45, "cylinder": h * 0.5}.get(shape, h / 2)
+        cx, cy = iso(x + w / 2, y + d / 2, z)
+        if shape in ("cylinder", "bucket"):
+            cy += (w + d) * TH / 8
+        px_ = k * 24 / 24 * 22
+        s = px_ / 24
+        m = (s, 0, 0, s, cx - px_ / 2, cy - px_ / 2)
+    return f'<g class="{cls}" transform="matrix({",".join(f"{v:.3f}" for v in m)})">{inner}</g>'
+
+
+def decal_svg(p):
+    face = p.get("decal", DECAL_FACE.get(p.get("shape", "box"), "left")) if p.get("icon") else "none"
+    if face in (None, False, "none") or p.get("icon") not in ICONS:
+        return ""
+    w, d, h = p.get("size", [2, 2, 1])
+    shape = p.get("shape", "box")
+    k = {"left": min(w, h * 0.9, 1.6) * 0.75, "top": min(w, d) * 0.55, "screen": 0.75 if shape == "phone" else min(w - 0.8, 1.1)}.get(
+        face, min(w, d) * 0.62 if shape != "gateway" else 0.8)
+    if shape == "cloud":
+        k = (w + d) * 0.3
+    return face_group(p, face, max(k, 0.45), ICONS[p["icon"]])
+
+
+def pill(cx, cy, text, cls, data="", icon=None):
+    ico = ICONS.get(icon) if icon else None
+    wpx = max(36, 6.4 * len(text) + 18 + (16 if ico else 0))
+    glyph = (f'<g class="pico" transform="translate({-wpx / 2 + 7:.1f},-6) scale(.5)">{ico}</g>' if ico else "")
+    tx = 8 if ico else 0
+    return (f'<g class="pill {cls}" transform="translate({cx:.1f},{cy:.1f})"{data}><g class="pin">'
+            f'<rect x="{-wpx / 2:.1f}" y="-10" width="{wpx:.1f}" height="20" rx="10"/>{glyph}'
+            f'<text text-anchor="middle" x="{tx}" y="4">{html.escape(text)}</text></g></g>')
 
 
 def place_svg(p):
-    base = p.get("color", "#d9e1e4") if p.get("shape") != "person" else "#d9e1e4"
+    base = place_color(p) if p.get("shape") != "person" else "#d9e1e4"
     x, y = p["at"]
     w, d, _ = p.get("size", [2, 2, 1])
     cx, cy = iso(x + w / 2, y + d / 2, top_of(p))
     lx, ly = iso(x + w, y + d, 0)
     mark = f'<g class="mark" transform="translate({cx:.1f},{cy - 6:.1f})"><circle r="9"/><path d="M-4,-4L4,4M4,-4L-4,4"/></g>'
-    return f'<g class="place" data-id="{p["id"]}">{shape_svg(p, base)}{mark}</g>'
+    return f'<g class="place" data-id="{p["id"]}">{shape_svg(p, base)}{decal_svg(p)}{mark}</g>'
 
 
 def label_svg(p):
     x, y = p["at"]
     w, d, _ = p.get("size", [2, 2, 1])
     lx, ly = iso(x + w, y + d, 0)
-    return pill(lx - TW / 4, ly + 16, p["label"], "plabel", f' data-i18n-place="{p["id"]}" data-for="{p["id"]}"')
+    return pill(lx - TW / 4, ly + 16, p["label"], "plabel", f' data-i18n-place="{p["id"]}" data-for="{p["id"]}"',
+                p.get("icon"))
 
 
 def link_ends(pa, pb):
@@ -678,7 +821,8 @@ def token_xy(places, at, slot):
     w, d, h = p.get("size", [2, 2, 1])
     if p.get("shape") == "person":
         return iso(x + w - 0.1 + (slot % 3) * 0.55, y + d / 2 + 0.5, 0.45 + (slot // 3) * 0.6)
-    top = {"slab": 0.45, "tower": 0.2, "building": h + 0.05}.get(p.get("shape", "box"), h)
+    top = {"slab": 0.45, "tower": 0.2, "building": h + 0.05, "laptop": 0.12, "queue": 0.75, "gateway": 0.05,
+           "cloud": h * 0.85}.get(p.get("shape", "box"), h)
     cols = max(1, min(4, w * 2))
     sx, sy = slot % cols, slot // cols
     gx = x + (sx + 0.5) * (w / cols)
@@ -769,6 +913,10 @@ def bounds(spec):
             a, b = iso(gx, gy, gz)
             xs.append(a)
             ys.append(b)
+        lx, ly = iso(x + w, y + d, 0)          # the label pill under the place, so it is never cut off
+        half = (6.4 * len(p.get("label", "")) + 34 + (16 if p.get("icon") else 0)) / 2 * 1.35
+        xs += [lx - TW / 4 - half + 36 + 24, lx - TW / 4 + half - 36 - 24]
+        ys.append(ly + 16 + 14 - 36)
     pad = 36
     return min(xs) - pad - 24, min(ys) - pad, max(xs) - min(xs) + 2 * pad + 48, max(ys) - min(ys) + 2 * pad + 30
 
@@ -886,6 +1034,13 @@ html.embed .rotate{display:none}html.embed svg.scene{max-height:calc(100vh - 330
 .place .mark{display:none}.place.down .mark{display:block}.place.down .mark circle{fill:var(--bad)}.place.down .mark path{stroke:#fff;stroke-width:2}
 .place.down .face{filter:grayscale(1) brightness(.9)}
 .pill rect{fill:var(--panel);stroke:var(--ink);stroke-width:1}
+.pill .pico{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.place .decal{fill:none;stroke:rgba(20,28,32,.62);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.place .screen{fill:#1f2d35;stroke:rgba(0,0,0,.35);stroke-width:.8}.place .screen~.decal{stroke:#9fdcf2}
+.place .key{stroke:rgba(0,0,0,.18);stroke-width:1}.place .shadow{fill:rgba(0,0,0,.07)}
+.place .door{fill:none;stroke:rgba(20,28,32,.55);stroke-width:1.6}.place .door .ring{fill:rgba(255,255,255,.28)}
+.place .door .hub{fill:rgba(20,28,32,.55)}.place g.face circle{stroke:none}
+@media (max-width:600px){#scene .pill .pin{transform:scale(1.35)}}
 .pill text{font:600 11px ui-sans-serif,system-ui,sans-serif;fill:var(--ink)}
 .note.bad rect{fill:color-mix(in srgb,var(--bad) 14%,var(--panel));stroke:var(--bad)}.note.bad text{fill:var(--bad)}
 .note.warn rect{fill:color-mix(in srgb,var(--warn) 14%,var(--panel));stroke:var(--warn)}.note.warn text{fill:var(--warn)}
@@ -1062,7 +1217,7 @@ function show(i,instant){
     (reduce?`<animateMotion dur="0.01s" fill="freeze" keyPoints="0.5;0.5" keyTimes="0;1" calcMode="linear"><mpath href="#lp-${lid}"/></animateMotion>`
            :`<animateMotion dur="2.4s" begin="${h*1.2}s" repeatCount="indefinite"><mpath href="#lp-${lid}"/></animateMotion>`)+`</g>`).join("")).join("");
   $("notes").innerHTML=s.notes.map(n=>{const t=S.steps[k].notes[n.i]||"";const w=Math.max(36,6.2*t.length+18);
-    return `<g class="pill note ${n.tone}" transform="translate(${n.x},${n.y})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text text-anchor="middle" y="4">${esc(t)}</text></g>`}).join("");
+    return `<g class="pill note ${n.tone}" transform="translate(${n.x},${n.y})"><g class="pin"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text text-anchor="middle" y="4">${esc(t)}</text></g></g>`}).join("");
   $("counters").innerHTML=s.cards.map(c=>card(c,S,C)).join("");
   const tc=S.steps[k].card, html=(s.card&&tc)?`<h3>${esc(tc.title)}</h3><ul>`+tc.rows.map((r,j)=>`<li><span>${esc(r.label)}</span><span class="verdict ${s.card[j]}">${esc(r.verdict)}</span></li>`).join("")+`</ul>`:"";
   for(const sc of [$("scorecard"),$("scorecard2")]){sc.hidden=!html;sc.innerHTML=html;}
@@ -1103,8 +1258,7 @@ def css_vars(t):
 
 
 def build(spec):
-    light = {**LIGHT, **spec.get("theme", {}).get("light", {})}
-    dark = {**DARK, **spec.get("theme", {}).get("dark", {})}
+    light, dark = themes(spec)
     pmap = {p["id"]: p for p in spec["places"]}
     order = sorted(spec["places"], key=lambda p: (p["at"][0] + p["at"][1], p["at"][0]))
     bx, by, bw, bh = bounds(spec)
@@ -1144,6 +1298,16 @@ def cmd_new(a):
         die(f"{p} exists; not overwriting")
     p.write_text(json.dumps(STARTER, indent=2) + "\n")
     print(f"wrote {p}: change the places, tokens and steps, then `explainer.py lint {p}`")
+
+
+def cmd_icons(a):
+    names = sorted(ICONS)
+    if a.find:
+        names = [n for n in names if a.find in n]
+    print(" ".join(names) if names else "no match")
+    print(f"\n{len(names)} icons (Lucide, ISC licence). Colours: {', '.join(PALETTE)}. Shapes: {', '.join(SHAPES)}. "
+          f"Themes: {', '.join(PRESETS)}.")
+    return 0
 
 
 def cmd_lint(a):
@@ -1200,6 +1364,7 @@ def main(argv=None):
     s = sub.add_parser("lint"); s.add_argument("lesson"); s.add_argument("--strict", action="store_true"); s.set_defaults(fn=cmd_lint)
     s = sub.add_parser("states"); s.add_argument("lesson"); s.set_defaults(fn=cmd_states)
     s = sub.add_parser("build"); s.add_argument("lesson"); s.add_argument("-o", "--out", required=True); s.set_defaults(fn=cmd_build)
+    s = sub.add_parser("icons"); s.add_argument("find", nargs="?", default=""); s.set_defaults(fn=cmd_icons)
     a = ap.parse_args(argv)
     a.fn(a)
 

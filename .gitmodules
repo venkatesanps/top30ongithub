@@ -462,3 +462,11 @@
 	path = sources/116-instagram-agent-skill
 	url = https://github.com/Jakeschincariol/instagram-agent-skill
 	shallow = true
+[submodule "sources/117-antv-infographic"]
+	path = sources/117-antv-infographic
+	url = https://github.com/antvis/Infographic
+	shallow = true
+[submodule "sources/118-html-explainer"]
+	path = sources/118-html-explainer
+	url = https://github.com/ds-vibe/html-explainer
+	shallow = true

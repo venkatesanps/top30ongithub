@@ -4880,6 +4880,97 @@
     "pinned": "d03c56bb598be770c60b201f94237e5d1a4268a6"
    },
    "collection": "top30"
+  },
+  {
+   "n": 117,
+   "row": 4,
+   "name": "AntV Infographic skills",
+   "repo": "antvis/Infographic",
+   "what": "Infographics from plain text: an agent writes AntV's compact infographic syntax (lists, sequences, comparisons, hierarchies, SWOT, charts) and the engine renders it as editable SVG from about 200 templates, with themes including hand-drawn.",
+   "needs": [
+    "node"
+   ],
+   "install": [
+    "npx -y skills add antvis/Infographic --skill infographic-creator --skill infographic-syntax-creator -g -a claude-code -y"
+   ],
+   "alt": "Claude app: upload claude-ai-skills/117-antv-infographic/infographic-syntax-creator.zip and infographic-creator.zip",
+   "verify": "test -f ~/.claude/skills/infographic-syntax-creator/SKILL.md",
+   "use": "'Turn these release notes into an infographic: a five-step sequence with icons.' (syntax only: 'use infographic-syntax-creator')",
+   "always_on": "~150 (est., skills dir)",
+   "note": "MIT. infographic-creator's instructions are written in Chinese and its page loads @antv/infographic@latest from unpkg when opened: pin a version (e.g. @0.2.20) and expect CDN access; offline, self-host the script. infographic-syntax-creator is in English and only writes the syntax. The repo's other three skills are for developing the library itself and aren't installed. For step-through animated diagrams use stepped-explainer (top30-ui) instead; explainer-director picks between them.",
+   "source": "sources/117-antv-infographic",
+   "zip": {
+    "folder": "117-antv-infographic",
+    "base": "skills",
+    "skills": [
+     "infographic-creator",
+     "infographic-syntax-creator"
+    ]
+   },
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-12-19",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "5e456896e2c9731c5f031a9a6b50c36eb856f585",
+    "license": "MIT",
+    "pushed": "2026-12-02",
+    "default_branch": "main",
+    "pinned": "5e456896e2c9731c5f031a9a6b50c36eb856f585"
+   },
+   "collection": "top30"
+  },
+  {
+   "n": 118,
+   "row": 4,
+   "name": "HTML Explainer skill",
+   "repo": "ds-vibe/html-explainer",
+   "what": "A process skill for interactive one-page or slide-deck explainers: a scoping interview, research with sources, one mental model, small playable demos, an anti-AI-slop design bar and a screenshot-and-critique quality loop with Playwright.",
+   "needs": [
+    "node"
+   ],
+   "install": [
+    "npx -y skills add ds-vibe/html-explainer -g -a claude-code -y"
+   ],
+   "alt": "Claude app: upload claude-ai-skills/118-html-explainer/html-explainer.zip (the quality loop needs Claude Code, which can run a browser)",
+   "verify": "test -f ~/.claude/skills/html-explainer/SKILL.md",
+   "use": "'Make an interactive explainer on how card authorization works, for new analysts, as a scrolling page.'",
+   "always_on": "~110 (est., skills dir)",
+   "note": "MIT. Its SKILL.md is long (about 55 KB) and starts with a must-ask interview of seven questions. The optional chat dock widget calls an AI API with a key the reader types in; leave it out of pages you share at work. stepped-explainer's shoot.mjs borrows its render-and-look loop for stepped lessons.",
+   "source": "sources/118-html-explainer",
+   "zip": {
+    "folder": "118-html-explainer",
+    "base": "",
+    "skills": [
+     "."
+    ],
+    "only": [
+     "SKILL.md",
+     "LICENSE",
+     "README.md",
+     "package.json",
+     "scripts/shoot.mjs",
+     "scripts/review-mode.js",
+     "scripts/chat-dock.js",
+     "scripts/assemble.mjs"
+    ]
+   },
+   "status": "ok",
+   "problems": [],
+   "verified": {
+    "date": "2026-12-19",
+    "result": "pass"
+   },
+   "upstream": {
+    "head": "9b5bb05649701d0147e88def63d9ec67c8e60cea",
+    "license": "MIT",
+    "pushed": "2026-08-11",
+    "default_branch": "main",
+    "pinned": "9b5bb05649701d0147e88def63d9ec67c8e60cea"
+   },
+   "collection": "top30"
   }
  ],
  "schema": 2,
