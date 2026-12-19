@@ -31,13 +31,14 @@ python3 $X new lessons/replay.json
 
 | Field | What it holds |
 |---|---|
-| `lesson` | `title`, `promise`, `minutes`, `level`, `n` and `of` (lesson n of m), optional `next` {`title`, `href`} for the last step's button |
+| `lesson` | `title`, `promise`, `minutes`, `level`, `n` and `of` (lesson n of m), optional `next` {`title`, `href`} for the last step's button, optional `goals` (2-6 of {`text`, `step`}: a "You'll learn" list that ticks off as the reader reaches each step) |
 | `places` | `id`, `label` (18 characters or fewer), `at` [x, y] grid cell, `size` [w, d, h], `shape` (box, slab, cylinder, server, tower, person, building), optional `color` and `appear` (the step it first shows, so the scene builds up); no overlaps |
 | `links` | `id`, `a`, `b`, optional `style` (solid or dashed), `appear` and starting `state` (open, locked, broken) |
 | `kinds` | token kinds with a legend `label`, a `color` and an optional `dark` colour |
 | `tokens` | starting tokens: `id`, `kind`, `at` (a place id) |
 | `counters` | `id`, `label`, `count` (`{"kind", "at"}` counts tokens, `{"status": "down"}` places, `{"link": "locked"}` links), `format` (number, fraction with `of`, yesno), `good` (zero, nonzero, max) for the green or red edge, and `from` (a dash before that step) |
 | `steps` | `title`, `caption`, and changes: `add`, `move` {token: place}, `remove`, `turn` {token: kind}, `status` {place: ok, warn or down}, `link` {link: open, locked or broken}; `flow` (links with messages travelling along them this step), `notes` ([{`at`, `text`, `tone`: info, good, warn or bad}], six words or fewer), `card` (a recap scorecard: `title` and 2 to 6 `rows` of `label`, `verdict` and `tone`), `focus` dims other places, `source` |
+| step extras | `short` (1-3 word label shown on the current step chip), `kind` (concept, how, depth, example, problem, tradeoff, recap: a tag on the step panel), `more` (a second paragraph), `zoom` (1-3: the camera eases in on the `focus` places), `blocks` (up to 2 of: `{"type": "callout", "tone": "tip"/"insight"/"warning", "text"}`, `{"type": "number", "value", "text", "source"}`, `{"type": "strip", "label", "items": [{"text", "kind"}], "axis": "left|right"}`, `{"type": "code", "lines"}`). Captions, `more` and callouts accept `**bold**`, `*italic*` and `` `code` `` |
 | `translations` | per language: every title, caption, note, card, label and counter, plus `chrome` for the buttons |
 
 [examples/replay-duplicates.json](examples/replay-duplicates.json) is a complete lesson with a
@@ -45,6 +46,10 @@ Tamil translation: a loader crashes, replays events and duplicates rows, then ME
 shapes, a person who appears at step 7, a broken link, flows, notes, all three counter formats and a
 recap scorecard on the last step.
 Confirm every `move`, `turn` and `remove` names a token that exists at that point; step 3 checks it.
+
+Step extras, goals, zoom and the embedded layout were added after a REA teardown of a second
+course by the same author, [OS Visualized](https://os-visualized.vercel.app/); see
+`visual-course/references/teardown.md`. The `visual-course` skill puts many lessons in one course site.
 
 ## 3. Lint and check the states
 
