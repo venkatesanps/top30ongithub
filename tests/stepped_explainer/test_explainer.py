@@ -165,6 +165,30 @@ def main():
     check("evidence ladder" in agent and "Text only" in agent and "not seen" in agent, "the agent climbs an evidence ladder and labels gaps")
     check((ROOT / "plugins/top30-ui/claude-ai/stepped-explainer.zip").exists(), "the skill has a Claude app zip")
 
+    # OS Visualized extras: kinds, blocks, goals, camera zoom
+    sp = json.loads(EX.read_text())
+    baked = explainer.bake(sp)
+    base = [round(v, 1) for v in explainer.bounds(sp)]
+    zi = [i for i, st in enumerate(sp["steps"]) if st.get("zoom")]
+    check(zi and all(baked[i]["view"][2] < base[2] for i in zi), "zoom steps get a tighter camera view")
+    check(all(baked[i]["view"] == base for i, st in enumerate(sp["steps"]) if not st.get("zoom")), "steps without zoom keep the full view")
+    for i in zi:
+        v = baked[i]["view"]
+        check(v[0] >= base[0] - .2 and v[1] >= base[1] - .2 and v[0] + v[2] <= base[0] + base[2] + .2 and v[1] + v[3] <= base[1] + base[3] + .2,
+              f"step {i + 1} camera stays inside the scene")
+    bad = json.loads(EX.read_text())
+    bad["steps"][0]["kind"] = "story"
+    bad["steps"][1]["blocks"] = [{"type": "callout", "tone": "loud", "text": "four words are here"}, {"type": "number", "value": "9"}]
+    bad["steps"][2]["zoom"] = 2
+    bad["steps"][2].pop("focus", None)
+    bad["lesson"]["goals"] = [{"text": "Too late", "step": 99}, {"text": "Fine", "step": 2}]
+    e, w = explainer.lint(bad)
+    joined = " | ".join(e)
+    for needle in ("kind must be", "callout tone", "number block needs", "zoom needs focus", "isn't a step"):
+        check(needle in joined, f"lint catches: {needle}")
+    page = explainer.build(sp)
+    for needle in ('id="goals"', 'id="tag"', "explainer-step", "setView(", "const md=", "embed"):
+        check(needle in page, f"page carries {needle}")
     print(f"\n{len(fails)} failure(s)")
     return 1 if fails else 0
 

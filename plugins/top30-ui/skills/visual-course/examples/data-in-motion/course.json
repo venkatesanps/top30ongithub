@@ -1,0 +1,10 @@
+{
+  "title": "Data in Motion, Visualized",
+  "subtitle": "How data moves from apps to the warehouse",
+  "chapters": [
+    {"title": "Pipelines", "icon": "flow", "lessons": ["lessons/row-trip.json"]},
+    {"title": "Delivery", "icon": "shield", "lessons": ["../../../stepped-explainer/examples/replay-duplicates.json"]}
+  ],
+  "reference": {"title": "Cheat sheets", "dir": "posters",
+    "subtitle": "AI engineering field notes from the cheatsheet-poster skill. Click one to open it full size."}
+}

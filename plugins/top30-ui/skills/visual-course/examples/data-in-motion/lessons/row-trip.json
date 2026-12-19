@@ -1,0 +1,44 @@
+{
+  "lesson": {"title": "A Row's Trip to the Warehouse", "minutes": 5, "level": "Beginner",
+    "promise": "Follow one order from the app database, through change data capture, into the warehouse.",
+    "goals": [{"text": "Where a new row is first written", "step": 1},
+              {"text": "How change data capture reads it", "step": 2},
+              {"text": "Why an event stream sits in the middle", "step": 3},
+              {"text": "How the loader lands it in the warehouse", "step": 5}]},
+  "kinds": {"row": {"label": "order row", "color": "#0f6e8c", "dark": "#5cb8d6"}},
+  "places": [
+    {"id": "app", "label": "App database", "at": [0, 0], "size": [2, 2, 2], "shape": "cylinder"},
+    {"id": "stream", "label": "Event stream", "at": [4, 0], "size": [2, 2, 1], "shape": "slab"},
+    {"id": "loader", "label": "Loader", "at": [8, 0], "size": [2, 2, 2], "shape": "server"},
+    {"id": "wh", "label": "Warehouse", "at": [12, 0], "size": [3, 2, 3], "shape": "building"}
+  ],
+  "links": [{"id": "l1", "a": "app", "b": "stream"}, {"id": "l2", "a": "stream", "b": "loader"}, {"id": "l3", "a": "loader", "b": "wh"}],
+  "tokens": [{"id": "r1", "kind": "row", "at": "app"}],
+  "counters": [
+    {"id": "inwh", "label": "rows in the warehouse", "count": {"kind": "row", "at": "wh"}, "format": "fraction", "of": 1, "good": "max"},
+    {"id": "inflight", "label": "rows in flight", "count": {"kind": "row", "at": ["stream", "loader"]}}
+  ],
+  "steps": [
+    {"title": "An order is saved", "short": "Saved", "kind": "concept", "focus": ["app"], "zoom": 1.6,
+     "caption": "A customer checks out and the app writes one **row** for order 1001 to its own database.",
+     "blocks": [{"type": "callout", "tone": "insight", "text": "The app database is built for many small writes, not for big reports. That is why we copy data out."}]},
+    {"title": "Change data capture", "short": "CDC", "kind": "how", "focus": ["app", "stream"], "zoom": 1.4,
+     "caption": "**Change data capture** reads the database's own change log, so the app needs no extra code, and publishes the new row as an event.",
+     "move": {"r1": "stream"}, "flow": ["l1"]},
+    {"title": "The stream holds it", "short": "Stream", "kind": "how", "focus": ["stream"],
+     "caption": "The **event stream** keeps events in order and lets several readers consume them at their own pace.",
+     "more": "If the loader is slow or down, events wait here instead of being lost.",
+     "notes": [{"at": "stream", "text": "kept in order", "tone": "good"}]},
+    {"title": "The loader reads a batch", "short": "Batch", "kind": "how", "focus": ["loader"], "zoom": 1.6,
+     "caption": "The **loader** reads events in batches and remembers its **offset**, the position of the last event it has read.",
+     "move": {"r1": "loader"}, "flow": ["l2"],
+     "blocks": [{"type": "strip", "label": "Event stream, oldest to newest", "items": [{"text": "998"}, {"text": "999"}, {"text": "1000"}, {"text": "1001", "kind": "row"}], "axis": "older|newer"}]},
+    {"title": "It lands", "short": "Lands", "kind": "how", "focus": ["wh"], "zoom": 1.4,
+     "caption": "The loader writes the row into the warehouse table, where analysts can query it next to every other order.",
+     "move": {"r1": "wh"}, "flow": ["l3"],
+     "blocks": [{"type": "code", "lines": ["SELECT order_id, total", "FROM orders", "WHERE order_id = 1001;"]}]},
+    {"title": "The whole trip", "short": "Recap", "kind": "recap", "flow": ["l1", "l2", "l3"],
+     "caption": "Saved, captured, streamed, loaded: each hop has one job, so each can fail and recover without the others.",
+     "blocks": [{"type": "callout", "tone": "tip", "text": "Next lesson: what happens when the loader crashes halfway through a batch."}]}
+  ]
+}

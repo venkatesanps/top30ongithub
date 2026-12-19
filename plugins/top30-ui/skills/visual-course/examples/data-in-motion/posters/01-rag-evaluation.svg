@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1738" viewBox="0 0 1200 1738" role="img" aria-label="1. RAG + Evaluation">
+<title>1. RAG + Evaluation</title>
+<rect width="1200" height="1738" fill="#ffffff"/>
+<text x="289.9" y="84.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="54" font-weight="bold" textLength="620.1" lengthAdjust="spacingAndGlyphs"><tspan fill="#1e2a4a">1. </tspan><tspan fill="#1d4ed8">RAG</tspan><tspan fill="#1e2a4a"> + </tspan><tspan fill="#7c3aed">EVALUATION</tspan></text>
+<path d="M299.9,98.0 Q312.9,93.0 325.9,98.0 Q338.9,103.0 351.9,98.0 Q364.9,93.0 377.9,98.0 Q390.9,103.0 403.9,98.0 Q416.9,93.0 429.9,98.0 Q442.9,103.0 455.9,98.0 Q468.9,93.0 481.9,98.0 Q494.9,103.0 507.9,98.0 Q520.9,93.0 533.9,98.0 Q546.9,103.0 559.9,98.0 Q572.9,93.0 585.9,98.0 Q598.9,103.0 611.9,98.0 Q624.9,93.0 637.9,98.0 Q650.9,103.0 663.9,98.0 Q676.9,93.0 689.9,98.0 Q702.9,103.0 715.9,98.0 Q728.9,93.0 741.9,98.0 Q754.9,103.0 767.9,98.0 Q780.9,93.0 793.9,98.0 Q806.9,103.0 819.9,98.0 Q832.9,93.0 845.9,98.0 Q858.9,103.0 871.9,98.0 Q884.9,93.0 897.9,98.0 Q899.0,103.0 900.1,98.0" fill="none" stroke="#e0435c" stroke-width="3.4" stroke-linecap="round"/>
+<g transform="translate(52.0,34.0) scale(2.9167)" fill="none" stroke="#1d4ed8" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15 15l6 6"/></g>
+<g transform="translate(1030.0,34.0) scale(2.9167)" fill="none" stroke="#e0a800" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-6M11 20V9M16 20v-9M21 20V5"/></g>
+<circle cx="1154" cy="52" r="24" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.6"/><text x="1154.0" y="59.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1d4ed8" text-anchor="middle">1</text>
+<rect x="239.2" y="118.0" width="721.6" height="43.0" rx="21.5" fill="#fdf6c9" stroke="none" stroke-width="2"/>
+<text x="600.0" y="146.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#1e2a4a" text-anchor="middle">Score retrieval and generation separately, so you know which half to fix.</text>
+<rect x="28.0" y="183.0" width="603.3" height="290.0" rx="16" fill="#f7fafe" stroke="#9db9f6" stroke-width="2"/>
+<circle cx="58" cy="213" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="220.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">1</text>
+<rect x="80.0" y="196.0" width="329.6" height="36.0" rx="10" fill="#e0e9fc" stroke="none" stroke-width="2"/>
+<text x="90.0" y="222.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">What are we testing?</text>
+<circle cx="53.0" cy="254.0" r="4.5" fill="#2563eb"/>
+<text x="70.0" y="260.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">A RAG answer fails in two places: search missed the right</text>
+<text x="70.0" y="285.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">chunk, or the model ignored it.</text>
+<circle cx="53.0" cy="310.0" r="4.5" fill="#2563eb"/>
+<text x="70.0" y="316.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">One end-to-end score hides which one happened. Measure each</text>
+<text x="70.0" y="341.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">half on its own.</text>
+<rect x="46.0" y="361.0" width="567.3" height="94.0" rx="12" fill="#fffbe6" stroke="#e0b100" stroke-width="2" stroke-dasharray="7 5"/>
+<g transform="translate(60.0,377.0) scale(1.6667)" fill="none" stroke="#d69e00" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></g>
+<text x="116.0" y="391.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#2563eb" text-anchor="start">Key idea:</text>
+<text x="116.0" y="415.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">Retrieval is a search problem; generation is a faithfulness</text>
+<text x="116.0" y="438.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#1e2a4a" text-anchor="start">problem. Grade them apart.</text>
+<rect x="647.3" y="183.0" width="524.7" height="290.0" rx="16" fill="#fef7fa" stroke="#ef9ec2" stroke-width="2"/>
+<circle cx="677.3488372093022" cy="213" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="677.3" y="220.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">2</text>
+<rect x="699.3" y="196.0" width="199.2" height="36.0" rx="10" fill="#fae1ec" stroke="none" stroke-width="2"/>
+<text x="709.3" y="222.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Why bother?</text>
+<rect x="665.3" y="244.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(667.3,246.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="695.3" y="260.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Catch regressions before users do</text>
+<rect x="665.3" y="275.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(667.3,277.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="695.3" y="291.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Compare chunkers, embedders and rerankers on</text>
+<text x="695.3" y="316.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">evidence</text>
+<rect x="665.3" y="331.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(667.3,333.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="695.3" y="347.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Know whether to fix search or the prompt</text>
+<rect x="665.3" y="362.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(667.3,364.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="695.3" y="378.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Turn complaints into test cases</text>
+<rect x="28.0" y="489.0" width="1144.0" height="276.0" rx="16" fill="#f7fbfb" stroke="#92cfc9" stroke-width="2"/>
+<circle cx="58" cy="519" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="526.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">3</text>
+<rect x="80.0" y="502.0" width="296.0" height="36.0" rx="10" fill="#ddf0ee" stroke="none" stroke-width="2"/>
+<text x="90.0" y="528.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">The evaluation loop</text>
+<rect x="46.0" y="547.0" width="200.8" height="154.0" rx="10" fill="#eef3fd" stroke="#87a9f4" stroke-width="2"/>
+<text x="146.4" y="569.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">1. Golden set</text>
+<g transform="translate(127.4,582.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 11h6M9 15h6M9 19h4"/></g>
+<text x="146.4" y="640.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Real questions with the</text>
+<text x="146.4" y="659.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">chunk IDs that answer</text>
+<text x="146.4" y="678.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">them</text>
+<path d="M250.8,624.0 L268.8,624.0 M260.7,627.9 L268.8,624.0 L260.7,620.1" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="272.8" y="547.0" width="200.8" height="154.0" rx="10" fill="#fceef4" stroke="#eb88b4" stroke-width="2"/>
+<text x="373.2" y="569.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#db2777" text-anchor="middle">2. Retrieve</text>
+<g transform="translate(354.2,582.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15 15l6 6"/></g>
+<text x="373.2" y="640.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Run search, keep the</text>
+<text x="373.2" y="659.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">ranked IDs</text>
+<path d="M477.6,624.0 L495.6,624.0 M487.5,627.9 L495.6,624.0 L487.5,620.1" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="499.6" y="547.0" width="200.8" height="154.0" rx="10" fill="#ecf6f5" stroke="#7ac4be" stroke-width="2"/>
+<text x="600.0" y="569.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#0d9488" text-anchor="middle">3. Score search</text>
+<g transform="translate(581.0,582.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2M12 12L20 4"/></g>
+<text x="600.0" y="640.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Recall@k and MRR against</text>
+<text x="600.0" y="659.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">the gold IDs</text>
+<path d="M704.4,624.0 L722.4,624.0 M714.3,627.9 L722.4,624.0 L714.3,620.1" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="726.4" y="547.0" width="200.8" height="154.0" rx="10" fill="#fdf2ec" stroke="#f3a379" stroke-width="2"/>
+<text x="826.8" y="569.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#ea580c" text-anchor="middle">4. Generate</text>
+<g transform="translate(807.8,582.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z M8 9h8M8 12h5"/></g>
+<text x="826.8" y="640.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Answer from the</text>
+<text x="826.8" y="659.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">retrieved chunks only</text>
+<path d="M931.2,624.0 L949.2,624.0 M941.1,627.9 L949.2,624.0 L941.1,620.1" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="953.2" y="547.0" width="200.8" height="154.0" rx="10" fill="#f5effe" stroke="#b793f5" stroke-width="2"/>
+<text x="1053.6" y="569.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#7c3aed" text-anchor="middle">5. Score answers</text>
+<g transform="translate(1034.6,582.0) scale(1.5833)" fill="none" stroke="#1e2a4a" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M4 7l-2 6a3 3 0 0 0 6 0zM20 7l-2 6a3 3 0 0 0 6 0z"/></g>
+<text x="1053.6" y="640.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">Faithful? Relevant? Cites</text>
+<text x="1053.6" y="659.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="middle">its sources?</text>
+<path d="M1053.6,701.0 V727.0 H146.4 V707.0" fill="none" stroke="#1e2a4a" stroke-width="2"/>
+<path d="M146.4,721.0 L146.4,705.0 M150.3,713.1 L146.4,705.0 L142.5,713.1" fill="none" stroke="#1e2a4a" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="383.8" y="712.0" width="432.4" height="30.0" rx="15" fill="#f2ebfd" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="600.0" y="732.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="middle">Re-run on every change to chunking, model or prompt</text>
+<rect x="28.0" y="781.0" width="637.6" height="307.0" rx="16" fill="#fef9f6" stroke="#f6b492" stroke-width="2"/>
+<circle cx="58" cy="811" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="818.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">4</text>
+<rect x="80.0" y="794.0" width="276.0" height="36.0" rx="10" fill="#fce8dd" stroke="none" stroke-width="2"/>
+<text x="90.0" y="820.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Retrieval metrics</text>
+<rect x="46.0" y="839.0" width="601.6" height="231.0" rx="8" fill="#ffffff" stroke="#f6b492" stroke-width="1.5"/>
+<path d="M54.0,839.0 H639.6 Q647.6,839.0 647.6,847.0 V870.0 H46.0 V847.0 Q46.0,839.0 54.0,839.0z" fill="#fce8dd"/>
+<text x="155.6" y="859.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Metric</text>
+<text x="336.9" y="859.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Question it answers</text>
+<text x="545.1" y="859.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Watch out</text>
+<line x1="46.0" y1="870.0" x2="647.6" y2="870.0" stroke="#f9cdb6" stroke-width="1"/>
+<g transform="translate(52.0,884.0) scale(0.9167)" fill="none" stroke="#ea580c" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2M12 12L20 4"/></g>
+<text x="88.0" y="889.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">Recall@k</text>
+<line x1="231.2" y1="870.0" x2="231.2" y2="920.0" stroke="#fbdece" stroke-width="1"/>
+<text x="239.2" y="889.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Is a right chunk anywhere</text>
+<text x="239.2" y="908.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">in the top k?</text>
+<line x1="442.5" y1="870.0" x2="442.5" y2="920.0" stroke="#fbdece" stroke-width="1"/>
+<text x="450.5" y="889.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Grows with k; pair it with</text>
+<text x="450.5" y="908.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">precision</text>
+<line x1="46.0" y1="920.0" x2="647.6" y2="920.0" stroke="#f9cdb6" stroke-width="1"/>
+<g transform="translate(52.0,934.0) scale(0.9167)" fill="none" stroke="#ea580c" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></g>
+<text x="88.0" y="939.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">Precision@k</text>
+<line x1="231.2" y1="920.0" x2="231.2" y2="970.0" stroke="#fbdece" stroke-width="1"/>
+<text x="239.2" y="939.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">How much of the top k is</text>
+<text x="239.2" y="958.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">useful?</text>
+<line x1="442.5" y1="920.0" x2="442.5" y2="970.0" stroke="#fbdece" stroke-width="1"/>
+<text x="450.5" y="939.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Low precision floods the</text>
+<text x="450.5" y="958.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">prompt</text>
+<line x1="46.0" y1="970.0" x2="647.6" y2="970.0" stroke="#f9cdb6" stroke-width="1"/>
+<g transform="translate(52.0,984.0) scale(0.9167)" fill="none" stroke="#ea580c" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g>
+<text x="88.0" y="989.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">MRR</text>
+<line x1="231.2" y1="970.0" x2="231.2" y2="1020.0" stroke="#fbdece" stroke-width="1"/>
+<text x="239.2" y="989.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">How high is the first right</text>
+<text x="239.2" y="1008.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">chunk?</text>
+<line x1="442.5" y1="970.0" x2="442.5" y2="1020.0" stroke="#fbdece" stroke-width="1"/>
+<text x="450.5" y="989.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Only counts the first hit</text>
+<line x1="46.0" y1="1020.0" x2="647.6" y2="1020.0" stroke="#f9cdb6" stroke-width="1"/>
+<g transform="translate(52.0,1034.0) scale(0.9167)" fill="none" stroke="#ea580c" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-6M11 20V9M16 20v-9M21 20V5"/></g>
+<text x="88.0" y="1039.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">nDCG@k</text>
+<line x1="231.2" y1="1020.0" x2="231.2" y2="1070.0" stroke="#fbdece" stroke-width="1"/>
+<text x="239.2" y="1039.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Are the best chunks ranked</text>
+<text x="239.2" y="1058.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">first?</text>
+<line x1="442.5" y1="1020.0" x2="442.5" y2="1070.0" stroke="#fbdece" stroke-width="1"/>
+<text x="450.5" y="1039.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">Needs graded relevance</text>
+<text x="450.5" y="1058.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">labels</text>
+<rect x="681.6" y="781.0" width="490.4" height="307.0" rx="16" fill="#faf8fe" stroke="#c4a6f7" stroke-width="2"/>
+<circle cx="711.5652173913045" cy="811" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="711.6" y="818.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">5</text>
+<rect x="733.6" y="794.0" width="324.0" height="36.0" rx="10" fill="#ede3fc" stroke="none" stroke-width="2"/>
+<text x="743.6" y="820.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Mean reciprocal rank</text>
+<rect x="699.6" y="839.0" width="454.4" height="60.0" rx="12" fill="#f6f1fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="926.8" y="877.0" font-family="Georgia,'Times New Roman',serif" font-size="24" font-weight="normal" fill="#1e2a4a" text-anchor="middle">MRR = (1/|Q|) x sum of 1/rank_i</text>
+<circle cx="706.6" cy="923.0" r="4" fill="#7c3aed"/>
+<text x="723.6" y="928.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">rank_i: position of the first correct chunk for question</text>
+<text x="723.6" y="950.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">i</text>
+<circle cx="706.6" cy="971.0" r="4" fill="#7c3aed"/>
+<text x="723.6" y="976.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">No correct chunk in the list: that question scores 0</text>
+<circle cx="706.6" cy="997.0" r="4" fill="#7c3aed"/>
+<text x="723.6" y="1002.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#1e2a4a" text-anchor="start">1.0 means the right chunk is always first</text>
+<rect x="28.0" y="1104.0" width="564.0" height="288.0" rx="16" fill="#f7fcf9" stroke="#96d6ae" stroke-width="2"/>
+<circle cx="58" cy="1134" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="1141.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">6</text>
+<rect x="80.0" y="1117.0" width="231.2" height="36.0" rx="10" fill="#def2e6" stroke="none" stroke-width="2"/>
+<text x="90.0" y="1143.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Answer checks</text>
+<rect x="46.0" y="1162.0" width="528.0" height="212.0" rx="8" fill="#ffffff" stroke="#96d6ae" stroke-width="1.5"/>
+<path d="M54.0,1162.0 H566.0 Q574.0,1162.0 574.0,1170.0 V1193.0 H46.0 V1170.0 Q46.0,1162.0 54.0,1162.0z" fill="#def2e6"/>
+<text x="153.8" y="1182.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Check</text>
+<text x="417.8" y="1182.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e2a4a" text-anchor="middle">Fails when</text>
+<line x1="46.0" y1="1193.0" x2="574.0" y2="1193.0" stroke="#b9e3c9" stroke-width="1"/>
+<text x="54.0" y="1212.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#16a34a" text-anchor="start">Faithfulness</text>
+<line x1="261.6" y1="1193.0" x2="261.6" y2="1243.0" stroke="#d0eddb" stroke-width="1"/>
+<text x="269.6" y="1212.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">A claim in the answer is not in the</text>
+<text x="269.6" y="1231.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">retrieved text</text>
+<line x1="46.0" y1="1243.0" x2="574.0" y2="1243.0" stroke="#b9e3c9" stroke-width="1"/>
+<text x="54.0" y="1262.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#16a34a" text-anchor="start">Answer relevance</text>
+<line x1="261.6" y1="1243.0" x2="261.6" y2="1274.0" stroke="#d0eddb" stroke-width="1"/>
+<text x="269.6" y="1262.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">It answers a different question</text>
+<line x1="46.0" y1="1274.0" x2="574.0" y2="1274.0" stroke="#b9e3c9" stroke-width="1"/>
+<text x="54.0" y="1293.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#16a34a" text-anchor="start">Citation accuracy</text>
+<line x1="261.6" y1="1274.0" x2="261.6" y2="1324.0" stroke="#d0eddb" stroke-width="1"/>
+<text x="269.6" y="1293.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">The cited chunk does not support the</text>
+<text x="269.6" y="1312.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">sentence</text>
+<line x1="46.0" y1="1324.0" x2="574.0" y2="1324.0" stroke="#b9e3c9" stroke-width="1"/>
+<text x="54.0" y="1343.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#16a34a" text-anchor="start">Abstention</text>
+<line x1="261.6" y1="1324.0" x2="261.6" y2="1374.0" stroke="#d0eddb" stroke-width="1"/>
+<text x="269.6" y="1343.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">No chunk answers it, and the model</text>
+<text x="269.6" y="1362.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#1e2a4a" text-anchor="start">guesses anyway</text>
+<rect x="608.0" y="1104.0" width="564.0" height="288.0" rx="16" fill="#fdfbf6" stroke="#e7ca8e" stroke-width="2"/>
+<circle cx="638.0" cy="1134" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="638.0" y="1141.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">7</text>
+<rect x="660.0" y="1117.0" width="220.8" height="36.0" rx="10" fill="#f8efdc" stroke="none" stroke-width="2"/>
+<text x="670.0" y="1143.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Common traps</text>
+<rect x="626.0" y="1165.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(628.0,1167.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="656.0" y="1181.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Golden set written by the people who built the index</text>
+<rect x="626.0" y="1196.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(628.0,1198.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="656.0" y="1212.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Only easy, one-hop questions</text>
+<rect x="626.0" y="1227.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(628.0,1229.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="656.0" y="1243.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Judge model grading its own answers</text>
+<rect x="626.0" y="1258.0" width="20.0" height="20.0" rx="4" fill="#fadede" stroke="#dc2626" stroke-width="1.6"/>
+<g transform="translate(628.0,1260.0) scale(0.6667)" fill="none" stroke="#dc2626" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="656.0" y="1274.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Averages that hide one broken topic</text>
+<rect x="28.0" y="1408.0" width="537.1" height="194.0" rx="16" fill="#fef7f7" stroke="#ef9d9d" stroke-width="2"/>
+<circle cx="58" cy="1438" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="58.0" y="1445.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">8</text>
+<rect x="80.0" y="1421.0" width="231.2" height="36.0" rx="10" fill="#fae1e1" stroke="none" stroke-width="2"/>
+<text x="90.0" y="1447.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Key takeaways</text>
+<rect x="46.0" y="1469.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(48.0,1471.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="76.0" y="1485.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Keep 30-100 real questions with gold chunk IDs</text>
+<rect x="46.0" y="1500.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(48.0,1502.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="76.0" y="1516.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Report retrieval and answer scores side by side</text>
+<rect x="46.0" y="1531.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(48.0,1533.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="76.0" y="1547.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Slice scores by topic and question type</text>
+<rect x="46.0" y="1562.0" width="20.0" height="20.0" rx="4" fill="#dcf1e4" stroke="#16a34a" stroke-width="1.6"/>
+<g transform="translate(48.0,1564.0) scale(0.6667)" fill="none" stroke="#16a34a" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g>
+<text x="76.0" y="1578.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#1e2a4a" text-anchor="start">Every bad answer in production becomes a test</text>
+<rect x="581.1" y="1408.0" width="590.9" height="194.0" rx="16" fill="#f7fafe" stroke="#9db9f6" stroke-width="2"/>
+<circle cx="611.1428571428571" cy="1438" r="17" fill="#ffffff" stroke="#1e2a4a" stroke-width="2.6"/><text x="611.1" y="1445.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#1e2a4a" text-anchor="middle">9</text>
+<rect x="633.1" y="1421.0" width="269.6" height="36.0" rx="10" fill="#e0e9fc" stroke="none" stroke-width="2"/>
+<text x="643.1" y="1447.0" font-family="'Chalkboard SE','Comic Sans MS','Marker Felt','Segoe Print',cursive" font-size="25" font-weight="bold" fill="#1e2a4a" text-anchor="start">Run it with top30</text>
+<rect x="599.1" y="1466.0" width="554.9" height="100.0" rx="10" fill="#1f2433" stroke="none" stroke-width="2"/>
+<text x="613.1" y="1490.0" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="normal" fill="#e8ecf6" text-anchor="start">claude plugin install top30-aieng@top30ongithub</text>
+<text x="613.1" y="1509.0" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="normal" fill="#e8ecf6" text-anchor="start"></text>
+<text x="613.1" y="1528.0" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="normal" fill="#e8ecf6" text-anchor="start"># then ask Claude Code:</text>
+<text x="613.1" y="1547.0" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="normal" fill="#e8ecf6" text-anchor="start">#   evaluate my RAG pipeline with rag-eval</text>
+<rect x="371.1" y="1622.0" width="457.7" height="44.0" rx="22" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="600.0" y="1651.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="bold" fill="#1d3a9e" text-anchor="middle">top30ongithub - top30-aieng field notes</text>
+<text x="28.0" y="1692.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#4b5675" text-anchor="start">Sources: Manning, Raghavan, Schutze, Introduction to Information Retrieval (2008), ch. 8 (recall, precision, MRR, nDCG); Lewis et al., Retrieval-Augmented Generation for</text>
+<text x="28.0" y="1709.0" font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#4b5675" text-anchor="start">Knowledge-Intensive NLP Tasks (2020); 30-100 questions: the gold-set size top30-aieng rag-eval asks for, not a statistical rule</text>
+</svg>

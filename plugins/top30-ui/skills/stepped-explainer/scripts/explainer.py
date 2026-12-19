@@ -26,7 +26,11 @@ STATUSES = ("ok", "warn", "down")
 LINK_STATES = ("open", "locked", "broken")
 SHAPES = ("box", "slab", "cylinder", "server", "tower", "person", "building")
 TONES = ("info", "good", "warn", "bad")
-STEP_FIELDS = {"title", "caption", "focus", "source", "add", "move", "remove", "turn", "status", "link", "flow", "notes", "card"}
+STEP_FIELDS = {"title", "caption", "focus", "source", "add", "move", "remove", "turn", "status", "link", "flow", "notes", "card",
+               "short", "kind", "more", "blocks", "zoom"}
+STEP_KINDS = ("concept", "how", "depth", "example", "problem", "tradeoff", "recap")
+BLOCK_TYPES = ("callout", "number", "strip", "code")
+CALLOUT_TONES = ("tip", "insight", "warning")
 FACT_NUMBER = re.compile(r"\d[\d,.]*\s*(%|percent|ms\b|seconds?\b|minutes?\b|hours?\b|days?\b|years?\b|[KMGT]B\b|x\b)|\$\s?\d|\b(1[5-9]|20)\d\d\b", re.I)
 VAGUE_START = re.compile(r"^(this|here|as you can see|now we|it)\b", re.I)
 CHROME = {
@@ -35,7 +39,10 @@ CHROME = {
            "rotate": "Turn sideways for a bigger view", "legend": "Key", "counters": "Live counts",
            "language": "Language", "sources": "Source", "in_lesson": "In this lesson", "not_yet": "–",
            "yes": "yes", "no": "no", "of": "{k} of {n}", "replay": "Replay this step", "pause": "Pause motion",
-           "play": "Play motion", "full": "Full screen", "theme": "Switch light and dark"},
+           "play": "Play motion", "full": "Full screen", "theme": "Switch light and dark",
+           "goals": "You'll learn", "concept": "Concept", "how": "How it works", "depth": "In depth",
+           "example": "Example", "problem": "Problem", "tradeoff": "Trade-off", "recap": "Recap",
+           "tip": "Tip", "insight": "Insight", "warning": "Watch out"},
 }
 LIGHT = {"paper": "#eef1f2", "panel": "#ffffff", "ink": "#1f2a30", "muted": "#56636b", "line": "#c9d1d5",
          "block": "#d9e1e4", "accent": "#0f6e8c", "good": "#2f7d4f", "bad": "#b42318", "warn": "#b45309"}
@@ -348,6 +355,63 @@ def lint(spec):
                     warns.append(f"step {i}: card row {r['label']!r} is long; a label of 5 words and a verdict of 3 scan best")
                 if r.get("tone", "info") not in TONES:
                     errors.append(f"step {i}: card row tone must be one of {', '.join(TONES)}")
+        if st.get("kind") is not None and st["kind"] not in STEP_KINDS:
+            errors.append(f"step {i}: kind must be one of {', '.join(STEP_KINDS)}")
+        if st.get("short") is not None and not 1 <= words(st["short"]) <= 3:
+            warns.append(f"step {i}: short label should be 1-3 words; it sits in the step rail")
+        if words(st.get("more")) > 45:
+            warns.append(f"step {i}: second paragraph is {words(st['more'])} words; keep it under 45")
+        blocks = st.get("blocks", [])
+        if not isinstance(blocks, list):
+            errors.append(f"step {i}: blocks must be a list")
+            blocks = []
+        if len(blocks) > 2:
+            warns.append(f"step {i}: {len(blocks)} blocks; more than 2 crowd the step panel")
+        for b in blocks:
+            bt = b.get("type") if isinstance(b, dict) else None
+            if bt not in BLOCK_TYPES:
+                errors.append(f"step {i}: block type must be one of {', '.join(BLOCK_TYPES)}")
+                continue
+            if bt == "callout":
+                if b.get("tone", "insight") not in CALLOUT_TONES:
+                    errors.append(f"step {i}: callout tone must be one of {', '.join(CALLOUT_TONES)}")
+                if words(b.get("text")) < 4:
+                    errors.append(f"step {i}: callout text under 4 words")
+                elif words(b["text"]) > 35:
+                    warns.append(f"step {i}: callout is {words(b['text'])} words; one or two sentences")
+            elif bt == "number":
+                if not b.get("value") or not b.get("text"):
+                    errors.append(f"step {i}: a number block needs value and text")
+                elif len(str(b["value"])) > 8:
+                    warns.append(f"step {i}: number value {b['value']!r} is long; a stat reads at a glance")
+                if not (b.get("source") or st.get("source")):
+                    warns.append(f"step {i}: number block {b.get('value')!r} has no source (on the block or the step)")
+            elif bt == "strip":
+                items = b.get("items", [])
+                if not 2 <= len(items) <= 12:
+                    errors.append(f"step {i}: a strip needs 2 to 12 items")
+                for it in items:
+                    if not isinstance(it, dict) or not it.get("text"):
+                        errors.append(f"step {i}: strip items are {{text, kind}}")
+                        break
+                    if it.get("kind") and it["kind"] not in spec["kinds"]:
+                        errors.append(f"step {i}: strip item kind {it['kind']!r} isn't in kinds")
+                    if len(it["text"]) > 10:
+                        warns.append(f"step {i}: strip item {it['text']!r} over 10 characters")
+            elif bt == "code":
+                lines = b.get("lines", [])
+                if not lines:
+                    errors.append(f"step {i}: a code block needs lines")
+                if len(lines) > 12:
+                    warns.append(f"step {i}: code block over 12 lines")
+                if any(len(str(x)) > 56 for x in lines):
+                    warns.append(f"step {i}: a code line over 56 characters wraps in the step panel")
+        if st.get("zoom") is not None:
+            z = st["zoom"]
+            if not isinstance(z, (int, float)) or not 1 <= z <= 3:
+                errors.append(f"step {i}: zoom must be a number from 1 to 3")
+            if not st.get("focus"):
+                errors.append(f"step {i}: zoom needs focus places to zoom to")
         if FACT_NUMBER.search(cap) and not st.get("source"):
             warns.append(f"step {i}: the caption states a measured number (a %, unit, year or price) but has no source")
 
@@ -388,10 +452,18 @@ def lint(spec):
                 miss.append(f"steps[{i + 1}]")
             elif len(ts.get("notes", [])) != len(st.get("notes", [])):
                 miss.append(f"steps[{i + 1}].notes")
+            elif st.get("short") and not ts.get("short"):
+                miss.append(f"steps[{i + 1}].short")
+            elif st.get("more") and not ts.get("more"):
+                miss.append(f"steps[{i + 1}].more")
+            elif len(ts.get("blocks", [])) != len(st.get("blocks", [])):
+                miss.append(f"steps[{i + 1}].blocks")
             elif st.get("card") and (not ts.get("card", {}).get("title")
                                      or len(ts["card"].get("rows", [])) != len(st["card"].get("rows", []))
                                      or not all(r.get("label") and r.get("verdict") for r in ts["card"]["rows"])):
                 miss.append(f"steps[{i + 1}].card")
+        if les.get("goals") and len(tr.get("goals", [])) != len(les["goals"]):
+            miss.append("goals")
         miss += [f"places.{p}" for p in places if p not in tr.get("places", {})]
         miss += [f"kinds.{k}" for k in spec["kinds"] if k not in tr.get("kinds", {})]
         miss += [f"counters.{c['id']}" for c in spec.get("counters", []) if c.get("id") not in tr.get("counters", {})]
@@ -405,6 +477,25 @@ def lint(spec):
             gaps = [k for k in CHROME["en"] if k not in tr["chrome"]]
             if gaps:
                 warns.append(f"translation {lang}: chrome missing {', '.join(gaps[:5])}; English shows there")
+    goals = les.get("goals")
+    if goals is not None:
+        if not isinstance(goals, list) or not 2 <= len(goals) <= 6:
+            errors.append("lesson.goals: 2 to 6 goals, each {text, step}")
+        else:
+            last = 0
+            for g in goals:
+                if not isinstance(g, dict) or not g.get("text") or not isinstance(g.get("step"), int):
+                    errors.append("lesson.goals: each goal needs text and an integer step")
+                    continue
+                if not 1 <= g["step"] <= n:
+                    errors.append(f"goal {g['text']!r}: step {g['step']} isn't a step of this lesson")
+                if g["step"] < last:
+                    warns.append(f"goal {g['text']!r}: goals should be in step order")
+                last = g["step"]
+                if words(g["text"]) > 10:
+                    warns.append(f"goal {g['text']!r}: over 10 words")
+            if goals and isinstance(goals[-1], dict) and goals[-1].get("step", 0) < n - 2:
+                warns.append("the last goal is met well before the last step; what do the final steps teach?")
     if les.get("minutes") and n and les["minutes"] > n * 2:
         warns.append(f"{les['minutes']} minutes for {n} steps; check the estimate")
     return errors, warns
@@ -597,6 +688,40 @@ def token_xy(places, at, slot):
     return iso(gx, gy, top + 0.35 + (sy // 2) * 0.7)
 
 
+def place_box(p):
+    x, y = p["at"]
+    w, d, _ = p.get("size", [2, 2, 1])
+    hh = top_of(p)
+    xs, ys = [], []
+    for gx, gy, gz in ((x, y, hh + 1.3), (x + w, y, 0), (x, y + d, 0), (x + w, y + d, 0), (x + w, y + d, hh + 1.3), (x, y, 0)):
+        a, b = iso(gx, gy, gz)
+        xs.append(a)
+        ys.append(b)
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def camera(spec, focus, zoom):
+    """viewBox [x, y, w, h] that frames the focus places, zoomed in by at most `zoom`."""
+    bx, by, bw, bh = bounds(spec)
+    if not zoom or not focus:
+        return [round(bx, 1), round(by, 1), round(bw, 1), round(bh, 1)]
+    pm = {p["id"]: p for p in spec["places"]}
+    boxes = [place_box(pm[f]) for f in focus if f in pm]
+    if not boxes:
+        return [round(bx, 1), round(by, 1), round(bw, 1), round(bh, 1)]
+    x0 = min(b[0] for b in boxes) - 50
+    y0 = min(b[1] for b in boxes) - 40
+    x1 = max(b[2] for b in boxes) + 50
+    y1 = max(b[3] for b in boxes) + 40
+    sc = max((x1 - x0) / bw, (y1 - y0) / bh, 1 / zoom)
+    sc = min(sc, 1)
+    w, h = bw * sc, bh * sc
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    vx = min(max(cx - w / 2, bx), bx + bw - w)
+    vy = min(max(cy - h / 2, by), by + bh - h)
+    return [round(vx, 1), round(vy, 1), round(w, 1), round(h, 1)]
+
+
 def bake(spec):
     states, _ = resolve(spec)
     places = {p["id"]: p for p in spec["places"]}
@@ -625,7 +750,12 @@ def bake(spec):
         card = spec["steps"][i - 1].get("card")
         baked.append({"tokens": pos, "status": s["status"], "links": s["links"], "visible": s["visible"],
                       "flow": s["flow"], "notes": notes, "focus": s["focus"], "cards": cards,
-                      "card": [r.get("tone", "info") for r in card["rows"]] if card else None})
+                      "card": [r.get("tone", "info") for r in card["rows"]] if card else None,
+                      "view": camera(spec, s["focus"], spec["steps"][i - 1].get("zoom")),
+                      "kind": spec["steps"][i - 1].get("kind"),
+                      "blocks": [{k: v for k, v in b.items() if k in ("type", "tone", "value", "source", "lang")}
+                                 | ({"kinds": [it.get("kind") for it in b.get("items", [])]} if b.get("type") == "strip" else {})
+                                 for b in spec["steps"][i - 1].get("blocks", [])]})
     return baked
 
 
@@ -643,10 +773,22 @@ def bounds(spec):
     return min(xs) - pad - 24, min(ys) - pad, max(xs) - min(xs) + 2 * pad + 48, max(ys) - min(ys) + 2 * pad + 30
 
 
+def block_strings(b):
+    t = b.get("type")
+    if t == "strip":
+        return {"label": b.get("label", ""), "items": [it.get("text", "") for it in b.get("items", [])], "axis": b.get("axis", "")}
+    if t == "code":
+        return {"lines": [str(x) for x in b.get("lines", [])]}
+    return {"text": b.get("text", "")}
+
+
 def lesson_strings(spec):
     les = spec["lesson"]
     en = {"title": les["title"], "promise": les["promise"],
+          "goals": [g["text"] for g in les.get("goals", [])],
           "steps": [{"title": s["title"], "caption": s["caption"], "notes": [n["text"] for n in s.get("notes", [])],
+                     "short": s.get("short", ""), "more": s.get("more", ""),
+                     "blocks": [block_strings(b) for b in s.get("blocks", [])],
                      "card": ({"title": s["card"]["title"], "rows": [{"label": r["label"], "verdict": r["verdict"]} for r in s["card"]["rows"]]}
                               if s.get("card") else None)} for s in spec["steps"]],
           "places": {p["id"]: p["label"] for p in spec["places"]},
@@ -659,7 +801,10 @@ def lesson_strings(spec):
         merged = json.loads(json.dumps(en))
         merged.update({k: v for k, v in tr.items() if k not in ("chrome", "steps")})
         merged["steps"] = [{"title": t.get("title", ""), "caption": t.get("caption", ""), "notes": t.get("notes", []),
-                            "card": t.get("card")} for t in tr.get("steps", [])]
+                            "card": t.get("card"), "short": t.get("short", en["steps"][j]["short"] if j < len(en["steps"]) else ""),
+                            "more": t.get("more", en["steps"][j]["more"] if j < len(en["steps"]) else ""),
+                            "blocks": t.get("blocks", en["steps"][j]["blocks"] if j < len(en["steps"]) else [])}
+                           for j, t in enumerate(tr.get("steps", []))]
         merged["chrome"] = {**CHROME["en"], **CHROME.get(lang, {}), **tr.get("chrome", {})}
         out[lang] = merged
     return out
@@ -696,6 +841,35 @@ h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0;letter-spacing:-.01em
 .ctr.good{border-left-color:var(--good)}.ctr.bad{border-left-color:var(--bad)}.ctr.bad b{color:var(--bad)}
 .ctr b.bump{animation:bump var(--move)}@keyframes bump{50%{transform:scale(1.2)}}
 svg.scene{display:block;width:100%;height:auto;max-height:64vh;color:var(--muted)}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.tag:empty{display:none}.lhead span{display:flex;gap:8px;align-items:center}
+.lesson strong{color:var(--ink)}.lesson code,.codeb{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lesson p code{background:color-mix(in srgb,var(--accent) 10%,var(--panel));padding:1px 5px;border-radius:5px}
+#blocks{display:grid;gap:10px}#blocks:empty{display:none}
+.callout{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--accent) 6%,var(--panel));font-size:15px}
+.callout b{color:var(--accent)}.callout.warning{background:color-mix(in srgb,var(--warn) 9%,var(--panel))}.callout.warning b{color:var(--warn)}
+.callout.tip b{color:var(--good)}.callout svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.stat{display:flex;gap:12px;align-items:baseline;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.stat b{font:700 30px/1 ui-sans-serif,system-ui,sans-serif;color:var(--accent);flex:none}.stat span{color:var(--muted);font-size:14px}
+.strip{border:1px solid var(--line);border-radius:12px;padding:8px 10px 6px;font-size:12px;color:var(--muted)}
+.strip ol{list-style:none;display:flex;gap:4px;margin:6px 0 4px;padding:0;flex-wrap:wrap}
+.strip li{flex:1 0 34px;text-align:center;border-radius:5px;padding:3px 4px;font:600 12px ui-monospace,monospace;color:var(--ink);border:1px solid var(--line)}
+.strip .axis{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:3px}
+.codeb{background:#1d2427;color:#e7edf0;border-radius:10px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre}
+.goals{padding:12px 14px}.goals h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}
+.goals h3 span{color:var(--muted);font-weight:500}.goals ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.goals li{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:14px}
+.goals li i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin-top:3px;display:grid;place-items:center}
+.goals li.now{color:var(--ink)}.goals li.now i{border-color:var(--accent)}
+.goals li.met{color:var(--ink)}.goals li.met i{background:var(--accent);border-color:var(--accent)}
+.goals li.met i::after{content:"";width:6px;height:3px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.goals[hidden]{display:none}
+.rail a.lab{width:auto;border-radius:999px;padding:0 12px;gap:6px;display:flex;align-items:center}
+html.embed .top .crumb,html.embed #theme{display:none}html.embed .wrap{padding-top:10px}
+@media (min-width:1000px){html.embed .wrap{max-width:1500px;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);align-items:start}
+html.embed .wrap>*{grid-column:1/-1}html.embed .stage{grid-column:1;grid-row:5/span 4}
+html.embed .lesson{grid-column:2;grid-row:5}html.embed #goals{grid-column:2;grid-row:6}html.embed details{grid-column:2;grid-row:7}
+html.embed .rotate{display:none}html.embed svg.scene{max-height:calc(100vh - 330px)}}
 .floor{stroke:var(--line);stroke-width:.6;opacity:.6;fill:none}
 .link>path{stroke:var(--muted);stroke-width:1.6;fill:none}
 .link.dashed>path{stroke-dasharray:4 4}
@@ -794,18 +968,22 @@ details{font-size:15px}details ol{padding-left:20px}details li{margin:6px 0}
   </section>
   <p class="rotate" id="rotate"></p>
   <section class="card lesson" aria-live="polite">
-    <div class="lhead"><b id="inlesson"></b><span id="stepno"></span></div>
+    <div class="lhead"><b id="inlesson"></b><span><span class="tag" id="tag"></span><span id="stepno"></span></span></div>
     <nav class="rail" id="rail" aria-label="Steps"></nav>
     <h2 id="steptitle"></h2>
     <p id="stepcap"></p>
+    <p id="stepmore" hidden></p>
+    <div id="blocks"></div>
     <div class="src" id="src"></div>
     <div class="scorecard side" id="scorecard2" hidden></div>
   </section>
+  <section class="card goals" id="goals" hidden><h3><span id="goalslabel"></span><span id="goalsn"></span></h3><ul id="goallist"></ul></section>
   <details><summary id="tlabel"></summary><ol id="transcript"></ol></details>
 </main>
 <div class="dock"><div><button id="prev"></button><button id="next"><span id="nextlabel"></span><span aria-hidden="true">&rarr;</span></button></div></div>
 <script>
 {
+const EMBED=new URLSearchParams(location.search).has("embed"); if(EMBED)document.documentElement.classList.add("embed");
 const STATES=__STATES__, STR=__STRINGS__, KINDS=__KINDS__, SOURCES=__SOURCES__, NEXT=__NEXT__, N=STATES.length;
 const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg", root=document.documentElement;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -813,6 +991,21 @@ let lang=new URLSearchParams(location.search).get("lang")||"en"; if(!STR[lang])l
 let k=0, prev=null, paused=false;
 const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`(.+?)`/g,"<code>$1</code>");
+const plain=s=>String(s).replace(/\*\*(.+?)\*\*/g,"$1").replace(/\*(.+?)\*/g,"$1").replace(/`(.+?)`/g,"$1");
+const ICO={tip:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+  insight:'<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/>',warning:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>'};
+let view=null, camRaf=0;
+function setView(v,instant){const svg=$("scene");if(!v)return;
+  if(instant||reduce||!view){view=v.slice();svg.setAttribute("viewBox",v.join(" "));return;}
+  const from=view.slice(),t0=performance.now(),dur=650;cancelAnimationFrame(camRaf);
+  const tick=now=>{const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    view=from.map((a,i)=>a+(v[i]-a)*e);svg.setAttribute("viewBox",view.map(x=>x.toFixed(1)).join(" "));if(p<1)camRaf=requestAnimationFrame(tick);};
+  camRaf=requestAnimationFrame(tick);}
+function blockHtml(b,t,C){if(b.type==="callout"){const tone=b.tone||"insight";return `<div class="callout ${tone}"><svg viewBox="0 0 24 24">${ICO[tone]}</svg><div><b>${esc(C[tone])}.</b> ${md(t.text)}</div></div>`;}
+  if(b.type==="number")return `<div class="stat"><b>${esc(b.value)}</b><span>${md(t.text)}</span></div>`;
+  if(b.type==="strip")return `<div class="strip">${esc(t.label)}<ol>${t.items.map((x,j)=>{const kd=b.kinds[j];const c=kd&&KINDS[kd]?KINDS[kd][0]:"#d9e1e4";return `<li style="background:color-mix(in srgb,${c} 30%,var(--panel));border-color:${c}">${esc(x)}</li>`}).join("")}</ol>${t.axis?`<div class="axis"><span>${esc(t.axis.split("|")[0]||"")}</span><span>${esc(t.axis.split("|")[1]||"")}</span></div>`:""}</div>`;
+  if(b.type==="code")return `<pre class="codeb">${esc(t.lines.join("\n"))}</pre>`;return "";}
 try{const t=localStorage.getItem("explainer-theme");if(t)root.dataset.theme=t;}catch(e){}
 const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
 const kc=x=>KINDS[x][isDark()?1:0];
@@ -828,20 +1021,28 @@ function text(){
   const used=new Set(STATES.flatMap(s=>Object.values(s.tokens).map(t=>t.kind)));
   $("legend").innerHTML=Object.keys(KINDS).filter(x=>used.has(x)).map(x=>`<span><i data-k="${x}" style="background:${kc(x)}"></i>${esc(S.kinds[x])}</span>`).join("");
   $("legend").setAttribute("aria-label",C.legend);
-  $("transcript").innerHTML=S.steps.map(st=>`<li><b>${esc(st.title)}.</b> ${esc(st.caption)}`+
+  $("goalslabel").textContent=C.goals; $("goals").hidden=!(S.goals&&S.goals.length);
+  $("transcript").innerHTML=S.steps.map(st=>`<li><b>${esc(st.title)}.</b> ${esc(plain(st.caption))}`+(st.more?` ${esc(plain(st.more))}`:"")+
     (st.card?` ${esc(st.card.title)}: ${st.card.rows.map(r=>esc(r.label+": "+r.verdict)).join("; ")}.`:"")+`</li>`).join("");
-  $("rail").innerHTML=STATES.map((_,i)=>(i?`<i data-i="${i}"></i>`:"")+`<a href="#step-${i+1}" data-i="${i}" aria-label="${esc(fmt(C.step_of,{k:i+1,n:N}))}: ${esc(S.steps[i].title)}">${i+1}</a>`).join("");
+  $("rail").innerHTML=STATES.map((_,i)=>(i?`<i data-i="${i}"></i>`:"")+`<a href="#step-${i+1}" data-i="${i}" aria-label="${esc(fmt(C.step_of,{k:i+1,n:N}))}: ${esc(S.steps[i].title)}">${i+1}<span class="short" hidden>${esc(S.steps[i].short||"")}</span></a>`).join("");
   prev=null; show(k,true); setPauseLabel();
 }
 function card(c,S,C){const v=c.key==="number"?c.val:c.key==="of"?fmt(C.of,{k:c.val[0],n:c.val[1]}):c.key==="not_yet"?C.not_yet:C[c.key];
   return `<div class="ctr ${c.tone}"><span>${esc(S.counters[c.id])}</span><b>${esc(v)}</b></div>`}
 function show(i,instant){
   k=Math.max(0,Math.min(N-1,i)); const s=STATES[k], S=STR[lang], C=S.chrome;
-  $("stepno").textContent=fmt(C.step_of,{k:k+1,n:N}); $("steptitle").textContent=S.steps[k].title; $("stepcap").textContent=S.steps[k].caption;
+  $("stepno").textContent=fmt(C.step_of,{k:k+1,n:N}); $("steptitle").textContent=S.steps[k].title; $("stepcap").innerHTML=md(S.steps[k].caption);
+  const more=S.steps[k].more||""; $("stepmore").hidden=!more; $("stepmore").innerHTML=md(more);
+  $("tag").textContent=s.kind?C[s.kind]:"";
+  $("blocks").innerHTML=(s.blocks||[]).map((b,j)=>blockHtml(b,(S.steps[k].blocks||[])[j]||{},C)).join("");
+  const G=__GOALS__; if(G.length){const met=G.filter(g=>g<=k+1).length;$("goalsn").textContent=`${met}/${G.length}`;
+    $("goallist").innerHTML=G.map((g,j)=>`<li class="${g<=k+1?"met":(j===met?"now":"")}"><i></i>${esc(S.goals[j]||"")}</li>`).join("");}
+  setView(s.view,instant);
   $("src").innerHTML=SOURCES[k]?`${esc(C.sources)}: <a href="${esc(SOURCES[k])}" rel="noopener">${esc(SOURCES[k].replace(/^https?:\/\//,"").slice(0,60))}</a>`:"";
   $("prev").disabled=k===0;
   $("nextlabel").textContent=k<N-1?fmt(C.next,{t:S.steps[k+1].title}):(S.next||C.restart);
-  document.querySelectorAll("#rail a").forEach(a=>{const j=+a.dataset.i;a.classList.toggle("done",j<k);if(j===k)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current");});
+  document.querySelectorAll("#rail a").forEach(a=>{const j=+a.dataset.i,sh=a.querySelector(".short");a.classList.toggle("done",j<k);
+    const on=j===k&&sh&&sh.textContent;a.classList.toggle("lab",!!on);if(sh)sh.hidden=!on;if(j===k)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current");});
   document.querySelectorAll("#rail i").forEach(x=>x.classList.toggle("done",+x.dataset.i<=k));
   const cur=document.querySelector("#rail a[aria-current]"),rail=$("rail"); if(cur)rail.scrollLeft=cur.offsetLeft-rail.clientWidth/2;
   document.querySelectorAll(".place,.plabel").forEach(g=>{const id=g.dataset.id||g.dataset.for;g.classList.toggle("hidden",!s.visible.includes(id));
@@ -869,9 +1070,12 @@ function show(i,instant){
   prev=s.cards;
   const svg=$("scene"); try{svg.setCurrentTime(0); if(paused)svg.pauseAnimations();}catch(e){}
   const h="#step-"+(k+1); if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);
+  try{if(window.parent!==window)window.parent.postMessage({type:"explainer-step",step:k+1,of:N},"*");}catch(e){}
 }
 function setPauseLabel(){const C=STR[lang].chrome;$("pause").setAttribute("aria-label",paused?C.play:C.pause);$("pause").title=paused?C.play:C.pause;}
-$("prev").onclick=()=>show(k-1); $("next").onclick=()=>{if(k<N-1)show(k+1);else if(NEXT)location.href=NEXT;else show(0);};
+$("prev").onclick=()=>show(k-1); $("next").onclick=()=>{if(k<N-1)show(k+1);
+  else if(window.parent!==window&&EMBED){window.parent.postMessage({type:"explainer-next"},"*");}
+  else if(NEXT)location.href=NEXT;else show(0);};
 $("rail").addEventListener("click",e=>{const a=e.target.closest("a");if(a){e.preventDefault();show(+a.dataset.i);}});
 $("replay").onclick=()=>show(k,true);
 $("pause").onclick=()=>{paused=!paused;const svg=$("scene");try{paused?svg.pauseAnimations():svg.unpauseAnimations();}catch(e){}
@@ -924,6 +1128,7 @@ def build(spec):
         "__NEXT__": json.dumps((les.get("next") or {}).get("href")),
         "__LESSONOF__": json.dumps({"n": les.get("n", 1), "of": les.get("of", 1)}),
         "__MINUTES__": json.dumps(les["minutes"]),
+        "__GOALS__": json.dumps([g.get("step", 1) for g in les.get("goals", [])]),
     }
     out = PAGE
     for k, v in rep.items():

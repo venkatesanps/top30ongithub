@@ -10,7 +10,25 @@
     "title": "Why a Retry Makes Duplicates",
     "minutes": 5,
     "level": "Beginner",
-    "promise": "Watch a loader crash and replay events, then see how MERGE keeps one row per order."
+    "promise": "Watch a loader crash and replay events, then see how MERGE keeps one row per order.",
+    "goals": [
+      {
+        "text": "How rows travel from an app to a warehouse",
+        "step": 4
+      },
+      {
+        "text": "Why a crash makes the loader replay events",
+        "step": 6
+      },
+      {
+        "text": "How a plain INSERT double-counts",
+        "step": 7
+      },
+      {
+        "text": "How MERGE makes a load safe to replay",
+        "step": 9
+      }
+    ]
   },
   "kinds": {
     "row": {
@@ -183,7 +201,9 @@
           "at": "app",
           "text": "3 new orders"
         }
-      ]
+      ],
+      "short": "Orders",
+      "kind": "concept"
     },
     {
       "title": "Into the event log",
@@ -198,7 +218,10 @@
       ],
       "focus": [
         "log"
-      ]
+      ],
+      "short": "Event log",
+      "kind": "how",
+      "zoom": 1.6
     },
     {
       "title": "A batch is read",
@@ -218,7 +241,10 @@
           "at": "loader",
           "text": "offset: 0"
         }
-      ]
+      ],
+      "short": "Batch",
+      "kind": "how",
+      "zoom": 1.6
     },
     {
       "title": "Rows land",
@@ -232,6 +258,25 @@
       ],
       "focus": [
         "wh"
+      ],
+      "short": "Rows land",
+      "kind": "how",
+      "blocks": [
+        {
+          "type": "strip",
+          "label": "Warehouse table, one cell per row",
+          "items": [
+            {
+              "text": "#1",
+              "kind": "row"
+            },
+            {
+              "text": "#2",
+              "kind": "row"
+            }
+          ],
+          "axis": "first written|last written"
+        }
       ]
     },
     {
@@ -251,6 +296,16 @@
           "at": "loader",
           "text": "offset not saved",
           "tone": "bad"
+        }
+      ],
+      "short": "Crash",
+      "kind": "problem",
+      "zoom": 1.8,
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "warning",
+          "text": "The rows are in the warehouse, but the loader never wrote down that it had read them."
         }
       ]
     },
@@ -288,7 +343,10 @@
           "tone": "bad"
         }
       ],
-      "source": "https://kafka.apache.org/documentation/#semantics"
+      "source": "https://kafka.apache.org/documentation/#semantics",
+      "short": "Replay",
+      "kind": "problem",
+      "zoom": 1.6
     },
     {
       "title": "Counted twice",
@@ -311,6 +369,33 @@
           "text": "revenue doubled",
           "tone": "bad"
         }
+      ],
+      "short": "Twice",
+      "kind": "problem",
+      "blocks": [
+        {
+          "type": "strip",
+          "label": "Warehouse table after the replay",
+          "items": [
+            {
+              "text": "#1",
+              "kind": "row"
+            },
+            {
+              "text": "#2",
+              "kind": "row"
+            },
+            {
+              "text": "#1",
+              "kind": "dup"
+            },
+            {
+              "text": "#2",
+              "kind": "dup"
+            }
+          ],
+          "axis": "first written|last written"
+        }
       ]
     },
     {
@@ -330,7 +415,21 @@
           "tone": "good"
         }
       ],
-      "source": "https://docs.snowflake.com/en/sql-reference/sql/merge"
+      "source": "https://docs.snowflake.com/en/sql-reference/sql/merge",
+      "short": "MERGE",
+      "kind": "example",
+      "blocks": [
+        {
+          "type": "code",
+          "lines": [
+            "MERGE INTO orders t",
+            "USING batch s ON t.order_id = s.order_id",
+            "WHEN MATCHED THEN UPDATE SET t.total = s.total",
+            "WHEN NOT MATCHED THEN INSERT (order_id, total)",
+            "  VALUES (s.order_id, s.total);"
+          ]
+        }
+      ]
     },
     {
       "title": "Safe to replay",
@@ -373,7 +472,16 @@
             "tone": "good"
           }
         ]
-      }
+      },
+      "short": "Safe",
+      "kind": "recap",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "insight",
+          "text": "Design loads so running them twice gives the same table. Then retries are free."
+        }
+      ]
     }
   ],
   "translations": {
@@ -389,30 +497,50 @@
           "caption": "மூன்று ஆர்டர்கள் app தரவுத்தளத்தில் சேமிக்கப்படுகின்றன, ஒவ்வொன்றும் ஒரு வரிசை.",
           "notes": [
             "3 புதிய ஆர்டர்கள்"
-          ]
+          ],
+          "short": "ஆர்டர்கள்"
         },
         {
           "title": "நிகழ்வுப் பதிவுக்குள்",
           "caption": "Change data capture தரவுத்தளத்தின் சொந்த மாற்றப் பதிவைப் படித்து, ஒவ்வொரு புதிய வரிசையையும் ஒரு நிகழ்வாக வெளியிடுகிறது.",
-          "notes": []
+          "notes": [],
+          "short": "நிகழ்வுப் பதிவு"
         },
         {
           "title": "ஒரு தொகுப்பு படிக்கப்படுகிறது",
           "caption": "Loader, ஆர்டர் 1 மற்றும் 2-க்கான நிகழ்வுகளை ஒரே தொகுப்பாகப் படிக்கிறது.",
           "notes": [
             "offset: 0"
-          ]
+          ],
+          "short": "தொகுப்பு"
         },
         {
           "title": "வரிசைகள் சேர்கின்றன",
           "caption": "Loader இரண்டு வரிசைகளையும் warehouse அட்டவணையில் சேர்க்கிறது.",
-          "notes": []
+          "notes": [],
+          "short": "வரிசைகள்",
+          "blocks": [
+            {
+              "label": "கிடங்கு அட்டவணை, ஒரு வரிசைக்கு ஒரு கட்டம்",
+              "items": [
+                "#1",
+                "#2"
+              ],
+              "axis": "முதலில் எழுதியது|கடைசியாக எழுதியது"
+            }
+          ]
         },
         {
           "title": "ஒரு செயலிழப்பு",
           "caption": "வரிசைகளை எழுதிய பின், ஆனால் எவ்வளவு தூரம் படித்தது என்ற குறிப்பான offset-ஐப் பதிவு செய்வதற்கு முன், loader செயலிழக்கிறது.",
           "notes": [
             "offset சேமிக்கப்படவில்லை"
+          ],
+          "short": "செயலிழப்பு",
+          "blocks": [
+            {
+              "text": "வரிசைகள் கிடங்கில் உள்ளன, ஆனால் அவற்றைப் படித்ததாக ஏற்றி பதிவு செய்யவில்லை."
+            }
           ]
         },
         {
@@ -420,13 +548,27 @@
           "caption": "மீண்டும் தொடங்கும்போது loader கடைசியாகப் பதிவு செய்த offset-இலிருந்து தொடர்கிறது; அதனால் ஆர்டர் 1, 2 நிகழ்வுகள் மீண்டும் வருகின்றன. இதுவே at-least-once delivery.",
           "notes": [
             "1, 2 மீண்டும் படிக்கிறது"
-          ]
+          ],
+          "short": "மீண்டும்"
         },
         {
           "title": "இருமுறை கணக்கு",
           "caption": "சாதாரண INSERT மீண்டும் வந்த வரிசைகளைச் சேர்க்கிறது. அட்டவணையில் இப்போது இரண்டு ஆர்டர்களுக்கு நான்கு வரிசைகள்; வருவாய் இருமுறை கணக்கிடப்படுகிறது.",
           "notes": [
             "வருவாய் இரட்டிப்பு"
+          ],
+          "short": "இருமுறை",
+          "blocks": [
+            {
+              "label": "மீண்டும் அனுப்பிய பின் கிடங்கு அட்டவணை",
+              "items": [
+                "#1",
+                "#2",
+                "#1",
+                "#2"
+              ],
+              "axis": "முதலில் எழுதியது|கடைசியாக எழுதியது"
+            }
           ]
         },
         {
@@ -434,6 +576,18 @@
           "caption": "அதே மறு வருகையை order_id மீது MERGE கொண்டு செய்தால், ஏற்கனவே உள்ள வரிசை புதுப்பிக்கப்படும்; நகல் சேராது.",
           "notes": [
             "MERGE ON order_id"
+          ],
+          "short": "MERGE",
+          "blocks": [
+            {
+              "lines": [
+                "MERGE INTO orders t",
+                "USING batch s ON t.order_id = s.order_id",
+                "WHEN MATCHED THEN UPDATE SET t.total = s.total",
+                "WHEN NOT MATCHED THEN INSERT (order_id, total)",
+                "  VALUES (s.order_id, s.total);"
+              ]
+            }
           ]
         },
         {
@@ -458,7 +612,13 @@
                 "verdict": "பாதுகாப்பானது"
               }
             ]
-          }
+          },
+          "short": "பாதுகாப்பு",
+          "blocks": [
+            {
+              "text": "இருமுறை இயக்கினாலும் அதே அட்டவணை வரும்படி ஏற்றுதலை வடிவமையுங்கள். அப்போது மீண்டும் முயல்வதால் இழப்பில்லை."
+            }
+          ]
         }
       ],
       "places": {
@@ -500,8 +660,25 @@
         "pause": "அசைவை நிறுத்து",
         "play": "அசைவைத் தொடங்கு",
         "full": "முழுத் திரை",
-        "theme": "ஒளி / இருள் மாற்று"
-      }
+        "theme": "ஒளி / இருள் மாற்று",
+        "goals": "நீங்கள் கற்பவை",
+        "concept": "கருத்து",
+        "how": "எப்படி இயங்குகிறது",
+        "depth": "ஆழமாக",
+        "example": "எடுத்துக்காட்டு",
+        "problem": "சிக்கல்",
+        "tradeoff": "சமரசம்",
+        "recap": "சுருக்கம்",
+        "tip": "குறிப்பு",
+        "insight": "நுண்ணறிவு",
+        "warning": "கவனம்"
+      },
+      "goals": [
+        "செயலியிலிருந்து கிடங்கிற்கு வரிசைகள் எப்படிச் செல்கின்றன",
+        "செயலிழப்பு ஏன் நிகழ்வுகளை மீண்டும் அனுப்புகிறது",
+        "சாதாரண INSERT ஏன் இருமுறை எண்ணுகிறது",
+        "MERGE எப்படி மீண்டும் ஏற்றுவதைப் பாதுகாப்பாக்குகிறது"
+      ]
     }
   }
 }
