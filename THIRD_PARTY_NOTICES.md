@@ -7,17 +7,17 @@ Each zip carries its project's license file. Install scripts fetch code directly
 |---|---|---|---|
 | 01-karpathy | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | MIT | [2c60614193](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) |
 | 02-mattpocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | [6634aff341](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb) |
-| 04-agent-skills | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | [57d90c8b28](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488) |
+| 04-agent-skills | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | [6d9652ef3c](https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41) |
 | 05-superpowers | [obra/superpowers](https://github.com/obra/superpowers) | MIT | [522986dabe](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) |
 | 06-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | [c01848810e](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) |
 | 17-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | [c5fea1e0b4](https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97) |
 | 19-taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | [bada7b70eb](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb) |
-| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [1330e73a2b](https://github.com/tt-a1i/archify/tree/1330e73a2bb94e3255491f2e0320873558ba6289) |
-| 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [ff5f21a83c](https://github.com/cathrynlavery/diagram-design/tree/ff5f21a83c6d9376c111024d0fa8f375c01627fd) |
-| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [46fe6de8d5](https://github.com/pbakaus/impeccable/tree/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6) |
-| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [0e3b53b6ee](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/0e3b53b6ee21e4c5e7c2b8a0a2daf55238f98eb2) |
+| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [fdca69ddb1](https://github.com/tt-a1i/archify/tree/fdca69ddb12499a0f1c9264f1857a8410bf3df49) |
+| 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [95425ddeaa](https://github.com/cathrynlavery/diagram-design/tree/95425ddeaa260935288e498ac36f1a8a7cbd90e6) |
+| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [ba1ff6f68a](https://github.com/pbakaus/impeccable/tree/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) |
+| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [1be577ad6a](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/1be577ad6aba2a030a6b3e6410c3d451bef5ab86) |
 | 25-marketing | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | [90606af73c](https://github.com/coreyhaines31/marketingskills/tree/90606af73c0848bc7d86e011a2e305c83961e0b3) |
-| 28-humanizer | [blader/humanizer](https://github.com/blader/humanizer) | MIT | [a7d8ee075f](https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab) |
+| 28-humanizer | [blader/humanizer](https://github.com/blader/humanizer) | MIT | [772ddef05e](https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b) |
 | 30-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | [658a9d0ff5](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997) |
 | 32-dbt | [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills) | Apache-2.0 | [b8facde20b](https://github.com/dbt-labs/dbt-agent-skills/tree/b8facde20b7a92c40ce3e6b86b71c4b92aa44040) |
 | 34-airflow | [astronomer/agents](https://github.com/astronomer/agents) | Apache-2.0 | [30333d3033](https://github.com/astronomer/agents/tree/30333d303393aa08f6b251c71998374ad5c61576) |

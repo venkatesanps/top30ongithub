@@ -133,15 +133,15 @@
   "path": "skills/api-and-interface-design",
   "bytes": 7056,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
   "skill": "code-review-and-quality",
   "path": "skills/code-review-and-quality",
-  "bytes": 25154,
+  "bytes": 25245,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
@@ -149,7 +149,7 @@
   "path": "skills/debugging-and-error-recovery",
   "bytes": 8197,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
@@ -157,7 +157,7 @@
   "path": "skills/documentation-and-adrs",
   "bytes": 6926,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
@@ -165,7 +165,7 @@
   "path": "skills/idea-refine",
   "bytes": 18844,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
@@ -173,7 +173,7 @@
   "path": "skills/interview-me",
   "bytes": 6887,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
@@ -181,15 +181,15 @@
   "path": "skills/planning-and-task-breakdown",
   "bytes": 7280,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
   "skill": "security-and-hardening",
   "path": "skills/security-and-hardening",
-  "bytes": 21323,
+  "bytes": 21871,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "04-agent-skills",
@@ -197,7 +197,7 @@
   "path": "skills/spec-driven-development",
   "bytes": 7791,
   "license": "MIT",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
  },
  {
   "folder": "05-superpowers",
@@ -429,7 +429,7 @@
   "path": "archify",
   "bytes": 5837432,
   "license": "Apache-2.0",
-  "commit": "1330e73a2bb94e3255491f2e0320873558ba6289"
+  "commit": "fdca69ddb12499a0f1c9264f1857a8410bf3df49"
  },
  {
   "folder": "21-diagram-design",
@@ -437,7 +437,7 @@
   "path": "skills/diagram-design",
   "bytes": 1616659,
   "license": "MIT",
-  "commit": "ff5f21a83c6d9376c111024d0fa8f375c01627fd"
+  "commit": "95425ddeaa260935288e498ac36f1a8a7cbd90e6"
  },
  {
   "folder": "22-impeccable",
@@ -445,7 +445,7 @@
   "path": "plugin/skills/impeccable",
   "bytes": 860982,
   "license": "Apache-2.0",
-  "commit": "46fe6de8d5e75961bf8c950f2b6126ca9044c7a6"
+  "commit": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f"
  },
  {
   "folder": "23-ui-ux-pro-max",
@@ -453,7 +453,7 @@
   "path": ".claude/skills/ui-ux-pro-max",
   "bytes": 615599,
   "license": "MIT",
-  "commit": "0e3b53b6ee21e4c5e7c2b8a0a2daf55238f98eb2"
+  "commit": "1be577ad6aba2a030a6b3e6410c3d451bef5ab86"
  },
  {
   "folder": "25-marketing",
@@ -883,9 +883,9 @@
   "folder": "28-humanizer",
   "skill": "humanizer",
   "path": ".",
-  "bytes": 9977,
+  "bytes": 9838,
   "license": "MIT",
-  "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+  "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
  },
  {
   "folder": "30-i-have-adhd",
