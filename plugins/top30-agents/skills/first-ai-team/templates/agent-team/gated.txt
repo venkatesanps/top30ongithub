@@ -1,0 +1,21 @@
+# Commands that leave this folder. Each line is a regular expression; a Bash command that
+# matches any of them runs only after the person approves its request (see approvals/README.md).
+# Agents can't edit this file. Add your own tools here, one per line.
+
+# the team's own outgoing scripts: put every send, post, pay, share or delete in actions/
+(^|[\s;&|/])actions/[\w.-]+
+# packages and releases
+(npm|pnpm|yarn)\s+publish|twine\s+upload|gh\s+release\s+create
+# posting, messaging and email tools
+\b(post|publish|tweet|send)[_-]?(to)?[_-]?(x|twitter|linkedin|instagram|slack|email|mail)\b
+\b(sendmail|mailx|mutt|msmtp)\b
+# web requests that send data or change something
+\bcurl\b.*(\s-X\s*(POST|PUT|PATCH|DELETE)|\s(-d|--data|--data-binary|-F|--form|--json)\s)
+\b(http|xh)\s+(POST|PUT|PATCH|DELETE)\b
+# deleting or sharing files
+\brm\s+(-[a-zA-Z]*r|-[a-zA-Z]*f)
+\bgit\s+push\b
+\bgh\s+(pr\s+(create|merge)|issue\s+create|gist\s+create)
+\b(rclone|aws\s+s3|gsutil|gcloud\s+storage)\s+(cp|sync|rm|mv)\b
+# payments
+\bstripe\b.*\b(charges|payment_intents|payouts|transfers)\b

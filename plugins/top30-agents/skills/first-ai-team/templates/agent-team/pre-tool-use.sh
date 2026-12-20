@@ -1,13 +1,15 @@
 #!/bin/bash
-# PreToolUse (Bash): exit 2 blocks the command and Claude reads stderr as the reason.
-# Second layer behind the deny rules in settings.json: catches risky shapes the rules can't spell.
+# PreToolUse (Bash, Edit, Write): exit 2 blocks the call and Claude reads stderr as the reason.
+# 1. The approval gate (gate.py): outgoing actions need the person's APPROVE, once per request.
+# 2. Hard blocks the deny rules in settings.json can't spell; no approval unlocks these.
 input=$(cat)
-block() { echo "Blocked by .claude/hooks/pre-tool-use.sh: $1. Ask the user first, or do it another way." >&2; exit 2; }
+here="$(dirname "$0")"
+command -v python3 >/dev/null || { echo "Blocked: python3 is needed for the approval gate (failing closed)." >&2; exit 2; }
+echo "$input" | python3 "$here/gate.py" || exit 2
 
-echo "$input" | grep -Eq 'rm +-[a-zA-Z]*r[a-zA-Z]*f? +(/|~|\$HOME)([" ]|$)'      && block "recursive delete of / or home"
-echo "$input" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(ba|z)?sh'                 && block "piping a download into a shell"
-echo "$input" | grep -Eq 'git +push[^"]*(--force|-f( |"|$))'                         && block "force push"
-echo "$input" | grep -Eq '(npm|pnpm|yarn) +publish|twine +upload|gh +release +create' && block "publishing a package or release"
-echo "$input" | grep -Eiq '(post|publish|tweet|send)[_-]?(to)?[_-]?(x|twitter|linkedin|instagram|slack|email)' \
-  && block "posting or sending outside this folder"
+echo "$input" | grep -Eq '"tool_name" *: *"Bash"' || exit 0
+block() { echo "Blocked by .claude/hooks/pre-tool-use.sh: $1. Do it another way, or ask the person to run it themselves." >&2; exit 2; }
+echo "$input" | grep -Eq 'rm +-[a-zA-Z]*r[a-zA-Z]*f? +(/|~|\$HOME)([" ]|$)' && block "recursive delete of / or home"
+echo "$input" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(ba|z)?sh'            && block "piping a download into a shell"
+echo "$input" | grep -Eq 'git +push[^"]*(--force|-f( |"|$))'                    && block "force push"
 exit 0

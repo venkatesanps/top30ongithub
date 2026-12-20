@@ -5,10 +5,11 @@ day to day. Two profiles:
 
 | Profile | For | What you get |
 |---|---|---|
-| `starter` | one person, one use case (content, product, growth) | 5 agents, 4 hooks, 3 skills, 3 playbooks, memory, `run.sh` |
+| `starter` | one person, one use case (content, product, growth) | 6 agents, 4 hooks, an approval gate, 3 skills, 5 playbooks (with a dry run and a weekly review), test cases, a scorecard, a voice file, memory, `run.sh` and `approve.sh` |
 | `bank-data` | a data engineering and insights team in a bank or other regulated firm, modernizing pipelines, streaming, marts and reports | 9 agents, 10 skills, 7 playbooks, field notes, a control policy, fail-closed hooks with a hash-chained audit trail, kill switch, change-ID gate, segregation of duties, data scanning, evidence packs with maker-checker approvals, a pull-request gate, CODEOWNERS, a managed-settings example |
 
-Most of this guide is about `bank-data`; the starter needs only sections 1, 2 and 4.
+Most of this guide is about `bank-data`; the starter needs sections 1, 2 and 4, and the
+"Starter team" section at the end.
 
 ## 1. Prerequisites
 
@@ -228,6 +229,30 @@ decides what applies; treat this mapping as a starting point for your risk partn
 | CI: "changed after the evidence was built" | Rebuild with `python3 controls/verify.py evidence <ID>` and commit |
 | Audit `agent` field always empty | Your Claude Code version doesn't report subagents to hooks; per-agent write paths aren't enforced, the `tools:` lists still are |
 | Hooks don't run in a cloud session | Cloud threads in a Claude project don't apply a repository's `.claude/settings.json` hooks. Use this team in a local terminal, or deliver the controls as server-managed settings |
+
+## Starter team: approve, test, improve
+
+```bash
+$K init my-team --write && cd my-team
+$K check . && $K hook-test .       # 27 hook checks, 14 of them on the approval gate
+```
+
+1. **Fill it in.** README, `memory/MEMORY.md`, `memory/voice.md` (paste two or three past
+   pieces you liked) and `playbooks/checks.sh`. Put every outgoing action in `actions/` as a
+   script, and add your own sending tools to `approvals/gated.txt`.
+2. **Test before real work.** Copy `tests/cases/case-01.md` once per past task, ten in all,
+   with the result you accepted. `./run.sh test` runs them with every outgoing action stopped;
+   check the scores it writes to `tests/scores.csv`, then `python3 tools/scorecard.py score`.
+   Fix the weakest agent and rerun until it says GO, then `python3 tools/scorecard.py
+   save-baseline`.
+3. **Work.** `./run.sh content "topic"` or an interactive `./run.sh`. When an agent needs to
+   send or post, it files a request and stops; `./approve.sh` shows what's waiting, and
+   `./approve.sh REQ-3` (or `edit` / `skip` with a note) answers it. Each approval runs its
+   exact command once.
+4. **Every week.** `./run.sh weekly-review` writes up to three proposed fixes in `proposals/`.
+   Reply which to apply; each is rerun on the test cases and kept only if no score drops
+   (`python3 tools/scorecard.py score --baseline tests/scorecard-baseline.json`), then logged in
+   `memory/changes.md`.
 
 ## Field notes
 

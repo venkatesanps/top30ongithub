@@ -9,7 +9,7 @@ Read at every session start. Keep under 200 lines: merge and drop stale lines.
 - [date] [decision, and why]
 
 ## Voice and style
-- [how we write; words we use and avoid; brand colors and fonts]
+- See memory/voice.md (the builder reads it before every draft).
 
 ## Learned
 - [date] [what worked or what went wrong, in one line]

@@ -35,7 +35,10 @@ def main():
             ".claude/agents/researcher.md", ".claude/agents/builder.md", ".claude/agents/reviewer.md",
             ".claude/agents/router.md", ".claude/skills/research/SKILL.md", ".claude/skills/writing/SKILL.md",
             ".claude/skills/design/SKILL.md", "playbooks/content.md", "playbooks/product.md", "playbooks/growth.md",
-            "playbooks/checks.sh", "memory/MEMORY.md", "README.md", "run.sh"]
+            "playbooks/checks.sh", "memory/MEMORY.md", "README.md", "run.sh", ".claude/hooks/gate.py",
+            ".claude/agents/weekly-coach.md", "approvals/requests.md", "approvals/decisions.md", "approvals/gated.txt",
+            "approve.sh", "playbooks/dry-run.md", "playbooks/weekly-review.md", "tests/cases/case-01.md",
+            "tools/scorecard.py", "tools/digest.py", "reviews/log.md", "memory/voice.md", "memory/changes.md", ".gitignore"]
     check(all((team / w).is_file() for w in want), "init --write creates the full layout")
     (team / "README.md").write_text("mine\n")
     code, out = run("init", team, "--write")
@@ -47,7 +50,7 @@ def main():
           f"fresh team should have no errors or warnings: {d['findings']}")
 
     code, out = run("hook-test", team)
-    check(code == 0 and "13/13 hook checks passed" in out, f"hook-test on fresh team: {out}")
+    check(code == 0 and "27/27 hook checks passed" in out, f"hook-test on fresh team: {out}")
 
     # broken team: reviewer can edit, stop hook exits 1, agent without description, bad JSON settings later
     bad = tmp / "bad"
@@ -79,7 +82,7 @@ def main():
           f"run.sh dry run: {r.stdout}{r.stderr}")
     r = subprocess.run(["bash", str(team / "run.sh"), "--dry-run", "nope"], capture_output=True, text=True,
                        env={"PATH": str(tmp / "fakebin") + ":/usr/bin:/bin"})
-    check(r.returncode == 1 and "content growth product" in r.stderr, "run.sh unknown playbook lists the real ones")
+    check(r.returncode == 1 and "content dry-run growth product weekly-review" in r.stderr, "run.sh unknown playbook lists the real ones")
 
     shutil.rmtree(tmp, ignore_errors=True)
     if fails:

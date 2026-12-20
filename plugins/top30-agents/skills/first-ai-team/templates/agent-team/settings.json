@@ -10,24 +10,71 @@
       "Bash(rm -rf /*)",
       "Edit(/.claude/hooks/**)",
       "Edit(/.claude/settings.json)",
-      "Edit(/playbooks/checks.sh)"
+      "Edit(/playbooks/checks.sh)",
+      "Edit(/approvals/decisions.md)",
+      "Edit(/approvals/gated.txt)",
+      "Edit(/approve.sh)",
+      "Edit(/.team/**)",
+      "Bash(./approve.sh*)",
+      "Bash(bash approve.sh*)"
     ]
   },
   "hooks": {
     "SessionStart": [
-      { "matcher": "startup|resume|clear|compact",
-        "hooks": [{ "type": "command", "command": "bash", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh"] }] }
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh"
+            ]
+          }
+        ]
+      }
     ],
     "PreToolUse": [
-      { "matcher": "Bash",
-        "hooks": [{ "type": "command", "command": "bash", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-tool-use.sh"] }] }
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-tool-use.sh"
+            ]
+          }
+        ]
+      }
     ],
     "PostToolUse": [
-      { "matcher": "Edit|Write",
-        "hooks": [{ "type": "command", "command": "bash", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/post-tool-use.sh"] }] }
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/post-tool-use.sh"
+            ]
+          }
+        ]
+      }
     ],
     "Stop": [
-      { "hooks": [{ "type": "command", "command": "bash", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.sh"], "timeout": 300 }] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.sh"
+            ],
+            "timeout": 300
+          }
+        ]
+      }
     ]
   }
 }
