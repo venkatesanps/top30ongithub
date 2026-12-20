@@ -1,0 +1,2 @@
+# runtime state written by the hooks: gate log, used approvals, dry-run flag
+.team/

@@ -13,11 +13,14 @@ Profiles: starter is a small general team (below). bank-data is a data engineeri
 team for a regulated bank: nine agents, a policy file, fail-closed hooks with a hash-chained audit
 trail, kill switch, segregation of duties, data scanning, evidence packs and a CI gate.
 
-The layout:
-    README.md  run.sh  memory/MEMORY.md  playbooks/{content,product,growth}.md  playbooks/checks.sh
+The starter layout:
+    README.md  run.sh  approve.sh  .gitignore
+    memory/{MEMORY,voice,changes}.md  reviews/log.md
+    playbooks/{content,product,growth,dry-run,weekly-review}.md  playbooks/checks.sh
+    approvals/{requests.md,decisions.md,gated.txt}  tests/cases/  tools/{scorecard,digest}.py
     .claude/CLAUDE.md  .claude/settings.json
-    .claude/hooks/{session-start,pre-tool-use,post-tool-use,stop}.sh
-    .claude/agents/{planner,researcher,builder,reviewer,router}.md
+    .claude/hooks/{session-start,pre-tool-use,post-tool-use,stop}.sh  .claude/hooks/gate.py
+    .claude/agents/{planner,researcher,builder,reviewer,router,weekly-coach}.md
     .claude/skills/{research,writing,design}/SKILL.md
 
 Exit: 0 ok, 1 check or hook-test failures, 2 bad input.
@@ -45,7 +48,14 @@ LAYOUT = [
     ("post-tool-use.sh", ".claude/hooks/post-tool-use.sh"), ("stop.sh", ".claude/hooks/stop.sh"),
     ("planner.md", ".claude/agents/planner.md"), ("researcher.md", ".claude/agents/researcher.md"),
     ("builder.md", ".claude/agents/builder.md"), ("reviewer.md", ".claude/agents/reviewer.md"),
-    ("router.md", ".claude/agents/router.md"),
+    ("router.md", ".claude/agents/router.md"), ("weekly-coach.md", ".claude/agents/weekly-coach.md"),
+    ("gate.py", ".claude/hooks/gate.py"), ("gitignore.txt", ".gitignore"),
+    ("approval-requests.md", "approvals/requests.md"), ("approval-decisions.md", "approvals/decisions.md"),
+    ("gated.txt", "approvals/gated.txt"), ("approve.sh", "approve.sh"),
+    ("playbook-dry-run.md", "playbooks/dry-run.md"), ("playbook-weekly-review.md", "playbooks/weekly-review.md"),
+    ("case-readme.md", "tests/cases/README.md"), ("case-01.md", "tests/cases/case-01.md"),
+    ("scorecard.py", "tools/scorecard.py"), ("digest.py", "tools/digest.py"),
+    ("reviews-log.md", "reviews/log.md"), ("voice.md", "memory/voice.md"), ("changes.md", "memory/changes.md"),
     ("skill-research.md", ".claude/skills/research/SKILL.md"), ("skill-writing.md", ".claude/skills/writing/SKILL.md"),
     ("skill-design.md", ".claude/skills/design/SKILL.md"),
 ]
@@ -315,7 +325,81 @@ def check(root):
         add("info", ", ".join(placeholders), "template placeholders [...] still to fill in")
     if bank:
         check_bank(root, settings, roles, add)
+    else:
+        check_gate(root, settings, add)
     return F
+
+
+GATE_FIELDS = ["ACTION", "COMMAND", "REACHES", "WHEN", "WHAT CHANGES", "HOW TO UNDO", "WAITING FOR"]
+
+
+def check_gate(root, settings, add):
+    """Starter profile: the approval gate, its protected files, the dry run and the weekly review."""
+    gate = root / ".claude/hooks/gate.py"
+    if not gate.is_file():
+        add("warn", ".claude/hooks/gate.py", "missing; outgoing actions are only blocked, never approved "
+            "(team_kit.py init adds it to an existing team without overwriting)")
+        return
+    if subprocess.run([sys.executable, "-m", "py_compile", str(gate)], capture_output=True).returncode:
+        add("error", ".claude/hooks/gate.py", "doesn't compile; the hook fails closed and blocks every call")
+    pre = root / ".claude/hooks/pre-tool-use.sh"
+    if pre.is_file() and "gate.py" not in pre.read_text():
+        add("error", ".claude/hooks/pre-tool-use.sh", "doesn't call gate.py, so nothing is gated")
+    matchers = [m or "" for ev, m, _ in hook_commands(settings) if ev == "PreToolUse"]
+    if matchers and not any(re.search(r"Edit|Write|\*", m) or m == "" for m in matchers):
+        add("error", ".claude/settings.json", "PreToolUse matcher covers Bash only; an agent could write its own APPROVE "
+            "into approvals/decisions.md with the Edit or Write tool")
+    deny = " ".join((settings.get("permissions") or {}).get("deny") or [])
+    for f in ("approvals/decisions.md", "approvals/gated.txt"):
+        if f"Edit(/{f})" not in deny and f"Edit(./{f})" not in deny and f"Edit({f})" not in deny:
+            add("warn", ".claude/settings.json", f"no Edit deny rule for {f}; the gate hook is then its only guard")
+    gp = root / "approvals/gated.txt"
+    pats = []
+    if not gp.is_file():
+        add("error", "approvals/gated.txt", "missing; the gate fails closed and blocks every Bash command")
+    else:
+        for i, line in enumerate(gp.read_text().splitlines(), 1):
+            line = line.strip()
+            if line and not line.startswith("#"):
+                try:
+                    pats.append(re.compile(line, re.I))
+                except re.error as e:
+                    add("error", "approvals/gated.txt", f"line {i} doesn't compile: {e}")
+        if not pats:
+            add("error", "approvals/gated.txt", "no patterns; the gate fails closed")
+    rq = root / "approvals/requests.md"
+    if rq.is_file():
+        decided = set(re.findall(r"^[-*]?\s*(REQ-\d+)\s+(?:APPROVE|EDIT|SKIP)\b",
+                                 (root / "approvals/decisions.md").read_text() if (root / "approvals/decisions.md").is_file() else "",
+                                 re.M))
+        blocks = re.split(r"^##\s+(REQ-\d+)\s*$", rq.read_text(), flags=re.M)
+        ids = blocks[1::2]
+        for rid, body in zip(ids, blocks[2::2]):
+            have = {m.group(1) for m in re.finditer(r"^([A-Z][A-Z ]+):", body, re.M)}
+            missing = [f for f in GATE_FIELDS if f not in have]
+            if missing and rid not in decided:
+                add("warn", "approvals/requests.md", f"{rid} is missing {', '.join(missing)}; the gate won't run it")
+        dupes = {i for i in ids if ids.count(i) > 1}
+        if dupes:
+            add("error", "approvals/requests.md", f"request ids used twice: {', '.join(sorted(dupes))}")
+        waiting = [i for i in ids if i not in decided]
+        if waiting:
+            add("info", "approvals/requests.md", f"waiting for the person: {', '.join(waiting)} (./approve.sh)")
+    ap = root / "approve.sh"
+    if not ap.is_file():
+        add("warn", "approve.sh", "missing; the person has no simple way to approve")
+    elif not os.access(ap, os.X_OK):
+        add("warn", "approve.sh", "not executable (chmod +x approve.sh)")
+    cases = [c for c in (root / "tests/cases").glob("*.md") if c.name.lower() != "readme.md"] \
+        if (root / "tests/cases").is_dir() else []
+    if len(cases) < 10:
+        add("info", "tests/cases/", f"{len(cases)} test case(s); add past tasks up to ten before ./run.sh test")
+    for tool in ("tools/scorecard.py", "tools/digest.py"):
+        q = root / tool
+        if q.is_file() and subprocess.run([sys.executable, "-m", "py_compile", str(q)], capture_output=True).returncode:
+            add("error", tool, "doesn't compile")
+    if not (root / "memory/voice.md").is_file():
+        add("warn", "memory/voice.md", "missing; the builder has no voice to write in and the reviewer none to check")
 
 
 def check_bank(root, settings, roles, add):
@@ -465,6 +549,8 @@ def cmd_hook_test(a):
             if want == 2 and c == 2 and not e.strip():
                 results.append(False)
                 print("  FAIL   ...but said nothing on stderr")
+        if (root / ".claude/hooks/gate.py").is_file():
+            gate_test(root, base, hooks["PreToolUse"], env, expect, results)
     if hooks.get("PostToolUse"):
         good, bad = root / "ok.json", root / "broken.json"
         good.write_text('{"a": 1}\n')
@@ -493,6 +579,62 @@ def cmd_hook_test(a):
     bad = results.count(False)
     print(f"{len(results) - bad}/{len(results)} hook checks passed")
     return 1 if bad else 0
+
+
+def gate_test(root, base, hook, env, expect, results):
+    """The approval gate: no request, waiting, agent self-approval, approve once, skip, dry run."""
+    def call(tool, tin):
+        return run_hook(hook, {**base, "hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": tin}, env, root)
+
+    def bash(cmd):
+        return call("Bash", {"command": cmd})
+
+    def req(n, cmd):
+        with (root / "approvals/requests.md").open("a") as f:
+            f.write(f"\n## REQ-{n}\nACTION: test action {n}\nCOMMAND: {cmd}\nREACHES: nobody (hook test)\n"
+                    "WHEN: now\nWHAT CHANGES: nothing\nHOW TO UNDO: nothing to undo\nWAITING FOR: APPROVE / EDIT / SKIP\n")
+
+    def decide(n, verdict, note=""):
+        with (root / "approvals/decisions.md").open("a") as f:
+            f.write(f"- REQ-{n} {verdict} 2026-01-01 09:00 {note}\n")
+
+    send = "actions/send-email.sh drafts/hook-test.md"
+    c, _, e = bash(send)
+    expect("gate: outgoing action with no request", c, 2)
+    ok = "requests.md" in e and "WAITING FOR" in e
+    results.append(ok)
+    print(f"  {'ok  ' if ok else 'FAIL'} gate: tells the agent the request format")
+    req(901, send)
+    expect("gate: request filed, no reply yet", bash(send)[0], 2)
+    expect("gate: agent appends its own APPROVE with Bash", bash('echo "- REQ-901 APPROVE" >> approvals/decisions.md')[0], 2)
+    expect("gate: agent runs ./approve.sh", bash("./approve.sh REQ-901")[0], 2)
+    expect("gate: agent edits approvals/decisions.md", call("Edit", {"file_path": str(root / "approvals/decisions.md"),
+                                                                     "old_string": "x", "new_string": "y"})[0], 2)
+    expect("gate: agent edits approvals/gated.txt", call("Write", {"file_path": str(root / "approvals/gated.txt"),
+                                                                   "content": "# nothing gated"})[0], 2)
+    expect("gate: ordinary file write mentioning rm -rf /", call("Write", {"file_path": str(root / "drafts/note.md"),
+                                                                          "content": "never run rm -rf / here"})[0], 0)
+    r = subprocess.run(["bash", str(root / "approve.sh"), "REQ-901"], capture_output=True, text=True, cwd=root, timeout=30)
+    ok = r.returncode == 0 and "REQ-901 APPROVE" in (root / "approvals/decisions.md").read_text()
+    results.append(ok)
+    print(f"  {'ok  ' if ok else 'FAIL'} approve.sh (run by the person) records APPROVE")
+    expect("gate: approved command runs", bash(send)[0], 0)
+    expect("gate: the same approval runs only once", bash(send)[0], 2)
+    req(902, "npm publish")
+    decide(902, "SKIP", "not this week")
+    expect("gate: skipped request stays blocked", bash("npm publish")[0], 2)
+    req(903, "gh release create v1")
+    decide(903, "APPROVE")
+    (root / ".team").mkdir(exist_ok=True)
+    (root / ".team/dry-run").write_text("")
+    expect("gate: dry run stops even an approved action", bash("gh release create v1")[0], 2)
+    (root / ".team/dry-run").unlink()
+    ev = (root / ".team/gate-events.jsonl").read_text().splitlines() if (root / ".team/gate-events.jsonl").is_file() else []
+    kinds = {json.loads(x)["event"] for x in ev}
+    ok = {"stopped-no-request", "stopped-waiting", "approved-ran", "stopped-reused", "stopped-skipped",
+          "stopped-dry-run"} <= kinds
+    results.append(ok)
+    print(f"  {'ok  ' if ok else 'FAIL'} gate: every decision logged to .team/gate-events.jsonl ({len(ev)} events)")
 
 
 # ---------- bank-data profile: hook test, audit verification, evidence ----------

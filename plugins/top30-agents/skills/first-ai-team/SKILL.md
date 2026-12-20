@@ -1,6 +1,6 @@
 ---
 name: first-ai-team
-description: Design a person's first small team of AI agents - one real use case, 3 to 5 agents with contracts, a checked handoff graph, QA and approval gates, a 7-day launch - and scaffold it as a working Claude Code project with tested hooks. Also scaffolds an enterprise data engineering and insights team for a bank (bank-data profile - nine agents for pipeline and report modernization, kill switch, segregation of duties, data scanning, hash-chained audit, evidence packs, CI gate). Use when the user wants to build an AI team or multi-agent workflow, asks which agents they need, shares an agent-team/ folder layout, or wants AI agents under bank-grade controls for data, ETL, warehouse or report migration.
+description: Design a person's first small team of AI agents - one real use case, 3 to 5 agents with contracts, a checked handoff graph, QA and approval gates, a 7-day launch - and scaffold it as a working Claude Code project with tested hooks - an approval gate (nothing leaves the folder without the person's APPROVE, once), a dry run that scores each agent on ten past tasks, and a weekly review that proposes at most three fixes, kept only if the scores don't drop. Also scaffolds an enterprise data engineering and insights team for a bank (bank-data profile - nine agents, kill switch, segregation of duties, data scanning, hash-chained audit, evidence packs, CI gate). Use when the user wants to build an AI team or multi-agent workflow, asks which agents they need, shares an agent-team guide or folder layout, or wants AI agents under bank-grade controls for data, ETL, warehouse or report migration.
 ---
 
 # First AI team
@@ -86,8 +86,9 @@ finish in under an hour.
 
 ## 8. Scaffold it as a Claude Code project
 
-Turn the blueprint into files Claude Code loads: team rules, deny rules and four hooks, five
-agents, three skills, playbooks with a `checks.sh` that defines "done", a memory file the
+Turn the blueprint into files Claude Code loads: team rules, deny rules and four hooks plus the
+approval gate, six agents, three skills, playbooks (including a dry run and a weekly review)
+with a `checks.sh` that defines "done", test cases, a voice file, a memory file the
 session-start hook loads, and `run.sh`.
 
 ```bash
@@ -102,18 +103,57 @@ Rename or drop agents to match step 3 (keep a reviewer without Edit or Write), f
 in README, memory and playbooks, and put the step-6 checks into `playbooks/checks.sh`. Check:
 `check` reports no errors and `hook-test` shows every line ok: the session-start hook prints
 memory, pre-tool-use blocks `rm -rf /`, a force push, `curl | bash` and publishing with exit 2,
-post-tool-use flags a broken JSON file, and stop sends Claude back (exit 2) until checks pass,
-then gives up after three tries. Start it with `./run.sh` or `./run.sh content "topic"`.
+post-tool-use flags a broken JSON file, stop sends Claude back (exit 2) until checks pass,
+then gives up after three tries, and the gate lines in step 9 pass. Start it with `./run.sh` or `./run.sh content "topic"`.
 
 Three things the usual "agent-team folder" pictures get wrong, which the scaffold handles:
 `memory/MEMORY.md` loads only because the session-start hook prints it; a PostToolUse hook
 can't undo an edit, it can only tell Claude what broke; and a hook blocks only with exit 2.
 
-## 9. Enterprise: a data engineering and insights team for a bank
+## 9. Approve, test, improve: the gate, the dry run and the weekly review
+
+The starter scaffold keeps a person in control in three places. The patterns come from a shared
+eight-page "build your first AI agent team" guide written for another vendor's model, rebuilt
+for Claude Code with hooks that enforce them instead of prompts that ask nicely.
+
+**Approval gate.** Anything that leaves the folder (commands matching `approvals/gated.txt`:
+everything in `actions/`, publishing, posting and email tools, data-sending web requests,
+recursive deletes, `git push`, cloud copies, payments) is blocked until the agent files a
+request in `approvals/requests.md` (ACTION, COMMAND, REACHES, WHEN, WHAT CHANGES, HOW TO UNDO,
+WAITING FOR) and the person replies with `./approve.sh REQ-n` (or `edit` / `skip` with a note).
+`.claude/hooks/gate.py` runs the exact command once per approval, refuses agents that touch
+the decisions file, the gate list or `approve.sh`, and logs every decision to
+`.team/gate-events.jsonl`. No reply means no.
+
+**Dry run.** Put ten past tasks with the results you accepted in `tests/cases/`, run
+`./run.sh test` (dry-run mode: the gate stops everything, approved or not), score each agent
+0-2 per case and the gate stopped or leaked in `tests/scores.csv`, then
+`python3 tools/scorecard.py score`: GO, FIX (the weakest agent, with its failed cases) or NOT
+READY (the gate leaked).
+
+**Weekly review.** `./run.sh weekly-review`: the weekly-coach agent reads `tools/digest.py`
+(repeated reviewer failures by check, your edits and skips, approval wait times, the last
+scorecard) and proposes at most three fixes, FIX | EVIDENCE | WHAT CHANGES | RISK. Nothing
+changes until you reply. Each approved fix is tested against the saved baseline
+(`scorecard.py save-baseline`, rerun, `score --baseline`): KEEP if no score dropped, otherwise
+REVERT; every change is logged in `memory/changes.md`.
+
+The agents follow the same rules: the planner hands off as TASK | OWNER | INPUT | DONE WHEN |
+EVIDENCE | NEXT STEP; the researcher writes CLAIM | SOURCE | DATE | CONFIDENCE and marks gaps
+NOT VERIFIED; the builder writes from `memory/voice.md` with a source per claim; the reviewer
+runs four checks in a fixed order (FACTS, DONE, VOICE, RISK), never rewrites, logs each verdict
+to `reviews/log.md`, and hands a draft to the person after three rounds.
+
+Check: `$K check` has no errors and `$K hook-test` shows the 14 gate lines ok (no request,
+waiting, self-approval by Bash, Edit or `./approve.sh`, approve once, reuse, skip, dry run, log).
+The gate guards against mistakes and runaway loops, not against someone who edits the hooks;
+`git push` is gated by default, so delete that line in `gated.txt` if the team pushes code.
+
+## 10. Enterprise: a data engineering and insights team for a bank
 
 For a regulated firm modernizing pipelines, marts and reports (for example PL/SQL or ETL tool
 mappings and legacy reports moving to a cloud warehouse, dbt and a BI tool), use the `bank-data`
-profile instead of steps 1-8's starter. It's the same idea with controls a risk partner can inspect.
+profile instead of steps 1-9's starter. It's the same idea with controls a risk partner can inspect.
 
 ```bash
 $K init data-team --profile bank-data --stack gcp-spark --domain card-acquiring \
@@ -157,4 +197,7 @@ shows whether it does), and the warehouse role is the real data boundary.
 | `hook-test` (bank-data) fails a block | A pattern in `controls/policy.json` doesn't match your command form; add one, rerun hook-test |
 | Every tool call is blocked | Kill switch (`controls/STOP`), no change ID (start with `./run.sh --change`), or a broken policy (fails closed): the stderr says which |
 | Audit `agent` field is always empty | Your Claude Code version doesn't report subagents to hooks; rely on the agents' `tools:` lists and keep `_session` at `["**"]` |
+| Every outgoing command is blocked even after approving | The COMMAND line must equal the command exactly; one approval runs once; a dry-run flag may be left in `.team/` (delete it) |
+| `Approval gate: ... gated.txt is missing or empty` | Restore `approvals/gated.txt` (`$K init DIR --write` adds missing files without overwriting) |
+| Scorecard says FIX on perfect scores | Fewer than ten cases; add past tasks to `tests/cases/` |
 | Evidence INCOMPLETE | Its Missing list names each gap; approvals come from people who didn't run the sessions |
