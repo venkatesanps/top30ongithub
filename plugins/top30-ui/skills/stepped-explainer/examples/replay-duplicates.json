@@ -55,7 +55,9 @@
         2,
         2
       ],
-      "shape": "cylinder"
+      "shape": "cylinder",
+      "icon": "database",
+      "color": "blue"
     },
     {
       "id": "log",
@@ -69,7 +71,9 @@
         2,
         1
       ],
-      "shape": "slab"
+      "shape": "slab",
+      "icon": "list-checks",
+      "color": "sand"
     },
     {
       "id": "loader",
@@ -83,7 +87,9 @@
         2,
         2
       ],
-      "shape": "server"
+      "shape": "server",
+      "icon": "workflow",
+      "color": "slate"
     },
     {
       "id": "wh",
@@ -97,7 +103,9 @@
         2,
         3
       ],
-      "shape": "building"
+      "shape": "building",
+      "icon": "building",
+      "color": "teal"
     },
     {
       "id": "analyst",
@@ -113,7 +121,8 @@
       ],
       "shape": "person",
       "color": "#7c5cbf",
-      "appear": 7
+      "appear": 7,
+      "icon": "chart-column"
     }
   ],
   "links": [

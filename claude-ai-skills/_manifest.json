@@ -384,6 +384,30 @@
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
  {
+  "folder": "117-antv-infographic",
+  "skill": "infographic-creator",
+  "path": "skills/infographic-creator",
+  "bytes": 7047,
+  "license": "MIT",
+  "commit": "5e456896e2c9731c5f031a9a6b50c36eb856f585"
+ },
+ {
+  "folder": "117-antv-infographic",
+  "skill": "infographic-syntax-creator",
+  "path": "skills/infographic-syntax-creator",
+  "bytes": 7924,
+  "license": "MIT",
+  "commit": "5e456896e2c9731c5f031a9a6b50c36eb856f585"
+ },
+ {
+  "folder": "118-html-explainer",
+  "skill": "html-explainer",
+  "path": ".",
+  "bytes": 44721,
+  "license": "MIT",
+  "commit": "9b5bb05649701d0147e88def63d9ec67c8e60cea"
+ },
+ {
   "folder": "17-caveman",
   "skill": "caveman",
   "path": "skills/caveman",

@@ -66,6 +66,10 @@ if [ "$QUICK" -eq 0 ]; then
   for dep in sqlglot:sqlglot claude_agent_sdk:claude-agent-sdk anthropic:anthropic librosa:librosa; do
     need_pip "${dep%%:*}" "${dep##*:}" || failed+=("install ${dep##*:}")
   done
+  # Playwright for the explainer screenshot and film tests (uses a local Chrome; no browser download)
+  if command -v npm >/dev/null && [ ! -d "$(npm root -g)/playwright" ]; then
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -g --silent playwright@1 >/dev/null 2>&1 || true
+  fi
   for t in tests/*/test_*.py; do
     step "$t" python3 "$t"
   done

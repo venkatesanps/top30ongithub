@@ -28,3 +28,5 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | 80-interfaces | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | [2c72762dbc](https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a) |
 | 85-motion-design | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT | [d77a9fc8cb](https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb) |
 | 116-instagram-agent-skill | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT | [d03c56bb59](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) |
+| 117-antv-infographic | [antvis/Infographic](https://github.com/antvis/Infographic) | MIT | [5e456896e2](https://github.com/antvis/Infographic/tree/5e456896e2c9731c5f031a9a6b50c36eb856f585) |
+| 118-html-explainer | [ds-vibe/html-explainer](https://github.com/ds-vibe/html-explainer) | MIT | [9b5bb05649](https://github.com/ds-vibe/html-explainer/tree/9b5bb05649701d0147e88def63d9ec67c8e60cea) |

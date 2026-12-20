@@ -89,3 +89,13 @@ step's state resolved at build time so Back, `#step-N` links and counters agree;
 counters change, notes are short and placed on visible objects, and flows run on visible links;
 keyboard (arrows, Home, End) and visible focus; reduced motion stops the flows; a transcript of
 every step; translations checked for completeness, buttons included; a compact sideways layout.
+
+## Added later (December 2026)
+
+The illustrated look was the biggest gap between this skill and the reference: its objects are
+detailed drawings with an icon on every label pill, where ours were grey blocks. This skill now
+draws 14 shapes of its own, puts an icon from Lucide (ISC licence, `scripts/LUCIDE-LICENSE.txt`) on
+each label pill and maps it onto the object's face in isometric perspective, and offers named
+colours and a warm paper theme. These are re-implementations of the pattern: no artwork, icon set
+or colour from the reference is used. `shoot.mjs` and `film.mjs` borrow the render-and-look loop
+from the MIT-licensed html-explainer skill (catalog item 118) and add collision checks and video.
