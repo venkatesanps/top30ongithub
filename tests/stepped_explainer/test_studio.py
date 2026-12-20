@@ -106,7 +106,7 @@ def main():
                      "--steps", "1,3", "--per-step", "0.5")
             dims = run("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name",
                        "-of", "csv=p=0", tmp / "v.mp4").stdout.strip()
-            check(fm.returncode == 0 and dims == "h264,1080,1920", f"film writes a 1080x1920 H.264 video: {dims} {fm.stderr[-200:]}")
+            check(fm.returncode == 0 and dims == "h264,1080,1920", f"film writes a 1080x1920 H.264 video: {dims} {fm.stderr[-1500:]}")
         else:
             print("SKIP film.mjs: no ffmpeg")
     shutil.rmtree(tmp, ignore_errors=True)

@@ -10,7 +10,7 @@
 // second). Needs Playwright and a Chromium (see shoot.mjs) and ffmpeg. Output is H.264 MP4 with
 // faststart; add --gif for a 12 fps GIF beside it. For platform loudness, music and captions, hand
 // the MP4 to top30-motion's ship-video and free-sound skills.
-import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
@@ -23,7 +23,7 @@ const FILM_CSS = (w, h) => {
   const wide = w > h;
   return `
 html{zoom:2}html,body{overflow:hidden}
-.top,.meta,.promise,.rotate,.lhead,.rail,#stepmore,#blocks,.src,#goals,details,.dock,
+.wrap>.top,.meta,.promise,.rotate,.lhead,.rail,#stepmore,#blocks,.src,#goals,details,.dock,
 .scenebar button,#scorecard2{display:none!important}
 .wrap{max-width:none!important;margin:0!important;height:${h}px;box-sizing:border-box;padding:${wide ? "22px 26px" : "26px 22px"}!important;
   display:grid!important;gap:14px;${wide ? "grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr;" : "grid-template-rows:auto 1fr auto;"}}
@@ -50,15 +50,22 @@ async function main() {
   const tmp = mkdtempSync(join(tmpdir(), "film-"));
   const pw = await loadPlaywright();
   const browser = await launch(pw, a.chrome);
-  // Video is recorded at CSS-pixel size, so render at full size and zoom the layout 2x (designed at w x h).
+  // Frames come from Chrome's screencast (no Playwright video download needed) at CSS-pixel size,
+  // so render at full size and zoom the layout 2x (it is designed at w x h).
   const ctx = await browser.newContext({ viewport: { width: w * 2, height: h * 2 }, deviceScaleFactor: 1,
-    colorScheme: a.dark ? "dark" : "light", recordVideo: { dir: tmp, size: { width: w * 2, height: h * 2 } } });
-  const t0 = Date.now();
+    colorScheme: a.dark ? "dark" : "light" });
   const page = await ctx.newPage();
   await page.goto(pathToFileURL(file).href + (a.lang ? `?lang=${a.lang}` : "") + "#step-1");
   await page.addStyleTag({ content: FILM_CSS(w, h) });
   await page.waitForTimeout(700);
-  const start = (Date.now() - t0) / 1000;
+  const cdp = await ctx.newCDPSession(page);
+  const frames = [];
+  cdp.on("Page.screencastFrame", async f => {
+    frames.push({ data: f.data, t: f.metadata.timestamp });
+    try { await cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }); } catch {}
+  });
+  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: w * 2, maxHeight: h * 2, everyNthFrame: 1 });
+  const tStart = Date.now() / 1000;
   const n = await page.evaluate(() => document.querySelectorAll("#rail a").length);
   const steps = a.steps ? a.steps.split(",").map(Number) : Array.from({ length: n }, (_, i) => i + 1);
   const per = parseFloat(a["per-step"]);
@@ -71,13 +78,23 @@ async function main() {
     total += hold;
     process.stdout.write(`step ${k}: ${hold.toFixed(1)} s\n`);
   }
+  const tEnd = Date.now() / 1000;
+  await cdp.send("Page.stopScreencast").catch(() => {});
   await page.close();
   await ctx.close();
   await browser.close();
-  const webm = readdirSync(tmp).find(f => f.endsWith(".webm"));
-  if (!webm) { console.error("Playwright wrote no video"); process.exit(1); }
-  const src = join(tmp, webm);
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", start.toFixed(2), "-i", src, "-t", total.toFixed(2),
+  if (!frames.length) { console.error("Chrome sent no frames"); process.exit(1); }
+  // Screencast frames arrive only when the page changes; each lasts until the next one.
+  const list = [];
+  frames.forEach((fr, i) => {
+    const name = `f${String(i).padStart(6, "0")}.jpg`;
+    writeFileSync(join(tmp, name), Buffer.from(fr.data, "base64"));
+    const next = i + 1 < frames.length ? frames[i + 1].t : Math.max(tEnd, fr.t + 0.04);
+    list.push(`file '${name}'`, `duration ${Math.max(0.001, next - fr.t).toFixed(4)}`);
+  });
+  list.push(`file 'f${String(frames.length - 1).padStart(6, "0")}.jpg'`);
+  writeFileSync(join(tmp, "frames.txt"), list.join("\n") + "\n");
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(tmp, "frames.txt"),
     "-vf", `scale=${w * 2}:${h * 2}:flags=lanczos,fps=30,format=yuv420p`, "-c:v", "libx264", "-preset", "veryfast",
     "-crf", "20", "-movflags", "+faststart", "-an", out]);
   console.log(`wrote ${out} (${total.toFixed(1)} s, ${w * 2}x${h * 2})`);

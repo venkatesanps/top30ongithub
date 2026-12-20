@@ -1140,6 +1140,10 @@ details{font-size:15px}details ol{padding-left:20px}details li{margin:6px 0}
 {
 const EMBED=new URLSearchParams(location.search).has("embed"); if(EMBED)document.documentElement.classList.add("embed");
 const STATES=__STATES__, STR=__STRINGS__, KINDS=__KINDS__, SOURCES=__SOURCES__, NEXT=__NEXT__, N=STATES.length;
+// Size each pill to its rendered text (fonts differ by machine and language); room for the icon if any.
+function fitPills(root){if(!root)return;root.querySelectorAll(".pill").forEach(g=>{const t=g.querySelector("text"),r=g.querySelector("rect"),ic=g.querySelector(".pico");
+  if(!t||!r)return;let tw=0;try{tw=t.getComputedTextLength();}catch(e){}if(!tw)return;const w=Math.max(36,tw+20+(ic?18:0));
+  r.setAttribute("x",-w/2);r.setAttribute("width",w);if(ic){ic.setAttribute("transform",`translate(${-w/2+7},-6) scale(.5)`);t.setAttribute("x",9);}});}
 const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg", root=document.documentElement;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lang=new URLSearchParams(location.search).get("lang")||"en"; if(!STR[lang])lang="en";
@@ -1172,7 +1176,8 @@ function text(){
   $("minutes").textContent=fmt(C.min,{m:__MINUTES__}); $("level").textContent=S.level; $("nsteps").textContent=fmt(C.steps,{n:N});
   $("prev").textContent=C.prev; $("rotate").textContent=C.rotate; $("tlabel").textContent=C.transcript; $("inlesson").textContent=C.in_lesson;
   for(const [id,key] of [["replay","replay"],["full","full"],["theme","theme"]]){$(id).setAttribute("aria-label",C[key]);$(id).title=C[key];}
-  document.querySelectorAll("[data-i18n-place]").forEach(g=>{const t=g.querySelector("text"),r=g.querySelector("rect"),s=S.places[g.dataset.i18nPlace];t.textContent=s;const w=Math.max(36,6.4*s.length+18);r.setAttribute("x",-w/2);r.setAttribute("width",w);});
+  document.querySelectorAll("[data-i18n-place]").forEach(g=>{g.querySelector("text").textContent=S.places[g.dataset.i18nPlace];});
+  fitPills(document.getElementById("labels"));
   const used=new Set(STATES.flatMap(s=>Object.values(s.tokens).map(t=>t.kind)));
   $("legend").innerHTML=Object.keys(KINDS).filter(x=>used.has(x)).map(x=>`<span><i data-k="${x}" style="background:${kc(x)}"></i>${esc(S.kinds[x])}</span>`).join("");
   $("legend").setAttribute("aria-label",C.legend);
@@ -1217,7 +1222,7 @@ function show(i,instant){
     (reduce?`<animateMotion dur="0.01s" fill="freeze" keyPoints="0.5;0.5" keyTimes="0;1" calcMode="linear"><mpath href="#lp-${lid}"/></animateMotion>`
            :`<animateMotion dur="2.4s" begin="${h*1.2}s" repeatCount="indefinite"><mpath href="#lp-${lid}"/></animateMotion>`)+`</g>`).join("")).join("");
   $("notes").innerHTML=s.notes.map(n=>{const t=S.steps[k].notes[n.i]||"";const w=Math.max(36,6.2*t.length+18);
-    return `<g class="pill note ${n.tone}" transform="translate(${n.x},${n.y})"><g class="pin"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text text-anchor="middle" y="4">${esc(t)}</text></g></g>`}).join("");
+    return `<g class="pill note ${n.tone}" transform="translate(${n.x},${n.y})"><g class="pin"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text text-anchor="middle" y="4">${esc(t)}</text></g></g>`}).join("");fitPills($("notes"));
   $("counters").innerHTML=s.cards.map(c=>card(c,S,C)).join("");
   const tc=S.steps[k].card, html=(s.card&&tc)?`<h3>${esc(tc.title)}</h3><ul>`+tc.rows.map((r,j)=>`<li><span>${esc(r.label)}</span><span class="verdict ${s.card[j]}">${esc(r.verdict)}</span></li>`).join("")+`</ul>`:"";
   for(const sc of [$("scorecard"),$("scorecard2")]){sc.hidden=!html;sc.innerHTML=html;}
