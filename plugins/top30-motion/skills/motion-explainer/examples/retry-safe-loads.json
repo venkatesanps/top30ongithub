@@ -1,0 +1,481 @@
+{
+  "title": "Retries Without Duplicates",
+  "format": "16:9",
+  "theme": "ink",
+  "brand": "top30ongithub",
+  "scenes": [
+    {
+      "say": "Your nightly load failed and the scheduler retried it. Did you just double your revenue?",
+      "items": [
+        {
+          "type": "title",
+          "text": "Retries without duplicates",
+          "sub": "Why every load should be safe to run twice",
+          "at": [
+            960,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "say": "A nightly job reads the orders file and loads each order into the warehouse.",
+      "layout": "row",
+      "connect": true,
+      "gap": 120,
+      "items": [
+        {
+          "id": "file",
+          "type": "card",
+          "label": "orders.csv",
+          "icon": "file-text",
+          "tone": "blue"
+        },
+        {
+          "id": "job",
+          "type": "icon",
+          "label": "Loader",
+          "icon": "workflow",
+          "tone": "violet"
+        },
+        {
+          "id": "wh",
+          "type": "window",
+          "title": "warehouse.orders",
+          "icon": "database",
+          "size": [
+            620,
+            330
+          ],
+          "body": {
+            "type": "table",
+            "columns": [
+              "order_id",
+              "amount",
+              "day"
+            ],
+            "rows": [
+              [
+                "1001",
+                "42.50",
+                "Mon"
+              ],
+              [
+                "1002",
+                "18.00",
+                "Mon"
+              ],
+              [
+                "1003",
+                "73.25",
+                "Mon"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "say": "Halfway through, the job times out. The scheduler retries, and every row it had already loaded goes in again.",
+      "items": [
+        {
+          "id": "job",
+          "type": "icon",
+          "label": "Loader",
+          "icon": "workflow",
+          "tone": "violet",
+          "at": [
+            330,
+            470
+          ],
+          "enter": 0.1,
+          "style": "none",
+          "then": [
+            {
+              "do": "cross",
+              "at": 1.0
+            }
+          ]
+        },
+        {
+          "id": "bub",
+          "type": "bubble",
+          "text": "Timeout. Retrying…",
+          "tone": "amber",
+          "at": [
+            330,
+            270
+          ],
+          "enter": 1.3
+        },
+        {
+          "id": "wh",
+          "type": "window",
+          "title": "warehouse.orders",
+          "icon": "database",
+          "at": [
+            1180,
+            470
+          ],
+          "size": [
+            720,
+            450
+          ],
+          "enter": 0.1,
+          "style": "none",
+          "body": {
+            "type": "table",
+            "columns": [
+              "order_id",
+              "amount",
+              "day"
+            ],
+            "gap": 0.35,
+            "rows": [
+              [
+                "1001",
+                "42.50",
+                "Mon"
+              ],
+              [
+                "1002",
+                "18.00",
+                "Mon"
+              ],
+              [
+                "1003",
+                "73.25",
+                "Mon"
+              ],
+              [
+                "1001",
+                "42.50",
+                "Mon"
+              ],
+              [
+                "1002",
+                "18.00",
+                "Mon"
+              ]
+            ]
+          },
+          "then": [
+            {
+              "do": "highlight",
+              "rows": [
+                3,
+                4
+              ],
+              "tone": "red",
+              "at": 2.6
+            },
+            {
+              "do": "tint",
+              "tone": "red",
+              "at": 3.6
+            }
+          ]
+        },
+        {
+          "id": "arr",
+          "type": "arrow",
+          "from": "job",
+          "to": "wh",
+          "enter": 0.1
+        },
+        {
+          "id": "cnt",
+          "type": "counter",
+          "from": 1000000,
+          "to": 2000000,
+          "label": "rows after the retry",
+          "tone": "red",
+          "at": [
+            1180,
+            880
+          ],
+          "enter": 3.4,
+          "size": [
+            520,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "say": "The cause is a plain insert. Load with a merge on the order key instead, so a row that is already there is updated, not added.",
+      "items": [
+        {
+          "id": "bad",
+          "type": "window",
+          "title": "load.sql",
+          "icon": "file-code",
+          "at": [
+            960,
+            470
+          ],
+          "size": [
+            720,
+            300
+          ],
+          "enter": 0.3,
+          "body": {
+            "type": "code",
+            "lines": [
+              "INSERT INTO orders",
+              "SELECT * FROM staged_orders;"
+            ]
+          },
+          "then": [
+            {
+              "do": "tint",
+              "tone": "red",
+              "at": 2.0
+            },
+            {
+              "do": "cross",
+              "at": 2.2
+            },
+            {
+              "do": "move",
+              "to": [
+                480,
+                470
+              ],
+              "scale": 0.78,
+              "at": 3.0
+            }
+          ]
+        },
+        {
+          "id": "good",
+          "type": "window",
+          "title": "load.sql",
+          "icon": "file-code",
+          "at": [
+            1360,
+            470
+          ],
+          "size": [
+            800,
+            420
+          ],
+          "enter": 3.6,
+          "body": {
+            "type": "code",
+            "lines": [
+              "MERGE INTO orders t",
+              "USING staged_orders s",
+              "  ON t.order_id = s.order_id",
+              "WHEN MATCHED THEN UPDATE",
+              "  SET amount = s.amount",
+              "WHEN NOT MATCHED THEN INSERT",
+              "  VALUES (s.order_id, s.amount, s.day);"
+            ]
+          },
+          "then": [
+            {
+              "do": "check",
+              "at": 6.0
+            }
+          ]
+        },
+        {
+          "id": "a",
+          "type": "arrow",
+          "from": "bad",
+          "to": "good",
+          "enter": 3.5
+        }
+      ]
+    },
+    {
+      "say": "Run it twice and the count stays put. A retry now finds every key already loaded and changes nothing.",
+      "items": [
+        {
+          "id": "c1",
+          "type": "counter",
+          "from": 1000000,
+          "to": 2000000,
+          "label": "INSERT, run twice",
+          "tone": "red",
+          "at": [
+            560,
+            430
+          ],
+          "size": [
+            560,
+            160
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "counter",
+          "from": 1000000,
+          "to": 1000000,
+          "label": "MERGE, run twice",
+          "tone": "green",
+          "at": [
+            1360,
+            430
+          ],
+          "size": [
+            560,
+            160
+          ],
+          "enter": 1.6
+        },
+        {
+          "id": "ok",
+          "type": "badge",
+          "text": "Safe to retry",
+          "icon": "shield-check",
+          "tone": "green",
+          "at": [
+            1360,
+            650
+          ],
+          "enter": 3.0
+        }
+      ]
+    },
+    {
+      "say": "The same rule holds down the line: when every step is idempotent, you can rerun any part of the pipeline.",
+      "items": [
+        {
+          "id": "g",
+          "type": "graph",
+          "at": [
+            960,
+            480
+          ],
+          "size": [
+            1300,
+            380
+          ],
+          "tone": "teal",
+          "nodes": [
+            {
+              "id": "src",
+              "label": "orders.csv",
+              "at": [
+                -520,
+                0
+              ]
+            },
+            {
+              "id": "stg",
+              "label": "staged_orders",
+              "at": [
+                -200,
+                0
+              ]
+            },
+            {
+              "id": "fct",
+              "label": "orders",
+              "at": [
+                100,
+                0
+              ]
+            },
+            {
+              "id": "rev",
+              "label": "daily_revenue",
+              "at": [
+                400,
+                -110
+              ]
+            },
+            {
+              "id": "cus",
+              "label": "customer_ltv",
+              "at": [
+                400,
+                110
+              ]
+            }
+          ],
+          "edges": [
+            [
+              "src",
+              "stg"
+            ],
+            [
+              "stg",
+              "fct"
+            ],
+            [
+              "fct",
+              "rev"
+            ],
+            [
+              "fct",
+              "cus"
+            ]
+          ],
+          "gap": 0.35
+        },
+        {
+          "id": "t",
+          "type": "text",
+          "text": "Rerun any step: same result",
+          "tone": "teal",
+          "at": [
+            960,
+            800
+          ],
+          "enter": 2.6
+        }
+      ]
+    },
+    {
+      "say": "Before your next pipeline ships, check these four things.",
+      "items": [
+        {
+          "id": "list",
+          "type": "window",
+          "title": "retry-safe-checklist.md",
+          "icon": "list-checks",
+          "at": [
+            960,
+            520
+          ],
+          "size": [
+            900,
+            330
+          ],
+          "body": {
+            "type": "checklist",
+            "gap": 0.45,
+            "items": [
+              {
+                "text": "Every row has a business key",
+                "state": "done"
+              },
+              {
+                "text": "Loads MERGE on that key",
+                "state": "done",
+                "note": "not INSERT"
+              },
+              {
+                "text": "Re-running a finished day changes nothing",
+                "state": "done"
+              },
+              {
+                "text": "No key? Delete and reload by partition",
+                "state": "done"
+              }
+            ]
+          },
+          "then": [
+            {
+              "do": "check",
+              "at": 3.4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
