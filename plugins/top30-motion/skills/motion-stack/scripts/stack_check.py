@@ -47,6 +47,7 @@ ITEMS = {
 }
 
 KIT = {
+    "motion-explainer": "motion.py new -o video.json; motion.py lint video.json; film.mjs video.html --check",
     "beat-cues": "beat_cues.py analyze track.mp3 --fps 30 --out cues.json",
     "word-captions": "captions.py build voiceover.json --preset social --out captions.ass",
     "free-sound": "openverse_audio.py search \"<mood>\" --category music --use commercial,modify",
@@ -58,7 +59,8 @@ JOBS = {
     "copy": ("Rebuild an animation you saw (site, recording, gif, Lottie) and prove the copy matches",
              [84], [85], []),
     "ui-motion": ("Timing, easing and choreography for interface animation", [85], [90], []),
-    "explainer": ("A short explainer animation from code", [87, 100], [86, 88, 91], ["word-captions", "free-sound", "ship-video"]),
+    "explainer": ("A short explainer animation from code (flat UI cards, code, counters: motion-explainer, built in)",
+                  [87, 100], [86, 88, 91], ["motion-explainer", "word-captions", "free-sound", "ship-video"]),
     "math": ("Formulas, graphs and geometry that transform", [91], [87], ["word-captions", "ship-video"]),
     "launch-film": ("A launch or update film for a product, cut to music", [89, 100], [86, 90], ["beat-cues", "word-captions", "ship-video"]),
     "polish": ("Make an AI-made film look designed, with measured gates", [90], [85], ["ship-video"]),

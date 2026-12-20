@@ -20,6 +20,7 @@ the build-and-check loop.
 | One page of facts: steps, a list, a comparison, a hierarchy, SWOT, a chart | AntV Infographic skills | `./install.sh 117` |
 | A long read with small playable demos, or a slide deck | `html-explainer` | `./install.sh 118` |
 | A 15 to 60 second video of a lesson for Reels, Shorts or a talk | `stepped-explainer`'s `film.mjs`, then `ship-video` | top30-ui, top30-motion |
+| A narrated explainer video in the flat UI style of tech channels: windows grow open, code types in, arrows draw, counters count, checks and crosses pop | `motion-explainer`, then `ship-video` | top30-motion |
 | Someone to choose and run all of this | the `explainer-builder` agent | top30-ui |
 
 ## The open source behind it
@@ -52,6 +53,26 @@ node $S/film.mjs lesson.html --format 9:16 --gif
 
 `shoot.mjs` needs Playwright (`npm i -D playwright`) and a Chromium (`npx playwright install
 chromium`, or it finds a local Chrome). `film.mjs` also needs ffmpeg.
+
+### The video loop (motion-explainer)
+
+For a narrated explainer video rather than a stepped lesson (the flat UI look of tech channels'
+"how X works" and "top N tools" videos), write scenes instead of steps:
+
+```bash
+V=plugins/top30-motion/skills/motion-explainer/scripts
+python3 $V/motion.py new -o video.json --format 16:9   # or 9:16, 1:1; --theme paper for light
+python3 $V/motion.py lint video.json                    # frame bounds, timing, icons, narration fit
+python3 $V/motion.py build video.json -o video.html     # plays in a browser; space, arrows, scrub bar
+node $V/film.mjs video.html --check --out shots/        # settled frame of every scene, collision checks
+node $V/film.mjs video.html -o video.mp4                # every frame seeked exactly, then H.264
+python3 $V/motion.py script video.json -o video.srt     # narration timed to the scenes
+```
+
+Its [style notes](../plugins/top30-motion/skills/motion-explainer/references/style-notes.md)
+record the motion grammar (how windows enter, how a verdict is shown, how a fix replaces a
+mistake) as patterns with timings, watched in one such video on 2026-12-19; no artwork, logos,
+music or script were copied.
 
 ## What makes it look illustrated rather than schematic
 

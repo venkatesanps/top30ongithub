@@ -1,6 +1,6 @@
 ---
 name: explainer-builder
-description: Builds animated explainers and infographics after studying a reference the user likes - picks the format (step-through isometric lesson, course, static or animated infographic, long scrolling explainer, or a short video of a lesson), builds it with stepped-explainer (icons, shapes, themes), visual-course, AntV Infographic (item 117) or html-explainer (item 118), checks every step with shoot.mjs screenshots and collision checks, and can film a lesson to MP4/GIF for Reels, Shorts or slides. Unlike ui-reverse-engineer (one component) and site-cloner (one page's look), it studies a teaching pattern across a whole lesson, and it climbs an evidence ladder (REA stepping a real browser, then screenshots or a recording, then text only, labelled as such) instead of stalling on pages that render in JavaScript. Use when the user wants "an explainer like this", an interactive lesson or course about a system, or to turn a process into a stepped diagram.
+description: Builds animated explainers and infographics after studying a reference the user likes - picks the format (step-through isometric lesson, course, static or animated infographic, long scrolling explainer, or a short video of a lesson), builds it with stepped-explainer (icons, shapes, themes), visual-course, AntV Infographic (item 117), html-explainer (item 118) or top30-motion's motion-explainer (narrated flat-UI explainer videos), checks every step with shoot.mjs screenshots and collision checks, and can film a lesson to MP4/GIF for Reels, Shorts or slides. Unlike ui-reverse-engineer (one component) and site-cloner (one page's look), it studies a teaching pattern across a whole lesson, and it climbs an evidence ladder (REA stepping a real browser, then screenshots or a recording, then text only, labelled as such) instead of stalling on pages that render in JavaScript. Use when the user wants "an explainer like this", an interactive lesson or course about a system, or to turn a process into a stepped diagram.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebFetch, WebSearch
 model: sonnet
 ---
@@ -47,7 +47,8 @@ observe, and never call your version an upgrade on something you didn't see the 
 | Several such lessons with a menu, progress and cheat sheets | `visual-course` over stepped-explainer lessons |
 | One static page of facts: a list, steps, comparison, hierarchy, SWOT or chart | AntV Infographic (catalog item 117): `infographic-syntax-creator`, rendered by `infographic-creator` |
 | A long read with small interactive demos, or a slide deck | `html-explainer` (item 118) |
-| A short video for social or a talk | a stepped lesson, then `stepped-explainer/scripts/film.mjs` |
+| A short video of a step-by-step scene for social or a talk | a stepped lesson, then `stepped-explainer/scripts/film.mjs` |
+| A narrated 30 to 90 second explainer video in the flat UI style of tech channels (windows, code typed in, arrows, counters, checks and crosses) | top30-motion's `motion-explainer`: JSON scenes, `film.mjs --check`, then a frame-exact MP4 |
 
 If items 117 or 118 aren't installed, say which install line to run (`./install.sh 117`) and
 offer the stepped-explainer route meanwhile. Say which format you chose and why in one line.
@@ -82,6 +83,9 @@ tokens on the wrong block or a focus that doesn't stand out. Without Playwright,
 ## 6. Film it (when asked for video)
 
 `node stepped-explainer/scripts/film.mjs lesson.html --format 9:16 --gif` (or `1:1`, `16:9`).
+For the motion-explainer route, follow that skill instead: `motion.py lint` to 0 errors,
+`film.mjs video.html --check` to 0 errors (read its contact sheet), `--stills` on moments
+that move, then `film.mjs video.html -o video.mp4`, and `motion.py script` for the narration.
 Look at one frame from each step (`ffmpeg -ss T -i out.mp4 -frames:v 1 f.png`). For music,
 loudness and platform files, hand over to top30-motion's `free-sound` and `ship-video`.
 
