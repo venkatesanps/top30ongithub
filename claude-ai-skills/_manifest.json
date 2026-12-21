@@ -283,7 +283,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-audit",
   "path": "skills/ig-audit",
-  "bytes": 3055,
+  "bytes": 3054,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -299,7 +299,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-carousel",
   "path": "skills/ig-carousel",
-  "bytes": 2909,
+  "bytes": 2924,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -307,7 +307,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-comment",
   "path": "skills/ig-comment",
-  "bytes": 3012,
+  "bytes": 3028,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -315,7 +315,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-dm",
   "path": "skills/ig-dm",
-  "bytes": 2998,
+  "bytes": 3008,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -323,7 +323,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-human",
   "path": "skills/ig-human",
-  "bytes": 15359,
+  "bytes": 15399,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -331,7 +331,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-plan",
   "path": "skills/ig-plan",
-  "bytes": 2820,
+  "bytes": 2826,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -339,7 +339,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-profile",
   "path": "skills/ig-profile",
-  "bytes": 4342,
+  "bytes": 4379,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -347,7 +347,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-reel",
   "path": "skills/ig-reel",
-  "bytes": 19389,
+  "bytes": 19428,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -355,7 +355,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-reply",
   "path": "skills/ig-reply",
-  "bytes": 2799,
+  "bytes": 2808,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -363,7 +363,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-repurpose",
   "path": "skills/ig-repurpose",
-  "bytes": 2561,
+  "bytes": 2566,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -371,7 +371,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-story",
   "path": "skills/ig-story",
-  "bytes": 3004,
+  "bytes": 3011,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -379,7 +379,7 @@
   "folder": "116-instagram-agent-skill",
   "skill": "ig-viral",
   "path": "skills/ig-viral",
-  "bytes": 7432,
+  "bytes": 7452,
   "license": "MIT",
   "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6"
  },
@@ -387,7 +387,7 @@
   "folder": "117-antv-infographic",
   "skill": "infographic-creator",
   "path": "skills/infographic-creator",
-  "bytes": 7047,
+  "bytes": 6883,
   "license": "MIT",
   "commit": "5e456896e2c9731c5f031a9a6b50c36eb856f585"
  },
@@ -395,7 +395,7 @@
   "folder": "117-antv-infographic",
   "skill": "infographic-syntax-creator",
   "path": "skills/infographic-syntax-creator",
-  "bytes": 7924,
+  "bytes": 7806,
   "license": "MIT",
   "commit": "5e456896e2c9731c5f031a9a6b50c36eb856f585"
  },
@@ -403,7 +403,7 @@
   "folder": "118-html-explainer",
   "skill": "html-explainer",
   "path": ".",
-  "bytes": 44721,
+  "bytes": 44777,
   "license": "MIT",
   "commit": "9b5bb05649701d0147e88def63d9ec67c8e60cea"
  },
@@ -429,7 +429,7 @@
   "path": "archify",
   "bytes": 5837432,
   "license": "Apache-2.0",
-  "commit": "fdca69ddb12499a0f1c9264f1857a8410bf3df49"
+  "commit": "35b223035dc0f99287838ed3d51f9ac373877ffe"
  },
  {
   "folder": "21-diagram-design",
@@ -445,15 +445,15 @@
   "path": "plugin/skills/impeccable",
   "bytes": 860982,
   "license": "Apache-2.0",
-  "commit": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f"
+  "commit": "cd6468b3fa292d0c1625ebf275e0221d14858b77"
  },
  {
   "folder": "23-ui-ux-pro-max",
   "skill": "ui-ux-pro-max",
   "path": ".claude/skills/ui-ux-pro-max",
-  "bytes": 615599,
+  "bytes": 617596,
   "license": "MIT",
-  "commit": "1be577ad6aba2a030a6b3e6410c3d451bef5ab86"
+  "commit": "80b938ed4c823726fc5bc43bd69fb4c2e7b5ef14"
  },
  {
   "folder": "25-marketing",
