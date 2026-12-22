@@ -549,43 +549,43 @@ description to every chat.
 ## Status
 
 <!-- status:start -->
-_Checked 2026-12-21: 118 repos, 112 of 114 install-tested items passing, 3 needing attention. Token costs measured with 2.1.354 (Claude Code) on 2026-12-21._
+_Checked 2026-12-22: 118 repos, 112 of 114 install-tested items passing, 3 needing attention. Token costs measured with 2.1.355 (Claude Code) on 2026-12-22._
 
 **Top 30 from the post**
 
 | # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | Karpathy Skills | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 242.4k | 2026-04-20 | pass (2026-12-21) | ~66 | OK |
-| 2 | Matt Pocock Skills | [mattpocock/skills](https://github.com/mattpocock/skills) | 354.5k | 2026-12-21 | pass (2026-12-21) | ~1,169 | OK |
-| 3 | ECC (Everything Claude Code) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | 326.2k | 2026-12-21 | pass (2026-12-21) | ~35,291 | OK |
-| 4 | Agent Skills (Addy Osmani) | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 126.1k | 2026-12-19 | pass (2026-12-21) | ~3,384 | OK |
-| 5 | Superpowers | [obra/superpowers](https://github.com/obra/superpowers) | 341.8k | 2026-12-18 | pass (2026-12-21) | ~706 | OK |
-| 6 | Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 217.7k | 2026-12-14 | pass (2026-12-21) | ~556 | OK |
-| 7 | Career Ops | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) | 89.9k | 2026-12-21 | pass (2026-12-21) | ~116 | OK |
-| 8 | REA (Reverse Engineer Anything) | [morluto/rea](https://github.com/morluto/rea) | 506.7k | 2026-12-21 | pass (2026-12-21) | n/a (MCP) | OK |
-| 9 | Graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 163.6k | 2026-12-20 | pass (2026-12-21) | n/a (CLI skill) | OK |
-| 10 | Understand Anything | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | 97.3k | 2026-12-21 | pass (2026-12-21) | ~1,013 | OK |
-| 11 | Last 30 Days | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | 86.4k | 2026-12-21 | pass (2026-12-21) | ~20 | OK |
-| 12 | Agent Reach | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 122.7k | 2026-12-21 | pass (2026-12-21) | n/a (CLI skill) | OK |
-| 13 | Headroom | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | 82.4k | 2026-12-21 | pass (2026-12-21) | ~0 | OK |
-| 14 | BMAD Method | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | 57.1k | 2026-12-21 | fail (2026-12-21) | per project | ⚠ `mkdir -p ~/bmad-ci && cd ~/bmad-ci && npx -y bmad-method install --yes --directory . --modules bmm --tools claude-code --user-name ci` fail |
-| 15 | Claude-Mem | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 123.7k | 2026-12-21 | pass (2026-12-21) | ~2,401 | OK |
-| 16 | gstack | [garrytan/gstack](https://github.com/garrytan/gstack) | 145.3k | 2026-12-21 | pass (2026-12-21) | n/a (skills dir) | OK |
-| 17 | Caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | 128k | 2026-12-16 | pass (2026-12-21) | ~1,366 | OK |
-| 18 | GSD (Get Shit Done) | [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) | 12.5k | 2026-12-21 | pass (2026-12-21) | n/a (commands) | OK |
-| 19 | Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 132k | 2026-12-21 | pass (2026-12-21) | ~150 | OK |
-| 20 | Archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 113k | 2026-12-21 | pass (2026-12-21) | n/a (skill) | OK |
-| 21 | Diagram Design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 83.4k | 2026-12-19 | pass (2026-12-21) | ~458 | OK |
-| 22 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 129.2k | 2026-12-21 | pass (2026-12-21) | ~252 | OK |
-| 23 | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 166.4k | 2026-12-21 | pass (2026-12-21) | ~711 | OK |
-| 24 | PPT Master | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | 86k | 2026-12-21 | pass (2026-12-21) | ~139 | OK |
-| 25 | Marketing Skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 67.6k | 2026-12-17 | pass (2026-12-21) | ~5,083 | OK |
-| 26 | Skills by Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | 210.5k | 2026-12-17 | pass (2026-12-21) | ~759 + ~939 | OK |
-| 27 | OpenMontage | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 90.2k | 2026-12-18 | pass (2026-12-21) | per project | OK |
-| 28 | Humanizer | [blader/humanizer](https://github.com/blader/humanizer) | 83.2k | 2026-12-19 | pass (2026-12-21) | ~159 | OK |
-| 29 | HyperFrames | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 111.5k | 2026-12-21 | pass (2026-12-21) | ~688 | OK |
-| 30 | I Have ADHD | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | 67.3k | 2026-12-10 | pass (2026-12-21) | ~67 | OK |
-| 116 | Instagram Agent Skill pack | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 14k | 2026-09-13 | pass (2026-12-21) | ~1,161 | OK |
+| 1 | Karpathy Skills | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 242.6k | 2026-04-20 | pass (2026-12-21) | ~66 | OK |
+| 2 | Matt Pocock Skills | [mattpocock/skills](https://github.com/mattpocock/skills) | 355.3k | 2026-12-21 | pass (2026-12-21) | ~1,169 | OK |
+| 3 | ECC (Everything Claude Code) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | 326.7k | 2026-12-22 | pass (2026-12-22) | ~35,291 | OK |
+| 4 | Agent Skills (Addy Osmani) | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 126.2k | 2026-12-19 | pass (2026-12-21) | ~3,384 | OK |
+| 5 | Superpowers | [obra/superpowers](https://github.com/obra/superpowers) | 342.2k | 2026-12-18 | pass (2026-12-21) | ~706 | OK |
+| 6 | Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 218.2k | 2026-12-14 | pass (2026-12-21) | ~556 | OK |
+| 7 | Career Ops | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) | 90.1k | 2026-12-22 | pass (2026-12-22) | ~116 | OK |
+| 8 | REA (Reverse Engineer Anything) | [morluto/rea](https://github.com/morluto/rea) | 507.7k | 2026-12-22 | pass (2026-12-22) | n/a (MCP) | OK |
+| 9 | Graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 163.9k | 2026-12-20 | pass (2026-12-21) | n/a (CLI skill) | OK |
+| 10 | Understand Anything | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | 97.4k | 2026-12-22 | pass (2026-12-22) | ~1,013 | OK |
+| 11 | Last 30 Days | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | 86.7k | 2026-12-22 | pass (2026-12-21) | ~20 | OK |
+| 12 | Agent Reach | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 122.9k | 2026-12-22 | pass (2026-12-22) | n/a (CLI skill) | OK |
+| 13 | Headroom | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | 82.5k | 2026-12-22 | pass (2026-12-22) | ~0 | OK |
+| 14 | BMAD Method | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | 57.2k | 2026-12-22 | fail (2026-12-22) | per project | ⚠ `mkdir -p ~/bmad-ci && cd ~/bmad-ci && npx -y bmad-method install --yes --directory . --modules bmm --tools claude-code --user-name ci` fail |
+| 15 | Claude-Mem | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 123.8k | 2026-12-22 | pass (2026-12-22) | ~2,401 | OK |
+| 16 | gstack | [garrytan/gstack](https://github.com/garrytan/gstack) | 145.4k | 2026-12-22 | pass (2026-12-22) | n/a (skills dir) | OK |
+| 17 | Caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | 128.2k | 2026-12-16 | pass (2026-12-21) | ~1,366 | OK |
+| 18 | GSD (Get Shit Done) | [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) | 12.5k | 2026-12-22 | pass (2026-12-21) | n/a (commands) | OK |
+| 19 | Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 132.4k | 2026-12-22 | pass (2026-12-21) | ~150 | OK |
+| 20 | Archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 113.3k | 2026-12-22 | pass (2026-12-22) | n/a (skill) | OK |
+| 21 | Diagram Design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 83.6k | 2026-12-22 | pass (2026-12-22) | ~458 | OK |
+| 22 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 129.6k | 2026-12-22 | pass (2026-12-22) | ~252 | OK |
+| 23 | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 167k | 2026-12-22 | pass (2026-12-22) | ~711 | OK |
+| 24 | PPT Master | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | 86.3k | 2026-12-22 | pass (2026-12-22) | ~139 | OK |
+| 25 | Marketing Skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 67.8k | 2026-12-22 | pass (2026-12-22) | ~5,083 | OK |
+| 26 | Skills by Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | 210.8k | 2026-12-22 | pass (2026-12-21) | ~759 + ~939 | OK |
+| 27 | OpenMontage | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 90.4k | 2026-12-18 | pass (2026-12-21) | per project | OK |
+| 28 | Humanizer | [blader/humanizer](https://github.com/blader/humanizer) | 83.5k | 2026-12-19 | pass (2026-12-21) | ~159 | OK |
+| 29 | HyperFrames | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 112k | 2026-12-22 | pass (2026-12-22) | ~688 | OK |
+| 30 | I Have ADHD | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | 67.4k | 2026-12-10 | pass (2026-12-21) | ~67 | OK |
+| 116 | Instagram Agent Skill pack | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 14.1k | 2026-09-13 | pass (2026-12-21) | ~1,161 | OK |
 | 117 | AntV Infographic skills | [antvis/Infographic](https://github.com/antvis/Infographic) | 7.3k | 2026-12-02 | pass (2026-12-21) | ~150 (est., skills dir) | OK |
 | 118 | HTML Explainer skill | [ds-vibe/html-explainer](https://github.com/ds-vibe/html-explainer) | 31 | 2026-08-12 | pass (2026-12-21) | ~110 (est., skills dir) | OK |
 
@@ -594,29 +594,29 @@ _Checked 2026-12-21: 118 repos, 112 of 114 install-tested items passing, 3 needi
 | # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
 |---|---|---|---|---|---|---|---|
 | 31 | Snowflake AI Kit (Cortex Code) | [Snowflake-Labs/snowflake-ai-kit](https://github.com/Snowflake-Labs/snowflake-ai-kit) | 51 | 2026-12-03 | pass (2026-12-21) | ~308 | OK |
-| 32 | dbt Agent Skills | [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills) | 796 | 2026-12-07 | pass (2026-12-21) | ~1,136 + ~305 | OK |
+| 32 | dbt Agent Skills | [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills) | 797 | 2026-12-07 | pass (2026-12-21) | ~1,136 + ~305 | OK |
 | 33 | dbt MCP server | [dbt-labs/dbt-mcp](https://github.com/dbt-labs/dbt-mcp) | 629 | 2026-12-16 | pass (2026-12-21) | n/a | OK |
 | 34 | Astronomer Airflow agents | [astronomer/agents](https://github.com/astronomer/agents) | 470 | 2026-12-18 | pass (2026-12-21) | ~3,985 | OK |
 | 35 | Snowflake cost monitoring (dbt) | [get-select/dbt-snowflake-monitoring](https://github.com/get-select/dbt-snowflake-monitoring) | 264 | 2026-03-18 | manual (2026-10-25) | n/a | OK |
-| 36 | Elementary (data observability) | [elementary-data/elementary](https://github.com/elementary-data/elementary) | 2.5k | 2026-12-14 | pass (2026-12-21) | n/a | OK |
+| 36 | Elementary (data observability) | [elementary-data/elementary](https://github.com/elementary-data/elementary) | 2.5k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 | 37 | Great Expectations | [fivetran/great_expectations](https://github.com/fivetran/great_expectations) | 12k | 2026-12-15 | pass (2026-12-21) | n/a | OK |
-| 38 | Agent Toolkit for AWS | [aws/agent-toolkit-for-aws](https://github.com/aws/agent-toolkit-for-aws) | 3.9k | 2026-12-21 | pass (2026-12-21) | ~5,918 + ~4,784 | OK |
+| 38 | Agent Toolkit for AWS | [aws/agent-toolkit-for-aws](https://github.com/aws/agent-toolkit-for-aws) | 3.9k | 2026-12-22 | pass (2026-12-22) | ~5,918 + ~4,784 | OK |
 | 39 | AWS MCP servers (data & ops) | [awslabs/mcp](https://github.com/awslabs/mcp) | 10.1k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 40 | Oracle SQLcl MCP server | [oracle/mcp](https://github.com/oracle/mcp) | 496 | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 41 | SQLGlot | [tobymao/sqlglot](https://github.com/tobymao/sqlglot) | 9.9k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 42 | SQLFluff | [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) | 10.1k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 40 | Oracle SQLcl MCP server | [oracle/mcp](https://github.com/oracle/mcp) | 497 | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 41 | SQLGlot | [tobymao/sqlglot](https://github.com/tobymao/sqlglot) | 9.9k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 42 | SQLFluff | [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) | 10.1k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 | 43 | Informatica for Claude (IDMC) | [forcedotcom/informatica-claude-plugins](https://github.com/forcedotcom/informatica-claude-plugins) | 1 | 2026-12-04 | pass (2026-12-21) | ~234 | OK |
 | 44 | Anthropic knowledge-work plugins | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | 38.5k | 2026-12-18 | pass (2026-12-21) | ~695 + ~868 + ~675 | OK |
 | 45 | Jira & Confluence MCP (Data Center) | [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) | 6.2k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 46 | Apache DevLake (DORA dashboards) | [apache/devlake](https://github.com/apache/devlake) | 3.2k | 2026-12-21 | fail (2026-12-21) | n/a | ⚠ `mkdir -p ~/devlake && cd ~/devlake && curl -fsSLO https://github.com/apache/devlake/releases/latest/download/docker-compose.yml && curl -fs |
+| 46 | Apache DevLake (DORA dashboards) | [apache/devlake](https://github.com/apache/devlake) | 3.2k | 2026-12-21 | fail (2026-12-22) | n/a | ⚠ `mkdir -p ~/devlake && cd ~/devlake && curl -fsSLO https://github.com/apache/devlake/releases/latest/download/docker-compose.yml && curl -fs |
 | 47 | Middleware (DORA metrics) | [middlewarehq/middleware](https://github.com/middlewarehq/middleware) | 1.6k | 2026-12-07 | pass (2026-12-21) | n/a | OK |
 | 48 | Claude Code ROI monitoring | [anthropics/claude-code-monitoring-guide](https://github.com/anthropics/claude-code-monitoring-guide) | 399 | 2025-07-29 | pass (2026-12-21) | n/a | OK |
-| 49 | ccusage | [ccusage/ccusage](https://github.com/ccusage/ccusage) | 20k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 50 | Grafana OTel LGTM (all-in-one) | [grafana/docker-otel-lgtm](https://github.com/grafana/docker-otel-lgtm) | 2.2k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 51 | Grafana MCP server | [grafana/mcp-grafana](https://github.com/grafana/mcp-grafana) | 3.8k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 52 | Keep (alert hub & AIOps) | [keephq/keep](https://github.com/keephq/keep) | 12.6k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 53 | HolmesGPT (AI SRE agent) | [HolmesGPT/holmesgpt](https://github.com/HolmesGPT/holmesgpt) | 4.2k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 54 | Uptime Kuma (status pages) | [louislam/uptime-kuma](https://github.com/louislam/uptime-kuma) | 95.8k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 49 | ccusage | [ccusage/ccusage](https://github.com/ccusage/ccusage) | 20k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 50 | Grafana OTel LGTM (all-in-one) | [grafana/docker-otel-lgtm](https://github.com/grafana/docker-otel-lgtm) | 2.2k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 51 | Grafana MCP server | [grafana/mcp-grafana](https://github.com/grafana/mcp-grafana) | 3.8k | 2026-12-22 | pass (2026-12-21) | n/a | OK |
+| 52 | Keep (alert hub & AIOps) | [keephq/keep](https://github.com/keephq/keep) | 12.7k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 53 | HolmesGPT (AI SRE agent) | [HolmesGPT/holmesgpt](https://github.com/HolmesGPT/holmesgpt) | 4.2k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 54 | Uptime Kuma (status pages) | [louislam/uptime-kuma](https://github.com/louislam/uptime-kuma) | 95.8k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 | 55 | Dynatrace for AI (plugin + MCP) | [Dynatrace/dynatrace-for-ai](https://github.com/Dynatrace/dynatrace-for-ai) | 194 | 2026-12-16 | pass (2026-12-21) | ~7,201 | OK |
 | 56 | PagerDuty MCP server (hosted) | [PagerDuty/pagerduty-mcp-server](https://github.com/PagerDuty/pagerduty-mcp-server) | 79 | 2026-09-04 | pass (2026-12-21) | n/a | OK |
 | 57 | Datadog app investigator | [datadog-labs/claude-code-plugin](https://github.com/datadog-labs/claude-code-plugin) | 24 | 2026-12-21 | pass (2026-12-21) | ~549 + ~94 | OK |
@@ -625,13 +625,13 @@ _Checked 2026-12-21: 118 repos, 112 of 114 install-tested items passing, 3 needi
 
 | # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
 |---|---|---|---|---|---|---|---|
-| 58 | Ruflo (agent swarms) | [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | 84.9k | 2026-12-21 | pass (2026-12-21) | ~417 | OK |
-| 59 | wshobson agents (plugin packs) | [wshobson/agents](https://github.com/wshobson/agents) | 44k | 2026-12-21 | pass (2026-12-21) | ~492 + ~903 + ~111 | OK |
+| 58 | Ruflo (agent swarms) | [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | 84.9k | 2026-12-22 | pass (2026-12-22) | ~417 | OK |
+| 59 | wshobson agents (plugin packs) | [wshobson/agents](https://github.com/wshobson/agents) | 44k | 2026-12-22 | pass (2026-12-22) | ~492 + ~903 + ~111 | OK |
 | 60 | planning-with-files | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | 28.7k | 2026-12-21 | pass (2026-12-21) | ~728 | OK |
-| 61 | rtk (OSS edition) | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | 90.6k | 2026-12-18 | pass (2026-12-21) | n/a | OK |
-| 62 | context-mode | [mksglu/context-mode](https://github.com/mksglu/context-mode) | 43.6k | 2026-12-21 | pass (2026-12-21) | ~60 | OK |
-| 63 | video-shotcraft | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | 28.3k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 64 | CC Switch (desktop) | [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | 163k | 2026-12-21 | manual (2026-10-26) | n/a | OK |
+| 61 | rtk (OSS edition) | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | 90.8k | 2026-12-18 | pass (2026-12-21) | n/a | OK |
+| 62 | context-mode | [mksglu/context-mode](https://github.com/mksglu/context-mode) | 43.9k | 2026-12-22 | pass (2026-12-22) | ~60 | OK |
+| 63 | video-shotcraft | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | 28.4k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 64 | CC Switch (desktop) | [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | 163.2k | 2026-12-22 | manual (2026-10-26) | n/a | OK |
 | 65 | pm-skills | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | 28.9k | 2026-11-08 | pass (2026-12-21) | ~1,693 | OK |
 | 66 | claude-skills (380+ skills) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | 31.5k | 2026-12-05 | pass (2026-12-21) | ~2,618 + ~66 + ~69 | OK |
 
@@ -641,17 +641,17 @@ _Checked 2026-12-21: 118 repos, 112 of 114 install-tested items passing, 3 needi
 |---|---|---|---|---|---|---|---|
 | 67 | Prompt engineering tutorial | [anthropics/prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) | 40.9k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
 | 68 | Claude quickstarts | [anthropics/claude-quickstarts](https://github.com/anthropics/claude-quickstarts) | 22.8k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 69 | Claude Agent SDK (Python) | [anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) | 8.8k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 70 | Claude Code (the CLI) | [anthropics/claude-code](https://github.com/anthropics/claude-code) | 160k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 71 | Claude Code Action (GitHub) | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | 10.4k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 69 | Claude Agent SDK (Python) | [anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) | 8.8k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 70 | Claude Code (the CLI) | [anthropics/claude-code](https://github.com/anthropics/claude-code) | 160.1k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 71 | Claude Code Action (GitHub) | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | 10.4k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 
 **From the '27 skills, one at a time' post**
 
 | # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
 |---|---|---|---|---|---|---|---|
-| 72 | Obsidian Skills | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 59.5k | 2026-12-14 | pass (2026-12-21) | ~481 | OK |
+| 72 | Obsidian Skills | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 59.6k | 2026-12-14 | pass (2026-12-21) | ~481 | OK |
 | 73 | NotebookLM skill | [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) | 7.8k | 2026-09-10 | pass (2026-12-21) | ~75 (est., skills dir) | ⚠ Upstream repo is archived (read-only). |
-| 74 | Hugging Face skills | [huggingface/skills](https://github.com/huggingface/skills) | 11.5k | 2026-12-17 | pass (2026-12-21) | ~200 (est., skills dir) | OK |
+| 74 | Hugging Face skills | [huggingface/skills](https://github.com/huggingface/skills) | 11.6k | 2026-12-17 | pass (2026-12-21) | ~200 (est., skills dir) | OK |
 | 75 | n8n skills | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | 6.8k | 2026-12-08 | pass (2026-12-21) | ~2,823 | OK |
 | 76 | Vercel agent skills | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 36.2k | 2026-12-11 | pass (2026-12-21) | ~250 (est., skills dir) | OK |
 | 77 | Trail of Bits skills | [trailofbits/skills](https://github.com/trailofbits/skills) | 9.1k | 2026-12-17 | pass (2026-12-21) | ~47 | OK |
@@ -661,13 +661,13 @@ _Checked 2026-12-21: 118 repos, 112 of 114 install-tested items passing, 3 needi
 
 | # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
 |---|---|---|---|---|---|---|---|
-| 79 | EasyUI | [Surajmaurya1/easyui](https://github.com/Surajmaurya1/easyui) | 394 | 2026-12-21 | pass (2026-12-21) | n/a (copied source) | OK |
-| 80 | Interfaces skills | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | 14.4k | 2026-12-19 | pass (2026-12-21) | ~695 | OK |
-| 81 | Busabase | [busabase/busabase](https://github.com/busabase/busabase) | 926 | 2026-12-21 | pass (2026-12-21) | ~470 (est., skills dir) | OK |
+| 79 | EasyUI | [Surajmaurya1/easyui](https://github.com/Surajmaurya1/easyui) | 398 | 2026-12-22 | pass (2026-12-22) | n/a (copied source) | OK |
+| 80 | Interfaces skills | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | 14.5k | 2026-12-19 | pass (2026-12-21) | ~695 | OK |
+| 81 | Busabase | [busabase/busabase](https://github.com/busabase/busabase) | 926 | 2026-12-22 | pass (2026-12-22) | ~470 (est., skills dir) | OK |
 | 82 | Amicro | [Subhan-code/Amicro--Micro-transitions-](https://github.com/Subhan-code/Amicro--Micro-transitions-) | 2.9k | 2026-11-17 | pass (2026-12-21) | n/a (copied source) | OK |
-| 83 | Cult UI | [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | 8.1k | 2026-10-29 | pass (2026-12-21) | n/a (copied source) | OK |
+| 83 | Cult UI | [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | 8.2k | 2026-10-29 | pass (2026-12-21) | n/a (copied source) | OK |
 | 109 | BoardUI | [BoardUI/boardui](https://github.com/BoardUI/boardui) | 1.7k | 2026-12-15 | pass (2026-12-21) | ~140 | OK |
-| 115 | AI Website Cloner Template | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) | 41.4k | 2026-12-21 | pass (2026-12-21) | n/a (project command) | OK |
+| 115 | AI Website Cloner Template | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) | 41.4k | 2026-12-22 | pass (2026-12-21) | n/a (project command) | OK |
 
 **From the '18 repos to copy any animation' post**
 
@@ -676,43 +676,43 @@ _Checked 2026-12-21: 118 repos, 112 of 114 install-tested items passing, 3 needi
 | 84 | reanimate | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) | 4.2k | 2026-10-31 | pass (2026-12-21) | ~310 (est., skills dir) | OK |
 | 85 | Motion Design Skill (LottieFiles) | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 4.9k | 2026-11-23 | pass (2026-12-21) | ~130 (est., skills dir) | OK |
 | 86 | 15 Motion Design Styles | [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | 5k | 2026-12-21 | pass (2026-12-21) | n/a (prompts) | OK |
-| 87 | huashu-art-motion | [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | 9k | 2026-12-11 | pass (2026-12-21) | ~130 (est., skills dir) | OK |
+| 87 | huashu-art-motion | [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | 9k | 2026-12-22 | pass (2026-12-22) | ~130 (est., skills dir) | OK |
 | 88 | anidoodle | [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) | 3.3k | 2026-12-07 | pass (2026-12-21) | ~55 | OK |
-| 89 | cinetic | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | 8.6k | 2026-12-19 | pass (2026-12-21) | ~149 | OK |
-| 90 | motionmaxxing | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 2.3k | 2026-10-06 | pass (2026-12-21) | ~280 (est., skills dir) | OK |
-| 91 | Manim (Community) | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | 44.6k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 92 | Blender Agent Skills | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 7k | 2026-12-16 | pass (2026-12-21) | ~1,713 | OK |
+| 89 | cinetic | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | 10.2k | 2026-12-19 | pass (2026-12-21) | ~149 | OK |
+| 90 | motionmaxxing | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 2.4k | 2026-10-06 | pass (2026-12-21) | ~280 (est., skills dir) | OK |
+| 91 | Manim (Community) | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | 44.7k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 92 | Blender Agent Skills | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 7.1k | 2026-12-16 | pass (2026-12-21) | ~1,713 | OK |
 | 93 | three.quarks | [Alchemist0823/three.quarks](https://github.com/Alchemist0823/three.quarks) | 1.5k | 2026-11-18 | pass (2026-12-21) | n/a (library) | OK |
 | 94 | React Postprocessing | [pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) | 2k | 2026-10-21 | pass (2026-12-21) | n/a (library) | OK |
 | 95 | Tweakpane | [cocopon/tweakpane](https://github.com/cocopon/tweakpane) | 4.9k | 2026-03-15 | pass (2026-12-21) | n/a (library) | OK |
-| 96 | EffectCraft | [storytold/effectcraft](https://github.com/storytold/effectcraft) | 10k | 2026-12-21 | manual (2026-11-19) | n/a (MCP) | OK |
-| 97 | Openverse | [WordPress/openverse](https://github.com/WordPress/openverse) | 1.3k | 2026-12-17 | pass (2026-12-21) | ~993 | OK |
-| 98 | librosa | [librosa/librosa](https://github.com/librosa/librosa) | 10.3k | 2026-12-18 | pass (2026-12-21) | n/a | OK |
-| 99 | WhisperX | [m-bain/whisperX](https://github.com/m-bain/whisperX) | 27k | 2026-11-21 | manual (2026-11-19) | n/a | OK |
-| 100 | Remotion Skills | [remotion-dev/skills](https://github.com/remotion-dev/skills) | 9.9k | 2026-12-21 | pass (2026-12-21) | ~340 (est., skills dir) | OK |
-| 101 | FFmpeg | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | 70.1k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 96 | EffectCraft | [storytold/effectcraft](https://github.com/storytold/effectcraft) | 10.1k | 2026-12-22 | manual (2026-11-19) | n/a (MCP) | OK |
+| 97 | Openverse | [WordPress/openverse](https://github.com/WordPress/openverse) | 1.3k | 2026-12-22 | pass (2026-12-21) | ~993 | OK |
+| 98 | librosa | [librosa/librosa](https://github.com/librosa/librosa) | 10.3k | 2026-12-22 | pass (2026-12-21) | n/a | OK |
+| 99 | WhisperX | [m-bain/whisperX](https://github.com/m-bain/whisperX) | 27.1k | 2026-11-21 | manual (2026-11-19) | n/a | OK |
+| 100 | Remotion Skills | [remotion-dev/skills](https://github.com/remotion-dev/skills) | 10k | 2026-12-21 | pass (2026-12-21) | ~340 (est., skills dir) | OK |
+| 101 | FFmpeg | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | 70.2k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 
 **From the '25 free GitHub repos for Claude Code' post**
 
 | # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
 |---|---|---|---|---|---|---|---|
-| 102 | Spec Kit | [github/spec-kit](https://github.com/github/spec-kit) | 156.5k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 102 | Spec Kit | [github/spec-kit](https://github.com/github/spec-kit) | 156.6k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 | 103 | TDD Guard | [nizos/tdd-guard](https://github.com/nizos/tdd-guard) | 2.4k | 2026-12-06 | pass (2026-12-21) | ~55 | OK |
-| 104 | Serena | [oraios/serena](https://github.com/oraios/serena) | 32.4k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 105 | Playwright MCP | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | 41.3k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 104 | Serena | [oraios/serena](https://github.com/oraios/serena) | 32.5k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 105 | Playwright MCP | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | 41.3k | 2026-12-21 | pass (2026-12-22) | n/a | OK |
 | 106 | Claude Squad | [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | 9k | 2026-11-13 | pass (2026-12-21) | n/a | OK |
 | 107 | ccstatusline | [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | 13.8k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 108 | Claude Code Templates | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | 35.2k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 108 | Claude Code Templates | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | 35.2k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 
 **From the '17 free UI/UX design repos' post**
 
 | # | Name | Repo | Stars | Upstream updated | Install test | Tokens/session | Status |
 |---|---|---|---|---|---|---|---|
-| 110 | Penpot | [penpot/penpot](https://github.com/penpot/penpot) | 63.7k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 111 | shadcn/ui | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 131.2k | 2026-12-19 | pass (2026-12-21) | n/a | OK |
-| 112 | Storybook | [storybookjs/storybook](https://github.com/storybookjs/storybook) | 92k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 110 | Penpot | [penpot/penpot](https://github.com/penpot/penpot) | 63.7k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
+| 111 | shadcn/ui | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 131.3k | 2026-12-19 | pass (2026-12-21) | n/a | OK |
+| 112 | Storybook | [storybookjs/storybook](https://github.com/storybookjs/storybook) | 92.1k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 | 113 | axe-core | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | 8.1k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
-| 114 | Playwright | [microsoft/playwright](https://github.com/microsoft/playwright) | 103.1k | 2026-12-21 | pass (2026-12-21) | n/a | OK |
+| 114 | Playwright | [microsoft/playwright](https://github.com/microsoft/playwright) | 103.2k | 2026-12-22 | pass (2026-12-22) | n/a | OK |
 <!-- status:end -->
 
 ## Things worth knowing before you pick
