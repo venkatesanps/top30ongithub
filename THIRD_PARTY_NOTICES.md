@@ -6,16 +6,16 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | Folder | Project | License | Commit |
 |---|---|---|---|
 | 01-karpathy | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | MIT | [2c60614193](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) |
-| 02-mattpocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | [6634aff341](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb) |
-| 04-agent-skills | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | [6d9652ef3c](https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41) |
+| 02-mattpocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | [688f28b1ff](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) |
+| 04-agent-skills | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | [702dac3bb2](https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08) |
 | 05-superpowers | [obra/superpowers](https://github.com/obra/superpowers) | MIT | [522986dabe](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) |
 | 06-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | [c01848810e](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) |
-| 17-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | [c5fea1e0b4](https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97) |
+| 17-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | [95227c7c98](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) |
 | 19-taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | [bada7b70eb](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb) |
 | 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [bca5338f3e](https://github.com/tt-a1i/archify/tree/bca5338f3ebe355b2c99fa9d6012dd661fe83450) |
-| 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [70eafe3b5a](https://github.com/cathrynlavery/diagram-design/tree/70eafe3b5ab4637a3a6fb6a18b5dc1d4f961c3bc) |
-| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [e5dff61ece](https://github.com/pbakaus/impeccable/tree/e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7) |
-| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [1752d28c14](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/1752d28c14474ef8e2240e8732898e0fe8de7c71) |
+| 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [aadb0331b3](https://github.com/cathrynlavery/diagram-design/tree/aadb0331b392a43329d6bae45f5976e22a519a24) |
+| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [3c761b60f7](https://github.com/pbakaus/impeccable/tree/3c761b60f7ef4c27c8254692b7138b63ff9a90df) |
+| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [96cb393334](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/96cb393334889490f551333ebbc0257852df712e) |
 | 25-marketing | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | [52e78c716a](https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5) |
 | 28-humanizer | [blader/humanizer](https://github.com/blader/humanizer) | MIT | [772ddef05e](https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b) |
 | 30-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | [658a9d0ff5](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997) |
