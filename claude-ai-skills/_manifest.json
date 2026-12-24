@@ -429,7 +429,7 @@
   "path": "archify",
   "bytes": 5837432,
   "license": "Apache-2.0",
-  "commit": "bca5338f3ebe355b2c99fa9d6012dd661fe83450"
+  "commit": "0505cd876896e4b5dafcd68d802ec53d9802b5ac"
  },
  {
   "folder": "21-diagram-design",
@@ -445,15 +445,15 @@
   "path": "plugin/skills/impeccable",
   "bytes": 861849,
   "license": "Apache-2.0",
-  "commit": "3c761b60f7ef4c27c8254692b7138b63ff9a90df"
+  "commit": "58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c"
  },
  {
   "folder": "23-ui-ux-pro-max",
   "skill": "ui-ux-pro-max",
   "path": ".claude/skills/ui-ux-pro-max",
-  "bytes": 617736,
+  "bytes": 618222,
   "license": "MIT",
-  "commit": "96cb393334889490f551333ebbc0257852df712e"
+  "commit": "813772fca40395c162d07851e652ce9f01d1c0f1"
  },
  {
   "folder": "25-marketing",
@@ -1147,33 +1147,33 @@
   "folder": "78-context-engineering",
   "skill": "context-degradation",
   "path": "skills/context-degradation",
-  "bytes": 17828,
+  "bytes": 8339,
   "license": "MIT",
-  "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1"
+  "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048"
  },
  {
   "folder": "78-context-engineering",
   "skill": "context-fundamentals",
   "path": "skills/context-fundamentals",
-  "bytes": 16564,
+  "bytes": 9584,
   "license": "MIT",
-  "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1"
+  "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048"
  },
  {
   "folder": "78-context-engineering",
   "skill": "context-optimization",
   "path": "skills/context-optimization",
-  "bytes": 16944,
+  "bytes": 7819,
   "license": "MIT",
-  "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1"
+  "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048"
  },
  {
   "folder": "78-context-engineering",
   "skill": "tool-design",
   "path": "skills/tool-design",
-  "bytes": 21464,
+  "bytes": 11963,
   "license": "MIT",
-  "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1"
+  "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048"
  },
  {
   "folder": "80-interfaces",
