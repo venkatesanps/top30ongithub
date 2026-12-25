@@ -1,7 +1,9 @@
 """Tests for brief-and-memory (plugins/top30-agents/skills/brief-and-memory/scripts/memory_kit.py):
 init writes the folder without overwriting and git-ignores the personal files, check follows
 @imports and catches broken imports, budget overruns, secrets and personal files in git, and the
-brief lint wants every section plus questions first.
+brief lint wants every section plus questions first. init --full adds the read-on-demand files
+(git-ignored, never @imported), check warns on long or wrongly imported files and scans on-demand
+files for secrets, and interview prints the prompt.
 
 python3 tests/brief_memory/test_memory_kit.py   (needs git; no network)
 """
@@ -101,6 +103,54 @@ def main():
         hc = home / ".claude"
         check(r.returncode == 0 and not (hc / "AGENTS.md").exists() and "@AGENTS.md" not in (hc / "CLAUDE.md").read_text()
               and (hc / "memory/me.md").exists(), "init ~/.claude makes personal memory without a project AGENTS.md")
+
+        full = Path(td) / "full"
+        full.mkdir()
+        git(full, "init", "-q")
+        r = run("init", full, "--full")
+        for rel in ("memory/facts.md", "memory/decisions.md", "memory/inbox.md", "memory/taste.md",
+                    "memory/people/README.md", "memory/projects/README.md"):
+            check((full / rel).exists(), f"init --full writes {rel}")
+        gi = (full / ".gitignore").read_text()
+        check("memory/people/" in gi and "memory/decisions.md" in gi and "memory/taste.md" in gi,
+              "init --full git-ignores the new files and folders")
+        claude_full = (full / "CLAUDE.md").read_text()
+        me = (full / "memory/me.md").read_text()
+        check("facts" not in claude_full and "`memory/facts.md`" in me and "@memory/facts" not in me,
+              "new files are pointed to by path from me.md, not @imported")
+        r = run("check", full)
+        check(r.returncode == 0 and "read on demand" in r.stdout and "memory/taste.md" in r.stdout,
+              "check passes a fresh --full folder and lists on-demand files apart from the always-loaded total")
+        total = int(r.stdout.split("total ~", 1)[1].split(" ", 1)[0].replace(",", ""))
+        check(total < 600, f"on-demand files don't count toward the always-loaded total (~{total})")
+        r = run("init", full, "--full")
+        check(r.stdout.count("kept") >= 10, "init --full twice keeps everything")
+        (full / "memory/me.md").write_text("# Me\n")
+        r = run("init", full, "--full")
+        check("add this section to it yourself" in r.stdout and "memory/facts.md" in r.stdout,
+              "init --full on an existing me.md prints the map to add")
+        (full / "memory/inbox.md").write_text("api_key = abcdefghijkl\n")
+        r = run("check", full)
+        check(r.returncode == 1 and "memory/inbox.md:1: looks like a secret" in r.stdout, "check scans on-demand files for secrets")
+        (full / "memory/inbox.md").write_text("- note\n")
+        (full / "CLAUDE.md").write_text(claude_full + "@memory/facts.md\n")
+        r = run("check", full)
+        check("memory/facts.md is @imported, so it loads every session" in r.stdout, "check warns when an on-demand file is @imported")
+        (full / "CLAUDE.md").write_text(claude_full)
+        (full / "AGENTS.md").write_text("# rules\n" + "- a rule\n" * 130)
+        r = run("check", full)
+        check("AGENTS.md: 131 lines; keep it to one tight page" in r.stdout and r.returncode == 0,
+              "check warns, without failing, when AGENTS.md runs past 100 lines")
+        git(full, "add", "-f", "memory/people/README.md")
+        r = run("check", full)
+        check(r.returncode == 1 and "memory/people is committed to git" in r.stdout, "a committed people/ folder is an error")
+
+        r = run("interview")
+        check(r.returncode == 0 and "at most 25" in r.stdout and "one question at a time" in r.stdout.lower()
+              and "remove" in r.stdout and "drafts" in r.stdout, "interview prints the prompt: 25 questions, strip PII, drafts first")
+        out = Path(td) / "interview.md"
+        check(run("interview", "--out", out).returncode == 0 and out.exists() and run("interview", "--out", out).returncode == 2,
+              "interview --out writes once")
 
         b = Path(td) / "b.md"
         r = run("new-brief", b)

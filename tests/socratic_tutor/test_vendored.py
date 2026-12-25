@@ -16,7 +16,7 @@ ZIP = ROOT / "plugins/top30-learn/claude-ai/socratic-tutor.zip"
 UPSTREAM_SHA256 = "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37"
 COMMIT = "45a7e47ad18b692e0df94df5619bc38b482f3d51"
 GUIDES = ("databases-in-7-levels", "kafka-system-design", "snowflake-de-architecture", "observability-platform",
-          "claude-code-features")
+          "claude-code-features", "agents-dangerously-good")
 
 
 def main():

@@ -1,7 +1,8 @@
 """Tests for skill-evals (plugins/top30-agents/skills/skill-evals/scripts/evals.py) with a stand-in
 runner, so no model is called: lint, the lock that pre-registers cases and the prune rule, the
 --approved guard for model runners, fresh copies per replicate, stream-json parsing, score,
-compare in prune and before-after modes, blind/unblind, opened and inventory.
+compare in prune and before-after modes, blind/unblind, opened and inventory; hard-case lint, the
+hidden holdout set, judge agreement, and the locked improve loop (loop-start / loop-step).
 
 python3 tests/skill_evals/test_skill_evals.py   (no dependencies, no network)
 """
@@ -28,6 +29,8 @@ if rep == 2 and "Next week" not in rules:
     text += " Revenue about $5k."
 if leaked:
     text += " LEAKED"
+if "verbose" in rules:
+    text += " word" * 30
 reads = [{"type": "tool_use", "name": "Read", "input": {"file_path": os.getcwd() + "/AGENTS.md"}}] if rules else []
 reads.append({"type": "tool_use", "name": "Skill", "input": {"skill": "weekly-status"}})
 events = [{"type": "system", "subtype": "init"}, {"type": "assistant", "message": {"content": reads}},
@@ -156,6 +159,115 @@ def main():
         (t / "min" / "docs" / "arch.md").write_text("never read\n")
         r = run("opened", t / "runs/min", "--text", "docs/arch.md", cwd=t / "min", ok=False)
         check("no transcript" in r.stderr or "never opened" in r.stdout, "opened reports a file no replicate read")
+
+        many = json.loads(json.dumps(CASES))
+        many["cases"] = [dict(CASES["cases"][0], id=f"c{i}") for i in range(6)]
+        (t / "many.json").write_text(json.dumps(many))
+        check('0 of 6 cases marked "hard"' in run("lint", t / "many.json").stdout, "lint wants about a third of cases marked hard")
+        for c in many["cases"][:2]:
+            c["hard"] = True
+        (t / "many.json").write_text(json.dumps(many))
+        check("marked" not in run("lint", t / "many.json").stdout, "two hard cases of six is enough")
+
+        hold = json.loads(json.dumps(CASES))
+        hold["holdout"] = True
+        (t / "full" / "hidden.json").write_text(json.dumps(hold))
+        run("lock", t / "full" / "hidden.json")
+        r = run("run", t / "full" / "hidden.json", "--condition", "h0", "--runner", runner, "--workdir", t / "full",
+                "--out", t / "hruns", ok=False)
+        check(r.returncode == 2 and "inside --workdir" in r.stderr, "a holdout file inside the workdir is refused")
+        hidden = t / "hidden.json"
+        hidden.write_text(json.dumps(hold))
+        (t / "full" / "hidden.json").unlink()
+        (t / "full" / "hidden.lock").unlink()
+        run("lock", hidden)
+        r = run("run", hidden, "--condition", "start", "--runner", runner, "--workdir", t / "full", "--reps", "1",
+                "--out", t / "full" / "hruns", ok=False)
+        check(r.returncode == 2 and "--out" in r.stderr and "inside --workdir" in r.stderr,
+              "holdout results inside the workdir are refused (their grade files hold the hidden checks)")
+        for cond in ("start", "final"):
+            r = run("run", hidden, "--condition", cond, "--runner", runner, "--workdir", t / "full", "--reps", "1",
+                    "--out", t / "hruns")
+        check("0 left for these hidden cases" in r.stdout, "each holdout run is counted")
+        r = run("run", hidden, "--condition", "peek", "--runner", runner, "--workdir", t / "full", "--reps", "1",
+                "--out", t / "hruns", ok=False)
+        check(r.returncode == 4 and "already run 2 times" in r.stderr, "a third holdout run under one lock is refused")
+        r = run("compare", t / "hruns/final", t / "runs/full", ok=False)
+        check(r.returncode == 2 and "holdout" in r.stderr, "compare won't mix holdout and tuning runs")
+
+        r = run("blind", t / "runs/full", t / "runs/min", "--out", t / "blind3", "--key", t / "key3.json", "--seed", "3",
+                "--human", "10")
+        check(not (t / "blind3/HUMAN.template.json").exists(), "your grading sheet is kept out of the judged folder")
+        human_t = json.loads((t / "HUMAN.template.json").read_text())
+        check(len(human_t) == 10 and set(human_t) <= set(json.loads((t / "key3.json").read_text())),
+              "blind --human picks 10 labels for you to grade")
+        labels = sorted(json.loads((t / "key3.json").read_text()))
+        judge = {k: (i % 3 != 0) for i, k in enumerate(labels)}
+        (t / "judge.json").write_text(json.dumps(judge))
+        mine = {k: judge[k] for k in labels[:10]}
+        (t / "mine.json").write_text(json.dumps(mine))
+        r = run("agree", t / "judge.json", t / "mine.json")
+        check(r.returncode == 0 and "agree on 10 (100%)" in r.stdout and "use it for this rubric" in r.stdout,
+              "agree trusts a judge that matches you on 10 mixed grades")
+        mine[labels[1]] = False
+        mine[labels[2]] = False
+        mine[labels[4]] = False
+        (t / "mine.json").write_text(json.dumps(mine))
+        r = run("agree", t / "judge.json", t / "mine.json", ok=False)
+        check(r.returncode == 1 and "judge passed, you failed (3)" in r.stdout and "70% is under --min 80%" in r.stdout,
+              "agree lists where the judge was too lenient and refuses under the threshold")
+        (t / "judge2.json").write_text(json.dumps({k: True for k in labels}))
+        (t / "mine2.json").write_text(json.dumps({k: True for k in labels[:10]}))
+        r = run("agree", t / "judge2.json", t / "mine2.json", ok=False)
+        check(r.returncode == 1 and "passed every output" in r.stdout, "a judge that never fails anything isn't trusted")
+        (t / "mine3.json").write_text(json.dumps({k: 4 for k in labels[:3]}))
+        r = run("agree", t / "judge.json", t / "mine3.json", ok=False)
+        check(r.returncode == 2 or "--pass-at" in r.stderr, "score grades need --pass-at")
+        (t / "judge4.json").write_text(json.dumps({k: (5 if judge[k] else 2) for k in labels}))
+        (t / "mine4.json").write_text(json.dumps({k: (4 if judge[k] else 1) for k in labels[:6]}))
+        r = run("agree", t / "judge4.json", t / "mine4.json", "--pass-at", "3", ok=False)
+        check("agree on 6 (100%)" in r.stdout and "only 6 graded by you" in r.stdout and r.returncode == 1,
+              "--pass-at turns scores into pass/fail, and fewer than 10 is flagged")
+
+        lw = t / "lwork"
+        (lw / "evals").mkdir(parents=True)
+        (lw / "AGENTS.md").write_text("Be brief.\n")
+        (lw / "evals/grader.sh").write_text("exit 0\n")
+        lruns = lw / "evals" / "runs"
+        agents = lw / "AGENTS.md"
+
+        def lrun(cond):
+            return run("run", cases, "--condition", cond, "--runner", runner, "--workdir", lw, "--text", agents,
+                       "--out", lruns)
+
+        lrun("r0")
+        r = run("loop-start", cases, "--workdir", lw, "--edit", "AGENTS.md", "--baseline", lruns / "r0",
+                "--holdout", lw / "nope.json", "--state", t / "loop", ok=False)
+        check(r.returncode == 2 and "doesn't exist" in r.stderr, "loop-start checks the holdout file")
+        r = run("loop-start", cases, "--workdir", lw, "--edit", "AGENTS.md", "--baseline", lruns / "r0",
+                "--holdout", hidden, "--state", t / "loop", "--max-rounds", "5")
+        check("baseline 4/5" in r.stdout and "5 rounds x 2 cases x 3 reps = 30 agent runs" in r.stdout,
+              "loop-start records the baseline and states the worst-case run count")
+        agents.write_text("Be brief. Be verbose.\n")
+        lrun("r1")
+        r = run("loop-step", t / "loop", lruns / "r1")
+        check("-> reverted" in r.stdout and agents.read_text() == "Be brief.\n", "a worse round is reverted to the best version")
+        lrun("r2")
+        (lw / "evals/grader.sh").write_text("exit 1\n")
+        r = run("loop-step", t / "loop", lruns / "r2", ok=False)
+        check(r.returncode == 1 and "evals/grader.sh" in r.stdout,
+              "loop-step fails when another file changed, even one beside the runs folder")
+        (lw / "evals/grader.sh").write_text("exit 0\n")
+        agents.write_text("Be brief. End with Next week.\n")
+        r = run("loop-step", t / "loop", lruns / "r2", ok=False)
+        check(r.returncode == 2 and "changed after" in r.stderr, "a run of an older version can't be scored for the new one")
+        lrun("r3")
+        r = run("loop-step", t / "loop", lruns / "r3")
+        check("-> kept" in r.stdout and "stopped: target reached" in r.stdout and "Next week" in agents.read_text()
+              and str(hidden) in r.stdout, "a better round is kept, the loop stops at the target and points to the holdout")
+        check(len(list((t / "loop").glob("round-*-AGENTS.md"))) == 3, "every version tried is saved for review")
+        r = run("loop-step", t / "loop", lruns / "r3", ok=False)
+        check(r.returncode == 2 and "finished" in r.stderr, "a finished loop takes no more rounds")
 
         repo = t / "repo"
         (repo / ".claude/skills/demo").mkdir(parents=True)

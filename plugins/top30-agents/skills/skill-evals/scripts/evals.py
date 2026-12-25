@@ -8,14 +8,22 @@
   evals.py score RUNS/A                         pass counts per case and replicate, median points
   evals.py compare RUNS/A RUNS/B ... [--mode prune|before-after]
                                                 scorecard and the pre-registered verdict
-  evals.py blind RUNS/A RUNS/B ... --out DIR --key KEY.json   shuffle outputs for a separate judge
+  evals.py blind RUNS/A RUNS/B ... --out DIR --key KEY.json [--human 10]
+                                                shuffle outputs for a separate judge
   evals.py unblind GRADES.json --key KEY.json   judge scores per condition
+  evals.py agree JUDGE.json HUMAN.json          does the judge grade like you? agreement and disagreements
+  evals.py loop-start CASES.json --workdir DIR --edit SKILL.md --baseline RUNS/r0 [--holdout H.json]
+  evals.py loop-step STATE RUNS/rN              keep the edit if the score rose, else put the best back;
+                                                fails if anything but the edit file changed
   evals.py opened RUNS/A --text FILE ...        which instruction files the agent actually opened
   evals.py inventory REPO [--json]              every agent-facing text file, its size, how it loads
 
 Standard library only. Nothing is sent anywhere unless the runner you pass does it: a runner that
 calls a model (claude, codex, gemini ...) is refused without --approved, because every case runs
 --reps times and that is billed to your plan or API key.
+
+A cases file with "holdout": true is the hidden set: kept outside the folder the agent sees, run
+at most twice per lock (the starting version and the final one), never compared with tuning runs.
 """
 import argparse
 import fnmatch
@@ -35,6 +43,8 @@ from pathlib import Path
 
 CHECK_TYPES = {"contains": "text", "not_contains": "text", "regex": "pattern", "not_regex": "pattern",
                "max_words": "n", "min_words": "n", "command": "run"}
+HOLDOUT_MAX_RUNS = 2
+LOOP_IGNORE = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 MODEL_CLIS = {"claude", "codex", "gemini", "cursor-agent", "aider", "opencode", "goose", "llm", "ollama"}
 IMPERATIVE = re.compile(r"\b(must|never|always|don't|do not|should|avoid|prefer|only|required?)\b", re.I)
 
@@ -114,9 +124,21 @@ def lint_cases(d):
                 warns.append(f"case {cid} check {j + 1}: no 'why'; say which correction it encodes")
         if len(checks) == 1 and checks[0].get("type") == "contains":
             warns.append(f"case {cid}: a single 'contains' check is easy to pass by accident")
+        if "hard" in c and not isinstance(c["hard"], bool):
+            errors.append(f"case {cid}: 'hard' must be true or false")
+    if "holdout" in d and not isinstance(d["holdout"], bool):
+        errors.append("'holdout' must be true or false")
     if len(cases) < 3:
         warns.append(f"only {len(cases)} case(s); 5 to 20 real ones make the score worth trusting")
+    hard = sum(1 for c in cases if c.get("hard") is True)
+    if len(cases) >= 6 and hard * 3 < len(cases):
+        warns.append(f'{hard} of {len(cases)} cases marked "hard": make about a third of them the edge cases it got '
+                     "wrong, or a high score means little")
     return errors, warns
+
+
+def holdout_runs_path(cases_path):
+    return Path(str(cases_path).removesuffix(".json") + ".holdout-runs.json")
 
 
 def lock_path(cases_path):
@@ -217,6 +239,21 @@ def cmd_run(a):
     workdir = Path(a.workdir).resolve()
     if not workdir.is_dir():
         die(f"--workdir {workdir} isn't a folder")
+    holdout = d.get("holdout") is True
+    hruns_f, hruns = holdout_runs_path(a.cases), []
+    if holdout:
+        if Path(a.cases).resolve().is_relative_to(workdir):
+            die(f"{a.cases} is a holdout file inside --workdir, so the agent could read it: move it (and its .lock) "
+                "outside the folder the agent sees")
+        if Path(a.out).resolve().is_relative_to(workdir):
+            die(f"--out {a.out} is inside --workdir, so the hidden checks in its grade files would be visible to the "
+                "agent: write holdout results outside, e.g. --out ../hidden-runs")
+        hruns = json.loads(hruns_f.read_text()) if hruns_f.exists() else []
+        used = [x for x in hruns if x.get("cases_sha256", x.get("locked_at")) in (locked["sha256"], locked["locked_at"])]
+        if len(used) >= HOLDOUT_MAX_RUNS:
+            die(f"the holdout set has already run {len(used)} times with these cases ({', '.join(x['condition'] for x in used)}). "
+                "It's for the starting version and the final one only; running it more turns it into a tuning set. "
+                "Write fresh hidden cases and lock them to test again", 4)
     if not re.fullmatch(r"[A-Za-z0-9_-]+", a.condition):
         die("--condition must be a short name like A, B, before, after")
     out = Path(a.out) / a.condition
@@ -226,7 +263,8 @@ def cmd_run(a):
     texts = text_set(a.text)
     meta = {"condition": a.condition, "cases_sha256": locked["sha256"], "locked_at": locked["locked_at"],
             "runner": a.runner, "reps": a.reps, "workdir": str(workdir), "copy": not a.no_copy,
-            "text": texts, "text_bytes": sum(t["bytes"] for t in texts), "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+            "text": texts, "text_bytes": sum(t["bytes"] for t in texts), "holdout": holdout,
+            "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     for c in d["cases"]:
         for rep in range(1, a.reps + 1):
             rd = out / c["id"] / f"rep{rep}"
@@ -264,6 +302,11 @@ def cmd_run(a):
             print(f"{a.condition} {c['id']} rep{rep}: {passed}/{len(res)} checks ({secs}s)")
     meta["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
+    if holdout:
+        hruns.append({"condition": a.condition, "cases_sha256": locked["sha256"], "at": meta["finished"]})
+        hruns_f.write_text(json.dumps(hruns, indent=1) + "\n")
+        left = HOLDOUT_MAX_RUNS - sum(1 for x in hruns if x.get("cases_sha256") == locked["sha256"])
+        print(f"holdout run recorded; {left} left for these hidden cases")
     print(f"\nresults in {out}. Next: evals.py score {out}")
 
 
@@ -315,6 +358,8 @@ def cmd_compare(a):
     runs = [load_run(p) for p in a.runs]
     if len(runs) < 2:
         die("compare needs two or more runs")
+    if len({bool(r["meta"].get("holdout")) for r in runs}) > 1:
+        die("some of these runs used the holdout set and some the tuning cases: compare holdout runs only with each other")
     hashes = {r["meta"]["cases_sha256"] for r in runs}
     if len(hashes) > 1:
         die("these runs used different cases files: they can't be compared")
@@ -414,6 +459,13 @@ def cmd_blind(a):
             n += 1
     key_path.write_text(json.dumps(key, indent=1))
     (out / "GRADES.template.json").write_text(json.dumps({k: None for k in sorted(key)}, indent=1))
+    if a.human:
+        sample = sorted(rng.sample(sorted(key), min(a.human, len(key))))
+        human_f = key_path.parent / "HUMAN.template.json"
+        human_f.write_text(json.dumps({k: None for k in sample}, indent=1))
+        print(f"{len(sample)} labels in {human_f} (beside the key, outside the judged folder, so the judge can't read "
+              "your grades). Grade them yourself without looking at the judge's grades, then "
+              "`evals.py agree GRADES.json HUMAN.json`.")
     print(f"{n} outputs shuffled into {out} (labels only, condition names and SHAs removed); key in {key_path}.")
     print("Give the judge only that folder and the rubric; it fills GRADES.template.json with a number per label.")
 
@@ -434,6 +486,218 @@ def cmd_unblind(a):
     for cond in sorted(by):
         pts = [by[cond][r] for r in sorted(by[cond])]
         print(f"{cond:12} judge points per replicate {pts}  median {statistics.median(pts)}")
+
+
+# ---------- agree ----------
+
+def as_pass(v, pass_at):
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, (int, float)):
+        return v >= pass_at
+    if isinstance(v, str) and v.strip().lower() in ("pass", "yes", "true", "y", "p"):
+        return True
+    if isinstance(v, str) and v.strip().lower() in ("fail", "no", "false", "n", "f"):
+        return False
+    die(f"can't read grade {v!r}: use true/false, pass/fail, or a number with --pass-at")
+
+
+def cmd_agree(a):
+    judge = json.loads(Path(a.judge).read_text())
+    human = json.loads(Path(a.human).read_text())
+    graded = [k for k, v in human.items() if v is not None]
+    if not graded:
+        die(f"{a.human} has no grades yet")
+    missing = [k for k in graded if judge.get(k) is None]
+    if missing:
+        die(f"the judge didn't grade {len(missing)} of your labels, e.g. {missing[0]}")
+    values = [judge[k] for k in graded] + [human[k] for k in graded]
+    pass_at = a.pass_at
+    numeric = [v for v in values if isinstance(v, (int, float)) and not isinstance(v, bool)]
+    if numeric and pass_at is None:
+        if set(numeric) <= {0, 1}:
+            pass_at = 1
+        else:
+            die("the grades are scores, not pass/fail: give --pass-at N (the lowest score that counts as a pass)")
+    pairs = [(k, as_pass(judge[k], pass_at), as_pass(human[k], pass_at)) for k in graded]
+    n = len(pairs)
+    same = sum(j == h for _, j, h in pairs)
+    lenient = [k for k, j, h in pairs if j and not h]
+    strict = [k for k, j, h in pairs if h and not j]
+    pj, ph = sum(j for _, j, _ in pairs) / n, sum(h for _, _, h in pairs) / n
+    pe = pj * ph + (1 - pj) * (1 - ph)
+    kappa = (same / n - pe) / (1 - pe) if pe < 1 else None
+    print(f"{n} outputs graded by both: agree on {same} ({same / n:.0%})"
+          + (f", Cohen's kappa {kappa:.2f}" if kappa is not None else ""))
+    print(f"judge passed {pj:.0%}, you passed {ph:.0%}")
+    if lenient:
+        print(f"judge passed, you failed ({len(lenient)}): " + ", ".join(lenient))
+    if strict:
+        print(f"judge failed, you passed ({len(strict)}): " + ", ".join(strict))
+    problems = []
+    if n < 10:
+        problems.append(f"only {n} graded by you: grade at least 10 before trusting the judge")
+    if pj in (0, 1):
+        problems.append(f"the judge {'passed' if pj == 1 else 'failed'} every output, so agreeing with it says little: "
+                        "add a clear example of the other kind to the rubric")
+    if ph in (0, 1):
+        problems.append(f"you {'passed' if ph == 1 else 'failed'} every output in your sample: include some of the other kind, "
+                        "or this can't show whether the judge catches them")
+    if same / n < a.min:
+        problems.append(f"agreement {same / n:.0%} is under --min {a.min:.0%}")
+    if kappa is not None and kappa <= 0:
+        problems.append("kappa is at or below zero: the judge agrees with you no more than chance would")
+    for x in problems:
+        print("warn ", x)
+    if problems:
+        print("verdict: don't rely on the judge yet. Read the disagreements, sharpen the rubric, regrade, check again")
+        sys.exit(1)
+    print("verdict: the judge grades like you on this sample; use it for this rubric, and recheck when the rubric changes")
+
+
+# ---------- improve loop ----------
+
+def tree_hash(root, skip, ignore):
+    out = {}
+    for f in sorted(root.rglob("*")):
+        rel = f.relative_to(root)
+        if any(part in LOOP_IGNORE for part in rel.parts) or any(rel.as_posix().startswith(i + "/") for i in ignore):
+            continue
+        if f.is_file() and rel.as_posix() != skip:
+            out[rel.as_posix()] = sha256_file(f)
+    return out
+
+
+def text_sha(run, path):
+    for t in run["meta"].get("text", []):
+        if Path(t["path"]).resolve() == path:
+            return t["sha256"]
+    return None
+
+
+def rel_inside(path, root):
+    path = Path(path).resolve()
+    return path.relative_to(root).as_posix() if path.is_relative_to(root) else None
+
+
+def cmd_loop_start(a):
+    d = load_cases(a.cases)
+    errors, _ = lint_cases(d)
+    if errors:
+        die("fix the cases file first:\n  " + "\n  ".join(errors))
+    if d.get("holdout"):
+        die("loop-start takes the tuning cases; the holdout file goes in --holdout and runs once at the end")
+    lock = lock_path(a.cases)
+    if not lock.exists() or json.loads(lock.read_text())["sha256"] != sha256_file(a.cases):
+        die(f"{a.cases} isn't locked, or changed since: `evals.py lock {a.cases}` first, so the tests can't move")
+    workdir = Path(a.workdir).resolve()
+    edit = (workdir / a.edit).resolve()
+    if not edit.is_file() or not edit.is_relative_to(workdir):
+        die(f"--edit {a.edit} must be a file inside --workdir")
+    if a.holdout:
+        h = Path(a.holdout).resolve()
+        if not h.is_file():
+            die(f"--holdout {a.holdout} doesn't exist")
+        if h.is_relative_to(workdir):
+            die(f"--holdout {a.holdout} is inside --workdir, so the editing agent could read it: move it outside")
+        if load_cases(h).get("holdout") is not True:
+            die(f'--holdout {a.holdout} needs "holdout": true at the top')
+        if not lock_path(h).exists():
+            die(f"lock the holdout set too: `evals.py lock {a.holdout}`")
+    base = load_run(a.baseline)
+    if base["meta"]["cases_sha256"] != sha256_file(a.cases):
+        die(f"{a.baseline} ran different cases")
+    if Path(base["meta"]["workdir"]).resolve() != workdir:
+        die(f"{a.baseline} ran in {base['meta']['workdir']}, not --workdir")
+    if text_sha(base, edit) != sha256_file(edit):
+        die(f"{a.baseline} didn't test the current {a.edit}: run it with `--text {edit}` on the file as it is now")
+    state = Path(a.state)
+    if state.exists() and any(state.iterdir()):
+        die(f"{state} already holds a loop; pick another --state")
+    (state / "best").mkdir(parents=True)
+    ignore = [r for r in (rel_inside(state, workdir), rel_inside(Path(a.baseline).parent, workdir)) if r]
+    shutil.copy2(edit, state / "best" / edit.name)
+    shutil.copy2(edit, state / f"round-00-{edit.name}")
+    st = {"cases": str(Path(a.cases).resolve()), "cases_sha256": sha256_file(a.cases), "workdir": str(workdir),
+          "edit": str(edit), "holdout": str(Path(a.holdout).resolve()) if a.holdout else None,
+          "max_rounds": a.max_rounds, "target": a.target, "max_minutes": a.max_minutes, "ignore": ignore,
+          "started": time.time(), "round": 0, "done": False, "tree": tree_hash(workdir, rel_inside(edit, workdir), ignore),
+          "best": {"run": str(Path(a.baseline).resolve()), "median": base["median"], "total": base["total"], "round": 0}}
+    (state / "state.json").write_text(json.dumps(st, indent=1))
+    with open(state / "log.jsonl", "a") as f:
+        f.write(json.dumps({"round": 0, "run": a.baseline, "median": base["median"], "total": base["total"],
+                            "verdict": "baseline"}) + "\n")
+    n, reps = len(d["cases"]), base["meta"]["reps"]
+    print(f"loop started: baseline {base['median']}/{base['total']} ({base['median'] / base['total']:.0%}).")
+    print(f"Only {rel_inside(edit, workdir)} may change; every other file in {workdir} is hashed and checked each round.")
+    print(f"Stops at {a.max_rounds} rounds, {a.target:.0%} of checks passing, or {a.max_minutes} minutes.")
+    print(f"Worst case: {a.max_rounds} rounds x {n} cases x {reps} reps = {a.max_rounds * n * reps} agent runs, plus one "
+          "edit per round. Ask before starting if any of it calls a model.")
+    print(f"Each round: edit only that file, `evals.py run ... --condition rN --text {edit}`, then "
+          f"`evals.py loop-step {state} RUNS/rN`.")
+
+
+def cmd_loop_step(a):
+    state = Path(a.state)
+    st = json.loads((state / "state.json").read_text())
+    if st["done"]:
+        die(f"this loop finished ({st['done']}). Run the hidden cases once on the result, then start a new loop to go on")
+    if sha256_file(st["cases"]) != st["cases_sha256"]:
+        die("the cases file changed during the loop: undo that change; the tests stay locked until the loop ends")
+    run = load_run(a.run)
+    if run["meta"].get("holdout"):
+        die("that's a holdout run: the loop scores tuning runs only")
+    if run["meta"]["cases_sha256"] != st["cases_sha256"] or Path(run["meta"]["workdir"]).resolve() != Path(st["workdir"]):
+        die(f"{a.run} didn't run the loop's cases in the loop's workdir")
+    edit, workdir = Path(st["edit"]), Path(st["workdir"])
+    seen = text_sha(run, edit)
+    if seen is None:
+        die(f"{a.run} doesn't record {edit.name}: run it with `--text {edit}`")
+    if seen != sha256_file(edit):
+        die(f"{edit.name} changed after {a.run} ran, so that score isn't for this version: run it again")
+    ignore = st["ignore"] + [r for r in [rel_inside(Path(a.run).parent, workdir)] if r]
+    now = tree_hash(workdir, rel_inside(edit, workdir), ignore)
+    then = {k: v for k, v in st["tree"].items() if not any(k.startswith(i + "/") for i in ignore)}
+    moved = sorted(k for k in set(now) | set(then) if now.get(k) != then.get(k))
+    if moved:
+        print(f"error: files other than {edit.name} changed: " + ", ".join(moved[:10]) + (" ..." if len(moved) > 10 else ""))
+        print("The tests, grader and data stay locked during the loop. Undo those changes (git checkout/stash), then "
+              "rerun this round.")
+        sys.exit(1)
+    st["round"] += 1
+    r, best = st["round"], st["best"]
+    prev = best["median"]
+    shutil.copy2(edit, state / f"round-{r:02d}-{edit.name}")
+    if run["median"] > best["median"]:
+        shutil.copy2(edit, state / "best" / edit.name)
+        st["best"] = {"run": str(Path(a.run).resolve()), "median": run["median"], "total": run["total"], "round": r}
+        verdict = "kept"
+    else:
+        shutil.copy2(state / "best" / edit.name, edit)
+        verdict = "reverted"
+    best = st["best"]
+    rate = best["median"] / best["total"]
+    with open(state / "log.jsonl", "a") as f:
+        f.write(json.dumps({"round": r, "run": a.run, "median": run["median"], "total": run["total"],
+                            "verdict": verdict, "best": best["median"]}) + "\n")
+    print(f"round {r}/{st['max_rounds']}: median {run['median']}/{run['total']} vs best {prev} -> {verdict}"
+          + (f" (round {best['round']}'s version is back in place)" if verdict == "reverted" else ""))
+    minutes = (time.time() - st["started"]) / 60
+    stop = ("target reached" if rate >= st["target"] else "round limit" if r >= st["max_rounds"]
+            else "time limit" if minutes >= st["max_minutes"] else None)
+    if stop:
+        st["done"] = stop
+        print(f"\nstopped: {stop}. Best is round {best['round']}, {best['median']}/{best['total']} ({rate:.0%}), now in {edit}.")
+        print(f"Diff it against round-00-{edit.name} in {state} and read three outputs yourself: a high score can hide work "
+              "a person wouldn't accept.")
+        if st["holdout"]:
+            print(f"Then run the hidden cases once on this version: evals.py run {st['holdout']} --condition final "
+                  f"--out ../hidden-runs ... (results outside the workdir)")
+        else:
+            print("No holdout set was given, so the score is on the cases the loop tuned against; expect it to be optimistic.")
+    else:
+        print(f"best so far {best['median']}/{best['total']} ({rate:.0%}). Next: edit only {edit.name}, run as r{r + 1}, loop-step again.")
+    (state / "state.json").write_text(json.dumps(st, indent=1))
 
 
 # ---------- opened ----------
@@ -668,8 +932,21 @@ def main(argv=None):
     s.add_argument("--beats-by", type=float, default=2); s.add_argument("--json"); s.set_defaults(fn=cmd_compare)
     s = sub.add_parser("blind"); s.add_argument("runs", nargs="+"); s.add_argument("--out", required=True)
     s.add_argument("--key", required=True); s.add_argument("--strip", nargs="*"); s.add_argument("--seed", type=int)
+    s.add_argument("--human", type=int, default=0, help="also pick N labels for you to grade, to check the judge with `agree`")
     s.set_defaults(fn=cmd_blind)
     s = sub.add_parser("unblind"); s.add_argument("grades"); s.add_argument("--key", required=True); s.set_defaults(fn=cmd_unblind)
+    s = sub.add_parser("agree"); s.add_argument("judge"); s.add_argument("human")
+    s.add_argument("--pass-at", type=float, help="lowest score that counts as a pass, when grades are scores")
+    s.add_argument("--min", type=float, default=0.8, help="agreement needed to trust the judge (this script's default, 0.8)")
+    s.set_defaults(fn=cmd_agree)
+    s = sub.add_parser("loop-start"); s.add_argument("cases"); s.add_argument("--workdir", required=True)
+    s.add_argument("--edit", required=True, help="the one file the loop may change, relative to --workdir")
+    s.add_argument("--baseline", required=True, help="a finished run of the starting version, with --text EDIT")
+    s.add_argument("--holdout", help="the hidden cases file, kept outside --workdir")
+    s.add_argument("--state", default="loop"); s.add_argument("--max-rounds", type=int, default=20)
+    s.add_argument("--target", type=float, default=0.95); s.add_argument("--max-minutes", type=float, default=480)
+    s.set_defaults(fn=cmd_loop_start)
+    s = sub.add_parser("loop-step"); s.add_argument("state"); s.add_argument("run"); s.set_defaults(fn=cmd_loop_step)
     s = sub.add_parser("opened"); s.add_argument("run"); s.add_argument("--text", nargs="+", required=True); s.set_defaults(fn=cmd_opened)
     s = sub.add_parser("inventory"); s.add_argument("repo"); s.add_argument("--json", action="store_true")
     s.add_argument("--include", nargs="*", default=[], help="extra globs, e.g. 'docs/**/*.md'")

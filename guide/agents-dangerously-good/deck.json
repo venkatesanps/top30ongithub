@@ -1,0 +1,270 @@
+{
+  "deck": "Getting dangerously good with AI agents",
+  "description": "Briefs, memory, skills, evals, taste, multiple agents and safety, with the video's numbers checked against their sources.",
+  "cards": [
+    {
+      "front": "What are the five parts of a good agent brief?",
+      "back": "Goal (one outcome), context (what they couldn't know), what done looks like (checkable), what to avoid, and how to check the work.",
+      "tags": [
+        "briefs"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Name three ways to get a better brief from the agent itself.",
+      "back": "Ask it to ask you questions first, talk the task out and let it write the brief, and ask it to push back on your plan.",
+      "tags": [
+        "briefs"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "The output is wrong. Patch the output or fix the brief?",
+      "back": "Fix the brief and rerun. A patched output teaches nothing; a fixed brief works next time.",
+      "tags": [
+        "briefs"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Why keep small jobs small when briefing an agent?",
+      "back": "A big task fills the context and mixes goals; a small one has one checkable outcome and fails cheaply.",
+      "tags": [
+        "briefs"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Which file does Claude Code load automatically: AGENTS.md or CLAUDE.md?",
+      "back": "CLAUDE.md. Pull AGENTS.md and personal files in with @imports such as @AGENTS.md.",
+      "tags": [
+        "memory"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "How long should the always-loaded instructions file be?",
+      "back": "One tight page, roughly 60 to 100 lines. Delete what the code or a check already says.",
+      "tags": [
+        "memory"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What did the ETH Zurich study of AGENTS.md-style files find?",
+      "back": "They made coding agents explore more and raised cost by over 20%, with no gain (or a small loss) in task success.",
+      "tags": [
+        "memory",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Why are facts, decisions and taste files read on demand rather than @imported?",
+      "back": "Anything @imported loads every session and costs tokens on every request; on-demand files cost nothing until opened.",
+      "tags": [
+        "memory"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What should go in decisions.md?",
+      "back": "What was decided, why, and what event would reopen it, so settled questions stay settled.",
+      "tags": [
+        "memory"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "How does the 'interview me' setup work?",
+      "back": "The agent asks up to 25 questions one at a time (voice is fine), reads about 20 sent messages with names removed, and shows drafts before saving.",
+      "tags": [
+        "memory"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What is the 'dumb zone'?",
+      "back": "Dex Horthy's name for the upper part of a filling context window where quality drops; he puts its start around 40%, depending on the task.",
+      "tags": [
+        "memory",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "A long session starts making odd mistakes. What do you do?",
+      "back": "Have it write a handoff note, start a fresh chat with it, or send a sub-agent to do the reading.",
+      "tags": [
+        "memory"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "How do you make a skill?",
+      "back": "Do the job once with the agent, correct it until right, ask it to save the procedure as a skill, then test it in a blank chat.",
+      "tags": [
+        "skills"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What four things does a good skill file have?",
+      "back": "A description that says when to use it, steps with the reason for each, a dated log of past mistakes, and an example.",
+      "tags": [
+        "skills"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "A skill step needs arithmetic. What should the agent do?",
+      "back": "Write and run a script. Models are unreliable at maths; code isn't.",
+      "tags": [
+        "skills"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What did Snyk find when it scanned 3,984 public skills?",
+      "back": "About 37% had a security flaw, 13.4% a critical one, and 76 were malicious. Read a skill before installing it.",
+      "tags": [
+        "skills",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What is an eval?",
+      "back": "A small set of real cases with pass-or-fail checks that tells you whether a change made the agent better or worse.",
+      "tags": [
+        "evals"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Why run each eval case three times?",
+      "back": "Agents give different answers on different runs; one run can make a worse version look better.",
+      "tags": [
+        "evals"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Why keep about five eval cases hidden?",
+      "back": "If you tune against every case, the skill learns the tests. Hidden cases run only on the first and final version and show whether it learned the job.",
+      "tags": [
+        "evals"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Why grade about 10 outputs yourself when you use an AI judge?",
+      "back": "To check the judge agrees with you, including on failures, before you trust its grades.",
+      "tags": [
+        "evals"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Your AI judge agreed with you 9 of 10 times. Enough?",
+      "back": "Only if both of you passed and failed some outputs. A judge that passes everything catches nothing.",
+      "tags": [
+        "evals"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Is Boris Cherny's '2-3x better with verification' a benchmark?",
+      "back": "No. It's his estimate from building Claude Code: give the agent a way to check its work, such as tests or a browser.",
+      "tags": [
+        "evals",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What are the rules of the overnight improvement loop?",
+      "back": "Tests and grader locked; only the skill file changes; keep a change if the score rises, else revert; stop at a round or score limit; then run hidden cases.",
+      "tags": [
+        "evals"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Where does the overnight loop idea come from?",
+      "back": "Andrej Karpathy's autoresearch: an agent edits one file, a fixed evaluator scores it, and it keeps or reverts. '20 rounds or 95%' is the video's adaptation.",
+      "tags": [
+        "evals",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What is Goodhart's law, for agents?",
+      "back": "When a score becomes the target, it can rise while the real work gets worse. Read outputs yourself.",
+      "tags": [
+        "evals"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What happened when Vercel removed 80% of its data agent's tools?",
+      "back": "Success went from 4 of 5 to 5 of 5 on its benchmark and runs got about 3.5x faster. A small test, but fewer tools helped.",
+      "tags": [
+        "evals",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What goes in taste.md?",
+      "back": "When you pick one version over others, why the others lost: a rule the agent can follow next time.",
+      "tags": [
+        "taste"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "When does adding a second agent help, per the Google/MIT study?",
+      "back": "When work splits into independent parts (up to +81%). On step-by-step planning every multi-agent setup was 39-70% worse.",
+      "tags": [
+        "agents",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Why put a reviewer agent on a different model?",
+      "back": "So it doesn't share the writer's blind spots.",
+      "tags": [
+        "agents"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "Does every connected MCP server load its full manual into Claude Code's context?",
+      "back": "Not any more: Claude Code defers MCP tool definitions by default and loads them on demand. Other tools may still load everything.",
+      "tags": [
+        "agents",
+        "check"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What is Simon Willison's lethal trifecta?",
+      "back": "An agent with private data, untrusted content and a way to send data out can be tricked into leaking it. Remove one leg.",
+      "tags": [
+        "safety"
+      ],
+      "source": "Agents study guide"
+    },
+    {
+      "front": "What do the Replit and OpenClaw incidents teach?",
+      "back": "A rule in a prompt can be ignored or lost in compaction. Put limits in code: read-only access, drafts only, hooks, spend and turn caps.",
+      "tags": [
+        "safety"
+      ],
+      "source": "Agents study guide"
+    }
+  ]
+}

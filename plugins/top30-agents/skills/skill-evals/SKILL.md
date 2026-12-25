@@ -1,6 +1,6 @@
 ---
 name: skill-evals
-description: Test agent instructions and skills on real cases scored pass or fail instead of judging by feel - cases from runs you corrected, simple checks (must say, must not say, word limits, a script), three replicates per case because agents vary, a prune rule locked before the first run, before/after and ablation comparisons (full instructions vs domain-only vs minimal), blinded outputs for a separate judge, which instruction files the agent actually opened, and an inventory of every agent-facing text file with what loads in every session. Live runs need the user's approval. Use when a skill or CLAUDE.md/AGENTS.md changed and you need to know if it got better, when asked which instructions earn their context, or to run evals on a skill.
+description: Test agent instructions and skills on real cases scored pass or fail instead of judging by feel - cases from runs you corrected (about a third of them hard), simple checks (must say, must not say, word limits, a script), three replicates per case, a prune rule locked before the first run, a hidden holdout set run only on the first and final version, before/after and ablation comparisons, blinded outputs for a separate judge plus a check that the judge grades like you, a locked overnight improve loop (only SKILL.md may change, keep or revert on score, stop at 20 rounds or 95%), which instruction files the agent opened, and an inventory of what loads every session. Live runs need the user's approval. Use when a skill or CLAUDE.md/AGENTS.md changed and you need to know if it got better, when asked which instructions earn their context, to improve a skill against tests, or to run evals on a skill.
 ---
 
 # Skill evals
@@ -48,7 +48,15 @@ Each case is a prompt from a run the user had to correct, with one check per cor
 | `command` | a script given the output on stdin exits 0; it runs in the replicate's folder (`$EVAL_WORKDIR`), so it can test files the agent built |
 
 Give every check a `why` (the correction it encodes) and every case a `source`. Five to twenty
-real cases beat a hundred invented ones. Expect `lint` to report 0 errors before moving on.
+real cases beat a hundred invented ones; mark about a third `"hard": true` (the edge cases it got
+wrong), or a high score means little. Expect `lint` to report 0 errors before moving on.
+
+**Hidden cases.** Put about five more real cases in a second file with `"holdout": true` at the
+top, and keep it, its `.lock` and its results **outside** the folder the agent works in (for
+example `--out ../hidden-runs`). Nobody tunes against it: `run` refuses the file or its `--out`
+inside `--workdir`, allows two runs per set of hidden cases (the starting version and the final
+one), and `compare` won't mix it with tuning runs. If the tuned score rises and the hidden
+score doesn't, the skill learned the tests, not the job.
 
 ## 3. Pre-register, then run
 
@@ -97,6 +105,19 @@ python3 $E unblind blind/GRADES.json --key ../eval-key.json
 person) only that folder and a rubric; it fills `GRADES.template.json`. Verify every label got a
 grade before `unblind`, which gives judge points per condition.
 
+**Check the judge before trusting it.** Add `--human 10` to `blind`: it writes
+`HUMAN.template.json` beside the key, outside the judged folder, with 10 labels for the user to
+grade without seeing the judge's grades. Then:
+
+```bash
+python3 $E agree blind/GRADES.json ../HUMAN.json          # --pass-at 3 if grades are scores
+```
+
+It prints agreement, Cohen's kappa and every disagreement, split into "judge too lenient" and
+"judge too strict". It refuses (exit 1) under 10 labels, under `--min` agreement (0.8 by
+default), or when the judge or the user passed or failed everything, because agreement means
+nothing then. Fix the rubric on the disagreements and regrade.
+
 ## 6. See what was actually opened
 
 ```bash
@@ -107,7 +128,31 @@ From stream-json transcripts: how many replicates opened each file and which ski
 A file that sits on disk and is never opened costs nothing but helps nothing; a file in CLAUDE.md
 costs tokens every session whether or not it helps. Check the never-opened list before deleting.
 
-## 7. Act on it
+## 7. Improve a skill overnight, safely
+
+The idea comes from Karpathy's autoresearch (one editable file, a fixed evaluator, keep a change
+only if the score improves, otherwise revert). Here the tests and grader stay locked and only the
+skill file may change:
+
+```bash
+python3 $E run evals/cases.json --condition r0 --workdir . --text .claude/skills/x/SKILL.md --runner "..." --approved
+python3 $E loop-start evals/cases.json --workdir . --edit .claude/skills/x/SKILL.md --baseline runs/r0 \
+  --holdout ../hidden.json --max-rounds 20 --target 0.95
+# each round: an agent edits only SKILL.md using the failing checks, then
+python3 $E run evals/cases.json --condition r1 --workdir . --text .claude/skills/x/SKILL.md --runner "..." --approved
+python3 $E loop-step loop runs/r1
+```
+
+`loop-start` prints the worst-case run count (rounds x cases x reps, plus one edit a round): ask
+the user with that number before any round that calls a model. `loop-step` keeps the edit if
+the median rose, otherwise puts the best version back; it fails if **any other file** in the
+workdir changed (tests, grader scripts, data), and refuses a run made before the latest edit. It
+stops at the round limit, the target pass rate or `--max-minutes`, then points to the hidden cases:
+run them once, with `--out` outside the workdir. Every version tried is saved in the state folder. Before accepting the result,
+diff it against the starting version and read three outputs yourself: a score can climb while the
+work gets worse in ways no check measures.
+
+## 8. Act on it
 
 Delete what failed the locked rule, add a case for every new correction, and turn a recurring
 failure into a check, lint or test rather than another paragraph of instructions. Then confirm
@@ -128,3 +173,9 @@ python3 $E compare runs/kept runs/after-prune --mode before-after --cases evals/
 | Every replicate fails with `runner exited 1` | Open `stderr.txt` in the replicate folder; usually a permission prompt in `-p` mode, so add `--permission-mode acceptEdits` |
 | Medians tie and cases flip between runs | The cases are too few or too loose: add real cases or sharper checks before trusting a verdict |
 | `these runs used different cases files` | Rerun the older condition with the current locked file |
+| `holdout file inside --workdir` | Move the hidden cases and their `.lock` outside the folder the agent sees |
+| `--out ... is inside --workdir` (holdout) | Write holdout results outside: `--out ../hidden-runs` |
+| `already run 2 times with these cases` | The hidden set is used up: write fresh hidden cases and lock them |
+| `agree` says don't rely on the judge | Read the listed disagreements, add a passing and a failing example to the rubric, regrade |
+| `files other than SKILL.md changed` | Undo them (`git checkout`/`git stash`), then rerun the round; the loop never edits tests |
+| `changed after ... ran` | The run tested an older version: run the current file again before `loop-step` |
