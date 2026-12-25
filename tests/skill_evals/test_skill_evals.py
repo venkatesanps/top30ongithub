@@ -34,7 +34,8 @@ if "verbose" in rules:
 reads = [{"type": "tool_use", "name": "Read", "input": {"file_path": os.getcwd() + "/AGENTS.md"}}] if rules else []
 reads.append({"type": "tool_use", "name": "Skill", "input": {"skill": "weekly-status"}})
 events = [{"type": "system", "subtype": "init"}, {"type": "assistant", "message": {"content": reads}},
-          {"type": "result", "result": text}]
+          {"type": "result", "result": text, "num_turns": 2 + ("verbose" in rules),
+           "usage": {"input_tokens": 100 + 10 * len(rules), "output_tokens": 50}}]
 print("\n".join(json.dumps(e) for e in events))
 '''
 
@@ -268,6 +269,27 @@ def main():
         check(len(list((t / "loop").glob("round-*-AGENTS.md"))) == 3, "every version tried is saved for review")
         r = run("loop-step", t / "loop", lruns / "r3", ok=False)
         check(r.returncode == 2 and "finished" in r.stderr, "a finished loop takes no more rounds")
+
+        r = run("score", t / "runs/full")
+        check("tokens per replicate (all cases): [980, 980, 980]; median 980" in r.stdout
+              and "turns per replicate (all cases): [4, 4, 4]" in r.stdout, "score totals tokens and turns from stream-json")
+        r = run("run", cases, "--condition", "x", "--runner", runner, "--workdir", t / "full", "--reps", "1", "--out", t / "xruns")
+        check("490 tokens, 2 turns" in r.stdout, "run prints tokens and turns per replicate")
+        for name, pad in (("bloat", "Context: " + "x" * 300 + "\n"), ("tidy", "OK\n")):
+            (t / name).mkdir()
+            (t / name / "AGENTS.md").write_text("Always end with a Next week line.\n" + pad)
+            run("run", cases, "--condition", name, "--runner", runner, "--workdir", t / name, "--out", t / "runs")
+        r = run("compare", t / "runs/full", t / "runs/bloat", "--mode", "before-after", "--cases", cases,
+                "--json", t / "vb.json")
+        check("median tokens (all cases)" in r.stdout and "median turns (all cases)" in r.stdout,
+              "the scorecard shows tokens and turns")
+        check("same score but" in r.stdout and "more tokens" in r.stdout and "verdict: revert to full" in r.stdout
+              and json.loads((t / "vb.json").read_text())["verdict"]["costlier_on_tie"],
+              "a tie that costs far more tokens is reverted")
+        r = run("compare", t / "runs/full", t / "runs/tidy", "--mode", "before-after", "--cases", cases)
+        check("verdict: keep tidy" in r.stdout and "(+6%)" in r.stdout, "a tie with a small token rise is kept, with the change shown")
+        r = run("compare", t / "runs/full", t / "runs/bloat", "--mode", "before-after", "--max-token-increase", "9")
+        check("verdict: keep bloat" in r.stdout, "--max-token-increase sets the limit when the cases file doesn't")
 
         repo = t / "repo"
         (repo / ".claude/skills/demo").mkdir(parents=True)

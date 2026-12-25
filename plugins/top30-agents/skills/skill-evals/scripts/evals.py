@@ -7,7 +7,8 @@
   evals.py run CASES.json --condition A --runner CMD --workdir DIR [--text FILE ...] [--reps 3] [--approved]
   evals.py score RUNS/A                         pass counts per case and replicate, median points
   evals.py compare RUNS/A RUNS/B ... [--mode prune|before-after]
-                                                scorecard and the pre-registered verdict
+                                                scorecard (points, tokens, turns) and the pre-registered
+                                                verdict
   evals.py blind RUNS/A RUNS/B ... --out DIR --key KEY.json [--human 10]
                                                 shuffle outputs for a separate judge
   evals.py unblind GRADES.json --key KEY.json   judge scores per condition
@@ -197,6 +198,37 @@ def final_text(stdout):
     return stdout, None
 
 
+USAGE_KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+
+
+def usage_from(stdout):
+    """Tokens and turns from the result event of `claude -p --output-format stream-json|json`, or None."""
+    s = stdout.strip()
+    if not s.startswith("{"):
+        return None
+    events = []
+    try:
+        events = [json.loads(s)]
+    except json.JSONDecodeError:
+        for line in s.splitlines():
+            try:
+                events.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    res = [e for e in events if isinstance(e, dict) and (e.get("type") == "result" or "num_turns" in e)]
+    if not res:
+        return None
+    e = res[-1]
+    u = e.get("usage") if isinstance(e.get("usage"), dict) else {}
+    if not any(isinstance(u.get(k), (int, float)) for k in USAGE_KEYS) and "num_turns" not in e:
+        return None
+    out = {k: int(u.get(k) or 0) for k in USAGE_KEYS}
+    out["tokens"] = sum(out[k] for k in USAGE_KEYS)
+    out["turns"] = e.get("num_turns")
+    out["cost_usd"] = e.get("total_cost_usd")
+    return out
+
+
 # ---------- run ----------
 
 def runner_calls_model(runner):
@@ -294,12 +326,16 @@ def cmd_run(a):
             res = grade(text, c["checks"], workdir=cwd)
             if code != 0:
                 res.append({"type": "exit_code", "pass": False, "why": f"runner exited {code}"})
-            (rd / "grade.json").write_text(json.dumps({"case": c["id"], "rep": rep, "exit": code, "seconds": secs,
-                                                       "checks": res}, indent=1))
+            g = {"case": c["id"], "rep": rep, "exit": code, "seconds": secs, "checks": res}
+            usage = usage_from(stdout)
+            if usage:
+                g["usage"] = usage
+            (rd / "grade.json").write_text(json.dumps(g, indent=1))
             if tmp and not a.keep:
                 shutil.rmtree(tmp, ignore_errors=True)
             passed = sum(x["pass"] for x in res)
-            print(f"{a.condition} {c['id']} rep{rep}: {passed}/{len(res)} checks ({secs}s)")
+            cost = f", {usage['tokens']:,} tokens, {usage['turns']} turns" if usage and usage.get("turns") is not None else ""
+            print(f"{a.condition} {c['id']} rep{rep}: {passed}/{len(res)} checks ({secs}s{cost})")
     meta["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
     if holdout:
@@ -327,8 +363,20 @@ def load_run(path):
     reps = sorted({r for c in cases.values() for r in c})
     points = [sum(sum(x["pass"] for x in cases[c][r]["checks"]) for c in cases if r in cases[c]) for r in reps]
     total = sum(len(next(iter(cases[c].values()))["checks"]) for c in cases)
+
+    def per_rep(field):
+        vals = []
+        for r in reps:
+            got = [cases[c][r].get("usage", {}).get(field) for c in cases if r in cases[c]]
+            if not got or any(v is None for v in got):
+                return None
+            vals.append(sum(got))
+        return vals
+    tokens, turns = per_rep("tokens"), per_rep("turns")
     return {"name": meta["condition"], "meta": meta, "cases": cases, "reps": reps, "points": points,
-            "total": total, "median": statistics.median(points)}
+            "total": total, "median": statistics.median(points), "tokens": tokens, "turns": turns,
+            "median_tokens": statistics.median(tokens) if tokens else None,
+            "median_turns": statistics.median(turns) if turns else None}
 
 
 def case_line(run, cid):
@@ -352,6 +400,16 @@ def cmd_score(a):
                 if not x["pass"]:
                     print(f"{'':34}- failed {x['type']}: {x['why']}")
     print(f"\npoints per replicate: {run['points']} of {run['total']}; median {run['median']}")
+    if run["tokens"]:
+        print(f"tokens per replicate (all cases): {run['tokens']}; median {run['median_tokens']:,}")
+    if run["turns"]:
+        print(f"turns per replicate (all cases): {run['turns']}; median {run['median_turns']}")
+    if not run["tokens"] and not run["turns"]:
+        print("tokens and turns: not recorded (a runner that prints stream-json or json reports them)")
+
+
+def pct(new, old):
+    return f"{(new - old) / old:+.0%}" if old else "n/a"
 
 
 def cmd_compare(a):
@@ -383,9 +441,19 @@ def cmd_compare(a):
         print(f"{cid:32} " + " ".join(f"{c:>{width}}" for c in cells))
     print(f"{'median points':32} " + " ".join(f"{str(r['median']):>{width}}" for r in runs))
     print(f"{'text under test (bytes)':32} " + " ".join(f"{r['meta']['text_bytes']:>{width},}" for r in runs))
-    rule = None
+    if any(r["median_tokens"] is not None for r in runs):
+        print(f"{'median tokens (all cases)':32} " + " ".join(
+            f"{format(r['median_tokens'], ',') if r['median_tokens'] is not None else '-':>{width}}" for r in runs))
+    if any(r["median_turns"] is not None for r in runs):
+        print(f"{'median turns (all cases)':32} " + " ".join(
+            f"{str(r['median_turns']) if r['median_turns'] is not None else '-':>{width}}" for r in runs))
+    rule, tie_limit = None, None
     if a.cases:
-        rule = load_cases(a.cases).get("prune_rule", {}).get("keep_larger_if_median_beats_by")
+        cd = load_cases(a.cases)
+        rule = cd.get("prune_rule", {}).get("keep_larger_if_median_beats_by")
+        tie_limit = cd.get("prune_rule", {}).get("max_token_increase_on_tie")
+    if tie_limit is None:
+        tie_limit = a.max_token_increase
     if rule is None:
         rule = a.beats_by
     verdict = {}
@@ -396,8 +464,21 @@ def cmd_compare(a):
         print(f"\nbefore-after: {before['name']} median {before['median']}, {after['name']} median {after['median']}")
         if drops:
             print("worse after the change: " + ", ".join(drops))
+        costlier = False
+        if before["median_tokens"] and after["median_tokens"] is not None:
+            change = (after["median_tokens"] - before["median_tokens"]) / before["median_tokens"]
+            turns = (f", turns {before['median_turns']} -> {after['median_turns']}"
+                     if before["median_turns"] is not None and after["median_turns"] is not None else "")
+            print(f"tokens {before['median_tokens']:,} -> {after['median_tokens']:,} "
+                  f"({pct(after['median_tokens'], before['median_tokens'])}){turns}")
+            if keep and after["median"] == before["median"] and change > tie_limit:
+                costlier = True
+                keep = False
+                print(f"same score but {change:.0%} more tokens (limit on a tie: {tie_limit:.0%}): the change costs more "
+                      "and buys nothing")
         print(f"verdict: {'keep ' + after['name'] if keep else 'revert to ' + before['name']}")
-        verdict = {"mode": "before-after", "keep": after["name"] if keep else before["name"], "worse": drops}
+        verdict = {"mode": "before-after", "keep": after["name"] if keep else before["name"], "worse": drops,
+                   "costlier_on_tie": costlier}
     else:
         order = sorted(range(len(runs)), key=lambda i: (runs[i]["meta"]["text_bytes"], i))
         winner = runs[order[0]]
@@ -422,7 +503,9 @@ def cmd_compare(a):
                 print(f"  {r['name']} vs {base['name']}: helped {', '.join(helped) or 'none'}; hurt {', '.join(hurt) or 'none'}")
     if a.json:
         Path(a.json).write_text(json.dumps({"verdict": verdict, "runs": {r["name"]: {"median": r["median"],
-                                "points": r["points"], "text_bytes": r["meta"]["text_bytes"]} for r in runs}}, indent=1))
+                                "points": r["points"], "text_bytes": r["meta"]["text_bytes"],
+                                "median_tokens": r["median_tokens"], "median_turns": r["median_turns"]}
+                                for r in runs}}, indent=1))
 
 
 # ---------- blind / unblind ----------
@@ -929,7 +1012,11 @@ def main(argv=None):
     s = sub.add_parser("score"); s.add_argument("run"); s.add_argument("--why", action="store_true"); s.set_defaults(fn=cmd_score)
     s = sub.add_parser("compare"); s.add_argument("runs", nargs="+"); s.add_argument("--cases")
     s.add_argument("--mode", choices=["prune", "before-after"], default="prune")
-    s.add_argument("--beats-by", type=float, default=2); s.add_argument("--json"); s.set_defaults(fn=cmd_compare)
+    s.add_argument("--beats-by", type=float, default=2); s.add_argument("--json")
+    s.add_argument("--max-token-increase", type=float, default=0.25,
+                   help="before-after: on a tied score, revert if tokens rose more than this share (default 0.25); "
+                        "a prune_rule.max_token_increase_on_tie in the cases file wins")
+    s.set_defaults(fn=cmd_compare)
     s = sub.add_parser("blind"); s.add_argument("runs", nargs="+"); s.add_argument("--out", required=True)
     s.add_argument("--key", required=True); s.add_argument("--strip", nargs="*"); s.add_argument("--seed", type=int)
     s.add_argument("--human", type=int, default=0, help="also pick N labels for you to grade, to check the judge with `agree`")

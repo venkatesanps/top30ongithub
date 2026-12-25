@@ -1,6 +1,6 @@
 ---
 name: skill-evals
-description: Test agent instructions and skills on real cases scored pass or fail instead of judging by feel - cases from runs you corrected (about a third of them hard), simple checks (must say, must not say, word limits, a script), three replicates per case, a prune rule locked before the first run, a hidden holdout set run only on the first and final version, before/after and ablation comparisons, blinded outputs for a separate judge plus a check that the judge grades like you, a locked overnight improve loop (only SKILL.md may change, keep or revert on score, stop at 20 rounds or 95%), which instruction files the agent opened, and an inventory of what loads every session. Live runs need the user's approval. Use when a skill or CLAUDE.md/AGENTS.md changed and you need to know if it got better, when asked which instructions earn their context, to improve a skill against tests, or to run evals on a skill.
+description: Test agent instructions and skills on real cases scored pass or fail instead of judging by feel - cases from runs you corrected (about a third of them hard), simple checks (must say, must not say, word limits, a script), three replicates per case with tokens and turns recorded, a prune rule locked before the first run, a hidden holdout set run only on the first and final version, before/after and ablation comparisons, blinded outputs for a separate judge plus a check that the judge grades like you, a locked overnight improve loop (only SKILL.md may change, keep or revert on score, stop at 20 rounds or 95%), which instruction files the agent opened, and an inventory of what loads every session. Live runs need the user's approval. Use when a skill or CLAUDE.md/AGENTS.md changed and you need to know if it got better, when asked which instructions earn their context, to improve a skill against tests, or to run evals on a skill.
 ---
 
 # Skill evals
@@ -87,11 +87,19 @@ python3 $E compare runs/before runs/after --mode before-after --cases evals/week
 python3 $E compare runs/A runs/B runs/C --cases evals/weekly-status.json
 ```
 
-`score` shows checks passed per replicate and flags cases that vary between runs. `compare`
-prints the scorecard and the verdict: in `before-after` mode keep the change only if the median
-didn't drop and no case got worse; in `prune` mode the smallest text set wins unless a larger one
+`score` shows checks passed per replicate and flags cases that vary between runs. With a runner
+that prints stream-json or json (`claude -p --output-format stream-json --verbose`), each
+replicate also records its tokens and turns, and both appear in `score` and the scorecard.
+`compare` prints the scorecard and the verdict: in `before-after` mode keep the change only if
+the median didn't drop and no case got worse, and on a tied score revert it if tokens rose more
+than 25% (set `"max_token_increase_on_tie"` in the `prune_rule` before locking to change that); in `prune` mode the smallest text set wins unless a larger one
 beats it by the locked margin, and it lists which cases each extra text helped or hurt. Report the
 verdict as printed; don't override it after seeing the numbers.
+
+When someone else claims "X% fewer tokens", ask what the baseline was. Google reported 63% fewer
+tokens per correct answer for its Gemini docs MCP plus skills, against plain prompting that passed
+7.7% of its cases: per-correct-answer cost is huge when the baseline is almost never right.
+Compare against the strongest simple alternative, not the weakest.
 
 ## 5. Blind a judge (when checks can't capture quality)
 
@@ -173,6 +181,8 @@ python3 $E compare runs/kept runs/after-prune --mode before-after --cases evals/
 | Every replicate fails with `runner exited 1` | Open `stderr.txt` in the replicate folder; usually a permission prompt in `-p` mode, so add `--permission-mode acceptEdits` |
 | Medians tie and cases flip between runs | The cases are too few or too loose: add real cases or sharper checks before trusting a verdict |
 | `these runs used different cases files` | Rerun the older condition with the current locked file |
+| `tokens and turns: not recorded` | Use a runner that prints stream-json or json; plain text has no usage |
+| `same score but ... more tokens` | The change bought nothing and costs more: revert it, or lock a higher limit before the next round |
 | `holdout file inside --workdir` | Move the hidden cases and their `.lock` outside the folder the agent sees |
 | `--out ... is inside --workdir` (holdout) | Write holdout results outside: `--out ../hidden-runs` |
 | `already run 2 times with these cases` | The hidden set is used up: write fresh hidden cases and lock them |

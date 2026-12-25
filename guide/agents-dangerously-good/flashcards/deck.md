@@ -98,3 +98,6 @@ Briefs, memory, skills, evals, taste, multiple agents and safety, with the video
 32. **What do the Replit and OpenClaw incidents teach?**
    - A rule in a prompt can be ignored or lost in compaction. Put limits in code: read-only access, drafts only, hooks, spend and turn caps.
    - _tags: safety; source: Agents study guide_
+33. **A tool claims '63% fewer tokens per correct answer'. What do you ask?**
+   - What the baseline was. Against plain prompting that passed 7.7%, cost per correct answer looks tiny. Compare with the strongest simple alternative.
+   - _tags: evals, check; source: Agents study guide_

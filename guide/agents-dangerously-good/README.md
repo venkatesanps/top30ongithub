@@ -18,7 +18,7 @@ expert's estimate, and the warning about MCP tool manuals no longer applies to C
 | 1 | 20 min | Read the eight parts below |
 | 2 | 10 min | Answer the [self-check scenarios](#self-check) before opening them |
 | 3 | 30 min | Do the [first week](#your-first-week) with the top30 skills named in each part |
-| 4 | ongoing | Review the 32 cards: [`flashcards/`](flashcards/) (Anki import, printable cards, a study page, Markdown) |
+| 4 | ongoing | Review the 33 cards: [`flashcards/`](flashcards/) (Anki import, printable cards, a study page, Markdown) |
 | 5 | 20 min a session | Get tutored: ask the [`socratic-tutor`](../../plugins/top30-learn/skills/socratic-tutor/) skill "teach me agents using guide/agents-dangerously-good/README.md" |
 
 ## Part 1: agents, and where they run
@@ -113,10 +113,17 @@ A 98% email can still be an email nobody would send. Read some outputs yourself.
 
 Vercel's lesson fits here: they removed 80% of their data agent's tools and it got better.
 
+Score cost as well as success: tokens and turns per run, so a change that keeps the score but
+doubles the bill shows up. And when a vendor claims "X% fewer tokens", ask what it was compared
+with. Google reported that its [Gemini docs MCP plus skills](https://blog.google/innovation-and-ai/technology/developers-tools/improve-coding-agents-performance-with-gemini-api-docs-mcp-and-agent-skills/)
+passed 96.3% of its cases with 63% fewer tokens per correct answer than plain prompting, but
+plain prompting passed only 7.7%: a cost per correct answer looks small when the baseline is
+almost never right.
+
 **In top30:** [`skill-evals`](../../plugins/top30-agents/skills/skill-evals/) does all of it:
 `"hard": true` cases, a `"holdout": true` file that runs only on the first and final version,
-`blind --human 10` plus `agree` to check the judge, and `loop-start` / `loop-step` for the locked
-improve loop.
+`blind --human 10` plus `agree` to check the judge, tokens and turns on every run (a tied score
+that costs over 25% more is reverted), and `loop-start` / `loop-step` for the locked improve loop.
 
 ## Part 6: taste
 
@@ -273,6 +280,12 @@ look at the one disagreement.
 That only the skill file changed (not the tests or grader), the hidden cases score about as well,
 the diff makes sense, and three outputs read well to you.
 </details>
+
+## Where next
+
+These roadmaps lay out the whole field topic by topic, each linking to official docs. They're
+roadmap.sh's (personal use; linked, not copied here):
+[AI Agents](https://roadmap.sh/ai-agents), [Claude Code](https://roadmap.sh/claude-code).
 
 ## Credits
 

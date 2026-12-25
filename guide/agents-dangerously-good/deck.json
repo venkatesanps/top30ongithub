@@ -265,6 +265,15 @@
         "safety"
       ],
       "source": "Agents study guide"
+    },
+    {
+      "front": "A tool claims '63% fewer tokens per correct answer'. What do you ask?",
+      "back": "What the baseline was. Against plain prompting that passed 7.7%, cost per correct answer looks tiny. Compare with the strongest simple alternative.",
+      "tags": [
+        "evals",
+        "check"
+      ],
+      "source": "Agents study guide"
     }
   ]
 }
