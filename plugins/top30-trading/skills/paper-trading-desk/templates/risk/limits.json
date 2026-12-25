@@ -1,0 +1,13 @@
+{
+  "_note": "Your limits. Only you edit this file; the desk guard blocks Claude from changing it. Values above the hard caps in risk_wall.py make the wall refuse to run. min_* are the backtest floors: holdout refuses cheaper costs or fewer trades.",
+  "risk_per_trade": 0.005,
+  "max_positions": 3,
+  "daily_loss_stop": 0.02,
+  "max_drawdown": 0.1,
+  "max_leverage": 3.0,
+  "maintenance_margin": 0.005,
+  "min_stop_frac": 0.001,
+  "min_trades": 100,
+  "min_fee": 0.0006,
+  "min_slippage": 0.0005
+}
