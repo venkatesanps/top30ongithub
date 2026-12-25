@@ -12,10 +12,10 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | 06-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | [c01848810e](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) |
 | 17-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | [95227c7c98](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) |
 | 19-taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | [bada7b70eb](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb) |
-| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [0505cd8768](https://github.com/tt-a1i/archify/tree/0505cd876896e4b5dafcd68d802ec53d9802b5ac) |
+| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [f12ba73ab1](https://github.com/tt-a1i/archify/tree/f12ba73ab145b6461fd81f23adfa4c603d2d16f8) |
 | 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [aadb0331b3](https://github.com/cathrynlavery/diagram-design/tree/aadb0331b392a43329d6bae45f5976e22a519a24) |
-| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [58fa66eaad](https://github.com/pbakaus/impeccable/tree/58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c) |
-| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [813772fca4](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/813772fca40395c162d07851e652ce9f01d1c0f1) |
+| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [baf94cc174](https://github.com/pbakaus/impeccable/tree/baf94cc174f06237455ae511b7c0fff5ee38390f) |
+| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [ec6f956a4c](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/ec6f956a4c4aff66d1ff1e6eec879010ef582746) |
 | 25-marketing | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | [52e78c716a](https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5) |
 | 28-humanizer | [blader/humanizer](https://github.com/blader/humanizer) | MIT | [772ddef05e](https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b) |
 | 30-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | [658a9d0ff5](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997) |

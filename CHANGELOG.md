@@ -2,6 +2,44 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-25 17:49 UTC
+
+**Upstream updates**
+- Career Ops: [d79b37d → 9f657a7](https://github.com/career-ops-hq/career-ops/compare/d79b37da5f00fabd13ec721d2eace595b27e5320...9f657a7a14e95df7462d3cc645533befdd6a2f8d)
+- REA (Reverse Engineer Anything): [ec7d990 → a8310f5](https://github.com/morluto/rea/compare/ec7d99086234cab75a8b58a0dc4ccbd601ed677b...a8310f57f7ffdf2ee7e30aca25e433380df9071e)
+- Headroom: [28b0393 → 43cfe55](https://github.com/headroomlabs-ai/headroom/compare/28b03933cebde35596cd806410e61ea5d577f54a...43cfe556b3717d78876c742ef6a031c52b29ff55)
+- Claude-Mem: [b90505e → 46831b8](https://github.com/thedotmack/claude-mem/compare/b90505e7c3655014f8396ee9932e1887b8e3a261...46831b8894a01a1b095e54a2e92c44e709b8fe19)
+- gstack: [4473f87 → 5e799b6](https://github.com/garrytan/gstack/compare/4473f879229f05922d2ba0b6271b20a8e162ec5a...5e799b65190b66681baa41d6810e049fb21b4ea0)
+- GSD (Get Shit Done): [738a99c → a6e9f25](https://github.com/open-gsd/gsd-core/compare/738a99c2edd4e872b19f84b2227805d41c3e1526...a6e9f258976271979422c18c1f156a4772a87dc0)
+- Archify: [0505cd8 → f12ba73](https://github.com/tt-a1i/archify/compare/0505cd876896e4b5dafcd68d802ec53d9802b5ac...f12ba73ab145b6461fd81f23adfa4c603d2d16f8)
+- Impeccable: [58fa66e → baf94cc](https://github.com/pbakaus/impeccable/compare/58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c...baf94cc174f06237455ae511b7c0fff5ee38390f)
+- UI UX Pro Max: [813772f → ec6f956](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/813772fca40395c162d07851e652ce9f01d1c0f1...ec6f956a4c4aff66d1ff1e6eec879010ef582746)
+- PPT Master: [97b486f → bd7643d](https://github.com/hugohe3/ppt-master/compare/97b486f12fcd41a1741fdfd9f590e6610cb4a8ff...bd7643d51b0cdfdc5e9e66297d5b896ce3b6b0dd)
+- HyperFrames: [8008eb6 → d006455](https://github.com/heygen-com/hyperframes/compare/8008eb604de781de7d404732985fb4f8dfc44b28...d006455cb08531e653f59422e09056450d7ed932)
+- SQLFluff: [292842b → c37221e](https://github.com/sqlfluff/sqlfluff/compare/292842b219ac8792a41a1649d376d5fad3ee0309...c37221e16afb7b018947e6d1e9ee0b92414d962d)
+- ccusage: [7bbf43d → 5676517](https://github.com/ccusage/ccusage/compare/7bbf43df7f8ae4a140cc703b26b40ec89c7f068f...5676517bfe804f3c91ace577c242c6a1a4ade3b0)
+- Grafana OTel LGTM (all-in-one): [2b07fef → 708b648](https://github.com/grafana/docker-otel-lgtm/compare/2b07fefb66558c9a994ebd3cd561f5757ae6e14f...708b6480d055ec09670b37baff80252013789a0b)
+- Keep (alert hub & AIOps): [3e97591 → 683bd40](https://github.com/keephq/keep/compare/3e975917cfee5a47e86a16aa8bde4c2a01c21c22...683bd4059fb4cf19d2b2ef17094c869a52047af4)
+- wshobson agents (plugin packs): [a9ef557 → 6bd8827](https://github.com/wshobson/agents/compare/a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5...6bd882757248cbe78282d8625b61fec169bf3045)
+- rtk (OSS edition): [a73d9bb → bfdbcec](https://github.com/rtk-ai/rtk/compare/a73d9bb7546d175c1fcf2cf3bc9a0dd3e1bd6caa...bfdbcec4153fbd69da7845c66802ebdac757c631)
+- context-mode: [3c6aebe → 15ae6ff](https://github.com/mksglu/context-mode/compare/3c6aebe41a73ab8ac1ff52a69508e4b8f3b93ccd...15ae6ff672e394b8cb57f59658c38f2b6f243193)
+- CC Switch (desktop): [b87db92 → 1e52315](https://github.com/farion1231/cc-switch/compare/b87db925abab8dfcff6e5cb7df31d9a3523f9be8...1e523155c90254af5a221cfdfe56e29b015157d8)
+- Claude Code (the CLI): [ff48a07 → 9ec81ab](https://github.com/anthropics/claude-code/compare/ff48a07d3757af172f872b73df0d97143f0330d9...9ec81ab821ef357344c499f9bdaa9d5b55e0950d)
+- Manim (Community): [71e5b7f → bbb0c58](https://github.com/ManimCommunity/manim/compare/71e5b7f16f225f6277b83b108b9f9f76830e83ff...bbb0c588da6d185e93b6753de929f03030abc0a3)
+- EffectCraft: [dfa38e9 → 7d7784c](https://github.com/storytold/effectcraft/compare/dfa38e9280a9ca421931f1f651d6f3b1c2763ef2...7d7784c74600ef1dd26c1893a820471809ba2f8b)
+- WhisperX: [8d8e43b → 46a4714](https://github.com/m-bain/whisperX/compare/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365...46a4714dd56f39ff83c037dd63680abfcd287178)
+- FFmpeg: [fac5d38 → 1965395](https://github.com/FFmpeg/FFmpeg/compare/fac5d38b6a1dabff36d4d5a0211c0c152f187308...19653953bcd66b582377f0efd3a326758beeb444)
+- Claude Code Templates: [4db90de → 1c7e268](https://github.com/davila7/claude-code-templates/compare/4db90de4b8d0d853e265bad4395258049dcd5cc0...1c7e268428bedd77ebac16662747a78780ea95f3)
+- Penpot: [0de319d → 7d269ef](https://github.com/penpot/penpot/compare/0de319d075a143d6529b70badf688bd493f491e4...7d269efb394d2a54f0b4c7faf637c87a1e2d1a45)
+- shadcn/ui: [3f0c4ac → 7d685c2](https://github.com/shadcn-ui/ui/compare/3f0c4acdb926c227e3d39f500802815f8de261c3...7d685c2bd1f478c9227ccf762c5724d98d15bbcd)
+- Playwright: [2f0ecd6 → d1e04e6](https://github.com/microsoft/playwright/compare/2f0ecd695e14ee0ea228030fe382326150d27805...d1e04e6a123802949452704adbae8126e7f86165)
+
+**Notes**
+- Impeccable: npm:impeccable 4.13.20 → 4.13.21
+- HyperFrames: npm:hyperframes 0.10.69 → 0.10.72
+
+**Install tests**: 25/27 passed (failed: BMAD Method, Apache DevLake (DORA dashboards))
+
 ## 2026-12-24 17:49 UTC
 
 **Upstream updates**
