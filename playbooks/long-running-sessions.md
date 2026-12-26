@@ -82,9 +82,11 @@ draft to `~/.claude/settings.json` and doesn't run in cloud sessions.
 a nit cap) and auto mode were fine. Since then, `scripts/check.sh` runs every check and finds
 the tests itself, CI calls it, and `.github/CODEOWNERS` covers the files that decide what
 passes. Still open, on purpose: deny rules and a Stop hook (only needed once cloud sessions
-work here unattended), and branch rules. With one owner, requiring a code-owner review would
-block your own PRs, and branch protection would also stop the nightly refresh job, which
-pushes straight to `main`.
+work here unattended). Branch rules are now two importable rulesets in `.github/rulesets/`:
+`protect-main.json` (no deletion, no force push, no bypass) and `pr-and-ci.json` (pull request
+plus the CI job `check` from GitHub Actions, linear history). With one owner it requires no
+review, since a code-owner review would block your own PRs, and it lets GitHub Actions bypass
+it so the nightly refresh job can still push to `main`.
 
 ## For a data team
 
