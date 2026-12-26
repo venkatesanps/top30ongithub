@@ -1,0 +1,18 @@
+{
+  "name": "top30-finance",
+  "version": "0.1.0",
+  "description": "paycheck-planner: a checked US federal paycheck tax plan for 2027 with exact arithmetic from a sourced IRS limits file. Federal income tax with long-term gains stacked on top and NIIT, marginal and effective rates, 401(k) and HSA amounts per paycheck, payroll tax saved with the Social Security wage base and Additional Medicare applied, the Roth-only catch-up rule for high earners, the Roth IRA amount allowed at your income, 401(k) room left after another employer, and 0% capital-gains room. Standard library, no network. General information, not tax advice.",
+  "author": {
+    "name": "venkatesanps"
+  },
+  "repository": "https://github.com/venkatesanps/top30ongithub",
+  "keywords": [
+    "tax",
+    "paycheck",
+    "401k",
+    "hsa",
+    "roth-ira",
+    "personal-finance",
+    "calculator"
+  ]
+}

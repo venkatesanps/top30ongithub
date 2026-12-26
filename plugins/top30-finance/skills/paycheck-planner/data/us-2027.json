@@ -1,0 +1,37 @@
+{
+  "year": 2027,
+  "note": "US federal figures for tax year 2027 (returns filed in 2028). Every value names its source. State taxes are not included.",
+  "sources": {
+    "rp-2026-35": {"title": "Rev. Proc. 2026-35, inflation adjustments for 2027 (IR-2026-133, Nov. 5 2026)",
+                   "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"},
+    "n-2026-66": {"title": "Notice 2026-66, 2027 retirement plan and IRA limits (IR-2026-136, Nov. 12 2026)",
+                  "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"},
+    "rp-2026-24": {"title": "Rev. Proc. 2026-24, 2027 HSA and HDHP amounts (May 29 2026)",
+                   "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf"},
+    "ssa-2027": {"title": "PayrollOrg report of the SSA announcement of the 2027 Social Security wage base (Oct. 14 2026)",
+                 "url": "https://www.payroll.org/news-resources/news/news-detail/2026/10/14/social-security-wage-base-increases-to-$192-300-for-2027"},
+    "irc-statute": {"title": "Fixed by statute, not indexed: IRC 3101(b)(2) Additional Medicare Tax, 1411 NIIT, 223(b)(3) HSA catch-up, 408A(c)(3) Roth IRA phase-out rounding (IRS Pub. 590-A)",
+                    "url": "https://www.irs.gov/publications/p590a"}
+  },
+  "standard_deduction": {"source": "rp-2026-35", "single": 16600, "mfj": 33200, "hoh": 24925},
+  "brackets": {
+    "source": "rp-2026-35",
+    "rates": [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37],
+    "single": [12800, 52025, 109125, 208325, 264550, 661375],
+    "mfj": [25600, 104050, 218250, 416650, 529100, 793650],
+    "hoh": [18250, 69650, 109100, 208300, 264550, 661350]
+  },
+  "capital_gains": {"source": "rp-2026-35", "zero_max": {"single": 51050, "mfj": 102100, "hoh": 68350},
+                    "fifteen_max": {"single": 563200, "mfj": 633600, "hoh": 598400}},
+  "k401": {"source": "n-2026-66", "deferral": 25500, "catch_up_50": 8500, "catch_up_60_63": 11750,
+           "roth_catch_up_wage_threshold": 155000},
+  "ira": {"source": "n-2026-66", "limit": 7500, "catch_up_50": 1100,
+          "roth_phaseout": {"single": [158000, 173000], "hoh": [158000, 173000], "mfj": [250000, 260000]}},
+  "hsa": {"source": "rp-2026-24", "self": 4500, "family": 9000, "min_deductible": {"self": 1750, "family": 3500},
+          "max_out_of_pocket": {"self": 8700, "family": 17400}},
+  "hsa_catch_up_55": {"source": "irc-statute", "value": 1000},
+  "payroll": {"source": "ssa-2027", "ss_wage_base": 192300, "ss_rate": 0.062, "medicare_rate": 0.0145},
+  "additional_medicare": {"source": "irc-statute", "rate": 0.009, "threshold": {"single": 200000, "hoh": 200000, "mfj": 250000}},
+  "niit": {"source": "irc-statute", "rate": 0.038, "threshold": {"single": 200000, "hoh": 200000, "mfj": 250000}},
+  "roth_ira_rounding": {"source": "irc-statute", "round_up_to": 10, "minimum": 200}
+}

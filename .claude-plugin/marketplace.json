@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills built in the top30ongithub kit",
-    "version": "0.43.0"
+    "version": "0.44.0"
   },
   "plugins": [
     {
@@ -53,7 +53,7 @@
     {
       "name": "top30-wensity",
       "source": "./plugins/top30-wensity",
-      "description": "Wensity UI dashboards and sites: data file → dashboard plan on free primitives, one theme per project with a token check, landing-page section recipe, and scout/builder/QA agents that install only after approval.",
+      "description": "Wensity UI dashboards and sites: data file \u2192 dashboard plan on free primitives, one theme per project with a token check, landing-page section recipe, and scout/builder/QA agents that install only after approval.",
       "version": "0.1.1",
       "category": "design"
     },
@@ -98,6 +98,13 @@
       "description": "A paper-only trading desk for Claude Code: plain-code risk wall (stop-distance sizing, daily loss stop, drawdown halt, leverage cap, STOP.flag), a backtest that fills at the next open with fees, slippage and perp funding, catches lookahead and opens the holdout once per strategy version, a restart-safe paper engine on closed candles, ccxt and Alpaca data adapters, research and verifier subagents, and a guard hook, sandbox settings and lock that keep Claude out of the limits and engine. No order-placing code; not financial advice.",
       "version": "0.1.0",
       "category": "development"
+    },
+    {
+      "name": "top30-finance",
+      "source": "./plugins/top30-finance",
+      "description": "A 2027 US paycheck tax planner with exact math from a sourced IRS limits file: federal tax with gains stacking and NIIT, marginal and effective rates, 401(k) and HSA per paycheck, payroll-tax savings capped at the wage base, the Roth catch-up rule, Roth IRA phase-out, two-employer 401(k) room and 0% gains room. No network; not tax advice.",
+      "version": "0.1.0",
+      "category": "productivity"
     }
   ]
 }
