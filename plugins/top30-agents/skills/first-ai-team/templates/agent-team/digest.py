@@ -3,8 +3,12 @@
 
     python3 tools/digest.py [--days 7] [--json]
 
-Reads reviews/log.md, approvals/requests.md and decisions.md, .team/gate-events.jsonl,
-tests/scorecard.json and memory/changes.md. Writes nothing. Standard library only.
+Reads reviews/log.md, reviews/numbers.md, approvals/requests.md and decisions.md,
+.team/gate-events.jsonl, tests/scorecard.json and memory/changes.md. Writes nothing.
+
+The five numbers, this week against the week before: fix rounds per draft and your edits and
+skips come from the logs; bugs found after PASS, usage and minutes saved come from the lines you
+add to reviews/numbers.md, and show as "not recorded" when there are none. Standard library only.
 """
 import argparse
 import json
@@ -100,6 +104,60 @@ def approvals(since):
             "wait_hours": sorted(waits), "gate_events": dict(gate)}
 
 
+WORSE = {
+    "fix rounds per draft": "the plans aren't clear enough: add detail to the planner's job lines",
+    "your edits and skips": "add one line to .claude/CLAUDE.md for the correction you made most",
+    "bugs after PASS": "give the reviewer the exact test that would have caught it",
+    "usage per task": "move one agent's effort down a level, or use fewer agents for this kind of task",
+    "minutes saved per task": "this kind of task may not need the team: do it in one session",
+}
+HIGHER_IS_BETTER = {"minutes saved per task"}
+
+
+def five_numbers(since, until):
+    """The five numbers for [since, until). None where nothing was recorded."""
+    rounds, edits = {}, 0
+    p = ROOT / "reviews/log.md"
+    if p.is_file():
+        for line in p.read_text().splitlines():
+            parts = [x.strip() for x in line.lstrip("-* ").split("|")]
+            d = parse_date(parts[0]) if len(parts) >= 4 else None
+            if d and since <= d < until:
+                rounds[parts[1]] = max(rounds.get(parts[1], 0), int(re.sub(r"\D", "", parts[2]) or 1))
+    dp = ROOT / "approvals/decisions.md"
+    if dp.is_file():
+        for line in dp.read_text().splitlines():
+            m = re.match(r"^[-*]?\s*REQ-\d+\s+(EDIT|SKIP)\b\s*(\d{4}-\d\d-\d\d)", line.strip())
+            if m and since <= (parse_date(m.group(2)) or since - timedelta(1)) < until:
+                edits += 1
+    bugs, usage, saved, tasks = [], [], [], 0
+    np_ = ROOT / "reviews/numbers.md"
+    if np_.is_file():
+        for line in np_.read_text().splitlines():
+            parts = [x.strip() for x in line.lstrip("-* ").split("|")]
+            d = parse_date(parts[0]) if len(parts) >= 3 and re.match(r"\d{4}-\d\d-\d\d", parts[0]) else None
+            if not d or not (since <= d < until):
+                continue
+            tasks += 1
+            for part in parts[2:]:
+                key, _, val = part.partition(":")
+                num = re.search(r"-?\d+(\.\d+)?", val)
+                if not num:
+                    continue
+                key = key.strip().lower()
+                if key.startswith("bugs"):
+                    bugs.append(float(num.group(0)))
+                elif key.startswith("usage"):
+                    usage.append(float(num.group(0)))
+                elif key.startswith("minutes"):
+                    saved.append(float(num.group(0)))
+    avg = lambda xs: round(sum(xs) / len(xs), 1) if xs else None
+    return {"fix rounds per draft": avg([r - 1 for r in rounds.values()]) if rounds else None,
+            "your edits and skips": edits if (rounds or edits) else None,
+            "bugs after PASS": sum(bugs) if bugs else None,
+            "usage per task": avg(usage), "minutes saved per task": avg(saved), "tasks logged": tasks}
+
+
 def scorecard():
     p = ROOT / "tests/scorecard.json"
     try:
@@ -124,13 +182,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     since = datetime.now() - timedelta(days=a.days)
     rv, ap_, sc, ch = reviews(since), approvals(since), scorecard(), changes()
+    now = datetime.now()
+    nums, prev = five_numbers(since, now + timedelta(seconds=1)), five_numbers(since - timedelta(days=a.days), since)
     thin = rv["reviews"] < THIN
     if a.json:
         print(json.dumps({"days": a.days, "thin_week": thin,
                           "reviews": {**rv, "fails_by_check": dict(rv["fails_by_check"]),
                                       "repeated_reasons": dict(rv["repeated_reasons"].most_common(5)),
                                       "three_rounds": sorted(rv["three_rounds"])},
-                          "approvals": ap_, "scorecard": sc, "recent_changes": ch}, indent=2))
+                          "approvals": ap_, "scorecard": sc, "recent_changes": ch,
+                          "numbers": nums, "numbers_previous": prev}, indent=2))
         return 0
     first = f"{round(100 * rv['pass_first_round'] / rv['first_rounds'])}%" if rv["first_rounds"] else "-"
     print(f"# Weekly digest, last {a.days} days\n")
@@ -155,12 +216,23 @@ def main(argv=None):
         print(f"Wait from request to your reply: median {w[len(w) // 2]} h, longest {w[-1]} h.")
     if ap_["gate_events"]:
         print("Gate: " + ", ".join(f"{k} {v}" for k, v in sorted(ap_["gate_events"].items())))
+    print(f"\n## Five numbers (this period vs the one before; {nums['tasks logged']} tasks in reviews/numbers.md)")
+    for k in WORSE:
+        cur, old = nums[k], prev[k]
+        shown = "not recorded" if cur is None else cur
+        trend = ""
+        if cur is not None and old is not None and cur != old:
+            worse = cur < old if k in HIGHER_IS_BETTER else cur > old
+            trend = f" (was {old}; {'worse: ' + WORSE[k] if worse else 'better'})"
+        elif old is not None:
+            trend = f" (was {old})"
+        print(f"- {k}: {shown}{trend}")
     print("\n## Dry run")
     print(f"{sc['status']}: {sc['verdict']} ({', '.join(f'{k} {v}%' for k, v in sc['agents'].items())})" if sc
           else "No tests/scorecard.json yet: run the dry run before changing anything.")
     if ch:
         print("\n## Recent changes\n" + "\n".join(ch))
-    print("\nPropose at most three fixes: FIX | EVIDENCE | WHAT CHANGES | RISK.")
+    print("\nPropose at most three fixes: FIX | EVIDENCE | WHAT CHANGES | RISK, and one line that can be deleted.")
     return 0
 
 

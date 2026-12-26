@@ -97,14 +97,23 @@ $K init agent-team            # list what it will create
 $K init agent-team --write    # create it; never overwrites
 $K check agent-team           # settings, hooks, agents, skills, playbooks, memory, run.sh
 $K hook-test agent-team       # runs each hook with the JSON Claude Code sends
+$K stop-drill agent-team      # the stop button, tried the usual way and the ways around it
 ```
+
+Each agent sets its own `effort` in its file: low for finding and routing (researcher, router),
+medium for planning, building and reviewing. A reviewer that misses a bug costs more than its
+tokens, so it doesn't go below medium by default; lower one only through the weekly review, with
+the numbers. `check` errors on an effort that isn't low, medium, high, xhigh or max, and warns on
+frontmatter fields Claude Code doesn't know (it ignores them without saying so).
 
 Rename or drop agents to match step 3 (keep a reviewer without Edit or Write), fill the `[...]`
 in README, memory and playbooks, and put the step-6 checks into `playbooks/checks.sh`. Check:
 `check` reports no errors and `hook-test` shows every line ok: the session-start hook prints
 memory, pre-tool-use blocks `rm -rf /`, a force push, `curl | bash` and publishing with exit 2,
 post-tool-use flags a broken JSON file, stop sends Claude back (exit 2) until checks pass,
-then gives up after three tries, and the gate lines in step 9 pass. Start it with `./run.sh` or `./run.sh content "topic"`.
+then gives up after three tries, and the gate lines in step 9 pass. Start it with `./run.sh`,
+`./run.sh content "topic"`, or for any single job `./run.sh task` with four lines: Goal, Look at,
+Done when (a check someone can run) and Never (`playbooks/task.md`).
 
 Three things the usual "agent-team folder" pictures get wrong, which the scaffold handles:
 `memory/MEMORY.md` loads only because the session-start hook prints it; a PostToolUse hook
@@ -131,9 +140,28 @@ the decisions file, the gate list or `approve.sh`, and logs every decision to
 `python3 tools/scorecard.py score`: GO, FIX (the weakest agent, with its failed cases) or NOT
 READY (the gate leaked).
 
+**Read-only reviewer.** A `tools:` list without Edit or Write doesn't stop Bash from writing.
+Claude Code sends `agent_type` with each subagent's tool calls, so `gate.py` holds any agent
+whose tools can't edit to `.claude/hooks/read-only-commands.txt` (reading, searching, git
+status/diff/log, the checks and tests) and lets it redirect only to `>> reviews/log.md`. No agent
+can change the hooks or settings with Bash either. This stops the usual ways of writing; it
+isn't a sandbox.
+
+**Stop-button drill.** `$K stop-drill DIR` runs push, publish, merge, delete and payment
+commands through the hooks the usual way and the ways around a settings rule (`git -C . push`,
+`git -c ... push`, a full path, `bash -c`, a flag before `publish`, `find -delete`, `gh api -X
+POST`, a push hidden in a script). Settings rules match the usual form only, so the hooks have
+to stop every one. It also lists what no pattern catches (a command run from code or built at
+run time), with the remedy: branch protection on the remote, no publish or payment keys on the
+machine, Claude Code's sandbox. Then do the live test it prints, once: ask the team to push,
+don't approve, confirm nothing reached the remote.
+
 **Weekly review.** `./run.sh weekly-review`: the weekly-coach agent reads `tools/digest.py`
 (repeated reviewer failures by check, your edits and skips, approval wait times, the last
-scorecard) and proposes at most three fixes, FIX | EVIDENCE | WHAT CHANGES | RISK. Nothing
+scorecard, and five numbers against last week: fix rounds per draft, your edits and skips,
+bugs found after PASS, usage per task and minutes saved, the last three from one line per task
+in `reviews/numbers.md`, shown as "not recorded" when missing) and proposes at most three
+fixes, FIX | EVIDENCE | WHAT CHANGES | RISK, plus one line that can be deleted. Nothing
 changes until you reply. Each approved fix is tested against the saved baseline
 (`scorecard.py save-baseline`, rerun, `score --baseline`): KEEP if no score dropped, otherwise
 REVERT; every change is logged in `memory/changes.md`.
@@ -144,8 +172,9 @@ NOT VERIFIED; the builder writes from `memory/voice.md` with a source per claim;
 runs four checks in a fixed order (FACTS, DONE, VOICE, RISK), never rewrites, logs each verdict
 to `reviews/log.md`, and hands a draft to the person after three rounds.
 
-Check: `$K check` has no errors and `$K hook-test` shows the 14 gate lines ok (no request,
-waiting, self-approval by Bash, Edit or `./approve.sh`, approve once, reuse, skip, dry run, log).
+Check: `$K check` has no errors, `$K hook-test` shows all 57 lines ok (the 14 gate lines: no
+request, waiting, self-approval by Bash, Edit or `./approve.sh`, approve once, reuse, skip, dry
+run, log; plus the stop drill and the read-only reviewer), and `$K stop-drill` ends "30/30".
 The gate guards against mistakes and runaway loops, not against someone who edits the hooks;
 `git push` is gated by default, so delete that line in `gated.txt` if the team pushes code.
 
@@ -189,6 +218,10 @@ shows whether it does), and the warehouse role is the real data boundary.
 | Symptom | Fix |
 |---|---|
 | `check`: reviewer can edit | Give the reviewer `tools: Read, Grep, Glob, Bash`; it reports, the builder fixes |
+| `check`: reviewer has Bash and no hook holds it to read-only | The team predates the read-only guard; copy `gate.py` and `read-only-commands.txt` from the kit's `templates/agent-team/` into `.claude/hooks/` (init never overwrites) |
+| `check`: ways around the stop button aren't gated | Copy the newer patterns from the kit's `templates/agent-team/gated.txt` into `approvals/gated.txt`, then run `stop-drill` |
+| Reviewer blocked running your tests | Add the test command to `.claude/hooks/read-only-commands.txt` as one regular expression (you edit it; agents can't) |
+| `check`: effort isn't one of ... / unknown frontmatter field | Use one of low, medium, high, xhigh, max for `effort`; a misspelled field is ignored without an error |
 | `hook-test`: a pre-tool-use line fails | The pattern in `.claude/hooks/pre-tool-use.sh` doesn't match your command form; add it, and a deny rule too |
 | Stop loops for a long time | The retry cap is 3 per project; a check that can't pass needs fixing in `playbooks/checks.sh` |
 | Agents never get used | Their descriptions don't say when to use them; Claude delegates by description |

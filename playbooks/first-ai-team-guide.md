@@ -234,7 +234,8 @@ decides what applies; treat this mapping as a starting point for your risk partn
 
 ```bash
 $K init my-team --write && cd my-team
-$K check . && $K hook-test .       # 27 hook checks, 14 of them on the approval gate
+$K check . && $K hook-test .       # 57 hook checks: the approval gate, the stop drill, the read-only reviewer
+$K stop-drill .                    # the stop button the usual way and the ways around it
 ```
 
 1. **Fill it in.** README, `memory/MEMORY.md`, `memory/voice.md` (paste two or three past

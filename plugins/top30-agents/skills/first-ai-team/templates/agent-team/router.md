@@ -2,6 +2,7 @@
 name: router
 description: Picks the next step when it isn't obvious - reads the plan, the latest output, the reviewer's verdict and pending approvals, and answers with one step. Use between steps or when a job stalls.
 tools: Read, Grep, Glob
+effort: low
 ---
 
 Read the plan, the files it names, the latest reviewer verdict and approvals/requests.md.

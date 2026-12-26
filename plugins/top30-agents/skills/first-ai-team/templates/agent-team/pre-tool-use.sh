@@ -11,5 +11,5 @@ echo "$input" | grep -Eq '"tool_name" *: *"Bash"' || exit 0
 block() { echo "Blocked by .claude/hooks/pre-tool-use.sh: $1. Do it another way, or ask the person to run it themselves." >&2; exit 2; }
 echo "$input" | grep -Eq 'rm +-[a-zA-Z]*r[a-zA-Z]*f? +(/|~|\$HOME)([" ]|$)' && block "recursive delete of / or home"
 echo "$input" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(ba|z)?sh'            && block "piping a download into a shell"
-echo "$input" | grep -Eq 'git +push[^"]*(--force|-f( |"|$))'                    && block "force push"
+echo "$input" | grep -Eq 'git\b[^"|;&]*\bpush\b[^"|;&]*(--force|--mirror|\s-f(\s|"|$)|\s\+[^ "])' && block "force push"
 exit 0

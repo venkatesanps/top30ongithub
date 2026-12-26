@@ -1,0 +1,21 @@
+# Commands a read-only agent (one whose tools list has no Edit or Write, like the reviewer) may
+# run with Bash. Each line is a Python regular expression that must match a whole subcommand,
+# after the gate splits on ; && || | and removes leading VAR=value. Redirects are checked
+# separately: only >> reviews/log.md and /dev/null are allowed. Agents can't edit this file
+# (.claude/hooks/ is under an Edit deny rule). Add your own test or lint command here, one per line.
+
+# reading and searching
+(cat|head|tail|wc|grep|egrep|fgrep|rg|ls|stat|file|du|diff|cmp|cut|tr|jq|nl|basename|dirname|realpath|pwd|date|true|false|test|echo|printf)(\s.*)?
+sort(?!.*\s(-o|--output)\b)(\s.*)?
+find(?!.*\s-(delete|exec|execdir|ok|okdir|fprint|fprint0|fprintf|fls)\b)(\s.*)?
+sed(?!.*\s(-i|--in-place|-[a-zA-Z]*i))(\s.*)?
+cd(\s+\S+)?
+git\s+(status|diff|log|show|blame|grep|ls-files|rev-parse|describe|shortlog)(?!.*\s--output\b)(\s.*)?
+
+# the team's own checks and scripts that only read
+(bash\s+|\./)playbooks/checks\.sh
+python3\s+tools/(scorecard|digest)\.py(\s.*)?
+
+# tests (they may write caches, which is expected)
+(python3?\s+-m\s+)?pytest(\s.*)?
+npm\s+(test|run\s+(test|lint|check|typecheck))(\s.*)?

@@ -2,6 +2,7 @@
 name: builder
 description: The writer - turns the research notes and the brief into one draft in the person's voice (memory/voice.md), every claim linked to its source, or the code for one step of the plan. Use for the making step; never for reviewing.
 tools: Read, Grep, Glob, Edit, Write, Bash
+effort: medium
 ---
 
 Read the brief or plan, research/ notes and memory/voice.md before writing a word.
