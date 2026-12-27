@@ -2,6 +2,56 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2026-12-27 17:30 UTC
+
+**Upstream updates**
+- Matt Pocock Skills: [688f28b → c00d736](https://github.com/mattpocock/skills/compare/688f28b1fffc493a91d0d92f4a41ec1a8a853194...c00d7366b32ef2322bdf338c32962d7599c189d9)
+- Career Ops: [7daedeb → 03706b0](https://github.com/career-ops-hq/career-ops/compare/7daedeb97fbb6fad46010cfcb12d5ada3781a7f6...03706b05c3c0c0dce56a8c5f85feb20dcef02388)
+- REA (Reverse Engineer Anything): [c53473c → 8eaedcb](https://github.com/morluto/rea/compare/c53473cb3a0285de4525c388a9013eebb2857022...8eaedcbfc96d0e20479bb26e463657d9ee1b0def)
+- Graphify: [9306010 → 64c17f0](https://github.com/Graphify-Labs/graphify/compare/93060102f482ff4c757344187fe51b0192bdc3ad...64c17f0f08cccbb0ac08a538d5879ddf136c4352)
+- Understand Anything: [865ea11 → c52a831](https://github.com/KnowifyLab/Understand-Anything/compare/865ea118445ac0455f96ad2b2af037663e428c1b...c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a)
+- Headroom: [43cfe55 → 3249bb0](https://github.com/headroomlabs-ai/headroom/compare/43cfe556b3717d78876c742ef6a031c52b29ff55...3249bb0de80f23eec91e6c68a50ac537c7b05844)
+- Claude-Mem: [fefa16f → 4d59088](https://github.com/thedotmack/claude-mem/compare/fefa16f0a3dcfc58c7984d2f2262afd474c4132d...4d590883604f898521eea29732fe9865181031fb)
+- gstack: [86d2272 → 9ec8795](https://github.com/garrytan/gstack/compare/86d2272f108a85a5fec3c9b22c6b81de7b149728...9ec8795f8d385cb3603b75330d5d6b80da467ef0)
+- GSD (Get Shit Done): [91fdedf → f75f491](https://github.com/open-gsd/gsd-core/compare/91fdedfd5e7354d96679dae63e742789ccca231a...f75f491cbc0c315ee4d16176e8e4e5f956ecacd5)
+- Archify: [61a8366 → 4bf3d33](https://github.com/tt-a1i/archify/compare/61a8366a3cb50b2c6c69a0b9570adce324bcce15...4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87)
+- Diagram Design: [aadb033 → 987b526](https://github.com/cathrynlavery/diagram-design/compare/aadb0331b392a43329d6bae45f5976e22a519a24...987b52658a9dd4f1677a9fdd44c26c41d259bda4)
+- Impeccable: [a80f046 → 6e77654](https://github.com/pbakaus/impeccable/compare/a80f04681feabc9dc5da8b0658a6abe35dc14d3d...6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a)
+- UI UX Pro Max: [6ee57c6 → 6232af2](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/6ee57c6a2942d0ab868b022229f5a20c306e9f9a...6232af2d96dd32274d7fbbac67c3ae3f3fffc71d)
+- PPT Master: [609523e → cd1a700](https://github.com/hugohe3/ppt-master/compare/609523ebfeb8ccc185689a75e6a2dbfedc19113c...cd1a7004be45eed9692b63d554f09d381dd6d8eb)
+- HyperFrames: [199c12c → afa289a](https://github.com/heygen-com/hyperframes/compare/199c12c743425dcdbef7feecef6284c3b3998b9e...afa289a529646452fb9b69e71abe132c6bcf5f24)
+- SQLFluff: [6e4faac → 06202a5](https://github.com/sqlfluff/sqlfluff/compare/6e4faacd41213d55b64dea7b1ea8b043911fdcd5...06202a51dac931ae9757434da6865b6fe9d28dec)
+- Jira & Confluence MCP (Data Center): [01296a0 → 14f5816](https://github.com/sooperset/mcp-atlassian/compare/01296a04ebc820d31c519ce05e82c984a2509f60...14f58169d5e9966db359fdd1d257532ee235b91b)
+- Apache DevLake (DORA dashboards): [e90c092 → 587bf61](https://github.com/apache/devlake/compare/e90c0923e9a67c968b0ba12368b7f111598302bf...587bf61af751c701fcfc5c7f68aa42ae11bbe9ee)
+- ccusage: [702183c → e2d03f6](https://github.com/ccusage/ccusage/compare/702183cfa42cd0c978824715649c888a196aa439...e2d03f6913cc244eb3f2da22ab01500297f8e816)
+- Keep (alert hub & AIOps): [683bd40 → 6cbe286](https://github.com/keephq/keep/compare/683bd4059fb4cf19d2b2ef17094c869a52047af4...6cbe286e89dc5c94699f91848d58e3b2c51ed15c)
+- HolmesGPT (AI SRE agent): [0075c46 → 073f2e5](https://github.com/HolmesGPT/holmesgpt/compare/0075c46b02737230c01892eed41b365e27b7b441...073f2e5aeab0ba0fbde0db17673a904ca90890d6)
+- Uptime Kuma (status pages): [90ad84f → 45eaf9d](https://github.com/louislam/uptime-kuma/compare/90ad84f78c9f4ae9a00b0dc38cc90496694e6b73...45eaf9d33836029ea6376b68468a2e744824db23)
+- planning-with-files: [82adfce → 5a5c5ee](https://github.com/OthmanAdi/planning-with-files/compare/82adfce16fc17cafae3b4c1d6999208fe8645a7c...5a5c5ee6275ea64414b4bb51a2147157fdbb97bd)
+- context-mode: [8733ce4 → 425b3c7](https://github.com/mksglu/context-mode/compare/8733ce4b1bdbecb422049979792a51c7014f6b23...425b3c7c66605b4b7e894ceac1ba4011dc15782c)
+- CC Switch (desktop): [8bd49eb → 4a826e1](https://github.com/farion1231/cc-switch/compare/8bd49eb5993e3e291353d111dc171e35b515ff4c...4a826e11550e9b7a3341d9f7e116bad205d5f534)
+- Claude Code (the CLI): [12922d7 → 31efb8e](https://github.com/anthropics/claude-code/compare/12922d7e5f82e34763a16a680690f654dc9ac214...31efb8eb37ffc7b2539f508ff5acb7f89f4ae754)
+- Interfaces skills: [fbe6ed9 → 0c1a632](https://github.com/jakubkrehel/skills/compare/fbe6ed9e134a8179a079e416c3111af30b0c13f5...0c1a63218beb7600046ab5e8b5bd6b6518468a36)
+- huashu-art-motion: [c781d1a → c55891b](https://github.com/alchaincyf/huashu-art-motion/compare/c781d1ab5357ff3e9031151f000c1cf9099262e1...c55891be984aed48fa687809f2e3859382e2cf8d)
+- cinetic: [3f7836b → 07e41b2](https://github.com/Leonxlnx/cinetic/compare/3f7836b6b7b49f09c4b9768d8930b1ca8004164b...07e41b240ad41e3831732b2257e491882b6c4ef3)
+- Blender Agent Skills: [04fbfe6 → d26a132](https://github.com/EL4CTEO/blender-skills/compare/04fbfe6f4e93a9c9df623144e4ba64e43645a58b...d26a1324ab74b5e1b952b1f7d5e776231d3aae8e)
+- FFmpeg: [d1fe912 → bce9601](https://github.com/FFmpeg/FFmpeg/compare/d1fe9127943b4556c4b08a9da66933394a913e57...bce9601cf5b843625989e6d13585ea5d7603d5d9)
+- Serena: [4ae5e87 → fe31475](https://github.com/oraios/serena/compare/4ae5e870e05804d7c05f296f199848061670bbcf...fe31475aa5f6c5dc8318417f9073a5dae9080262)
+- Claude Code Templates: [cb08c02 → 50d0f4d](https://github.com/davila7/claude-code-templates/compare/cb08c023d4c199525594e5953866ed242fe9a165...50d0f4d4e49cb0fafac41a5246d27612c6403138)
+- Penpot: [e5613dd → 0963f8e](https://github.com/penpot/penpot/compare/e5613dd5bbf72645c6eae7a45cc6e086578217f4...0963f8e8460dff6822b93b958a8dce9c74fc7ea9)
+- Storybook: [0fff0d9 → 300fde2](https://github.com/storybookjs/storybook/compare/0fff0d96a68dcf78bbcf22b47d5946f572a4a2d0...300fde2dca8afdc53fc5942bd11abb7bc9799e48)
+- Playwright: [e37c015 → 08ed21c](https://github.com/microsoft/playwright/compare/e37c0154b5ba3016ff215a628dd05238c6c993e7...08ed21cb8b9bf5257839baf867acffcb5a1e2ad4)
+
+**Notes**
+- Graphify: pypi:graphifyy 0.9.133 → 0.9.134
+- GSD (Get Shit Done): npm:@opengsd/gsd-core 1.25.0 → 1.26.0
+- HyperFrames: npm:hyperframes 0.10.75 → 0.10.79
+- Jira & Confluence MCP (Data Center): pypi:mcp-atlassian 0.24.11 → 0.25.2
+- Understand Anything: per-session tokens ~1,013 → ~989
+- cinetic: per-session tokens ~149 → ~140
+
+**Install tests**: 34/36 passed (failed: BMAD Method, Apache DevLake (DORA dashboards))
+
 ## 2026-12-26 16:56 UTC
 
 **Upstream updates**
