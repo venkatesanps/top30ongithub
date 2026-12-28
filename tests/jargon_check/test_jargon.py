@@ -80,6 +80,12 @@ def main():
     found = jargon.check_text(text, rules)
     ok([f["line"] for f in found] == [8, 9], f"code, inline code, jargon-ok and negated lines skipped ({[f['line'] for f in found]})")
     ok(found[1]["severity"] == "wrong" and found[1]["col"] == 5, "line, column and severity reported")
+    q = 'Avoid wording like "MCP is secure" in the deck.\nThe slide says \u201cRAG eliminates hallucinations\u201d.\n'
+    ok(not jargon.check_text(q, rules), "double-quoted examples are skipped")
+    ok([f["id"] for f in jargon.check_text(q, rules, quotes=True)] == ["mcp-safe", "rag-cures", "no-hallucination"],
+       "quotes=True checks quoted text too")
+    ok(jargon.check_text("Use `jargon-ok` lines. MCP is secure.", rules), "jargon-ok inside code doesn't opt the line out")
+    ok(jargon.check_text("Low temperature doesn't stop made-up numbers.", rules) == [], "a claim denied inside the match is skipped")
     html = "<p>Our assistant is <b>hallucination-free</b>.</p><pre>MCP is secure</pre>"
     ok([f["id"] for f in jargon.check_text(html, rules, is_html=True)] == ["no-hallucination"], "HTML tags stripped, <pre> skipped")
 
@@ -94,6 +100,8 @@ def main():
     code, out = run("check", "-", "--json", stdin="MoE models use less GPU memory.\n")
     data = json.loads(out)
     ok(code == 1 and data[0]["id"] == "moe-memory" and data[0]["file"] == "-", "--json lists findings")
+    code, out = run("check", "-", "--include-quotes", stdin='They told us "MCP is secure".\n')
+    ok(code == 1 and "mcp-safe" in out, "--include-quotes on the command line")
     code, out = run("check", "-", stdin="Nothing to see here.\n")
     ok(code == 0 and "no misused AI terms" in out, "clean text says so")
     code, _ = run("check", str(ROOT / "no-such-file.md"))

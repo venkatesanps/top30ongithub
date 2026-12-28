@@ -33,7 +33,8 @@ update.md:12:9: [wrong] temperature-truth: "temperature to 0 so it stops halluci
 
 - **wrong** means the claim is false as written. Fix it before sending.
 - **check** means it's often misleading. Read the sentence; keep it if the context makes it true.
-- Code blocks, inline code and lines containing `jargon-ok` are skipped. So are claims the writer
+- Code blocks, inline code, text in double quotes (a cited example, not a claim) and lines
+  containing `jargon-ok` are skipped; `--include-quotes` checks quoted text too. So are claims the writer
   is warning against ("Don't fine-tune to add facts" isn't flagged).
 - `.html` has its tags stripped. For Word or PowerPoint, convert first:
   `pandoc deck.pptx -t plain -o deck.txt`.

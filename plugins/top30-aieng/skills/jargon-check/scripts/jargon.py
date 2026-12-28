@@ -8,9 +8,10 @@
     python3 jargon.py glossary --base ../../         # the glossary as Markdown (used by guide/ai-words)
 
 Reads .md, .txt and .html (tags stripped). For Word or PowerPoint, convert first
-(e.g. `pandoc deck.pptx -t plain -o deck.txt`). Skips fenced code, inline code, and any line
-containing `jargon-ok`, and claims
-the writer is warning against ("don't", "never", "not", "avoid", "myth:" just before the claim). Standard library only; reads files, writes nothing, calls nothing.
+(e.g. `pandoc deck.pptx -t plain -o deck.txt`). Skips fenced code, inline code, text in double
+quotes (cited examples; --include-quotes checks it too), any line with jargon-ok outside code,
+and claims the writer warns against ("don't", "never", "avoid" just before the claim, or
+"doesn't" inside it). Standard library only; reads files, writes nothing, calls nothing.
 """
 import argparse
 import difflib
@@ -36,8 +37,13 @@ def load():
     return terms, rules
 
 
-def clean_lines(text, is_html=False):
-    """Yield (line_number, text) with code and opted-out lines blanked."""
+def blank(m):
+    return " " * len(m.group(0))
+
+
+def clean_lines(text, is_html=False, quotes=False):
+    """Yield (line_number, text) with code, quoted examples and opted-out lines blanked.
+    Blanking keeps the length, so columns stay right."""
     if is_html:
         text = re.sub(r"(?is)<(script|style|code|pre)\b.*?</\1>", lambda m: "\n" * m.group(0).count("\n"), text)
         text = html.unescape(re.sub(r"<[^>]+>", " ", text))
@@ -46,14 +52,19 @@ def clean_lines(text, is_html=False):
         if re.match(r"\s*(```|~~~)", line):
             fence = not fence
             continue
-        if fence or "jargon-ok" in line:
+        if fence:
             continue
-        yield n, re.sub(r"`[^`]*`", " ", line)
+        line = re.sub(r"`[^`]*`", blank, line)
+        if "jargon-ok" in line:
+            continue
+        if not quotes:
+            line = re.sub(r'"[^"\n]*"|\u201c[^\u201d\n]*\u201d', blank, line)
+        yield n, line
 
 
-def check_text(text, rules, is_html=False):
+def check_text(text, rules, is_html=False, quotes=False):
     findings = []
-    for n, line in clean_lines(text, is_html):
+    for n, line in clean_lines(text, is_html, quotes):
         for r in rules:
             for m in r["rx"].finditer(line):
                 if NEGATED.search(line[:m.start()][-50:]):
@@ -107,6 +118,8 @@ def main(argv=None):
     c.add_argument("--fail-on", choices=["wrong", "check", "never"], default="wrong",
                    help="exit 1 when a finding at this level or worse is found (default: wrong)")
     c.add_argument("--json", action="store_true")
+    c.add_argument("--include-quotes", action="store_true",
+                   help="also check text inside double quotes (skipped by default as cited examples)")
     d = sub.add_parser("define", help="plain definition of a term")
     d.add_argument("term", nargs="+")
     sub.add_parser("list", help="list every term")
@@ -145,7 +158,7 @@ def main(argv=None):
         except OSError as e:
             print(f"can't read {f}: {e.strerror}", file=sys.stderr)
             return 2
-        for item in check_text(text, rules, is_html=f.lower().endswith((".html", ".htm"))):
+        for item in check_text(text, rules, is_html=f.lower().endswith((".html", ".htm")), quotes=a.include_quotes):
             item["file"] = f
             everything.append(item)
             worst = max(worst, RANK[item["severity"]])
