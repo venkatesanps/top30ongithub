@@ -1,0 +1,325 @@
+{
+ "about": "Misuse patterns for AI terms. severity 'wrong' = the claim is false as written; 'check' = often misleading, check the context. Patterns are Python regexes, matched case-insensitively within one sentence. Every rule carries examples that must flag and examples that must not; tests/jargon_check runs them all. Findings are skipped when a negation sits just before the claim ('don't', 'never', 'avoid') or inside it ('doesn't stop'); set negation_is_claim on a rule whose claim itself is a negation ('can't be reversed').",
+ "rules": [
+  {
+   "id": "temperature-truth",
+   "severity": "wrong",
+   "term": "temperature",
+   "pattern": "(?:temperature\\W{0,3}(?:to\\s+|at\\s+|of\\s+|=\\s*)?(?:0|zero|low|lower)\\b|\\b(?:low|lower|zero)\\s+temperature\\b)[^.]{0,60}\\b(?:no|stops?|prevents?|eliminates?|removes?|fixes|avoids?|without)\\b[^.]{0,20}(?:hallucinat\\w*|mistakes|errors|made[- ]up|invented)",
+   "why": "Low temperature makes word choice less random; it doesn't make answers true.",
+   "better": "Ground the answer in a source and check figures in code; temperature only changes randomness.",
+   "flag": [
+    "Set temperature to 0 so it stops hallucinating.",
+    "With low temperature there are no hallucinations.",
+    "temperature=0 prevents made-up numbers"
+   ],
+   "ok": [
+    "Temperature 0 makes word choice less random.",
+    "Low temperature reduces variety, so check facts separately.",
+    "Low temperature doesn't stop made-up numbers."
+   ]
+  },
+  {
+   "id": "temperature-deterministic",
+   "severity": "check",
+   "term": "temperature",
+   "pattern": "temperature\\W{0,3}(?:to\\s+|at\\s+|of\\s+|=\\s*)?(?:0|zero)\\b[^.]{0,50}\\b(?:deterministic|identical|always the same|same (?:output|answer)s?|reproducible)",
+   "why": "Even at temperature 0, shared servers can return different outputs for the same prompt.",
+   "better": "Say 'less random'. For reproducible results, store the output rather than expecting a rerun to match.",
+   "flag": [
+    "Temperature 0 makes the model deterministic.",
+    "At temperature zero you always get the same answer."
+   ],
+   "ok": [
+    "Temperature 0 picks the most likely word each time.",
+    "We store outputs because reruns aren't identical."
+   ]
+  },
+  {
+   "id": "open-source-weights",
+   "severity": "check",
+   "term": "open-weights",
+   "pattern": "\\bopen[- ]source(?:d)?\\s+(?:ai\\s+|language\\s+|foundation\\s+|frontier\\s+)?(?:llms?|models?|weights)\\b",
+   "why": "Most 'open' models release weights only, not training data or code, often under a restrictive license.",
+   "better": "Say 'open-weights model' unless the license and the training code and data are open.",
+   "flag": [
+    "We'll use an open-source model on our own servers.",
+    "open source LLMs are catching up",
+    "an open-sourced model"
+   ],
+   "ok": [
+    "We'll use an open-weights model.",
+    "Our open-source library calls the API."
+   ]
+  },
+  {
+   "id": "mcp-safe",
+   "severity": "wrong",
+   "term": "mcp",
+   "pattern": "\\bmcp\\b[^.]{0,50}\\b(?:is|are|makes? (?:it|them)|so it's|so they're|means it's)\\s+(?:secure|safe|sandboxed|vetted|trusted)\\b",
+   "why": "MCP is a connection standard. Each server is code that acts with your access; the standard doesn't vet it.",
+   "better": "Review each MCP server like a dependency and give it least access.",
+   "flag": [
+    "MCP is secure because it's a standard.",
+    "The MCP server is safe, it's from the marketplace",
+    "Using MCP makes it secure."
+   ],
+   "ok": [
+    "MCP is a standard for connecting tools.",
+    "Review the MCP server before you install it; it is not sandboxed by default.",
+    "Using MCP doesn't make it secure."
+   ]
+  },
+  {
+   "id": "fine-tune-facts",
+   "severity": "check",
+   "term": "fine-tuning",
+   "pattern": "\\bfine[- ]?tun\\w*[^.]{0,60}\\b(?:on|with|to (?:learn|know|teach|add))\\b[^.]{0,30}\\b(?:our|the|company|internal|latest)?\\s*(?:docs|documents|documentation|knowledge base|wiki|policies|facts|faqs?)\\b",
+   "why": "Fine-tuning changes behaviour; it's a poor way to load facts that change, and it can't cite them.",
+   "better": "Use RAG to answer from documents; fine-tune for format or tone once prompts and evals have run out.",
+   "flag": [
+    "We'll fine-tune it on our docs so it knows the policies.",
+    "Fine-tuning the model with the latest policies",
+    "fine tune it to learn our wiki"
+   ],
+   "ok": [
+    "We'll fine-tune it on 500 labelled tickets to get the reply format right.",
+    "We use RAG over our docs.",
+    "Don't fine-tune to add facts that change; retrieve them."
+   ]
+  },
+  {
+   "id": "no-hallucination",
+   "severity": "wrong",
+   "term": "hallucination",
+   "pattern": "\\b(?:hallucination[- ]free|never hallucinates?|zero hallucinations?|no (?:more )?hallucinations?|eliminates? (?:all )?hallucinations?|100% accurate|always accurate|never (?:makes things up|wrong))\\b",
+   "why": "No current technique removes hallucination; it can only be reduced and caught.",
+   "better": "Say what reduces it (grounding, RAG, checks) and how errors are caught.",
+   "flag": [
+    "Our assistant is hallucination-free.",
+    "RAG means no more hallucinations.",
+    "It is 100% accurate on invoices."
+   ],
+   "ok": [
+    "Grounding reduces hallucinations.",
+    "We measured 3 hallucinations in 200 answers.",
+    "Never call the assistant hallucination-free."
+   ]
+  },
+  {
+   "id": "rag-cures",
+   "severity": "wrong",
+   "term": "rag",
+   "pattern": "\\b(?:rag|retrieval)\\b[^.]{0,40}\\b(?:eliminates?|prevents?|stops?|guarantees? no|solves?)\\b[^.]{0,15}hallucinat\\w*",
+   "why": "RAG reduces guessing only when retrieval finds the right passage, and the model can still misread it.",
+   "better": "Say 'reduces', and measure retrieval and answers separately.",
+   "flag": [
+    "RAG eliminates hallucinations.",
+    "Retrieval prevents hallucinating."
+   ],
+   "ok": [
+    "RAG reduces hallucinations when retrieval works.",
+    "We measure retrieval hit rate separately."
+   ]
+  },
+  {
+   "id": "model-knows-current",
+   "severity": "check",
+   "term": "knowledge-cutoff",
+   "pattern": "\\b(?:the model|the ai|the llm|chatgpt|claude|gemini)\\s+(?:knows|is aware of|keeps up with|is up to date (?:on|with))\\s+(?:today'?s|current|the latest|recent|live)\\b",
+   "why": "A model only knows what was in its training data, up to its cutoff, unless a search tool feeds it newer information.",
+   "better": "Say whether it has a search or data tool; otherwise give it the current facts in the prompt.",
+   "flag": [
+    "The model knows the latest rates.",
+    "Claude is up to date on current regulations."
+   ],
+   "ok": [
+    "With web search on, it can look up the latest rates.",
+    "The model's knowledge stops at its cutoff."
+   ]
+  },
+  {
+   "id": "memory-everything",
+   "severity": "check",
+   "term": "memory",
+   "pattern": "\\b(?:it|the model|the ai|the assistant|claude|chatgpt)\\s+(?:remembers|memori[sz]es|recalls)\\s+(?:everything|all (?:of )?(?:(?:our|your|my|past|previous)\\s+){1,2}(?:chats|conversations|messages))",
+   "why": "Apps save chosen notes as memory; the model doesn't keep past chats by itself, and long chats get compacted.",
+   "better": "Say what the app stores and where, and keep important facts in files.",
+   "flag": [
+    "It remembers everything you tell it.",
+    "The assistant recalls all your previous conversations."
+   ],
+   "ok": [
+    "The app saves notes you can review.",
+    "It remembers your name because it's in memory."
+   ]
+  },
+  {
+   "id": "benchmark-proves",
+   "severity": "check",
+   "term": "benchmark",
+   "pattern": "\\b(?:benchmarks?|leaderboard)\\b[^.]{0,40}\\b(?:proves?|guarantees?|means it will|so it will)\\b",
+   "why": "A benchmark compares models on a public test; it doesn't show the model works on your task.",
+   "better": "Run your own eval on your own cases before deciding.",
+   "flag": [
+    "Top of the leaderboard, so it will handle our claims.",
+    "The benchmark proves it's best for us."
+   ],
+   "ok": [
+    "It scores well on the benchmark; our eval says 41 of 50.",
+    "Benchmarks are useful for shortlisting."
+   ]
+  },
+  {
+   "id": "moe-memory",
+   "severity": "wrong",
+   "term": "mixture-of-experts",
+   "pattern": "\\b(?:moe|mixture[- ]of[- ]experts)\\b[^.]{0,60}\\b(?:less|lower|smaller|fewer)\\s+(?:memory|ram|vram|gpu memory)\\b",
+   "why": "Mixture of experts saves computing per token, but all experts must still be loaded.",
+   "better": "Say it costs less compute per token; size memory for the full model.",
+   "flag": [
+    "It's a mixture of experts, so it needs less memory.",
+    "MoE models use less GPU memory."
+   ],
+   "ok": [
+    "MoE models use less compute per token.",
+    "MoE still needs memory for every expert."
+   ]
+  },
+  {
+   "id": "quantize-free",
+   "severity": "check",
+   "term": "quantization",
+   "pattern": "\\bquanti[sz]\\w*[^.]{0,50}\\b(?:no|without|zero|lossless|no loss of)\\s*(?:quality|accuracy|loss|downside)",
+   "why": "Quantization usually costs some quality; how much depends on the model and the level.",
+   "better": "Say the level and the measured quality change on your task.",
+   "flag": [
+    "Quantized to 4-bit with no quality loss.",
+    "quantization without accuracy loss"
+   ],
+   "ok": [
+    "Quantized to 4-bit; our eval dropped from 44 to 42 of 50."
+   ]
+  },
+  {
+   "id": "reasoning-faithful",
+   "severity": "check",
+   "term": "reasoning",
+   "pattern": "\\b(?:reasoning|thinking|chain[- ]of[- ]thought)\\b[^.]{0,40}\\b(?:shows?|reveals?|tells? (?:us|you))\\s+(?:exactly\\s+)?(?:how|why|what) (?:it|the model) (?:thinks|thought|decided|really)",
+   "why": "Visible reasoning is a trace or summary, not a guaranteed account of how the model reached its answer.",
+   "better": "Treat the reasoning as a hint; check the answer against evidence.",
+   "flag": [
+    "The thinking shows exactly how it decided.",
+    "Chain of thought reveals why the model decided."
+   ],
+   "ok": [
+    "The reasoning helps us spot where it went wrong."
+   ]
+  },
+  {
+   "id": "system-prompt-security",
+   "severity": "wrong",
+   "term": "system-prompt",
+   "pattern": "\\bsystem prompt\\b[^.]{0,40}\\b(?:prevents?|stops?|blocks?|protects? against|makes? it immune to)\\b[^.]{0,20}\\b(?:injection|jailbreaks?|attacks?|leaks?)",
+   "why": "Instructions can be overridden by users or injected text; they aren't a security control.",
+   "better": "Enforce limits in code and permissions; treat the system prompt as guidance.",
+   "flag": [
+    "The system prompt prevents prompt injection.",
+    "Our system prompt blocks jailbreaks."
+   ],
+   "ok": [
+    "The system prompt sets the tone; permissions block risky actions."
+   ]
+  },
+  {
+   "id": "injection-solved",
+   "severity": "wrong",
+   "term": "prompt-injection",
+   "pattern": "\\b(?:prompt )?injection\\b[^.]{0,30}\\b(?:is|has been|was)\\s+(?:solved|fixed|no longer (?:a )?(?:problem|risk|issue))",
+   "why": "Prompt injection has no complete fix; it's managed by limiting what an agent can do.",
+   "better": "Name the controls: least access, approval for risky actions, treating tool output as data.",
+   "flag": [
+    "Prompt injection is solved in the new model.",
+    "Injection is no longer a risk."
+   ],
+   "ok": [
+    "Prompt injection is still open; we limit access."
+   ]
+  },
+  {
+   "id": "token-word",
+   "severity": "check",
+   "term": "token",
+   "pattern": "\\btokens?\\s+(?:=|equals?|is the same as|are the same as|means|are just)\\s+(?:a\\s+|one\\s+)?words?\\b|\\bone token per word\\b|\\b1 token = 1 word\\b",
+   "why": "Tokens are pieces of words; English runs about 100 tokens per 75 words and splits vary by model.",
+   "better": "Count tokens with the provider's counter, or estimate about 1.3 tokens per English word.",
+   "flag": [
+    "A token is the same as a word.",
+    "Assume one token per word.",
+    "tokens = words"
+   ],
+   "ok": [
+    "A token is often part of a word."
+   ]
+  },
+  {
+   "id": "embeddings-safe",
+   "severity": "wrong",
+   "term": "embedding",
+   "pattern": "\\bembeddings?\\b[^.]{0,50}\\b(?:anonymi[sz]\\w*|encrypt\\w*|can'?t be reversed|cannot be reversed|irreversible|safe to share|not personal data|no pii)\\b",
+   "why": "Research has rebuilt much of the original text from embeddings, so they carry the same sensitivity.",
+   "better": "Classify and protect embeddings like the source text.",
+   "flag": [
+    "Embeddings are anonymized, so we can share them.",
+    "Embeddings can't be reversed, so no PII risk."
+   ],
+   "ok": [
+    "Embeddings are classified like the source text."
+   ],
+   "negation_is_claim": true
+  },
+  {
+   "id": "sandbox-safe",
+   "severity": "check",
+   "term": "sandbox",
+   "pattern": "\\bsandbox(?:ed)?\\b[^.]{0,40}\\b(?:completely|totally|fully|100%)\\s+(?:safe|secure|isolated)",
+   "why": "A sandbox is only as safe as its openings: mounted folders, network hosts, credentials.",
+   "better": "List what the sandbox can still reach.",
+   "flag": [
+    "It runs in a sandbox, so it's completely safe."
+   ],
+   "ok": [
+    "The sandbox can reach only the project folder and the package mirror."
+   ]
+  },
+  {
+   "id": "time-horizon-replace",
+   "severity": "check",
+   "term": "time-horizon",
+   "pattern": "\\btime horizon\\b[^.]{0,60}\\b(?:means it can (?:do|replace)|can replace|replaces?)\\b",
+   "why": "METR's time horizon is a 50% success rate on mostly software tasks, not a measure of replacing a job.",
+   "better": "Say the success rate and task type, and test on your own work.",
+   "flag": [
+    "A two-hour time horizon means it can replace a two-hour job."
+   ],
+   "ok": [
+    "Its 50% time horizon is about two hours on software tasks."
+   ]
+  },
+  {
+   "id": "agi-here",
+   "severity": "check",
+   "term": "agi",
+   "pattern": "\\bagi\\b[^.]{0,20}\\b(?:is here|has arrived|has been achieved|was achieved|is already)\\b",
+   "why": "There's no agreed definition or test for AGI.",
+   "better": "Say which capability you mean and how it was measured.",
+   "flag": [
+    "AGI is here.",
+    "AGI has been achieved internally."
+   ],
+   "ok": [
+    "People disagree on what AGI means."
+   ]
+  }
+ ]
+}
