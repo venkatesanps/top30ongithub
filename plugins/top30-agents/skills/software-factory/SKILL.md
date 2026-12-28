@@ -83,10 +83,13 @@ copy that judges is the base branch's: run it in CI (step 5), never the copy on 
 Copy `templates/risk-label.yml` to `.github/workflows/`, set `SORTER` to where `risk.py` lives,
 merge it, then open a test pull request and check that it gets a `risk:` label and a run summary.
 It uses `pull_request` (GitHub blocks `pull_request_target` in public repos by default), reads the
-sorter with `git show BASE_SHA:path` so a pull request can't edit its own judge, runs no pull
-request code, and swaps the old label when a pull request grows. The label is advice until
-something acts on it: CODEOWNERS on the high paths and branch rules that require review, or a
-merge bot that only touches `risk:low`.
+sorter with `git show BASE_SHA:path` so a pull request can't swap in its own `risk.py`, runs no
+pull request code, and swaps the old label when a pull request grows. Know the hole: with
+`pull_request` the workflow file itself comes from the pull request, so a pull request that edits
+the workflow or its flags can label itself low, and anyone with write access can set a label by
+hand. So the label is advice until something closes that: a code owner must approve changes to
+`.github/` and the sorter (branch rules plus CODEOWNERS), and any merge bot re-runs the base
+branch's `risk.py` itself instead of trusting the label.
 
 ## 6. Ship with the card
 
@@ -99,9 +102,14 @@ a person review high-risk work; low-risk work still gets the card.
 
 ```bash
 python3 $S/loop.py run --rounds 3 \
-  --build 'claude -p "$(cat order.md) Last failure: $(cat "$FACTORY_NOTES")"' \
-  --prove 'bash scripts/prove.sh tests/test_cart.py'
+  --build 'claude -p "$(cat order.md) Last failure: $(cat "$FACTORY_NOTES")" \
+             --permission-mode acceptEdits --allowedTools "Read,Grep,Glob,Bash(python3 -m unittest *)"' \
+  --prove "bash $S/prove.sh tests/test_cart.py"
 ```
+
+Print mode (`-p`) denies any tool call nothing approves, so without the permission flags the agent
+edits nothing and the loop stops at round 2 as stuck. Grant edits and the test command only; run it
+in the job's worktree, never your main copy.
 
 Expect `ready for a person`, `stuck: same problem as round N`, or `stop: out of rounds`, with
 the last failure. The brake compares failing test names and error types, so the same failure with

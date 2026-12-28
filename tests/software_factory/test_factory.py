@@ -312,6 +312,10 @@ def test_loop(tmp):
     ok(a != b and loop.failure_key(a) == loop.failure_key(b), "same failure, different time and paths: same key")
     c = a.replace("test_total (tests.test_cart.T.test_total)", "test_tax (tests.test_cart.T.test_tax)")
     ok(loop.failure_key(a) != loop.failure_key(c), "a different failing test: a different key")
+    old_a = "FAIL: test_a (tests.test_cart.T)\nAssertionError: x\n"
+    old_b = "FAIL: test_b (tests.test_cart.T)\nAssertionError: x\n"
+    ok(loop.failure_key(old_a) != loop.failure_key(old_b), "Python 3.10-style ids keep the test name")
+    ok("tests.test_cart.T.test_a" in loop.failure_key(old_a), "old and new unittest ids read the same way")
     py = "FAILED tests/test_cart.py::test_total - assert 6 == 5\n1 failed in 0.02s\n"
     ok("tests/test_cart.py::test_total" in loop.failure_key(py), "pytest test ids are read")
 

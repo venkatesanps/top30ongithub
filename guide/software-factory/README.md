@@ -37,8 +37,9 @@ scripts, not the ones on the pages.
    and the logs must not land in the repo. *top30:* `software-factory` (`prove.sh`).
 4. **Ship.** A pull request with a short card (what, why, proof, risk, not checked, undo), a
    second reviewer, and a risk label that decides whether a person must look. *Make it real:* the
-   label only means something when the base branch's copy of the sorter writes it, in CI, and
-   branch rules act on it. *top30:* `software-factory` (`risk.py`, `templates/risk-label.yml`),
+   label only means something when the base branch's copy of the sorter writes it, in CI, a person
+   must approve changes to the workflow and the sorter, and anything that merges on its own re-runs
+   the sorter rather than trusting the label. *top30:* `software-factory` (`risk.py`, `templates/risk-label.yml`),
    the kit's [branch rulesets](../../.github/rulesets/), `code-reviewer`.
 
 Around the stations: a **repair loop** (`loop.py`: three rounds, stop on the same problem twice),
@@ -82,7 +83,7 @@ only. The second rule wins: copy `.env.test`.
 | Harvard: agents raise output a lot | Chen and Stratton working paper, Nov 2026 revision, as reported ([BERI](https://www.beri.net/article/harvard-jellyfish-study-ai-coding-agents-code-review-bottleneck-output-employment-engineering-org-design)) | overstated: pull requests +35.7%, but resolved issues +13.7% is only borderline and the +44% in lines of code isn't clearly significant; an earlier version found no significant rise in finished work. Review is the bottleneck |
 | AI-written changes merge far less often | LinearB 2026 benchmarks, 8.1M pull requests ([LinearB](https://linearb.io/engineering-benchmarks/)) | true: 32.7% vs 84.4% accepted within 30 days; correlation, not cause |
 | `claude --worktree` gives each job its own copy | Claude Code docs ([Claude Code](https://code.claude.com/docs/en/worktrees)) | true; `.worktreeinclude` copies only git-ignored files it lists |
-| Let a bot label and merge from CI | GitHub docs on `pull_request_target` ([GitHub](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)) | use `pull_request` and read the sorter from the base branch; GitHub blocks `pull_request_target` in public repos by default, and checking out pull request code there is the classic "pwn request" |
+| Let a bot label and merge from CI | GitHub docs on `pull_request_target` ([GitHub](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)) | use `pull_request` and read the sorter from the base branch; GitHub blocks `pull_request_target` in public repos by default, and checking out pull request code there is the classic "pwn request". With `pull_request` the workflow file comes from the pull request, so a code owner must approve workflow changes |
 | The cost chart: $23.33 vs $51.00 per merged change | ($180 + $450) / 27 and ($60 + $450) / 10 (design) | true; AI per merged change is about the same ($6.67 vs $6.00), people's time is the difference |
 
 ## Make one real
@@ -119,7 +120,9 @@ Yes. Compare which tests fail and with what error, not the raw text, or the brak
 <details><summary>The risk workflow runs the sorter from the pull request's own branch. What can go wrong?</summary>
 
 The agent can edit the sorter in the same pull request and label its own change low. Read the
-sorter from the base branch, and treat changes to it as high.
+sorter from the base branch, and treat changes to it as high. That still leaves the workflow file,
+which comes from the pull request: make a person approve changes to it, and have any merge bot
+re-run the base sorter itself.
 </details>
 
 ## Sources

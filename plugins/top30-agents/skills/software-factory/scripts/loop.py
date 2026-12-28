@@ -44,8 +44,11 @@ def failure_key(text):
     """What makes two failures 'the same problem': failing test ids plus error types."""
     ids = set()
     for m in TEST_ID.finditer(text):
-        name, qualified, pytest_id, go_id = m.groups()
-        ids.add(qualified or pytest_id or go_id or name)
+        name, where, pytest_id, go_id = m.groups()
+        if name:  # unittest: "test_x (mod.Class.test_x)" on 3.11+, "test_x (mod.Class)" before
+            ids.add(where if where.endswith("." + name) else f"{where}.{name}")
+        else:
+            ids.add(pytest_id or go_id)
     excs = sorted(set(EXC.findall(text)))
     refused = [normalize(r).strip() for r in REFUSED.findall(text)]
     if ids or excs:

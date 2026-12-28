@@ -1,9 +1,10 @@
 name: Risk label
 
 # Labels each pull request risk:low, risk:medium or risk:high with the software-factory skill's
-# risk.py, read from the BASE branch so a pull request can't change the rules it is judged by.
-# No code from the pull request runs: risk.py only reads git. Not a required check: the label is
-# advice until a ruleset or CODEOWNERS acts on it (see .github/rulesets/). Template and notes:
+# risk.py, read from the BASE branch so a pull request can't swap in its own sorter. No code from
+# the pull request runs: risk.py only reads git. This file comes from the pull request, so a pull
+# request that edits it (always high by the sorter) can label itself; not a required check, and
+# advice until a ruleset or CODEOWNERS makes a person approve .github/ (see .github/rulesets/). Template and notes:
 # plugins/top30-agents/skills/software-factory/templates/risk-label.yml
 
 on:

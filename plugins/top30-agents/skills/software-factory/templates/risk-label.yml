@@ -1,15 +1,18 @@
 name: Risk label
 
 # Labels each pull request risk:low, risk:medium or risk:high with risk.py. The sorter is read
-# from the BASE branch (git show BASE_SHA:path), so a pull request can't change the rules it is
-# judged by, and no code from the pull request runs: risk.py only reads git.
+# from the BASE branch (git show BASE_SHA:path), so a pull request can't swap in its own risk.py,
+# and no code from the pull request runs: risk.py only reads git. This workflow file itself comes
+# from the pull request, though: a pull request that edits it can label itself low, and anyone
+# with write access can set a label by hand.
 #
 # Uses pull_request, not pull_request_target (GitHub blocks pull_request_target in public repos
 # by default). A pull request from a fork gets a read-only token, so it is not labelled; the
 # level is still written to the run summary.
 #
-# The label is advice until something acts on it: branch rules, CODEOWNERS on the high paths,
-# or a merge bot that only merges risk:low. Copy this to .github/workflows/risk-label.yml and set
+# The label is advice until something closes that: a code owner must approve changes to .github/
+# and the sorter, and a merge bot re-runs the base branch's risk.py itself rather than trusting
+# the label. Copy this to .github/workflows/risk-label.yml and set
 # SORTER to where risk.py lives in your repo.
 
 on:
