@@ -60,7 +60,7 @@ def mask(text):
 def rows(path, need):
     if not path.is_file():
         return []
-    with path.open(newline="") as f:
+    with path.open(newline="", encoding="utf-8-sig") as f:  # Excel adds a BOM
         r = csv.DictReader(f)
         cols = [c.strip() for c in (r.fieldnames or [])]
         bad = [c for c in cols if ACCOUNT_COL.search(c)]

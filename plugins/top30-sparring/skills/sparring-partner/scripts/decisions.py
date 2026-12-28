@@ -15,13 +15,15 @@ then check it later and see how good your pre-mortems and confidence really are.
 Entries are never edited: a second review (--force) is added on top and the earlier one is kept.
 `due` and `review` show your own words first, before you say what happened. `stats` judges the
 decision (--process) and the luck (--outcome) separately, and calls a pattern only once a group
-has 10 or more reviewed decisions.
+has 10 or more reviewed decisions and its gap is bigger than the margin of error (about ±25
+points at 10 decisions).
 
 State lives in ~/.claude/sparring/decisions.json (override with SPARRING_STATE). The script
 only reads and writes that file; it sends nothing anywhere.
 """
 import argparse
 import json
+import math
 import os
 import sys
 from datetime import datetime, timedelta, timezone
@@ -29,6 +31,12 @@ from pathlib import Path
 
 OUTCOME_SCORE = {"good": 1.0, "mixed": 0.5, "bad": 0.0}
 PATTERN_MIN = 10
+
+
+def margin(actual_pct, n):
+    """About a 90% margin, in points, on a hit rate from n decisions (normal approximation)."""
+    p = min(max(actual_pct / 100, 0.05), 0.95)
+    return round(164.5 * math.sqrt(p * (1 - p) / n))
 BANDS = [(0, 59, "50-59"), (60, 69, "60-69"), (70, 79, "70-79"), (80, 89, "80-89"), (90, 100, "90-100")]
 
 
@@ -217,14 +225,16 @@ def compute_stats(decisions):
     out["bands"] = bands
     went_wrong = [d for d in done if d["review"]["happened"]]
     for b in bands:
-        b["pattern"] = b["n"] >= PATTERN_MIN
+        b["margin"] = margin(b["actual"], b["n"])
+        b["pattern"] = b["n"] >= PATTERN_MIN and abs(b["actual"] - b["stated"]) > b["margin"]
     tags = []
     for tag in sorted({t for d in done for t in d.get("tags", [])}):
         ds = [d for d in done if tag in d.get("tags", [])]
         stated = sum(d["confidence"] for d in ds) / len(ds)
         actual = 100 * sum(OUTCOME_SCORE[d["review"]["outcome"]] for d in ds) / len(ds)
-        tags.append({"tag": tag, "n": len(ds), "stated": round(stated), "actual": round(actual),
-                     "pattern": len(ds) >= PATTERN_MIN})
+        m = margin(actual, len(ds))
+        tags.append({"tag": tag, "n": len(ds), "stated": round(stated), "actual": round(actual), "margin": m,
+                     "pattern": len(ds) >= PATTERN_MIN and abs(actual - stated) > m})
     out["tags"] = tags
     judged = [d for d in done if d["review"].get("process")]
     if judged:
@@ -254,17 +264,24 @@ def cmd_stats(a):
     for b in s["bands"]:
         gap = b["actual"] - b["stated"]
         verdict = "about right" if abs(gap) < 10 else ("over-confident" if gap < 0 else "under-confident")
-        if not b["pattern"]:
+        if b["n"] < PATTERN_MIN:
             verdict += f" (only {b['n']}: too few to call it a pattern)"
+        elif not b["pattern"]:
+            verdict += f" (within the ±{b['margin']} point margin at {b['n']}: a hint, not a pattern)"
+        else:
+            verdict += f" (±{b['margin']} points at {b['n']})"
         print(f"  {b['band']:>7}%  n={b['n']:<3} said {b['stated']}%, went well {b['actual']}%  {verdict}")
     real = [t for t in s["tags"] if t["pattern"] and t["actual"] - t["stated"] <= -10]
     if real:
         worst = min(real, key=lambda t: t["actual"] - t["stated"])
         print(f"Pattern: in '{worst['tag']}' you said {worst['stated']}% on average and it went well "
-              f"{worst['actual']}% of the time ({worst['n']} decisions). Rule for next time: lower your "
-              f"confidence there by about {worst['stated'] - worst['actual']} points, or plan for the miss.")
+              f"{worst['actual']}% of the time ({worst['n']} decisions, margin ±{worst['margin']} points, so the gap "
+              f"is bigger than chance). Rule for next time: lower your confidence there by about "
+              f"{worst['stated'] - worst['actual'] - worst['margin']} to {worst['stated'] - worst['actual']} points, "
+              f"or plan for the miss.")
     elif s["tags"]:
-        print(f"By tag: no pattern yet (a tag needs {PATTERN_MIN} reviewed decisions).")
+        print(f"By tag: no pattern yet (a tag needs {PATTERN_MIN} reviewed decisions and a gap bigger than its "
+              "margin of error).")
     if s.get("decision_vs_luck"):
         L = s["decision_vs_luck"]
         print(f"Decision vs luck: sound and it went well {L['sound_good']}, sound but unlucky {L['sound_bad']}, "

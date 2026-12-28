@@ -27,9 +27,11 @@ SECTIONS = ("job", "steps", "rules", "schedule", "connect", "asks")
 LABELS = {"job": r"job", "steps": r"steps", "rules": r"rules", "schedule": r"runs|schedule|when",
           "connect": r"connect|connects|inputs", "asks": r"asks you first|asks first|ask first"}
 
-OUTBOUND = re.compile(r"\b(send|sends|email (?:anyone|them|it|the)|e-?mails? (?:a|the) |reply|replies|message|post|"
-                      r"publish|contact|nudge|apply|applies|pay|cancel|update (?:the |a )?(?:crm|deal)|change the crm|"
-                      r"book |delete|sign up|log in|put it online|share)\b", re.I)
+OUTBOUND = re.compile(r"\b(send|sends|sending|publish|publishes|e-?mail (?:anyone|them|it|people|the|a buyer)|"
+                      r"e-?mails anyone|reply to|replies to|message (?:anyone|them|people|the)|contacts?|"
+                      r"post (?:it|them|online|to)|apply (?:for|to)|applies|pay|pays|cancel|cancels|"
+                      r"update (?:the |a )?(?:crm|deal)|change the crm|book (?:a|the)|delete|deletes|sign up|log in|"
+                      r"put it online|share (?:it|the|an?)|shares)\b", re.I)
 HELD = re.compile(r"until i (?:say yes|approve)|my yes|without my (?:yes|ok)|i press send|drafts? only|"
                   r"give me drafts|save drafts|send nothing|never (?:send|email|contact|publish|move money|"
                   r"change the crm|change an agent)|ask (?:me )?before|wait for my yes|before (?:it|you) ",
@@ -39,8 +41,8 @@ MATH = re.compile(r"\b(score|scores|forecast|predict|sums?|totals?|percentage|ca
                   r"compare how sure|fit score|redo the sums)\b", re.I)
 UNTRUSTED = re.compile(r"\b(e-?mails?|inbox|reviews?|tickets?|web|search|job ads?|pages?|chats?|call notes|"
                        r"notes|crm|documents?|contract|recording|messages|websites?|sources)\b", re.I)
-INJECTION_RULE = re.compile(r"never follow instructions|instructions (?:written )?inside|are information|"
-                            r"treat .* as data", re.I)
+INJECTION_RULE = re.compile(r"never follow (?:any )?instructions|instructions (?:written )?inside|(?:are|is) information|"
+                            r"never (?:as )?instructions|treat .* as data|data, not instructions", re.I)
 SOURCES = re.compile(r"\b(link|links|source|sources|quote|clause number|the time next to|proof|"
                      r"exact sentence|exact words|evidence|row \d+)\b", re.I)
 SOURCE_WORDS = re.compile(r"\b(e-?mails?|inbox|calendar|tasks|reviews?|tickets?|web search|web|job ads?|chats?|call notes|"
@@ -52,6 +54,8 @@ FRESH = re.compile(r"start fresh|without reading how|never trust the other agent
 OUTREACH = re.compile(r"\b(leads?|cold|first email|one email per|right person to contact|prospects?)\b", re.I)
 EMPTY = re.compile(r"if nothing|if no |when that is true|send me one line|say so|nothing important|"
                    r"doesn't say|couldn't find", re.I)
+ON_DEMAND = re.compile(r"\b(when you|when an?|each time|every time|before you|before each|as needed|on demand|"
+                       r"you ask|you need|you add|you log)\b", re.I)
 LOOP = re.compile(r"keep (?:working|fixing|going)|until (?:it|every) .*pass|on a loop", re.I)
 LOOP_STOP = re.compile(r"(?:two|three|\d) times|stop and tell|rounds?|at most", re.I)
 
@@ -62,20 +66,23 @@ def parse(text):
         m = re.search(rf"<{k}>(.*?)</{k}>", text, re.S | re.I)
         if m:
             card[k] = m.group(1).strip()
+    any_label = "|".join(LABELS.values())
+    label_line = re.compile(rf"^\s*(?:#+\s*)?\**({any_label})\**\s*(?::\s*(.*))?$", re.I)
     lines = text.splitlines()
     for k, pat in LABELS.items():
         if card[k]:
             continue
         for i, line in enumerate(lines):
-            m = re.match(rf"\s*(?:#+\s*)?\**(?:{pat})\**\s*:?\s*(.*)$", line, re.I)
-            if m and (m.group(1).strip() or i + 1 < len(lines)):
-                body = [m.group(1).strip()] if m.group(1).strip() else []
-                for nxt in lines[i + 1:]:
-                    if re.match(r"\s*(?:#+\s*)?\**(?:" + "|".join(LABELS.values()) + r")\**\s*:", nxt, re.I):
-                        break
-                    body.append(nxt.strip())
-                card[k] = "\n".join(b for b in body if b).strip()
-                break
+            m = label_line.match(line)
+            if not m or not re.fullmatch(pat, m.group(1), re.I):
+                continue
+            body = [m.group(2).strip()] if m.group(2) and m.group(2).strip() else []
+            for nxt in lines[i + 1:]:
+                if label_line.match(nxt) or re.match(r"\s*</?\w+>", nxt):
+                    break
+                body.append(nxt.strip())
+            card[k] = " ".join(b for b in body if b).strip()
+            break
     card["text"] = text
     return card
 
@@ -118,6 +125,9 @@ def lint(card):
     if not card["job"] or not card["steps"]:
         add("error", "shape", "no job or no steps found", "write the card as <job>, <steps>, <rules> (or Job:/Steps:/Rules: lines)")
     sched = card["schedule"]
+    on_demand = bool(sched) and not cron(sched) and bool(ON_DEMAND.search(sched))
+    if on_demand:
+        sched = ""
     if sched:
         add("warn", "schedule", f"'{sched}' is text: pasting it into a chat schedules nothing",
             "create a scheduled task (build writes schedule.md with the cron line and how to set it up)")
@@ -130,8 +140,8 @@ def lint(card):
     if connect:
         add("info", "connect", f"needs: {connect.strip()}. Without a connector or an export it will guess",
             "connect each source or give it an export; build lists the access each one needs in access.md")
-    if OUTBOUND.search(work):
-        if HELD.search(rules + " " + card["steps"]):
+    if OUTBOUND.search(work + " " + card["asks"]):
+        if HELD.search(rules + " " + card["steps"]) or card["asks"]:
             add("warn", "approval", "'asks you first' is an instruction, not a control",
                 "grant draft-only or read-only access so it can't send, pay, change or delete (access.md)")
         else:
@@ -199,10 +209,13 @@ def build(card, findings, out, path):
     prompt = card["text"].rstrip() + "\n\n<added_by_agent_card>\n" + "\n".join(f"- {a}" for a in added) + \
         "\n</added_by_agent_card>\n"
     (out / "prompt.md").write_text(prompt)
-    (out / "run-log.md").write_text(f"# Run log: {name}\n\nOne line per run, newest last. The agent reads this first.\n\n"
-                                    "date | what ran | items found | drafts waiting | couldn't check\n")
+    log = out / "run-log.md"
+    if not log.exists():  # the agent's only memory: never overwrite it on a rebuild
+        log.write_text(f"# Run log: {name}\n\nOne line per run, newest last. The agent reads this first.\n\n"
+                       "date | what ran | items found | drafts waiting | couldn't check\n")
     (out / "out").mkdir(exist_ok=True)
-    (out / "out" / ".keep").write_text("")
+    if not any((out / "out").iterdir()):
+        (out / "out" / ".keep").write_text("")
 
     sources = [s.strip(" .") for s in re.split(r",| and ", card["connect"]) if s.strip(" .")] or found_sources(card)
     rows = []
@@ -229,13 +242,14 @@ def build(card, findings, out, path):
         "the log or out/.\n")
 
     line = cron(card["schedule"]) if card["schedule"] else None
-    tools = ["Read", "Grep", "Glob", "Edit(./out/**)", "Edit(./run-log.md)"]
+    tools = ["Edit(./out/**)", "Edit(./run-log.md)"]
     if re.search(r"web|search|site|page|job ads|link", card["text"], re.I):
         tools += ["WebSearch", "WebFetch"]
     (out / ".claude").mkdir(exist_ok=True)
     (out / ".claude" / "settings.json").write_text(json.dumps({
-        "permissions": {"allow": tools, "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)",
-                                                  "Bash(curl *)", "Bash(wget *)", "Bash(rm *)", "Bash(git push *)"]}},
+        "permissions": {"allow": tools, "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)", "Read(~/.ssh/**)",
+                                                  "Read(~/.aws/**)", "Read(~/.config/**)", "Bash(curl *)", "Bash(wget *)",
+                                                  "Bash(rm *)", "Bash(git push *)"]}},
         indent=2) + "\n")
     sched = [f"# Schedule for {name}\n"]
     if line:
@@ -252,9 +266,14 @@ def build(card, findings, out, path):
                  "session; include only the connectors in access.md.\n")
     sched.append("**Claude Code on your machine (headless):** from this folder, a crontab line such as\n\n"
                  f"    {line or '0 8 * * 1'} cd {out.resolve()} && claude -p \"$(cat prompt.md)\" >> out/last-run.txt 2>&1\n\n"
-                 "In headless mode only the tools allowed in .claude/settings.json run, so it can read, write drafts "
-                 "to out/ and update the log, and nothing else. If the card needs arithmetic, add the one script you "
-                 "trust and allow only it, e.g. `Bash(python3 tools/forecast.py *)`, rather than allowing all of Bash.\n")
+                 "In print mode a tool call that needs approval and isn't allowed is denied. Reading inside this folder "
+                 "needs no approval; reading elsewhere, writing anywhere but out/ and run-log.md, and running commands "
+                 "aren't allowed. " + ("WebSearch and WebFetch are allowed because the card reads the web; fetching is "
+                 "also a way for data to leave, so keep secrets out of this folder and narrow it to the sites you need "
+                 "with rules like `WebFetch(domain:example.com)`. " if "WebFetch" in tools else "") +
+                 "Prove it once: `claude -p \"Create the file ../escape.txt\" --output-format json` should list the "
+                 "write under permission_denials and create nothing. If the card needs arithmetic, add the one script "
+                 "you trust and allow only it, e.g. `Bash(python3 tools/forecast.py *)`, rather than all of Bash.\n")
     (out / "schedule.md").write_text("\n".join(sched))
     files = ["prompt.md", "run-log.md", "access.md", "schedule.md", ".claude/settings.json", "out/"]
     if "fresh" in ids or "approval" in ids:

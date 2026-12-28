@@ -55,14 +55,16 @@ only, an exported file instead of a bank login), never send, pay, delete or edit
 table, not the prompt, is what stops an agent. Then `schedule.md`: a Claude scheduled task that
 runs prompt.md (one Claude creates may start in Auto, using tools without asking: tell the user
 they can switch it to Manual), Claude Code's `/schedule` in the cloud, or a crontab line for
-`claude -p` in the folder, where only the tools in
-`.claude/settings.json` run (read, write drafts to out/, update the log). Expect `card.py cron
-"<phrase>"` to print the cron line; check the user's timezone before setting it up.
+`claude -p` in the folder, where a call that needs approval and isn't allowed by
+`.claude/settings.json` is denied: it can read the folder, write drafts to out/ and update the
+log, and fetch the web only if the card needs it (say that fetching is a way data can leave).
+Expect `card.py cron "<phrase>"` to print the cron line; check the user's timezone before
+setting it up, and have them run the one-line denial check in schedule.md.
 
 ## 4. Run once by hand, then check separately
 
 Run it once while the user watches, read `out/` and `run-log.md` together, and confirm nothing
-left the folder. If there's a `checker.md`, run it as its own session afterwards, never in the
+was sent, posted or changed outside the folder. If there's a `checker.md`, run it as its own session afterwards, never in the
 chat that made the work; it writes `out/CHECK.md` with pass, fix or hold per item. Verify the
 log has one new line per run before trusting the schedule.
 
@@ -74,7 +76,7 @@ script (for cash, top30-finance's `cash-forecast`) and allow only that script in
 | Symptom | Fix |
 |---|---|
 | `shape` error | Wrap the parts as `<job>`, `<steps>`, `<rules>`, or use `Job:` / `Steps:` / `Rules:` lines |
-| `schedule-unread` | Write the schedule as "Mondays at 8 am", "Weekdays at 7:30 am" or "First day of the month" |
+| `schedule-unread` | For an on-demand card say so ("When you ask..."); otherwise write the schedule as "Mondays at 8 am", "Weekdays at 7:30 am" or "First day of the month" |
 | Headless run stops at a tool | It needs a tool settings.json doesn't allow; add only that tool, never all of Bash |
 | The agent repeats last week's items | It didn't read run-log.md first; check prompt.md kept the added block |
 | A draft went out anyway | The connection had send rights; take them away in the app, then check access.md |

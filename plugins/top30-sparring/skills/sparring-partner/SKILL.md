@@ -88,7 +88,8 @@ $D add "<decision in one line>" --chose "<option>" --confidence 70 \
 - `$D stats` shows how often they were right at each confidence level (Brier score) and how
   many failures were ones the pre-mortem predicted. Low "predicted" means the pre-mortems
   are missing the real risks; say so. It names a pattern (a tag where they're over-confident,
-  with a rule for next time) only once that tag has 10 reviewed decisions, and splits decision
+  with a rule for next time) only once that tag has 10 reviewed decisions and a gap bigger
+  than its margin of error (about ±25 points at 10), and splits decision
   from luck: "poor but lucky" ones are the ones to talk through.
 
 State is a local JSON file (`~/.claude/sparring/decisions.json`, or `SPARRING_STATE`). The

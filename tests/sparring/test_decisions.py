@@ -117,11 +117,21 @@ def main():
             run2("review", str(i), "--outcome", outcome, "--process", "poor" if i in (3, 4) else "sound")
         r = run2("stats")
         check("Pattern: in 'estimates' you said 80%" in r.stdout and "went well 42%" in r.stdout
-              and "lower your confidence there by about 38 points" in r.stdout, "pattern named after 12 reviews in one tag")
+              and "margin ±23 points" in r.stdout and "by about 15 to 38 points" in r.stdout,
+              "pattern named after 12 reviews in one tag, with its margin")
         check("poor but lucky 2" in r.stdout and "outcome hid the process" in r.stdout, "decision vs luck split")
         s = json.loads(run2("stats", "--json").stdout)
         vend = next(t for t in s["tags"] if t["tag"] == "vendors")
         check(vend["n"] == 1 and vend["pattern"] is False, "a tag with one decision is never a pattern")
+        # ten decisions with a gap inside the margin: a hint, not a pattern
+        state.unlink()
+        for i in range(10):
+            run2("add", f"Hire {i}", "--confidence", "70", "--tag", "hiring", "--expect", "stays a year")
+        for i in range(1, 11):
+            run2("review", str(i), "--outcome", "good" if i <= 6 else "bad")
+        r3 = run2("stats")
+        check("Pattern:" not in r3.stdout and "a hint, not a pattern" in r3.stdout,
+              "10 decisions, said 70% and right 60%: inside the margin, so no pattern")
         check("too few to call it a pattern" not in r.stdout.split("80-89%")[1].split("\n")[0],
               "the 80-89 band has 13 reviews, enough to call")
 
