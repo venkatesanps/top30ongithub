@@ -1,6 +1,6 @@
 {
   "name": "top30-sparring",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "sparring-partner: the role prompts from the 'Claude can do all of this' post as one skill - hard mentor, case against a decision, A-vs-B decision, hard-conversation rehearsal and a questioning sounding board - plus a decision log that scores your predictions later; ai-or-not: whether AI should do a task at all (automate, spot-check, draft, critic or do it yourself) with the reason and the check, and a CSV triage of your task list; and a fresh-context devils-advocate agent.",
   "author": {
     "name": "venkatesanps"

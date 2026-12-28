@@ -85,6 +85,46 @@ def main():
         check(r.returncode != 0 and "not valid JSON" in r.stderr, "corrupt state reported, not overwritten")
         check(state.read_text() == "{not json", "corrupt state left untouched")
 
+    # journal features: own words first, entries never overwritten, decision vs luck, patterns need 10
+    with tempfile.TemporaryDirectory() as tmp:
+        state = Path(tmp) / "decisions.json"
+
+        def run2(*args, at="2027-01-01T09:00:00+00:00"):
+            env = {k: v for k, v in os.environ.items() if not k.startswith("SPARRING")}
+            env.update(SPARRING_STATE=str(state), SPARRING_NOW=at)
+            return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True, env=env)
+
+        r = run2("add", "Pick the analytics vendor", "--chose", "Vendor B", "--confidence", "80",
+                 "--rejected", "Vendor A", "--rejected", "build it", "--why", "faster to start",
+                 "--expect", "live by March 31 under budget", "--risk", "integration slips", "--tag", "vendors")
+        check(r.returncode == 0 and "turned down: Vendor A; build it" in r.stdout and "expect: live by March" in r.stdout,
+              "add records what was turned down and what you expect")
+        r = run2("add", "No expectation", "--confidence", "60")
+        check("no --expect" in r.stdout, "add warns when there's no expectation to check against")
+        r = run2("due", at="2027-02-15T09:00:00+00:00")
+        check("you wrote on 2027-01-01" in r.stdout and "expected: live by March 31" in r.stdout
+              and "why: faster to start" in r.stdout, "due shows your own words first")
+        r = run2("review", "1", "--outcome", "bad", "--process", "sound", "--note", "vendor folded")
+        check(r.returncode == 0 and r.stdout.startswith("#1  you wrote on"), "review shows your words before recording")
+        r = run2("review", "1", "--outcome", "mixed", "--process", "sound", "--force")
+        d = json.loads(run2("show", "1").stdout)
+        check(d["review"]["outcome"] == "mixed" and d["earlier_reviews"][0]["outcome"] == "bad"
+              and d["decision"] == "Pick the analytics vendor", "a second review is added; the first is kept")
+        for i in range(12):
+            run2("add", f"Estimate {i}", "--confidence", "80", "--tag", "estimates", "--expect", "done in 2 weeks")
+        for i in range(3, 15):
+            outcome = "good" if i < 8 else "bad"
+            run2("review", str(i), "--outcome", outcome, "--process", "poor" if i in (3, 4) else "sound")
+        r = run2("stats")
+        check("Pattern: in 'estimates' you said 80%" in r.stdout and "went well 42%" in r.stdout
+              and "lower your confidence there by about 38 points" in r.stdout, "pattern named after 12 reviews in one tag")
+        check("poor but lucky 2" in r.stdout and "outcome hid the process" in r.stdout, "decision vs luck split")
+        s = json.loads(run2("stats", "--json").stdout)
+        vend = next(t for t in s["tags"] if t["tag"] == "vendors")
+        check(vend["n"] == 1 and vend["pattern"] is False, "a tag with one decision is never a pattern")
+        check("too few to call it a pattern" not in r.stdout.split("80-89%")[1].split("\n")[0],
+              "the 80-89 band has 13 reviews, enough to call")
+
     print(f"\n{'All passed' if not failures else f'{len(failures)} failed'}")
     sys.exit(1 if failures else 0)
 

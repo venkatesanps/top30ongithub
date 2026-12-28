@@ -3,12 +3,19 @@
 then check it later and see how good your pre-mortems and confidence really are.
 
   decisions.py add "<decision>" --chose "<option>" --confidence 70 \
+      [--rejected "<option turned down>"]... [--why "..."] [--expect "<what happens, by when>"] \
       [--risk "..."]... [--kill "..."] [--review-in 30] [--tag work]
   decisions.py list [--open]
   decisions.py due
   decisions.py show <id>
-  decisions.py review <id> --outcome good|mixed|bad [--happened 2 | --happened "new risk"] [--note "..."]
+  decisions.py review <id> --outcome good|mixed|bad [--process sound|poor]
+      [--happened 2 | --happened "new risk"] [--note "..."]
   decisions.py stats [--json]
+
+Entries are never edited: a second review (--force) is added on top and the earlier one is kept.
+`due` and `review` show your own words first, before you say what happened. `stats` judges the
+decision (--process) and the luck (--outcome) separately, and calls a pattern only once a group
+has 10 or more reviewed decisions.
 
 State lives in ~/.claude/sparring/decisions.json (override with SPARRING_STATE). The script
 only reads and writes that file; it sends nothing anywhere.
@@ -21,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 OUTCOME_SCORE = {"good": 1.0, "mixed": 0.5, "bad": 0.0}
+PATTERN_MIN = 10
 BANDS = [(0, 59, "50-59"), (60, 69, "60-69"), (70, 79, "70-79"), (80, 89, "80-89"), (90, 100, "90-100")]
 
 
@@ -76,6 +84,9 @@ def cmd_add(a):
         "confidence": a.confidence,
         "risks": [r.strip() for r in a.risk if r.strip()],
         "kill": (a.kill or "").strip(),
+        "rejected": [r.strip() for r in a.rejected if r.strip()],
+        "why": (a.why or "").strip(),
+        "expect": (a.expect or "").strip(),
         "tags": a.tag,
         "created": t.isoformat(),
         "review_on": (t + timedelta(days=a.review_in)).isoformat(),
@@ -91,9 +102,31 @@ def cmd_add(a):
         print(f"  risk {i}: {r}")
     if d["kill"]:
         print(f"  stop if: {d['kill']}")
+    if d["rejected"]:
+        print(f"  turned down: {'; '.join(d['rejected'])}")
+    if d["expect"]:
+        print(f"  expect: {d['expect']}")
     print(f"  review on {fmt_date(d['review_on'])}")
+    if not d["expect"]:
+        print("  note: no --expect, so at review time it's hard to say what 'right' would have meant.")
     if not d["risks"]:
         print("  note: no risks logged, so this one can't count toward 'predicted by the pre-mortem'.")
+
+
+def own_words(d):
+    """What the user wrote at the time, shown before they say what happened."""
+    lines = [f"#{d['id']}  you wrote on {fmt_date(d['created'])}: {d['decision']}"]
+    if d.get("chose"):
+        lines.append(f"     chose: {d['chose']}, {d['confidence']}% sure")
+    if d.get("rejected"):
+        lines.append(f"     turned down: {'; '.join(d['rejected'])}")
+    if d.get("why"):
+        lines.append(f"     why: {d['why']}")
+    if d.get("expect"):
+        lines.append(f"     expected: {d['expect']}")
+    for i, r in enumerate(d.get("risks", []), 1):
+        lines.append(f"     risk {i}: {r}")
+    return "\n".join(lines)
 
 
 def cmd_list(a):
@@ -117,11 +150,9 @@ def cmd_due(a):
     print(f"{len(due)} decision(s) due for review:")
     for d in due:
         days = (t - datetime.fromisoformat(d["review_on"])).days
-        late = f", {days} day(s) late" if days else ""
-        print(f"#{d['id']}  {d['decision']}  (chose: {d['chose'] or '-'}, {d['confidence']}% sure{late})")
-        for i, r in enumerate(d["risks"], 1):
-            print(f"     risk {i}: {r}")
-    print("Review with: decisions.py review <id> --outcome good|mixed|bad --happened <risk # or text>")
+        print(own_words(d) + (f"\n     ({days} day(s) late for review)" if days else ""))
+    print("Read your own words first, then: decisions.py review <id> --outcome good|mixed|bad "
+          "--process sound|poor --happened <risk # or text>")
 
 
 def cmd_show(a):
@@ -133,7 +164,9 @@ def cmd_review(a):
     st = load()
     d = find(st, a.id)
     if d["review"] and not a.force:
-        sys.exit(f"#{d['id']} was already reviewed ({d['review']['outcome']}). Use --force to redo it.")
+        sys.exit(f"#{d['id']} was already reviewed ({d['review']['outcome']}). Use --force to add a new review "
+                 "(the earlier one is kept).")
+    print(own_words(d))
     happened, predicted = [], None
     for h in a.happened:
         h = h.strip()
@@ -146,8 +179,11 @@ def cmd_review(a):
             happened.append({"risk": None, "text": h})
     if happened:
         predicted = any(x["risk"] for x in happened)
+    if d["review"]:
+        d.setdefault("earlier_reviews", []).append(d["review"])
     d["review"] = {
         "outcome": a.outcome,
+        "process": a.process,
         "happened": happened,
         "predicted": predicted,
         "note": (a.note or "").strip(),
@@ -180,6 +216,23 @@ def compute_stats(decisions):
             bands.append({"band": label, "n": len(ds), "stated": round(stated), "actual": round(actual)})
     out["bands"] = bands
     went_wrong = [d for d in done if d["review"]["happened"]]
+    for b in bands:
+        b["pattern"] = b["n"] >= PATTERN_MIN
+    tags = []
+    for tag in sorted({t for d in done for t in d.get("tags", [])}):
+        ds = [d for d in done if tag in d.get("tags", [])]
+        stated = sum(d["confidence"] for d in ds) / len(ds)
+        actual = 100 * sum(OUTCOME_SCORE[d["review"]["outcome"]] for d in ds) / len(ds)
+        tags.append({"tag": tag, "n": len(ds), "stated": round(stated), "actual": round(actual),
+                     "pattern": len(ds) >= PATTERN_MIN})
+    out["tags"] = tags
+    judged = [d for d in done if d["review"].get("process")]
+    if judged:
+        luck = {"sound_good": 0, "sound_bad": 0, "poor_good": 0, "poor_bad": 0}
+        for d in judged:
+            o = "good" if OUTCOME_SCORE[d["review"]["outcome"]] >= 0.5 else "bad"
+            luck[f"{d['review']['process']}_{o}"] += 1
+        out["decision_vs_luck"] = luck
     out["went_wrong"] = len(went_wrong)
     out["predicted"] = sum(1 for d in went_wrong if d["review"]["predicted"])
     return out
@@ -201,7 +254,23 @@ def cmd_stats(a):
     for b in s["bands"]:
         gap = b["actual"] - b["stated"]
         verdict = "about right" if abs(gap) < 10 else ("over-confident" if gap < 0 else "under-confident")
+        if not b["pattern"]:
+            verdict += f" (only {b['n']}: too few to call it a pattern)"
         print(f"  {b['band']:>7}%  n={b['n']:<3} said {b['stated']}%, went well {b['actual']}%  {verdict}")
+    real = [t for t in s["tags"] if t["pattern"] and t["actual"] - t["stated"] <= -10]
+    if real:
+        worst = min(real, key=lambda t: t["actual"] - t["stated"])
+        print(f"Pattern: in '{worst['tag']}' you said {worst['stated']}% on average and it went well "
+              f"{worst['actual']}% of the time ({worst['n']} decisions). Rule for next time: lower your "
+              f"confidence there by about {worst['stated'] - worst['actual']} points, or plan for the miss.")
+    elif s["tags"]:
+        print(f"By tag: no pattern yet (a tag needs {PATTERN_MIN} reviewed decisions).")
+    if s.get("decision_vs_luck"):
+        L = s["decision_vs_luck"]
+        print(f"Decision vs luck: sound and it went well {L['sound_good']}, sound but unlucky {L['sound_bad']}, "
+              f"poor but lucky {L['poor_good']}, poor and it showed {L['poor_bad']}")
+        if L["poor_good"]:
+            print("  'Poor but lucky' ones are the ones to learn from: the outcome hid the process.")
     if s["went_wrong"]:
         pct = round(100 * s["predicted"] / s["went_wrong"])
         print(f"Pre-mortems: {s['predicted']} of {s['went_wrong']} things that went wrong were predicted ({pct}%)")
@@ -221,6 +290,9 @@ def main(argv=None):
     s.add_argument("--confidence", type=int, default=70, help="50-100: how sure it turns out well")
     s.add_argument("--risk", action="append", default=[], help="a predicted failure mode (repeat)")
     s.add_argument("--kill", help="signal that means stop or rethink")
+    s.add_argument("--rejected", action="append", default=[], help="an option you turned down (repeat)")
+    s.add_argument("--why", help="why you chose it, in one line")
+    s.add_argument("--expect", help="what you expect to happen, and by when")
     s.add_argument("--review-in", type=int, default=30, help="days until review (default 30)")
     s.add_argument("--tag", action="append", default=[])
     s.set_defaults(fn=cmd_add)
@@ -238,6 +310,8 @@ def main(argv=None):
     s = sub.add_parser("review", help="record how it turned out")
     s.add_argument("id")
     s.add_argument("--outcome", required=True, choices=list(OUTCOME_SCORE))
+    s.add_argument("--process", choices=["sound", "poor"],
+                   help="was it a good decision with what you knew then, whatever the outcome")
     s.add_argument("--happened", action="append", default=[],
                    help="risk number that occurred, or text for one that wasn't predicted (repeat)")
     s.add_argument("--note")
