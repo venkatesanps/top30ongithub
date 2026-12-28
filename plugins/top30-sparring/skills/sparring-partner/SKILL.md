@@ -74,16 +74,23 @@ we can check it in a few weeks?" On yes:
 
 ```bash
 $D add "<decision in one line>" --chose "<option>" --confidence 70 \
+   --rejected "<option turned down>" --why "<one line>" --expect "<what happens, by when>" \
    --risk "<failure mode 1>" --risk "<failure mode 2>" --risk "<failure mode 3>" \
-   --kill "<signal that means stop or rethink>" --review-in 30
+   --kill "<signal that means stop or rethink>" --review-in 30 --tag <area, e.g. hiring>
 ```
 
 - `$D due` lists decisions whose review date has passed. When the user starts a session in
   this mode, run it and mention any that are due.
-- `$D review <id> --outcome good|mixed|bad --happened "<risk # that occurred, or a new one>" --note "..."`
+- `$D review <id> --outcome good|mixed|bad --process sound|poor --happened "<risk # that occurred, or a new one>" --note "..."`.
+  It prints what they wrote at the time first; ask what really happened only after they've read
+  it. `--process` judges the decision with what they knew then, separately from the luck.
+  Entries are never edited: `--force` adds a new review and keeps the earlier one.
 - `$D stats` shows how often they were right at each confidence level (Brier score) and how
   many failures were ones the pre-mortem predicted. Low "predicted" means the pre-mortems
-  are missing the real risks; say so.
+  are missing the real risks; say so. It names a pattern (a tag where they're over-confident,
+  with a rule for next time) only once that tag has 10 reviewed decisions and a gap bigger
+  than its margin of error (about ±25 points at 10), and splits decision
+  from luck: "poor but lucky" ones are the ones to talk through.
 
 State is a local JSON file (`~/.claude/sparring/decisions.json`, or `SPARRING_STATE`). The
 script never sends anything anywhere. Don't log names of colleagues or confidential details
