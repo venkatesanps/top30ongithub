@@ -1,0 +1,70 @@
+name: Risk label
+
+# Labels each pull request risk:low, risk:medium or risk:high with the software-factory skill's
+# risk.py, read from the BASE branch so a pull request can't change the rules it is judged by.
+# No code from the pull request runs: risk.py only reads git. Not a required check: the label is
+# advice until a ruleset or CODEOWNERS acts on it (see .github/rulesets/). Template and notes:
+# plugins/top30-agents/skills/software-factory/templates/risk-label.yml
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: risk-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  risk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Sort with the base branch's risk.py
+        id: sort
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SORTER: plugins/top30-agents/skills/software-factory/scripts/risk.py
+        run: |
+          out="$RUNNER_TEMP/risk.txt"
+          if git show "$BASE_SHA:$SORTER" > "$RUNNER_TEMP/risk.py" 2>/dev/null; then
+            python3 -I "$RUNNER_TEMP/risk.py" --base "$BASE_SHA" --head "$HEAD_SHA" \
+              --high "scripts/**" --high "catalog.json" --high "install.sh" --high "verify.sh" \
+              --high ".claude-plugin/**" --high "plugins/*/.claude-plugin/**" --high "plugins/*/hooks/**" \
+              --high "plugins/top30-agents/skills/software-factory/scripts/**" \
+              --low-path "guide/**" --low-path "playbooks/**" --low-path "CHANGELOG.md" > "$out" 2>&1 || true
+          else
+            echo "high: no $SORTER on the base branch yet, so this can't be sorted" > "$out"
+          fi
+          level=$(head -n 1 "$out" | cut -d: -f1)
+          case "$level" in low|medium|high) ;; *) level=high ;; esac
+          echo "level=$level" >> "$GITHUB_OUTPUT"
+          { echo "### Risk: $level"; echo '```'; cat "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Label the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          LEVEL: ${{ steps.sort.outputs.level }}
+        run: |
+          gh label create risk:low --repo "$REPO" --color 0E8A16 --description "risk.py: words or looks only" --force >/dev/null 2>&1 || true
+          gh label create risk:medium --repo "$REPO" --color FBCA04 --description "risk.py: normal code" --force >/dev/null 2>&1 || true
+          gh label create risk:high --repo "$REPO" --color B60205 --description "risk.py: a person must review" --force >/dev/null 2>&1 || true
+          for old in risk:low risk:medium risk:high; do
+            [ "$old" = "risk:$LEVEL" ] || gh pr edit "$PR" --repo "$REPO" --remove-label "$old" >/dev/null 2>&1 || true
+          done
+          gh pr edit "$PR" --repo "$REPO" --add-label "risk:$LEVEL" ||
+            echo "Couldn't label (a fork's pull request gets a read-only token); the level is in the summary."
