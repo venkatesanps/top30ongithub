@@ -23,7 +23,12 @@ python3 $K/motion-budget/scripts/motion_budget.py lint <paths> --json /tmp/budge
 python3 $K/motion-perf/scripts/motion_perf.py lint <paths> --json /tmp/perf.json
 python3 $K/design-md/scripts/design_drift.py check DESIGN.md                        # if present
 python3 $K/design-md/scripts/design_drift.py drift DESIGN.md <paths> --json /tmp/drift.json
+python3 $K/ui-stack-check/scripts/ui_stack.py check . --json > /tmp/stack.json  # project root; offline
 ```
+
+`ui_stack.py` flags renamed and retired packages, code written for an older major (a v8 table
+hook on TanStack Table 9, a removed DayPicker prop), overlapping libraries and switched-off
+motion or chart accessibility. Don't pass `--live`: it contacts npm.
 
 `${CLAUDE_PLUGIN_ROOT}` is this plugin's folder. If it isn't set, find the scripts with Glob,
 e.g. `**/skills/motion-perf/scripts/motion_perf.py`, and use that path.

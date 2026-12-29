@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills built in the top30ongithub kit",
-    "version": "0.48.0"
+    "version": "0.49.0"
   },
   "plugins": [
     {
@@ -39,8 +39,8 @@
     {
       "name": "top30-ui",
       "source": "./plugins/top30-ui",
-      "description": "EasyUI's and cult-ui's workflows plus motion forensics: components built to the components.build contract, your own shadcn registry, a read-only component reviewer, motion speed and render-cost checkers, a DESIGN.md keeper, a tilted 3D drill-down sunburst chart, and diagnosing and rebuilding how a site's animation is really built, and an artifact-app kit for artifacts installed as desktop apps (permission planner, usage budget, linter) with an app-permission-reviewer agent, and a site-cloner agent: the AI Website Cloner Template for sites you own, a brand-free design study (probe, brief, tokens, lint) for anyone else's, and a stepped-explainer skill with an explainer-builder agent for step-through isometric lessons with icons, screenshot QA and video export.",
-      "version": "0.10.1",
+      "description": "EasyUI's and cult-ui's workflows plus motion forensics: components built to the components.build contract, your own shadcn registry, a read-only component reviewer, motion speed and render-cost checkers, a DESIGN.md keeper, a tilted 3D drill-down sunburst chart, and diagnosing and rebuilding how a site's animation is really built, and an artifact-app kit for artifacts installed as desktop apps (permission planner, usage budget, linter) with an app-permission-reviewer agent, and a site-cloner agent: the AI Website Cloner Template for sites you own, a brand-free design study (probe, brief, tokens, lint) for anyone else's, and a stepped-explainer skill with an explainer-builder agent for step-through isometric lessons with icons, screenshot QA and video export. ui-stack-check compares a project's React UI libraries (cmdk, Embla, input-otp, Base UI, NumberFlow, react-colorful, react-dropzone, DayPicker, Floating UI, dnd kit, Sonner, Recharts, TanStack Table) with checked, dated cards: renamed and retired packages, code written for an older major (TanStack Table 9, Recharts 3, DayPicker 10), overlapping libraries, loose ranges and switched-off motion or chart accessibility, and prints current notes to paste into an agent's prompt; ui-component-builder and ui-component-reviewer now run it.",
+      "version": "0.11.0",
       "category": "design"
     },
     {
