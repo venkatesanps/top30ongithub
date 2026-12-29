@@ -20,6 +20,14 @@ a usage snippet, and the checks you ran with their results.
   `content/docs/components/<name>.mdx`. A registry made with this kit's `component-registry`
   skill uses `src/components/ui/<Name>.tsx` plus `<Name>.meta.json`. An app just uses
   `components/ui/`. Follow whichever the repo already has.
+- The UI libraries it already uses. Before writing code for any of them (Base UI, cmdk, Embla,
+  input-otp, NumberFlow, react-colorful, react-dropzone, DayPicker, Floating UI, dnd kit, Sonner,
+  Recharts, TanStack Table), run
+  `python3 ${CLAUDE_PLUGIN_ROOT}/skills/ui-stack-check/scripts/ui_stack.py prompt .` and code to
+  what it prints: the installed version, the current package name, the traps. If it points to
+  docs the package ships for agents (`node_modules/<pkg>/skills/`, `AGENTS.md`), read them first.
+  Add a new library only when no installed one does the job; check its card first
+  (`ui_stack.py card <name>`) and install the package name it gives.
 
 ## 1. The API contract
 
@@ -71,6 +79,7 @@ Then the kit's checkers on the new files:
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/motion-budget/scripts/motion_budget.py lint <files>
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/motion-perf/scripts/motion_perf.py lint <files>
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/design-md/scripts/design_drift.py drift DESIGN.md <files>   # if there's a DESIGN.md
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/ui-stack-check/scripts/ui_stack.py check .      # renamed, outdated or mixed UI libraries
 ```
 
 `${CLAUDE_PLUGIN_ROOT}` is this plugin's folder. If it isn't set, find the scripts with Glob,

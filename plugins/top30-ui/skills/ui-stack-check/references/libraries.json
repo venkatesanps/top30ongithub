@@ -1,0 +1,529 @@
+{
+ "checked": "2026-12-29",
+ "about": "Thirteen React UI libraries, checked against npm and the projects' own docs on the date above. 'package' is the name to install today; 'old_names' are names an AI model may still write. 'stale' patterns flag outdated code in source files; each says which version it applies from. Versions move: run `ui_stack.py check --live` (asks npm) before trusting the checked numbers months later.",
+ "libraries": [
+  {
+   "id": "cmdk",
+   "name": "cmdk",
+   "job": "command menu (Cmd+K)",
+   "package": "cmdk",
+   "old_names": {},
+   "checked_version": "1.1.1",
+   "shadcn": "Command",
+   "use_when": "a searchable list of actions or pages opened with a shortcut",
+   "skip_when": "a plain select or a combobox inside a form (use Base UI Combobox)",
+   "watch": [
+    "Command.List is required since 1.0; items outside it don't render.",
+    "Item values are case-sensitive since 1.0 (still trimmed).",
+    "Style state with [data-selected=\"true\"] and [data-disabled=\"true\"], not attribute presence: aria-selected and aria-disabled are now set to false instead of left off.",
+    "No release since August 2025: stable, but don't expect new features."
+   ],
+   "a11y": [
+    "Give the root a label prop.",
+    "Open it with a visible button as well as the shortcut."
+   ],
+   "docs": "https://github.com/pacocoursey/cmdk",
+   "sources": [
+    "https://github.com/pacocoursey/cmdk/releases/tag/v1.0.0"
+   ],
+   "stale": [
+    {
+     "id": "cmdk-attr-presence",
+     "severity": "check",
+     "files": "css",
+     "since": "1.0",
+     "pattern": "\\[(?:aria|data)-(?:selected|disabled)\\](?!\\s*=)",
+     "message": "presence selector for selected or disabled state",
+     "fix": "use [data-selected=\"true\"] / [data-disabled=\"true\"]; cmdk 1.x sets the aria attributes to false instead of removing them"
+    }
+   ]
+  },
+  {
+   "id": "embla",
+   "name": "Embla Carousel",
+   "job": "carousel and slider",
+   "package": "embla-carousel-react",
+   "old_names": {},
+   "checked_version": "8.6.0",
+   "shadcn": "Carousel",
+   "use_when": "a swipeable row of slides with your own markup and styles",
+   "skip_when": "a static gallery or a scroll-snap row that CSS alone can do",
+   "watch": [
+    "The React hook is the default export of embla-carousel-react; plugins (autoplay and others) are separate packages.",
+    "Autoplay must pause on hover and focus, and needs a visible pause control."
+   ],
+   "a11y": [
+    "Previous and next buttons with names.",
+    "Announce the current slide (for example '2 of 5')."
+   ],
+   "docs": "https://www.embla-carousel.com/",
+   "sources": [],
+   "stale": []
+  },
+  {
+   "id": "input-otp",
+   "name": "input-otp",
+   "job": "one-time code input",
+   "package": "input-otp",
+   "old_names": {},
+   "checked_version": "1.5.0",
+   "shadcn": "Input OTP",
+   "use_when": "a 4 to 8 character verification code with paste and autofill",
+   "skip_when": "any other input; a plain input with inputmode=numeric is enough for short numbers",
+   "watch": [
+    "Restrict input with the exported REGEXP_ONLY_DIGITS (or similar) pattern.",
+    "Keep autocomplete=one-time-code so phones can fill the code from a message."
+   ],
+   "a11y": [
+    "One real input under the boxes, so screen readers hear one field.",
+    "Label it ('Verification code')."
+   ],
+   "docs": "https://input-otp.rodz.dev/",
+   "sources": [],
+   "stale": []
+  },
+  {
+   "id": "base-ui",
+   "name": "Base UI",
+   "job": "unstyled accessible components (dialog, popover, menu, select, combobox, tabs and more)",
+   "package": "@base-ui/react",
+   "old_names": {
+    "@base-ui-components/react": "deprecated: renamed to @base-ui/react"
+   },
+   "checked_version": "1.10.0",
+   "shadcn": "default primitives since July 2026 (Radix still supported)",
+   "use_when": "you need accessible behaviour and want to own every style",
+   "skip_when": "the app already standardised on Radix; don't mix two primitive libraries per component",
+   "watch": [
+    "The package was renamed from @base-ui-components/react; the old name is deprecated on npm.",
+    "Import per component: import { Popover } from '@base-ui/react/popover'.",
+    "date-fns is an optional peer, needed only for the date components."
+   ],
+   "a11y": [
+    "Keep the provided Title and Description parts in dialogs.",
+    "Don't replace the focus trap with your own."
+   ],
+   "docs": "https://base-ui.com/",
+   "sources": [
+    "https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default"
+   ],
+   "stale": [
+    {
+     "id": "base-ui-old-import",
+     "severity": "wrong",
+     "files": "code",
+     "since": "1.0",
+     "pattern": "from\\s+['\"]@base-ui-components/react",
+     "message": "import from the deprecated package name",
+     "fix": "install @base-ui/react and change the import to '@base-ui/react/<component>'"
+    }
+   ]
+  },
+  {
+   "id": "number-flow",
+   "name": "NumberFlow",
+   "job": "animated number changes",
+   "package": "@number-flow/react",
+   "old_names": {},
+   "checked_version": "0.6.2",
+   "pre1": true,
+   "shadcn": null,
+   "use_when": "a price, counter or metric that changes in front of the user",
+   "skip_when": "numbers that load once; animating them only delays reading",
+   "watch": [
+    "Before 1.0: minor versions can break. Upgrade on purpose and read the release notes.",
+    "It respects reduced motion by default (respectMotionPreference); don't turn that off."
+   ],
+   "a11y": [
+    "Screen readers get the final value; don't add live regions that announce every frame."
+   ],
+   "docs": "https://number-flow.barvian.me/",
+   "sources": [],
+   "stale": [
+    {
+     "id": "number-flow-motion-off",
+     "severity": "check",
+     "files": "code",
+     "since": "0.1",
+     "pattern": "respectMotionPreference\\s*=\\s*\\{\\s*false\\s*\\}",
+     "message": "reduced-motion preference turned off",
+     "fix": "remove the prop so people who asked for less motion get it"
+    }
+   ]
+  },
+  {
+   "id": "react-colorful",
+   "name": "react-colorful",
+   "job": "color picker",
+   "package": "react-colorful",
+   "old_names": {},
+   "checked_version": "5.9.0",
+   "shadcn": null,
+   "use_when": "picking a color in a settings or design screen",
+   "skip_when": "choosing from a fixed palette: use radio swatches",
+   "watch": [
+    "Pick the right component for the format you store (HexColorPicker, RgbaColorPicker, OklchColorPicker and others).",
+    "Pair it with HexColorInput so people can type a value."
+   ],
+   "a11y": [
+    "The picker alone is hard to use without a mouse; always offer the text input too."
+   ],
+   "docs": "https://omgovich.github.io/react-colorful/",
+   "sources": [],
+   "stale": []
+  },
+  {
+   "id": "dropzone",
+   "name": "react-dropzone",
+   "job": "file drag-and-drop upload",
+   "package": "react-dropzone",
+   "old_names": {},
+   "checked_version": "20.2.3",
+   "shadcn": null,
+   "use_when": "a drop area plus a file picker for uploads",
+   "skip_when": "a single file field in a form: a styled input type=file is enough",
+   "watch": [
+    "Major version 20; code written for older majors may not compile. Read the changelog before upgrading.",
+    "accept and maxSize run in the browser only; check type and size again on the server."
+   ],
+   "a11y": [
+    "Keep a real 'Choose files' button; drag-and-drop alone excludes keyboard users."
+   ],
+   "docs": "https://react-dropzone.js.org/",
+   "sources": [],
+   "stale": []
+  },
+  {
+   "id": "daypicker",
+   "name": "React DayPicker",
+   "job": "calendar and date picker",
+   "package": "@daypicker/react",
+   "old_names": {
+    "react-day-picker": "legacy name: still published in v10 for compatibility; new projects use @daypicker/react"
+   },
+   "checked_version": "10.0.3",
+   "shadcn": "Calendar and Date Picker",
+   "use_when": "picking a date or a range, with locales and disabled days",
+   "skip_when": "a native input type=date is acceptable for the audience",
+   "watch": [
+    "v10 introduced @daypicker/react and removed every API deprecated in v9.",
+    "Navigation props fromMonth, toMonth, fromYear and toYear are gone: use startMonth and endMonth.",
+    "Import styles from '@daypicker/react/style.css' (v8 used 'react-day-picker/dist/style.css').",
+    "Non-Gregorian calendars moved to @daypicker/* add-on packages."
+   ],
+   "a11y": [
+    "Keep the built-in labels; the v9 and v10 markup was rewritten for screen readers."
+   ],
+   "docs": "https://daypicker.dev/",
+   "sources": [
+    "https://daypicker.dev/upgrading-v8-to-v10",
+    "https://daypicker.dev/llms.txt"
+   ],
+   "stale": [
+    {
+     "id": "daypicker-old-nav",
+     "severity": "wrong",
+     "files": "code",
+     "since": "10.0",
+     "pattern": "<DayPicker\\b[^>]*\\b(?:fromMonth|toMonth|fromYear|toYear)\\s*=",
+     "message": "navigation prop removed in v10",
+     "fix": "fromMonth -> startMonth, toMonth -> endMonth, fromYear -> startMonth={new Date(year, 0)}"
+    },
+    {
+     "id": "daypicker-old-css",
+     "severity": "wrong",
+     "files": "code",
+     "since": "9.0",
+     "pattern": "react-day-picker/dist/style(?:\\.module)?\\.css",
+     "message": "v8 stylesheet path",
+     "fix": "import '@daypicker/react/style.css'"
+    },
+    {
+     "id": "daypicker-pointer-props",
+     "severity": "wrong",
+     "files": "code",
+     "since": "10.0",
+     "pattern": "\\bonDay(?:PointerEnter|PointerLeave|TouchCancel|TouchEnd|TouchMove|TouchStart)\\s*=",
+     "message": "day pointer and touch handler removed in v10",
+     "fix": "pass a custom DayButton component and handle the events there"
+    }
+   ]
+  },
+  {
+   "id": "floating-ui",
+   "name": "Floating UI",
+   "job": "positioning tooltips, popovers and menus",
+   "package": "@floating-ui/react",
+   "old_names": {
+    "popper.js": "deprecated on npm (legacy v1)",
+    "@popperjs/core": "Popper v2: maintained, but Floating UI is its successor"
+   },
+   "checked_version": "0.27.20",
+   "pre1": true,
+   "shadcn": null,
+   "use_when": "a custom floating element no component library gives you",
+   "skip_when": "Base UI or Radix already positions it; their popovers are built on this",
+   "watch": [
+    "Still before 1.0: minor versions can break. Upgrade on purpose.",
+    "@floating-ui/react-dom is positioning only; @floating-ui/react adds the interaction hooks (useHover, useDismiss, FloatingFocusManager).",
+    "Call autoUpdate (via whileElementsMounted) or the element drifts on scroll and resize."
+   ],
+   "a11y": [
+    "Use FloatingFocusManager for anything focusable inside.",
+    "Close on Escape with useDismiss."
+   ],
+   "docs": "https://floating-ui.com/",
+   "sources": [],
+   "stale": []
+  },
+  {
+   "id": "dnd-kit",
+   "name": "dnd kit",
+   "job": "drag and drop, sortable lists",
+   "package": "@dnd-kit/react",
+   "old_names": {
+    "@dnd-kit/core": "classic API: no release since December 2024; fine for existing code, new work can use @dnd-kit/react",
+    "@dnd-kit/sortable": "classic API, pairs with @dnd-kit/core",
+    "react-beautiful-dnd": "deprecated on npm"
+   },
+   "checked_version": "0.5.4",
+   "pre1": true,
+   "shadcn": null,
+   "use_when": "reordering lists or boards, with keyboard and touch support",
+   "skip_when": "a simple 'move up / move down' control does the job",
+   "watch": [
+    "Two APIs: the classic @dnd-kit/core (DndContext, useSortable from @dnd-kit/sortable) and the new @dnd-kit/react (DragDropProvider, useSortable from '@dnd-kit/react/sortable'). Pick one per app.",
+    "@dnd-kit/react is before 1.0: minor versions can break."
+   ],
+   "a11y": [
+    "Keep the keyboard sensor.",
+    "Provide screen-reader announcements for pick up, move and drop."
+   ],
+   "docs": "https://dndkit.com/",
+   "sources": [
+    "https://mintlify.com/clauderic/dnd-kit/guides/sortable"
+   ],
+   "stale": [
+    {
+     "id": "dnd-mixed-apis",
+     "severity": "check",
+     "files": "code",
+     "since": "0.1",
+     "pattern": "from\\s+['\"]@dnd-kit/(?:core|sortable)['\"]",
+     "message": "classic dnd kit import",
+     "fix": "fine for existing code; don't mix with @dnd-kit/react in the same feature",
+     "only_if_dep": "@dnd-kit/react"
+    }
+   ]
+  },
+  {
+   "id": "sonner",
+   "name": "Sonner",
+   "job": "toast notifications",
+   "package": "sonner",
+   "old_names": {},
+   "checked_version": "2.0.8",
+   "shadcn": "Sonner",
+   "use_when": "short, non-blocking confirmations ('Saved', 'Copied')",
+   "skip_when": "errors the user must act on: show them inline or in a dialog",
+   "watch": [
+    "Mount one <Toaster /> near the app root; call toast() anywhere.",
+    "Don't put the only copy of important information in a toast that disappears."
+   ],
+   "a11y": [
+    "Toasts are announced politely; give toasts with actions enough time, or make them persistent."
+   ],
+   "docs": "https://sonner.emilkowal.ski/",
+   "sources": [],
+   "stale": []
+  },
+  {
+   "id": "recharts",
+   "name": "Recharts",
+   "job": "charts",
+   "package": "recharts",
+   "old_names": {},
+   "checked_version": "3.11.3",
+   "shadcn": "Chart",
+   "use_when": "standard line, bar, area and pie charts in React",
+   "skip_when": "very large datasets or custom visuals; reach for a canvas or D3-based library",
+   "watch": [
+    "Version 3 removed CategoricalChartState from event handlers and Customized; custom components can now render directly in the chart.",
+    "3.x adds hooks (useChartWidth, useXAxisScale, useActiveTooltipDataPoints and others) instead of reading internal state.",
+    "Skip 3.0.1; 3.0.2 and later fix charts that rendered blank in some bundlers."
+   ],
+   "a11y": [
+    "The accessibility layer (keyboard focus and tooltip) is on by default in 3.x; don't switch it off.",
+    "Give every chart a text summary or a data table; colour alone isn't enough."
+   ],
+   "docs": "https://recharts.github.io/",
+   "sources": [
+    "https://newreleases.io/project/npm/recharts/release/3.0.0",
+    "https://newreleases.io/project/npm/recharts/release/3.0.2"
+   ],
+   "stale": [
+    {
+     "id": "recharts-chart-state",
+     "severity": "wrong",
+     "files": "code",
+     "since": "3.0",
+     "pattern": "\\bCategoricalChartState\\b",
+     "message": "CategoricalChartState no longer exists in 3.x",
+     "fix": "read what you need with the 3.x hooks (useActiveTooltipDataPoints, useXAxisScale ...)"
+    },
+    {
+     "id": "recharts-a11y-off",
+     "severity": "check",
+     "files": "code",
+     "since": "3.0",
+     "pattern": "accessibilityLayer\\s*=\\s*\\{\\s*false\\s*\\}",
+     "message": "chart accessibility layer turned off",
+     "fix": "remove the prop; 3.x enables keyboard access by default"
+    }
+   ]
+  },
+  {
+   "id": "tanstack-table",
+   "name": "TanStack Table",
+   "job": "headless data tables (sorting, filtering, paging, grouping)",
+   "package": "@tanstack/react-table",
+   "old_names": {
+    "react-table": "v7 name; replaced by @tanstack/react-table"
+   },
+   "checked_version": "9.3.8",
+   "shadcn": "Data Table",
+   "use_when": "a table with sorting, filtering, paging or selection",
+   "skip_when": "a short static list; a plain <table> is enough",
+   "watch": [
+    "Version 9 replaced useReactTable with useTable and the get*RowModel functions with create*RowModel plus explicit tableFeatures.",
+    "For a gradual move, useLegacyTable and the get*RowModel functions live in '@tanstack/react-table/legacy'.",
+    "The package ships its own agent skills: read node_modules/@tanstack/react-table/skills/ (migrate-v8-to-v9, getting-started, table-state) before editing."
+   ],
+   "a11y": [
+    "Sortable headers are buttons with aria-sort on the header cell.",
+    "Keep a real <table> unless you rebuild the grid roles."
+   ],
+   "docs": "https://tanstack.com/table/latest",
+   "sources": [],
+   "stale": [
+    {
+     "id": "tanstack-v8-hook",
+     "severity": "wrong",
+     "files": "code",
+     "since": "9.0",
+     "pattern": "\\b(?:useReactTable|get(?:Core|Sorted|Filtered|Pagination|Expanded|Grouped|Faceted)RowModel)\\b[^;\\n]*['\"]@tanstack/react-table['\"]|import\\s*\\{[^}]*\\b(?:useReactTable|getCoreRowModel)\\b[^}]*\\}\\s*from\\s*['\"]@tanstack/react-table['\"]",
+     "message": "v8 API imported from the v9 package",
+     "fix": "use useTable with tableFeatures and createCoreRowModel, or import useLegacyTable and get*RowModel from '@tanstack/react-table/legacy' while migrating"
+    }
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "job": "toasts",
+   "packages": [
+    "sonner",
+    "react-hot-toast",
+    "react-toastify",
+    "notistack"
+   ]
+  },
+  {
+   "job": "date pickers",
+   "packages": [
+    "@daypicker/react",
+    "react-datepicker",
+    "@mui/x-date-pickers"
+   ]
+  },
+  {
+   "job": "drag and drop",
+   "packages": [
+    "@dnd-kit/react",
+    "@dnd-kit/core",
+    "react-beautiful-dnd",
+    "@hello-pangea/dnd",
+    "react-dnd"
+   ]
+  },
+  {
+   "job": "carousels",
+   "packages": [
+    "embla-carousel-react",
+    "swiper",
+    "react-slick",
+    "keen-slider"
+   ]
+  },
+  {
+   "job": "charts",
+   "packages": [
+    "recharts",
+    "chart.js",
+    "react-chartjs-2",
+    "victory",
+    "@nivo/core"
+   ]
+  },
+  {
+   "job": "command menus",
+   "packages": [
+    "cmdk",
+    "kbar"
+   ]
+  },
+  {
+   "job": "positioning",
+   "packages": [
+    "@floating-ui/react",
+    "@floating-ui/react-dom",
+    "@popperjs/core",
+    "popper.js",
+    "react-popper"
+   ]
+  },
+  {
+   "job": "tables",
+   "packages": [
+    "@tanstack/react-table",
+    "react-table",
+    "ag-grid-react"
+   ]
+  },
+  {
+   "job": "dropzones",
+   "packages": [
+    "react-dropzone",
+    "react-dropzone-uploader",
+    "filepond"
+   ]
+  }
+ ],
+ "retired": {
+  "react-beautiful-dnd": {
+   "severity": "wrong",
+   "message": "deprecated on npm",
+   "fix": "move to @dnd-kit/react (or @hello-pangea/dnd for a drop-in fork)"
+  },
+  "@base-ui-components/react": {
+   "severity": "wrong",
+   "message": "deprecated on npm: renamed",
+   "fix": "install @base-ui/react and update imports"
+  },
+  "popper.js": {
+   "severity": "wrong",
+   "message": "deprecated on npm (legacy v1)",
+   "fix": "use @floating-ui/react, or @popperjs/core if you must stay on Popper"
+  },
+  "react-table": {
+   "severity": "check",
+   "message": "the v7 name, replaced by @tanstack/react-table",
+   "fix": "plan a move to @tanstack/react-table v9"
+  },
+  "react-day-picker": {
+   "severity": "check",
+   "message": "legacy name; v10 is published as @daypicker/react (which wraps the same code)",
+   "fix": "switch the dependency and imports to @daypicker/react when you next touch the calendar"
+  }
+ }
+}
