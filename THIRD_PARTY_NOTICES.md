@@ -12,7 +12,7 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | 06-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | [c01848810e](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) |
 | 17-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | [95227c7c98](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) |
 | 19-taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | [033b4aa632](https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca) |
-| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [4e9bcf3447](https://github.com/tt-a1i/archify/tree/4e9bcf344738873b4ae4601aee8be5a47262ddfa) |
+| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [cbda75c83a](https://github.com/tt-a1i/archify/tree/cbda75c83a56e32508554ddb94c5a7cc2c7c6a77) |
 | 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [faa9d4fdd6](https://github.com/cathrynlavery/diagram-design/tree/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f) |
 | 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [98b3a9d307](https://github.com/pbakaus/impeccable/tree/98b3a9d307d5e2477bac5fba66b557c8728bf3ad) |
 | 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [c5bf3c9af7](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6) |

@@ -54,7 +54,7 @@
    "upstream": {
     "head": "2c606141936f1eeef17fa3043a72095b4765b9c2",
     "license": "MIT",
-    "stars": 244132,
+    "stars": 244288,
     "pushed": "2026-04-20",
     "default_branch": "main"
    },
@@ -110,7 +110,7 @@
    "upstream": {
     "head": "558baad362af1352fb24c7998d758ba15ed8d581",
     "license": "MIT",
-    "stars": 362339,
+    "stars": 363428,
     "pushed": "2026-12-28",
     "default_branch": "main",
     "pinned": "558baad362af1352fb24c7998d758ba15ed8d581"
@@ -140,16 +140,16 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
-    "stars": 332237,
-    "pushed": "2026-12-30",
+    "head": "e9d7b7fea1f123b175ae11730b3ddb9af27930d9",
+    "stars": 332617,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
-    "pinned": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e"
+    "pinned": "e9d7b7fea1f123b175ae11730b3ddb9af27930d9"
    },
    "collection": "top30"
   },
@@ -197,7 +197,7 @@
    "upstream": {
     "head": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
     "license": "MIT",
-    "stars": 127587,
+    "stars": 127695,
     "pushed": "2026-12-30",
     "default_branch": "main",
     "pinned": "abeb209c43eb9fff62ab078d48c16d8d11d6257c"
@@ -247,8 +247,8 @@
    "upstream": {
     "head": "522986dabe61efd8bee711a6ffe30df679cf6195",
     "license": "MIT",
-    "stars": 346090,
-    "pushed": "2026-12-30",
+    "stars": 346525,
+    "pushed": "2026-12-31",
     "default_branch": "main",
     "pinned": "522986dabe61efd8bee711a6ffe30df679cf6195"
    },
@@ -291,7 +291,7 @@
    "upstream": {
     "head": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
     "license": "MIT",
-    "stars": 222653,
+    "stars": 223151,
     "pushed": "2026-12-14",
     "default_branch": "main",
     "pinned": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
@@ -328,17 +328,17 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "ef1e4d937e7948a42d0e4b3ac57d10c8dc3507ec",
+    "head": "833407408a423cb2f0b8f0a8608d42038087d753",
     "packages": {
      "npm:@santifer/career-ops": "2.0.0"
     },
-    "pinned": "ef1e4d937e7948a42d0e4b3ac57d10c8dc3507ec",
-    "stars": 91787,
-    "pushed": "2026-12-30",
+    "pinned": "833407408a423cb2f0b8f0a8608d42038087d753",
+    "stars": 91969,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main"
    },
@@ -387,7 +387,7 @@
      "npm:rea-agents": "7.2.0"
     },
     "pinned": "ec47190da03da0f7022cb23c2f8bcf3c95c120a9",
-    "stars": 517158,
+    "stars": 518213,
     "pushed": "2026-12-30",
     "license": "MIT",
     "default_branch": "main"
@@ -430,7 +430,7 @@
     "packages": {
      "pypi:graphifyy": "0.9.139"
     },
-    "stars": 167162,
+    "stars": 167503,
     "pushed": "2026-12-30",
     "license": "Apache-2.0",
     "default_branch": "v8",
@@ -466,7 +466,7 @@
    },
    "upstream": {
     "head": "c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a",
-    "stars": 98425,
+    "stars": 98548,
     "pushed": "2026-12-27",
     "license": "MIT",
     "default_branch": "main",
@@ -503,8 +503,8 @@
    },
    "upstream": {
     "head": "9b89f81a79a0669066d2fcb3345424435c377040",
-    "stars": 89027,
-    "pushed": "2026-12-30",
+    "stars": 89161,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
     "pinned": "9b89f81a79a0669066d2fcb3345424435c377040"
@@ -548,7 +548,7 @@
      "pypi:agent-reach": "0.1.0"
     },
     "pinned": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722",
-    "stars": 131232,
+    "stars": 131720,
     "pushed": "2026-12-28",
     "license": "MIT",
     "default_branch": "main"
@@ -585,19 +585,19 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "0e2855d7edc97c0b58eab62e46607d71b15a8ebc",
+    "head": "47de06c77c78b2604b3e9dcd1092381fcffaaeb3",
     "packages": {
-     "pypi:headroom-ai": "0.46.0"
+     "pypi:headroom-ai": "0.47.0"
     },
-    "stars": 82824,
-    "pushed": "2026-12-30",
+    "stars": 82857,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main",
-    "pinned": "0e2855d7edc97c0b58eab62e46607d71b15a8ebc"
+    "pinned": "47de06c77c78b2604b3e9dcd1092381fcffaaeb3"
    },
    "collection": "top30"
   },
@@ -639,7 +639,7 @@
     }
    ],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "fail"
    },
    "upstream": {
@@ -647,8 +647,8 @@
     "packages": {
      "npm:bmad-method": "7.3.0"
     },
-    "stars": 57559,
-    "pushed": "2026-12-28",
+    "stars": 57584,
+    "pushed": "2026-12-31",
     "license": "NOASSERTION",
     "default_branch": "main",
     "pinned": "2047f07bc848a1f92fa28790237092cf3d260427"
@@ -679,14 +679,14 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "bf570154a152af5a62d1cf0c1d2998f02280253a",
-    "pinned": "bf570154a152af5a62d1cf0c1d2998f02280253a",
-    "stars": 124673,
-    "pushed": "2026-12-30",
+    "head": "72e559d6e41429b35a030056a4ff5e064080eeb2",
+    "pinned": "72e559d6e41429b35a030056a4ff5e064080eeb2",
+    "stars": 124781,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main"
    },
@@ -716,14 +716,14 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "1a7fd64352b70bafc6d294116ea3af7378e3a34f",
-    "pinned": "1a7fd64352b70bafc6d294116ea3af7378e3a34f",
-    "stars": 146579,
-    "pushed": "2026-12-30",
+    "head": "1be97c98de919650ec97e69bfb7a4e0b6ff06272",
+    "pinned": "1be97c98de919650ec97e69bfb7a4e0b6ff06272",
+    "stars": 146676,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main"
    },
@@ -766,7 +766,7 @@
     "head": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
     "pinned": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
     "license": "Apache-2.0",
-    "stars": 129610,
+    "stars": 129738,
     "pushed": "2026-12-29",
     "default_branch": "main"
    },
@@ -799,17 +799,17 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "5f9931ea5bdb6c787bc52c294388cb55c0aba36c",
+    "head": "d155fde3b87ea393a0520a289aea984aead407de",
     "packages": {
      "npm:@opengsd/gsd-core": "1.26.0"
     },
-    "pinned": "5f9931ea5bdb6c787bc52c294388cb55c0aba36c",
-    "stars": 12740,
-    "pushed": "2026-12-30",
+    "pinned": "d155fde3b87ea393a0520a289aea984aead407de",
+    "stars": 12757,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "next"
    },
@@ -852,7 +852,7 @@
     "head": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
     "pinned": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
     "license": "MIT",
-    "stars": 135466,
+    "stars": 135855,
     "pushed": "2026-12-28",
     "default_branch": "main"
    },
@@ -887,15 +887,15 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
-    "pinned": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
+    "head": "cbda75c83a56e32508554ddb94c5a7cc2c7c6a77",
+    "pinned": "cbda75c83a56e32508554ddb94c5a7cc2c7c6a77",
     "license": "Apache-2.0",
-    "stars": 115903,
-    "pushed": "2026-12-30",
+    "stars": 116244,
+    "pushed": "2026-12-31",
     "default_branch": "main"
    },
    "collection": "top30"
@@ -936,7 +936,7 @@
    "upstream": {
     "head": "faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f",
     "license": "MIT",
-    "stars": 84886,
+    "stars": 84978,
     "pushed": "2026-12-30",
     "default_branch": "main",
     "pinned": "faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f"
@@ -988,8 +988,8 @@
     },
     "pinned": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
     "license": "Apache-2.0",
-    "stars": 133964,
-    "pushed": "2026-12-29",
+    "stars": 134592,
+    "pushed": "2026-12-31",
     "default_branch": "main"
    },
    "collection": "top30"
@@ -1039,7 +1039,7 @@
      "npm:ui-ux-pro-max-cli": "2.15.0"
     },
     "license": "MIT",
-    "stars": 176610,
+    "stars": 177254,
     "pushed": "2026-12-29",
     "default_branch": "main",
     "pinned": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6"
@@ -1073,16 +1073,16 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "d30c0e26ee7ed401d98bbecef55eb79b927a72f3",
-    "stars": 87800,
-    "pushed": "2026-12-30",
+    "head": "a75f83209f125be8fc57b213def55fb6bdff04d0",
+    "stars": 87938,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
-    "pinned": "d30c0e26ee7ed401d98bbecef55eb79b927a72f3"
+    "pinned": "a75f83209f125be8fc57b213def55fb6bdff04d0"
    },
    "collection": "top30"
   },
@@ -1120,7 +1120,7 @@
    "upstream": {
     "head": "47035bbd89c1b472dc54c011189d234d68e9c234",
     "license": "MIT",
-    "stars": 69901,
+    "stars": 70351,
     "pushed": "2026-12-29",
     "default_branch": "main",
     "pinned": "47035bbd89c1b472dc54c011189d234d68e9c234"
@@ -1156,7 +1156,7 @@
    },
    "upstream": {
     "head": "719bc4d770751e89b8937629f83a2f87bcdef070",
-    "stars": 213773,
+    "stars": 214007,
     "pushed": "2026-12-22",
     "license": null,
     "default_branch": "main",
@@ -1201,7 +1201,7 @@
    },
    "upstream": {
     "head": "cdf36a075870201b164c1d865c00dbf7243c9ac0",
-    "stars": 92084,
+    "stars": 92248,
     "pushed": "2026-12-28",
     "license": "AGPL-3.0",
     "default_branch": "main",
@@ -1248,7 +1248,7 @@
    "upstream": {
     "head": "4440bf266fc1958ed52729e830c0c9139f6dbfc3",
     "license": "MIT",
-    "stars": 86068,
+    "stars": 86275,
     "pushed": "2026-12-30",
     "default_branch": "main",
     "pinned": "4440bf266fc1958ed52729e830c0c9139f6dbfc3"
@@ -1286,17 +1286,17 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "222131bce54207a36b24f393a3323dc616b210f2",
+    "head": "55c9292a833dfe36bfc8c906b252c5450185b479",
     "packages": {
-     "npm:hyperframes": "0.10.83"
+     "npm:hyperframes": "0.10.84"
     },
-    "pinned": "222131bce54207a36b24f393a3323dc616b210f2",
-    "stars": 117044,
-    "pushed": "2026-12-30",
+    "pinned": "55c9292a833dfe36bfc8c906b252c5450185b479",
+    "stars": 117556,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main"
    },
@@ -1338,7 +1338,7 @@
    "upstream": {
     "head": "658a9d0ff51e087300d864d8fa3569426337f997",
     "license": "MIT",
-    "stars": 68252,
+    "stars": 68318,
     "pushed": "2026-12-10",
     "default_branch": "main",
     "pinned": "658a9d0ff51e087300d864d8fa3569426337f997"
@@ -1368,15 +1368,15 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "98b5db8d0233b3d12b3ff9dfe1dfdf2127ae03be",
+    "head": "3f668d4fbd1edd8e422d6cbabf1b8bcbecb71812",
     "stars": 52,
-    "pushed": "2026-12-30",
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main",
-    "pinned": "98b5db8d0233b3d12b3ff9dfe1dfdf2127ae03be"
+    "pinned": "3f668d4fbd1edd8e422d6cbabf1b8bcbecb71812"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -1449,7 +1449,7 @@
    "problems": [],
    "upstream": {
     "head": "fba680249913fb493934c0fc7402b9a9dd21adbb",
-    "stars": 630,
+    "stars": 631,
     "pushed": "2026-12-30",
     "license": "Apache-2.0",
     "default_branch": "main",
@@ -1511,7 +1511,7 @@
    "upstream": {
     "license": "Apache-2.0",
     "head": "30333d303393aa08f6b251c71998374ad5c61576",
-    "stars": 472,
+    "stars": 473,
     "pushed": "2026-12-18",
     "default_branch": "main",
     "packages": {
@@ -1590,7 +1590,7 @@
    "upstream": {
     "head": "9589721e16fd1c64e52021c0315344e07327d680",
     "stars": 2459,
-    "pushed": "2026-12-23",
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "master",
     "packages": {
@@ -1631,7 +1631,7 @@
    "problems": [],
    "upstream": {
     "head": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
-    "stars": 12015,
+    "stars": 12014,
     "pushed": "2026-12-23",
     "license": "Apache-2.0",
     "default_branch": "develop",
@@ -1669,15 +1669,15 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "aab2ced90d3e14d020b6d8924112920268eceb08",
-    "stars": 3883,
-    "pushed": "2026-12-30",
+    "head": "830fd2e8712736686d181858a2ce7d18a354311e",
+    "stars": 3886,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main",
-    "pinned": "aab2ced90d3e14d020b6d8924112920268eceb08"
+    "pinned": "830fd2e8712736686d181858a2ce7d18a354311e"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -1717,9 +1717,9 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "fc501f60204cf8d34a156ce11fb45df83bd6e22f",
+    "head": "be8b5bf8f09df9805077ae694b07b0f3a6f84f81",
     "stars": 10086,
-    "pushed": "2026-12-30",
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main",
     "packages": {
@@ -1727,10 +1727,10 @@
      "pypi:awslabs.cloudwatch-mcp-server": "0.3.2",
      "pypi:awslabs.billing-cost-management-mcp-server": "0.0.51"
     },
-    "pinned": "fc501f60204cf8d34a156ce11fb45df83bd6e22f"
+    "pinned": "be8b5bf8f09df9805077ae694b07b0f3a6f84f81"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -1761,18 +1761,18 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "25e3f8b9b774f30ca31d9640f6431b5d9fff0f99",
+    "head": "3212da12278e64aa75424dbceba0d5259b88abae",
     "stars": 500,
-    "pushed": "2026-12-23",
+    "pushed": "2026-12-31",
     "license": "UPL-1.0",
     "default_branch": "main",
     "packages": {
      "pypi:oracle.oci-cloud-mcp-server": "2.4.0"
     },
-    "pinned": "25e3f8b9b774f30ca31d9640f6431b5d9fff0f99"
+    "pinned": "3212da12278e64aa75424dbceba0d5259b88abae"
    },
    "verified": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -1804,8 +1804,8 @@
    "problems": [],
    "upstream": {
     "head": "100ae206b6168070bf2ef2bf8c8dfdf6bad1afda",
-    "stars": 9918,
-    "pushed": "2026-12-30",
+    "stars": 9922,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
     "packages": {
@@ -1845,18 +1845,18 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "c5e31a42003c59bc1f01687b027e759595bf7342",
-    "stars": 10087,
-    "pushed": "2026-12-30",
+    "head": "f427ad38fab137c2702918c881da36c26c7a5463",
+    "stars": 10086,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
     "packages": {
      "pypi:sqlfluff": "4.6.1"
     },
-    "pinned": "c5e31a42003c59bc1f01687b027e759595bf7342"
+    "pinned": "f427ad38fab137c2702918c881da36c26c7a5463"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -1921,7 +1921,7 @@
    "problems": [],
    "upstream": {
     "head": "cda82fc853026cda5cfac488ea6d931cf5c89859",
-    "stars": 38807,
+    "stars": 38824,
     "pushed": "2026-12-18",
     "license": "Apache-2.0",
     "default_branch": "main",
@@ -1959,18 +1959,18 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "d9335e94ef26ff8f0dda35ef318a0b5888b9cf6f",
+    "head": "35909358504a005ea5f06d8de79663079730ca5a",
     "stars": 6261,
-    "pushed": "2026-12-29",
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
     "packages": {
      "pypi:mcp-atlassian": "0.25.2"
     },
-    "pinned": "d9335e94ef26ff8f0dda35ef318a0b5888b9cf6f"
+    "pinned": "35909358504a005ea5f06d8de79663079730ca5a"
    },
    "verified": {
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2010,14 +2010,14 @@
    ],
    "upstream": {
     "head": "f6fe2b6b2b30f8d57998c14a6918a550b1c22ea7",
-    "stars": 3235,
+    "stars": 3234,
     "pushed": "2026-12-30",
     "license": "Apache-2.0",
     "default_branch": "main",
     "pinned": "f6fe2b6b2b30f8d57998c14a6918a550b1c22ea7"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "fail"
    }
   },
@@ -2130,18 +2130,18 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "68e3ff48ddc459652775de984988ddc2b0cdbf72",
-    "stars": 20109,
-    "pushed": "2026-12-30",
+    "head": "239c98271d2ee6ba06cfbefbf3bbf8e9c7a1b3ab",
+    "stars": 20112,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
     "packages": {
-     "npm:ccusage": "20.1.7"
+     "npm:ccusage": "20.1.8"
     },
-    "pinned": "68e3ff48ddc459652775de984988ddc2b0cdbf72"
+    "pinned": "239c98271d2ee6ba06cfbefbf3bbf8e9c7a1b3ab"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2213,8 +2213,8 @@
    "problems": [],
    "upstream": {
     "head": "bcf087c4fed4e91889d76d81a54f5e70d4884b42",
-    "stars": 3833,
-    "pushed": "2026-12-30",
+    "stars": 3835,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main",
     "packages": {
@@ -2259,7 +2259,7 @@
    "problems": [],
    "upstream": {
     "head": "b4d9a59c1aad6785988df89112045ba6662428ca",
-    "stars": 12659,
+    "stars": 12660,
     "pushed": "2026-12-28",
     "license": "NOASSERTION",
     "default_branch": "main",
@@ -2297,18 +2297,18 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "bdeec36fc02bab2a8552ff082e555bdaae0fd2a9",
-    "stars": 4296,
-    "pushed": "2026-12-30",
+    "head": "831777a970b99830fd05e97779023091efce7617",
+    "stars": 4303,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "master",
     "packages": {
      "pypi:holmesgpt": "0.50.0"
     },
-    "pinned": "bdeec36fc02bab2a8552ff082e555bdaae0fd2a9"
+    "pinned": "831777a970b99830fd05e97779023091efce7617"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2341,8 +2341,8 @@
    "problems": [],
    "upstream": {
     "head": "f890e8941de7c53c782f225b5ed4012b097bd699",
-    "stars": 96107,
-    "pushed": "2026-12-30",
+    "stars": 96132,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "master",
     "pinned": "f890e8941de7c53c782f225b5ed4012b097bd699"
@@ -2485,15 +2485,15 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "aefafa71df8a86e04b397df17d0f5159e70a8f27",
-    "stars": 85731,
-    "pushed": "2026-12-30",
+    "head": "506bb5efd247de64442a9a4a8f37c4be60777241",
+    "stars": 85838,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
-    "pinned": "aefafa71df8a86e04b397df17d0f5159e70a8f27"
+    "pinned": "506bb5efd247de64442a9a4a8f37c4be60777241"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2523,7 +2523,7 @@
    "problems": [],
    "upstream": {
     "head": "6bd882757248cbe78282d8625b61fec169bf3045",
-    "stars": 44285,
+    "stars": 44313,
     "pushed": "2026-12-28",
     "license": "MIT",
     "default_branch": "main",
@@ -2557,15 +2557,15 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "04f1cc362ef46a5d59fa32bb2177af4ebb7daf0a",
-    "stars": 28888,
-    "pushed": "2026-12-29",
+    "head": "9aad6a45c050258d7d90aee304f18338f073f45a",
+    "stars": 28902,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "master",
-    "pinned": "04f1cc362ef46a5d59fa32bb2177af4ebb7daf0a"
+    "pinned": "9aad6a45c050258d7d90aee304f18338f073f45a"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2598,15 +2598,15 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "25409d37a5d4cc209d638ff71cf4a7b27e2d5b96",
-    "stars": 91891,
-    "pushed": "2026-12-30",
+    "head": "33b7d8bbf049665a2092c3b2817087635f9ebe6f",
+    "stars": 91981,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "develop",
-    "pinned": "25409d37a5d4cc209d638ff71cf4a7b27e2d5b96"
+    "pinned": "33b7d8bbf049665a2092c3b2817087635f9ebe6f"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2634,15 +2634,15 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "e50fccc267e9628b595dedbc66704bd542ac12c8",
-    "stars": 45344,
-    "pushed": "2026-12-30",
+    "head": "46b379091349f80e48102e229478913c114ffe58",
+    "stars": 45447,
+    "pushed": "2026-12-31",
     "license": "NOASSERTION",
     "default_branch": "main",
-    "pinned": "e50fccc267e9628b595dedbc66704bd542ac12c8"
+    "pinned": "46b379091349f80e48102e229478913c114ffe58"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2669,7 +2669,7 @@
    "problems": [],
    "upstream": {
     "head": "7c8f06b6720833a48809f2201d8085b78fa4a486",
-    "stars": 30009,
+    "stars": 30141,
     "pushed": "2026-12-29",
     "license": "Apache-2.0",
     "default_branch": "main",
@@ -2703,12 +2703,12 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "72f771a66f8aedafb08afe6332881ed6c99e96f9",
-    "stars": 165293,
-    "pushed": "2026-12-30",
+    "head": "60e977cdca622636e9b0a7400de2b8a85625a070",
+    "stars": 165529,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
-    "pinned": "72f771a66f8aedafb08afe6332881ed6c99e96f9"
+    "pinned": "60e977cdca622636e9b0a7400de2b8a85625a070"
    },
    "verified": {
     "date": "2026-10-26",
@@ -2739,7 +2739,7 @@
    "problems": [],
    "upstream": {
     "head": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
-    "stars": 29134,
+    "stars": 29148,
     "pushed": "2026-11-08",
     "license": "MIT",
     "default_branch": "main",
@@ -2775,15 +2775,15 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-    "stars": 31798,
-    "pushed": "2026-12-05",
+    "head": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+    "stars": 31818,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
-    "pinned": "40b19f35dbeb989f87fae219f700cbc7af635a61"
+    "pinned": "7c0ac67af0f9f4043685519f9913c84b31fc658e"
    },
    "verified": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2814,7 +2814,7 @@
    "problems": [],
    "upstream": {
     "head": "277b2b93f2c19c7da0523486c7cf62b60862d946",
-    "stars": 41067,
+    "stars": 41069,
     "pushed": "2026-12-21",
     "license": null,
     "default_branch": "master",
@@ -2848,7 +2848,7 @@
    "problems": [],
    "upstream": {
     "head": "9089c6a3c9cee90dcc882aacad5a7b79589d890d",
-    "stars": 22900,
+    "stars": 22906,
     "pushed": "2026-12-21",
     "license": "MIT",
     "default_branch": "main",
@@ -2888,8 +2888,8 @@
    "problems": [],
    "upstream": {
     "head": "6194733ee06e0a032d1c34afaafe0363d23aeb1e",
-    "stars": 8922,
-    "pushed": "2026-12-28",
+    "stars": 8928,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
     "packages": {
@@ -2927,18 +2927,18 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "705f5bd48dadf27760f57b10db3c4b70f8691dc7",
-    "stars": 161021,
-    "pushed": "2026-12-30",
+    "head": "61e218495f78cdec575191107a6e0478d56b6d37",
+    "stars": 161110,
+    "pushed": "2026-12-31",
     "license": null,
     "default_branch": "main",
     "packages": {
      "npm:@anthropic-ai/claude-code": "2.1.358"
     },
-    "pinned": "705f5bd48dadf27760f57b10db3c4b70f8691dc7"
+    "pinned": "61e218495f78cdec575191107a6e0478d56b6d37"
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -2964,7 +2964,7 @@
    "problems": [],
    "upstream": {
     "head": "b4703608000d30d6a111cd21abd87d051ab75da9",
-    "stars": 11318,
+    "stars": 11328,
     "pushed": "2026-12-30",
     "license": "MIT",
     "default_branch": "main",
@@ -3000,7 +3000,7 @@
    "problems": [],
    "upstream": {
     "head": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
-    "stars": 60303,
+    "stars": 60355,
     "pushed": "2026-12-14",
     "license": "MIT",
     "default_branch": "main",
@@ -3085,7 +3085,7 @@
    "problems": [],
    "upstream": {
     "head": "a59341a672191f53d63157755606af3c3c3b2194",
-    "stars": 11595,
+    "stars": 11600,
     "pushed": "2026-12-30",
     "license": "Apache-2.0",
     "default_branch": "main",
@@ -3129,7 +3129,7 @@
    "problems": [],
    "upstream": {
     "head": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
-    "stars": 6880,
+    "stars": 6889,
     "pushed": "2026-12-08",
     "license": "MIT",
     "default_branch": "main",
@@ -3173,7 +3173,7 @@
    "problems": [],
    "upstream": {
     "head": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-    "stars": 36562,
+    "stars": 36595,
     "pushed": "2026-12-28",
     "license": null,
     "default_branch": "main",
@@ -3209,7 +3209,7 @@
    "problems": [],
    "upstream": {
     "head": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
-    "stars": 9235,
+    "stars": 9246,
     "pushed": "2026-12-30",
     "license": "CC-BY-SA-4.0",
     "default_branch": "main",
@@ -3251,7 +3251,7 @@
    "problems": [],
    "upstream": {
     "head": "0129d834c3f03effb7567ab54560ab67c5aa4048",
-    "stars": 18596,
+    "stars": 18601,
     "pushed": "2026-12-24",
     "license": "MIT",
     "default_branch": "main",
@@ -3349,7 +3349,7 @@
    "problems": [],
    "upstream": {
     "head": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6",
-    "stars": 14795,
+    "stars": 14819,
     "pushed": "2026-12-30",
     "license": "MIT",
     "default_branch": "main",
@@ -3397,19 +3397,19 @@
    "status": "ok",
    "problems": [],
    "upstream": {
-    "head": "46284bfa6a638cfdf20d53452c6293ec7f28e6f4",
+    "head": "ea7ac636f5e75d4f5ac2a6ada36b4a5bf056b0ab",
     "stars": 930,
-    "pushed": "2026-12-30",
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
-    "pinned": "46284bfa6a638cfdf20d53452c6293ec7f28e6f4",
+    "pinned": "ea7ac636f5e75d4f5ac2a6ada36b4a5bf056b0ab",
     "packages": {
-     "npm:busabase": "1.21.0",
-     "npm:busabase-cli": "1.21.0"
+     "npm:busabase": "1.22.0",
+     "npm:busabase-cli": "1.22.0"
     }
    },
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    }
   },
@@ -3442,7 +3442,7 @@
    "problems": [],
    "upstream": {
     "head": "fa5f8ffbe39537a8db191806066b8773c47c82e9",
-    "stars": 2928,
+    "stars": 2930,
     "pushed": "2026-11-17",
     "license": "MIT",
     "default_branch": "main",
@@ -3482,7 +3482,7 @@
    "problems": [],
    "upstream": {
     "head": "d71b1428b811c2779d46ea41b7ef8c9f9c9991c2",
-    "stars": 8296,
+    "stars": 8304,
     "pushed": "2026-10-29",
     "license": "MIT",
     "default_branch": "main",
@@ -3520,7 +3520,7 @@
    },
    "upstream": {
     "head": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
-    "stars": 4523,
+    "stars": 4544,
     "pushed": "2026-10-31",
     "license": "MIT",
     "default_branch": "main",
@@ -3561,7 +3561,7 @@
    },
    "upstream": {
     "head": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
-    "stars": 5323,
+    "stars": 5356,
     "pushed": "2026-11-23",
     "license": "MIT",
     "default_branch": "main",
@@ -3599,7 +3599,7 @@
    },
    "upstream": {
     "head": "e57d80ae94a0d0e3ab426d8393bb08c66e6d33d6",
-    "stars": 5656,
+    "stars": 5709,
     "pushed": "2026-12-23",
     "license": "MIT",
     "default_branch": "main",
@@ -3635,7 +3635,7 @@
    },
    "upstream": {
     "head": "c55891be984aed48fa687809f2e3859382e2cf8d",
-    "stars": 9321,
+    "stars": 9355,
     "pushed": "2026-12-27",
     "license": "MIT",
     "default_branch": "main",
@@ -3671,7 +3671,7 @@
    },
    "upstream": {
     "head": "4c782c89199ed27ab6394b9b1a744eb61e9fc159",
-    "stars": 3487,
+    "stars": 3497,
     "pushed": "2026-12-07",
     "license": "Apache-2.0",
     "default_branch": "main",
@@ -3709,7 +3709,7 @@
    },
    "upstream": {
     "head": "07e41b240ad41e3831732b2257e491882b6c4ef3",
-    "stars": 16353,
+    "stars": 16840,
     "pushed": "2026-12-26",
     "license": "MIT",
     "default_branch": "main",
@@ -3747,7 +3747,7 @@
    },
    "upstream": {
     "head": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
-    "stars": 2580,
+    "stars": 2591,
     "pushed": "2026-10-06",
     "license": "Apache-2.0",
     "default_branch": "main",
@@ -3793,7 +3793,7 @@
    },
    "upstream": {
     "head": "10bfcc6300b49c516b4767150eee10fd255b65c9",
-    "stars": 45226,
+    "stars": 45267,
     "pushed": "2026-12-30",
     "license": "MIT",
     "default_branch": "main",
@@ -3831,7 +3831,7 @@
    },
    "upstream": {
     "head": "b41afe28b202d88502666979493aaf093e3fccef",
-    "stars": 8499,
+    "stars": 8645,
     "pushed": "2026-12-30",
     "license": "MIT",
     "default_branch": "main",
@@ -3870,7 +3870,7 @@
    },
    "upstream": {
     "head": "9d0445c5949c7da570f412ad7007efecd0357886",
-    "stars": 1639,
+    "stars": 1648,
     "pushed": "2026-11-18",
     "license": "MIT",
     "default_branch": "master",
@@ -3912,7 +3912,7 @@
    },
    "upstream": {
     "head": "ab2c4a235f8fb32ca329e874ef07dd40708149c4",
-    "stars": 2042,
+    "stars": 2045,
     "pushed": "2026-12-29",
     "license": "MIT",
     "default_branch": "master",
@@ -3954,7 +3954,7 @@
    },
    "upstream": {
     "head": "50a18c3dba67cb78431d7248dbe4d5a76336885a",
-    "stars": 4907,
+    "stars": 4909,
     "pushed": "2026-03-15",
     "license": "MIT",
     "default_branch": "main",
@@ -3991,12 +3991,12 @@
     "result": "manual"
    },
    "upstream": {
-    "head": "c2edff5987e95295b69b6b0d1051792c9dec4205",
-    "stars": 10315,
-    "pushed": "2026-12-30",
+    "head": "41106262d75a0416f2e6bf326739881718d9fbc4",
+    "stars": 10334,
+    "pushed": "2026-12-31",
     "license": "Apache-2.0",
     "default_branch": "main",
-    "pinned": "c2edff5987e95295b69b6b0d1051792c9dec4205"
+    "pinned": "41106262d75a0416f2e6bf326739881718d9fbc4"
    },
    "collection": "motion18"
   },
@@ -4022,16 +4022,16 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "ba43a61d845f65b6a68091ce3e1cfb2ee9f0e973",
-    "stars": 1471,
-    "pushed": "2026-12-30",
+    "head": "b7c0673ce06f5fd1e578f500ef290f51a2d1980c",
+    "stars": 1493,
+    "pushed": "2026-12-31",
     "license": "MIT",
     "default_branch": "main",
-    "pinned": "ba43a61d845f65b6a68091ce3e1cfb2ee9f0e973"
+    "pinned": "b7c0673ce06f5fd1e578f500ef290f51a2d1980c"
    },
    "collection": "motion18"
   },
@@ -4066,7 +4066,7 @@
    },
    "upstream": {
     "head": "052e15f59e858bc32effb31323284a73314eb0c3",
-    "stars": 10674,
+    "stars": 10684,
     "pushed": "2026-12-22",
     "license": "ISC",
     "default_branch": "main",
@@ -4112,7 +4112,7 @@
    },
    "upstream": {
     "head": "46a4714dd56f39ff83c037dd63680abfcd287178",
-    "stars": 27297,
+    "stars": 27318,
     "pushed": "2026-12-24",
     "license": "BSD-2-Clause",
     "default_branch": "main",
@@ -4149,7 +4149,7 @@
    },
    "upstream": {
     "head": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a",
-    "stars": 10653,
+    "stars": 10699,
     "pushed": "2026-12-30",
     "license": "NOASSERTION",
     "default_branch": "main",
@@ -4181,16 +4181,16 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "cf5d3bd7cd0158ace938895f8c5bda4fd948b50b",
-    "stars": 71235,
-    "pushed": "2026-12-30",
+    "head": "76128e4db03178ad74f1283062d0c6c6923a22fc",
+    "stars": 71355,
+    "pushed": "2026-12-31",
     "license": "NOASSERTION",
     "default_branch": "master",
-    "pinned": "cf5d3bd7cd0158ace938895f8c5bda4fd948b50b"
+    "pinned": "76128e4db03178ad74f1283062d0c6c6923a22fc"
    },
    "collection": "motion18"
   },
@@ -4241,7 +4241,7 @@
     "license": "MIT",
     "pinned": "571736d35db0f0611f2faf90bc0703f2eb632670",
     "default_branch": "main",
-    "stars": 157672,
+    "stars": 157759,
     "pushed": "2026-12-24"
    }
   },
@@ -4278,7 +4278,7 @@
     "license": "MIT",
     "pinned": "3e65d779f7fa2f12cc6ac1e7eaaea79ffcf820d9",
     "default_branch": "main",
-    "stars": 2411,
+    "stars": 2414,
     "pushed": "2026-12-06"
    }
   },
@@ -4330,7 +4330,7 @@
     "license": "NOASSERTION",
     "pinned": "8fbaa08f2eb668316f7e9261fb595fe8f255561e",
     "default_branch": "main",
-    "stars": 32646,
+    "stars": 32656,
     "pushed": "2026-12-28"
    }
   },
@@ -4380,7 +4380,7 @@
     "license": "Apache-2.0",
     "pinned": "75f4181ec2bb2517c8483f28540f4d7805a589e8",
     "default_branch": "main",
-    "stars": 41693,
+    "stars": 41716,
     "pushed": "2026-12-28"
    }
   },
@@ -4409,16 +4409,16 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "070eb9387cda2be2e64aa1a32ee81be160c457a1",
+    "head": "c8164c6117803cedbd13ffc4d4fc45ce76eaf8e0",
     "license": "AGPL-3.0",
-    "pinned": "070eb9387cda2be2e64aa1a32ee81be160c457a1",
+    "pinned": "c8164c6117803cedbd13ffc4d4fc45ce76eaf8e0",
     "default_branch": "main",
-    "stars": 9034,
-    "pushed": "2026-11-13"
+    "stars": 9038,
+    "pushed": "2026-12-31"
    },
    "ci": {
     "install": [
@@ -4466,7 +4466,7 @@
     "license": "MIT",
     "pinned": "0c94df755665ed7794f082863821fd5f428cdf60",
     "default_branch": "main",
-    "stars": 13850,
+    "stars": 13854,
     "pushed": "2026-12-28"
    }
   },
@@ -4504,19 +4504,19 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "b104e8613c7c83b972bfe633c0d3ec016e68d379",
+    "head": "6d10e1b4e0bc8d0e169913ec69b012109be788eb",
     "packages": {
      "npm:claude-code-templates": "1.35.2"
     },
     "license": "MIT",
-    "pinned": "b104e8613c7c83b972bfe633c0d3ec016e68d379",
+    "pinned": "6d10e1b4e0bc8d0e169913ec69b012109be788eb",
     "default_branch": "main",
-    "stars": 35343,
-    "pushed": "2026-12-30"
+    "stars": 35371,
+    "pushed": "2026-12-31"
    }
   },
   {
@@ -4564,7 +4564,7 @@
     "pinned": "8190cb4318307e7c3ed193e2a6bc6c18fcc73517",
     "license": "MIT",
     "default_branch": "main",
-    "stars": 1754,
+    "stars": 1756,
     "pushed": "2026-12-15",
     "packages": {
      "npm:boardui": "0.5.13"
@@ -4610,8 +4610,8 @@
     "pinned": "1c868a6bf3bff543d555206f5776f910f1efaeb1",
     "license": "MPL-2.0",
     "default_branch": "develop",
-    "stars": 63959,
-    "pushed": "2026-12-30"
+    "stars": 63998,
+    "pushed": "2026-12-31"
    }
   },
   {
@@ -4657,8 +4657,8 @@
     "pinned": "00d00f6a6c64c5854dcfa5be1351d9f00c57383c",
     "license": "MIT",
     "default_branch": "main",
-    "stars": 132076,
-    "pushed": "2026-12-29",
+    "stars": 132153,
+    "pushed": "2026-12-31",
     "packages": {
      "npm:shadcn": "4.24.1"
     }
@@ -4699,16 +4699,16 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "dbfc7139b8528fa34049c09e66938917543318e7",
-    "pinned": "dbfc7139b8528fa34049c09e66938917543318e7",
+    "head": "53a15bc3d2792e0ced8871629c2adb2b05dfd924",
+    "pinned": "53a15bc3d2792e0ced8871629c2adb2b05dfd924",
     "license": "MIT",
     "default_branch": "next",
-    "stars": 92113,
-    "pushed": "2026-12-30",
+    "stars": 92120,
+    "pushed": "2026-12-31",
     "packages": {
      "npm:storybook": "11.1.2"
     }
@@ -4750,7 +4750,7 @@
     "pinned": "a2d21d2becd4d3c6fe391b5b54f48b71119e744d",
     "license": "MPL-2.0",
     "default_branch": "develop",
-    "stars": 8105,
+    "stars": 8108,
     "pushed": "2026-12-30",
     "packages": {
      "npm:axe-core": "4.14.1"
@@ -4785,16 +4785,16 @@
    "status": "ok",
    "problems": [],
    "verified": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "result": "pass"
    },
    "upstream": {
-    "head": "39fbf06a2696f194d06ffa611b2d990293d43445",
-    "pinned": "39fbf06a2696f194d06ffa611b2d990293d43445",
+    "head": "b9dd2262a6182174ae56cfea5b7fd6c008f79da6",
+    "pinned": "b9dd2262a6182174ae56cfea5b7fd6c008f79da6",
     "license": "Apache-2.0",
     "default_branch": "main",
-    "stars": 103932,
-    "pushed": "2026-12-30",
+    "stars": 104041,
+    "pushed": "2026-12-31",
     "packages": {
      "npm:@playwright/test": "1.66.1"
     }
@@ -4832,8 +4832,8 @@
     "license": "MIT",
     "packages": {},
     "pinned": "d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c",
-    "pushed": "2026-12-30",
-    "stars": 41688
+    "pushed": "2026-12-31",
+    "stars": 41715
    },
    "verified": {
     "date": "2026-12-28",
@@ -4874,7 +4874,7 @@
    "upstream": {
     "head": "d03c56bb598be770c60b201f94237e5d1a4268a6",
     "license": "MIT",
-    "stars": 14927,
+    "stars": 15000,
     "pushed": "2026-09-13",
     "default_branch": "main",
     "pinned": "d03c56bb598be770c60b201f94237e5d1a4268a6"
@@ -4919,7 +4919,7 @@
     "pushed": "2026-12-02",
     "default_branch": "main",
     "pinned": "5e456896e2c9731c5f031a9a6b50c36eb856f585",
-    "stars": 7310
+    "stars": 7327
    },
    "collection": "top30"
   },
@@ -4976,8 +4976,8 @@
   }
  ],
  "schema": 2,
- "checked": "2026-12-30",
- "costs_measured_with": "2.1.358 (Claude Code) on 2026-12-30",
+ "checked": "2026-12-31",
+ "costs_measured_with": "2.1.358 (Claude Code) on 2026-12-31",
  "collections": {
   "top30": "Top 30 from the post",
   "dataops": "Data & ops toolkit",
