@@ -429,23 +429,23 @@
   "path": "archify",
   "bytes": 5925476,
   "license": "Apache-2.0",
-  "commit": "cbda75c83a56e32508554ddb94c5a7cc2c7c6a77"
+  "commit": "8eac8a23ad43c1747da7ded807f40b9cecac1c3a"
  },
  {
   "folder": "21-diagram-design",
   "skill": "diagram-design",
   "path": "skills/diagram-design",
-  "bytes": 1674748,
+  "bytes": 1674895,
   "license": "MIT",
-  "commit": "faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f"
+  "commit": "d11bed3ec1e1da14d7c35999b493090a4f28f69a"
  },
  {
   "folder": "22-impeccable",
   "skill": "impeccable",
   "path": "plugin/skills/impeccable",
-  "bytes": 862422,
+  "bytes": 862943,
   "license": "Apache-2.0",
-  "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad"
+  "commit": "b6ac55db8e4d880695f2a5f03dc39e9facf0e839"
  },
  {
   "folder": "23-ui-ux-pro-max",
@@ -453,7 +453,7 @@
   "path": ".claude/skills/ui-ux-pro-max",
   "bytes": 618560,
   "license": "MIT",
-  "commit": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6"
+  "commit": "662ee36deaf157f173ec1a0cd791f0540965ce0f"
  },
  {
   "folder": "25-marketing",
@@ -1181,7 +1181,7 @@
   "path": "skills/better-accessibility",
   "bytes": 18540,
   "license": "MIT",
-  "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+  "commit": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c"
  },
  {
   "folder": "80-interfaces",
@@ -1189,7 +1189,7 @@
   "path": "skills/better-colors",
   "bytes": 18888,
   "license": "MIT",
-  "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+  "commit": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c"
  },
  {
   "folder": "80-interfaces",
@@ -1197,7 +1197,7 @@
   "path": "skills/better-interface",
   "bytes": 5966,
   "license": "MIT",
-  "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+  "commit": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c"
  },
  {
   "folder": "80-interfaces",
@@ -1205,7 +1205,7 @@
   "path": "skills/better-typography",
   "bytes": 13437,
   "license": "MIT",
-  "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+  "commit": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c"
  },
  {
   "folder": "80-interfaces",
@@ -1213,7 +1213,7 @@
   "path": "skills/better-ui",
   "bytes": 7585,
   "license": "MIT",
-  "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+  "commit": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c"
  },
  {
   "folder": "80-interfaces",
@@ -1221,7 +1221,7 @@
   "path": "skills/explain-interface",
   "bytes": 15459,
   "license": "MIT",
-  "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+  "commit": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c"
  },
  {
   "folder": "80-interfaces",
@@ -1229,7 +1229,7 @@
   "path": "skills/interface-review",
   "bytes": 10653,
   "license": "MIT",
-  "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+  "commit": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c"
  },
  {
   "folder": "85-motion-design",

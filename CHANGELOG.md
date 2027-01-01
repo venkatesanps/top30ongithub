@@ -2,6 +2,53 @@
 
 Written by the daily refresh workflow, newest first.
 
+## 2027-01-01 18:58 UTC
+
+**Upstream updates**
+- ECC (Everything Claude Code): [e9d7b7f → d2ea884](https://github.com/affaan-m/ECC/compare/e9d7b7fea1f123b175ae11730b3ddb9af27930d9...d2ea884e813acaef74362f09a53f4a5d6626ecdd)
+- Career Ops: [8334074 → 05ec07d](https://github.com/career-ops-hq/career-ops/compare/833407408a423cb2f0b8f0a8608d42038087d753...05ec07d884fa93dc9d6280d7cec7d132c2729d69)
+- Graphify: [ceb04c7 → 6f8b2d1](https://github.com/Graphify-Labs/graphify/compare/ceb04c798b4043608bfa890b1eb2483cd0abc16f...6f8b2d1da28a9b53b7282ea2bfdaa90f1032f770)
+- Headroom: [47de06c → e4a0746](https://github.com/headroomlabs-ai/headroom/compare/47de06c77c78b2604b3e9dcd1092381fcffaaeb3...e4a07469291dca78cd9ab50650b18367e17d6f81)
+- Claude-Mem: [72e559d → 790093f](https://github.com/thedotmack/claude-mem/compare/72e559d6e41429b35a030056a4ff5e064080eeb2...790093ff8449a213253d6579cb4063cf0d5ddfbf)
+- gstack: [1be97c9 → 2ba27bf](https://github.com/garrytan/gstack/compare/1be97c98de919650ec97e69bfb7a4e0b6ff06272...2ba27bf7ca1f8080967450e82dbaea8662d4f2ca)
+- GSD (Get Shit Done): [d155fde → 50f139f](https://github.com/open-gsd/gsd-core/compare/d155fde3b87ea393a0520a289aea984aead407de...50f139fe4bb7a1568933830eefe8b51a7b75cb2c)
+- Archify: [cbda75c → 8eac8a2](https://github.com/tt-a1i/archify/compare/cbda75c83a56e32508554ddb94c5a7cc2c7c6a77...8eac8a23ad43c1747da7ded807f40b9cecac1c3a)
+- Diagram Design: [faa9d4f → d11bed3](https://github.com/cathrynlavery/diagram-design/compare/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f...d11bed3ec1e1da14d7c35999b493090a4f28f69a)
+- Impeccable: [98b3a9d → b6ac55d](https://github.com/pbakaus/impeccable/compare/98b3a9d307d5e2477bac5fba66b557c8728bf3ad...b6ac55db8e4d880695f2a5f03dc39e9facf0e839)
+- UI UX Pro Max: [c5bf3c9 → 662ee36](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/compare/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6...662ee36deaf157f173ec1a0cd791f0540965ce0f)
+- PPT Master: [a75f832 → bc11507](https://github.com/hugohe3/ppt-master/compare/a75f83209f125be8fc57b213def55fb6bdff04d0...bc11507339013e56e03f54183d7e5ec76b2af276)
+- HyperFrames: [55c9292 → 03e9f24](https://github.com/heygen-com/hyperframes/compare/55c9292a833dfe36bfc8c906b252c5450185b479...03e9f244456be6ad9209686ba5cadf7a7e66f466)
+- Snowflake AI Kit (Cortex Code): [3f668d4 → c56ebd4](https://github.com/Snowflake-Labs/snowflake-ai-kit/compare/3f668d4fbd1edd8e422d6cbabf1b8bcbecb71812...c56ebd4c04ec017992c9adfdfe670a987758f764)
+- SQLFluff: [f427ad3 → 291b043](https://github.com/sqlfluff/sqlfluff/compare/f427ad38fab137c2702918c881da36c26c7a5463...291b0431595ed2ed09c339375b4eba4230ea6b82)
+- ccusage: [239c982 → d1325d4](https://github.com/ccusage/ccusage/compare/239c98271d2ee6ba06cfbefbf3bbf8e9c7a1b3ab...d1325d44159b5cc37efd3a17fa1566e74db6afb4)
+- Ruflo (agent swarms): [506bb5e → b8130a5](https://github.com/ruvnet/ruflo/compare/506bb5efd247de64442a9a4a8f37c4be60777241...b8130a57880b44c5aa3af58f6bd590aa0ed7d929)
+- rtk (OSS edition): [33b7d8b → 44b8e1d](https://github.com/rtk-ai/rtk/compare/33b7d8bbf049665a2092c3b2817087635f9ebe6f...44b8e1dbe7b7afe49797e67776438aefcc4013c3)
+- context-mode: [46b3790 → 9fd143a](https://github.com/mksglu/context-mode/compare/46b379091349f80e48102e229478913c114ffe58...9fd143adf5976df3b9a5bc9ca487fa6273e60350)
+- CC Switch (desktop): [60e977c → 4ab6bcb](https://github.com/farion1231/cc-switch/compare/60e977cdca622636e9b0a7400de2b8a85625a070...4ab6bcb3f751a6f6facaa2a442e71d9df6f95557)
+- Claude Code (the CLI): [61e2184 → 7fcd2e1](https://github.com/anthropics/claude-code/compare/61e218495f78cdec575191107a6e0478d56b6d37...7fcd2e10cd586aede1a7ac1920927d3bb52e178c)
+- Interfaces skills: [46f3c57 → e52d6b0](https://github.com/jakubkrehel/skills/compare/46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6...e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c)
+- Busabase: [ea7ac63 → 93ed827](https://github.com/busabase/busabase/compare/ea7ac636f5e75d4f5ac2a6ada36b4a5bf056b0ab...93ed827bc113d58a7fafb773b3f42e3eb8737837)
+- Manim (Community): [10bfcc6 → 63d399e](https://github.com/ManimCommunity/manim/compare/10bfcc6300b49c516b4767150eee10fd255b65c9...63d399eefc55327854b8d1a487716973614ec121)
+- EffectCraft: [4110626 → 7f5819a](https://github.com/storytold/effectcraft/compare/41106262d75a0416f2e6bf326739881718d9fbc4...7f5819a1241ac42349f58759e45ee66ba82ec257)
+- Openverse: [b7c0673 → cdf4d03](https://github.com/WordPress/openverse/compare/b7c0673ce06f5fd1e578f500ef290f51a2d1980c...cdf4d0371369171023bfad548a21dbba9abda19f)
+- FFmpeg: [76128e4 → 9394096](https://github.com/FFmpeg/FFmpeg/compare/76128e4db03178ad74f1283062d0c6c6923a22fc...9394096ec4ae26bded0abac7a1f8daca3ae478d3)
+- TDD Guard: [3e65d77 → 31c639b](https://github.com/nizos/tdd-guard/compare/3e65d779f7fa2f12cc6ac1e7eaaea79ffcf820d9...31c639babc3adabc985e0a2b6c977305323219e0)
+- Claude Code Templates: [6d10e1b → 5f9af00](https://github.com/davila7/claude-code-templates/compare/6d10e1b4e0bc8d0e169913ec69b012109be788eb...5f9af00cc8687559e405dcab2e6062e3f738b0fb)
+- Penpot: [1c868a6 → 744ce3e](https://github.com/penpot/penpot/compare/1c868a6bf3bff543d555206f5776f910f1efaeb1...744ce3e1fe2c9e84dddd92e0e5a6cdbe6fba6ca5)
+- shadcn/ui: [00d00f6 → 8e277db](https://github.com/shadcn-ui/ui/compare/00d00f6a6c64c5854dcfa5be1351d9f00c57383c...8e277dbcc3cb2753c3f0354455338f68443e63f8)
+- Storybook: [53a15bc → a1617d0](https://github.com/storybookjs/storybook/compare/53a15bc3d2792e0ced8871629c2adb2b05dfd924...a1617d02954bf317f698838ce85a074c2610a45f)
+- Playwright: [b9dd226 → 7be0194](https://github.com/microsoft/playwright/compare/b9dd2262a6182174ae56cfea5b7fd6c008f79da6...7be01948d35d03e7a57e677231d6d8d786a8a07b)
+
+**Notes**
+- Graphify: pypi:graphifyy 0.9.139 → 0.9.140
+- HyperFrames: npm:hyperframes 0.10.84 → 0.10.85
+- Busabase: npm:busabase 1.22.0 → 1.23.0
+- Busabase: npm:busabase-cli 1.22.0 → 1.23.0
+- Claude Code Templates: npm:claude-code-templates 1.35.2 → 1.35.3
+- ECC (Everything Claude Code): per-session tokens ~35,291 → ~35,346
+
+**Install tests**: 31/33 passed (failed: BMAD Method, Apache DevLake (DORA dashboards))
+
 ## 2026-12-31 18:48 UTC
 
 **Upstream updates**

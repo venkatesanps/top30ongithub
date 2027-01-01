@@ -12,10 +12,10 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | 06-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | [c01848810e](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) |
 | 17-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | [95227c7c98](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) |
 | 19-taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | [033b4aa632](https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca) |
-| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [cbda75c83a](https://github.com/tt-a1i/archify/tree/cbda75c83a56e32508554ddb94c5a7cc2c7c6a77) |
-| 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [faa9d4fdd6](https://github.com/cathrynlavery/diagram-design/tree/faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f) |
-| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [98b3a9d307](https://github.com/pbakaus/impeccable/tree/98b3a9d307d5e2477bac5fba66b557c8728bf3ad) |
-| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [c5bf3c9af7](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6) |
+| 20-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | [8eac8a23ad](https://github.com/tt-a1i/archify/tree/8eac8a23ad43c1747da7ded807f40b9cecac1c3a) |
+| 21-diagram-design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | [d11bed3ec1](https://github.com/cathrynlavery/diagram-design/tree/d11bed3ec1e1da14d7c35999b493090a4f28f69a) |
+| 22-impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | [b6ac55db8e](https://github.com/pbakaus/impeccable/tree/b6ac55db8e4d880695f2a5f03dc39e9facf0e839) |
+| 23-ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | [662ee36dea](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/662ee36deaf157f173ec1a0cd791f0540965ce0f) |
 | 25-marketing | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | [47035bbd89](https://github.com/coreyhaines31/marketingskills/tree/47035bbd89c1b472dc54c011189d234d68e9c234) |
 | 28-humanizer | [blader/humanizer](https://github.com/blader/humanizer) | MIT | [4440bf266f](https://github.com/blader/humanizer/tree/4440bf266fc1958ed52729e830c0c9139f6dbfc3) |
 | 30-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | [658a9d0ff5](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997) |
@@ -25,7 +25,7 @@ Each zip carries its project's license file. Install scripts fetch code directly
 | 75-n8n | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | MIT | [f370a6c708](https://github.com/czlonkowski/n8n-skills/tree/f370a6c7085e52ed9749c53820ff495584ecfbf2) |
 | 77-trailofbits | [trailofbits/skills](https://github.com/trailofbits/skills) | see LICENSE | [c8b882174a](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5) |
 | 78-context-engineering | [muratcankoylan/Agent-Skills-for-Context-Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) | MIT | [0129d834c3](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/0129d834c3f03effb7567ab54560ab67c5aa4048) |
-| 80-interfaces | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | [46f3c57bdb](https://github.com/jakubkrehel/skills/tree/46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6) |
+| 80-interfaces | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | [e52d6b0e8a](https://github.com/jakubkrehel/skills/tree/e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c) |
 | 85-motion-design | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT | [d77a9fc8cb](https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb) |
 | 116-instagram-agent-skill | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT | [d03c56bb59](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) |
 | 117-antv-infographic | [antvis/Infographic](https://github.com/antvis/Infographic) | MIT | [5e456896e2](https://github.com/antvis/Infographic/tree/5e456896e2c9731c5f031a9a6b50c36eb856f585) |
